@@ -282,7 +282,7 @@ internal sealed partial class Ctx(Text text, string? tool = null)
 		"sell", "buy", "sign", "hire", "fire", "sack", "show", "give", "make", "put", "take", "send", "watch", "track", "add", "remove", "drop", "play", "start",
 		"bring", "train", "teach", "offer", "bid", "ask", "tell", "answer", "reply", "open", "read", "find", "search", "compare", "extend", "renew", "cancel",
 		"release", "loan", "scout", "swap", "replace", "keep", "let", "lets", "get", "set", "change", "move", "check", "list", "see", "look",
-		"another", "other", "different", "baska", "baskasi", "diger", "yolla", "gonder", "goster", "getir", "koy", "yap", "ver",
+		"once", "first", "before", "gondermeden", "gondermden", "another", "other", "different", "baska", "baskasi", "diger", "yolla", "gonder", "goster", "getir", "koy", "yap", "ver",
 		// what is asked about someone: "rinaldi hakkında bilgi ver" names rinaldi only
 		"hakkinda", "hakkindaki", "bilgi", "bilgisi", "bilgileri", "detay", "detaylari", "info", "details", "detail",
 	];

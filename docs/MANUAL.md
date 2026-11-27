@@ -88,6 +88,7 @@ fm stop [--save|--no-save]    # close the game; asks about saving first
   - A number picks one; Enter takes the first (a yes is still asked for anything that cannot be undone).
   - `0`: none of them; type the command you meant. It runs and is learned for the sentence.
 - Missing details are asked (`maça çık` asks how).
+  - A player not named (`put him on the transfer list`, `teklifi gönder`) is asked with the one last named: `(Enter: Bekir Karadeniz)`.
 - Anything that spends, signs, sells or cannot be undone runs only on a yes.
 - One word, a command's name first, or `--options`: it stays a command.
 - The model (~290 MB) comes with `fm doctor --install`. The first sentence takes ~30 s.
@@ -404,10 +405,11 @@ fm stages [competition] [stage] [--all] [--list]
 fm targets [<position>] [--max-value <money>] [--age <range>]
 fm players [--filter ...] [--view ...]
 fm offer "<player>" [fee] [--term "Label=value"] [--loan] [--dry]
-fm offer "<player>" --send --yes
-fm offers                    # offers for our players
+fm offer "<player>" --yes    # sends the offer on screen
+fm offers                    # offers for our players, and our own bids
 fm offer "<player> <club>" <fee> --yes [--negotiate]   # their offer back with our terms
 fm propose "<player>" [fee] [--loan] [--yes]
+fm listing "<player>" [--off] [--status]   # on the transfer list, or off it
 fm release "<player>" [--free|--mutual] [--yes]
 fm contract ["<player>"]     # talks: promises, then terms
 fm contract "<player>" --next
@@ -415,6 +417,14 @@ fm contract "<player>" --sign --yes
 fm contract "<player>" --agent
 fm budget                    # transfer, wage and scouting budgets
 ```
+
+- In a sentence: `Zedadka için 150 bin teklif hazırla` (`make a 150K bid for Zedadka`) prepares the bid and shows it; nothing is sent.
+  - `send the offer` (`teklifi gönder`) sends it, after a yes.
+  - `Samsunspor ile Baray için 60 bine pazarlık yap` talks their offer for our player over; the club's name tells several bids apart.
+  - `put him on the transfer list` (`bu oyuncu transfer listesine girsin`) takes the player last named (Enter).
+- `listing` asks nothing: `--off` takes it back. An asking price is not set yet (the game's price box does not take a typed amount).
+
+![a bid in a sentence](manual/img/transfers/bid-sentence.png)
 
 ![fm offer](manual/img/transfers/offer.png)
 

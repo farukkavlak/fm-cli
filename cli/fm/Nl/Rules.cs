@@ -700,11 +700,24 @@ internal static partial class Router
 				else if (Length(c) is string l) c.Set("length", l);
 			}),
 		R("fm_offer", "teklif=1.5; teklif ver=3; teklif yap=2.5; teklif hazirla=4; at$=1; bid$=3; make an offer=4; loan offer=4; throw=2; #money=1.5; teklif at=3; " +
-			"teklifini #money=2; raise the=2; kiralamak icin teklif=3", c =>
+			"teklifini #money=2; raise the=2; kiralamak icin teklif=3; pazarlik=6; negotiate=5; haggle=5; karsi teklif=4; counter offer=4; " +
+			"teklifi gonder=5; teklifi yolla=5; send the offer=6; send the bid=6; send my offer=6", c =>
 			{
 				if (c.Name() is string n) c.Set("name", n);
 				if (c.Money() is string fee) c.Set("fee", fee);
 				if (c.Has("kirala", "loan")) c.Set("loan", true);
+				// talked over with the club that bid for one of ours, not our terms sent back
+				if (c.Has("pazarlik", "negotiat", "haggle", "talk it over"))
+				{
+					c.Set("negotiate", true);
+					c.Set("send", true);
+					// another club's offer for one of ours is held by both: "Ozan Trabzonspor"
+					var held = c.Names() is { Count: >= 2 } both ? string.Join(' ', both.Take(2).Select(x => x.Name)) : c.Name();
+					if (held != null) c.Set("name", held);
+				}
+				// sent only when said so (and asked again: it cannot be taken back); otherwise prepared and shown
+				else if (c.Has("gondermeden", "gondermden", "yollamadan", "without send", "dont send", "do not send", "before send", "not send")) { }
+				else if (c.Has("teklifi gonder", "teklifi yolla", "gonder", "yolla", "send the", "send my", "send it", "submit")) c.Set("send", true);
 				var terms = new List<string>();
 				var sellOn = c.W.Select((w, i) => (w, i)).FirstOrDefault(x => x.w.EndsWith('%') || (x.i > 0 && c.W[x.i - 1] == "yuzde")).w;
 				if (sellOn != null) terms.Add($"Percentage Of Next Sale={sellOn.TrimEnd('%')}%");

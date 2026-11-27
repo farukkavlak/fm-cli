@@ -117,9 +117,17 @@ Order (before T211–T213). New work is added in this file, by id.
   - [x] A player not named ("bu oyuncuyu…", "teklifi 4 milyona çıkar") is asked with the one last named offered (Enter); "onu" is no name
   - [x] `listing` puts one of our players on the transfer list or takes him off it, read back from his status flag (round87 TR + EN 3/3)
   - [ ] The model reads "satış listesine koy" as `propose` (55%) and "transfer listesine koy" as `register`: examples help a little; retrain with T227
-  - [ ] An asking price on `listing` (the list's values are in the game's base money, not the shown currency)
-  - [ ] Bid, counter-offer and haggle by sentence tried live (offer screen, `offer --negotiate`)
-  - [ ] `docs/MANUAL.md`: `listing` and the "(Enter: …)" question
+  - [ ] An asking price on `listing`: not found a way. The window's price box (FMCombobox, `EventFmxValidateCashValue`,
+    session `SetTransferStatusAskingPrice`) snaps any typed amount to its lowest step (`setnumber`); choosing in its
+    list (`selectedAskingPrice`) writes only the datastore; `+`/`-` (`EventFmxIncrementCashValue`) moves by small steps.
+    Look further: what the list's own choice event sends, or the session's set method in `tools/sigdump`
+  - [x] A bid said in a sentence is prepared only (offer screen shown, nothing sent); "teklifi gönder" / "send the
+    offer" sends it after a yes; "X ile Y için pazarlık yap" talks their offer over (`--negotiate`), the club kept
+    with the player's name, a club word with an ending ("samsunsporla") matched by its start
+  - [ ] The model reads English "negotiate with X over Y" near `contract` (a real double meaning): the list shows both
+  - [ ] "Ben Woodburn": "ben" is a Turkish stop word, so the name loses "Ben"; "(Enter: zedadk)" shows the typed stem
+    of another club's player, not his name
+  - [x] `docs/MANUAL.md`: `listing`, bids by sentence and the "(Enter: …)" question
 - [ ] T217 The week by talking: training, intensity, the tactic and roles, who plays
 - [ ] T218 Match day by talking: the XI and tactic asked, the match played, shouts, subs and tweaks in it, half time and the end told
 - [ ] T219 Measured: a month of a season played by sentences only, TR + EN; every stuck place a tool bug

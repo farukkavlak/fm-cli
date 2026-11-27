@@ -3256,7 +3256,6 @@ Searches the game for {text}	Oyunda {text} arar
 {name}'s scout report	{name} oyuncusunun scout raporu
 {name}'s page	{name} oyuncusunun sayfası
 A player's page	Bir oyuncunun sayfası
-Bids {fee} for {name}	{name} için {fee} teklif verir
 Opens a bid for {name}	{name} için teklif ekranını açar
 Opens a bid for a player	Bir oyuncu için teklif ekranını açar
 Signs the contract with {name}	{name} ile sözleşmeyi imzalar
@@ -3560,3 +3559,9 @@ Puts a player on the transfer list	Bir oyuncu satış listesine konur
 {0} is not in our squad.	{0} kadromuzda değil.
 {0} is not on the transfer list.	{0} satış listesinde değil.
 {0} is already on the transfer list.	{0} zaten satış listesinde.
+Talks the offer for {name} over with the other club	{name} için gelen teklif karşı kulüple pazarlıkla konuşulur
+Sends a bid of {fee} for {name}	{name} için {fee} teklif gönderilir
+Sends the bid for {name}	{name} için teklif gönderilir
+Sends a bid	Teklif gönderilir
+Prepares a bid of {fee} for {name} (not sent)	{name} için {fee} teklif hazırlanır (gönderilmez)
+To send it: offer "{0}" --yes (or say "send the offer")	Göndermek için: offer "{0}" --yes (ya da "teklifi gönder" de)

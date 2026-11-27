@@ -833,3 +833,41 @@
 {"en": "make the role personal for the striker", "call": "fm_tactic_personal", "args": {}}
 {"en": "turn on personalised role", "call": "fm_tactic_personal", "args": {}}
 {"en": "which players have personalised roles", "call": "fm_tactic_personal", "args": {}}
+{"tr": "hazırladığım teklifi yolla", "call": "fm_offer"}
+{"tr": "teklifimi gönder artık", "call": "fm_offer"}
+{"en": "send my bid now", "call": "fm_offer"}
+{"en": "go ahead and send that bid", "call": "fm_offer"}
+{"tr": "onlarla pazarlık edelim", "call": "fm_offer"}
+{"tr": "bedel için pazarlığa otur", "call": "fm_offer"}
+{"en": "negotiate the fee with them", "call": "fm_offer"}
+{"en": "haggle over the price", "call": "fm_offer"}
+{"tr": "teklifi kulübe yolla", "call": "fm_offer"}
+{"tr": "ekrandaki teklifi gönder", "call": "fm_offer"}
+{"en": "send the offer to their club", "call": "fm_offer"}
+{"en": "submit the bid", "call": "fm_offer"}
+{"tr": "teklifimi karşı kulübe gönder", "call": "fm_offer"}
+{"tr": "hazırlanan teklif gitsin", "call": "fm_offer"}
+{"tr": "teklifi şimdi yolla", "call": "fm_offer"}
+{"tr": "teklifi onayla ve gönder", "call": "fm_offer"}
+{"tr": "teklifi gönderelim", "call": "fm_offer"}
+{"tr": "yolla teklifi", "call": "fm_offer"}
+{"en": "send that offer off", "call": "fm_offer"}
+{"en": "fire off the bid", "call": "fm_offer"}
+{"en": "send the bid i prepared", "call": "fm_offer"}
+{"en": "send our offer to them", "call": "fm_offer"}
+{"en": "negotiate with ajax over rinaldi", "call": "fm_offer"}
+{"en": "haggle with porto about soldo's bid", "call": "fm_offer"}
+{"en": "talk the ajax offer for rinaldi over with them", "call": "fm_offer"}
+{"tr": "ajaxla rinaldi için pazarlık yap", "call": "fm_offer"}
+{"tr": "portonun soldo teklifinde pazarlığa gir", "call": "fm_offer"}
+{"tr": "rinaldi teklifi için ajaxla pazarlık edelim", "call": "fm_offer"}
+{"en": "negotiate the bid from ajax for rinaldi", "call": "fm_offer"}
+{"en": "negotiate their offer for soldo", "call": "fm_offer"}
+{"en": "start negotiating with porto over the rinaldi bid", "call": "fm_offer"}
+{"en": "negotiate a better fee for rinaldi with ajax", "call": "fm_offer"}
+{"tr": "ajax ile rinaldi için 3 milyona pazarlık yap", "call": "fm_offer"}
+{"tr": "porto ile soldo teklifinde 500 bine pazarlık", "call": "fm_offer"}
+{"tr": "rinaldiye gelen teklifi 2 milyona pazarlıkla", "call": "fm_offer"}
+{"en": "haggle with ajax over rinaldi for 3M", "call": "fm_offer"}
+{"en": "negotiate porto's bid for soldo up to 500K", "call": "fm_offer"}
+{"en": "negotiate the transfer fee for rinaldi with ajax, 2M", "call": "fm_offer"}

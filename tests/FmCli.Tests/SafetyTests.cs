@@ -55,7 +55,9 @@ public class SafetyTests
 
 	// The sentence layer asks before a high-impact call and only then.
 	[Theory]
-	[InlineData("fm_offer", """{"name":"Rinaldi","fee":"2M"}""", true)]
+	[InlineData("fm_offer", """{"name":"Rinaldi","fee":"2M"}""", false)]
+	[InlineData("fm_offer", """{"name":"Rinaldi","fee":"2M","send":true}""", true)]
+	[InlineData("fm_offer", """{"name":"Rinaldi","negotiate":true,"send":true}""", true)]
 	[InlineData("fm_release", """{"player":"Rinaldi","free":true}""", true)]
 	[InlineData("fm_stop", """{"save":true}""", true)]
 	[InlineData("fm_jobs", """{"club":"Ajax","action":"apply"}""", true)]
@@ -84,6 +86,7 @@ public class SafetyTests
 	[InlineData("fm_talk", """{"say":"2"}""", "Play")]
 	[InlineData("fm_numbers", """{"auto":false}""", "Read")]
 	[InlineData("fm_numbers", """{"auto":true}""", "Weighty")]
+	[InlineData("fm_offer", """{"name":"Rinaldi"}""", "Change")]
 	[InlineData("fm_nothing", """{}""", "Weighty")]
 	public void ACallsEffectFollowsItsArguments(string tool, string arguments, string effect) =>
 		Assert.Equal(effect, Mcp.EffectOf(tool, JsonNode.Parse(arguments)!.AsObject()).ToString());

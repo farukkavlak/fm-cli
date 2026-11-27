@@ -81,7 +81,10 @@ internal static partial class Program
 		var named = Fold(wanted).Split(' ', StringSplitOptions.RemoveEmptyEntries);
 		// Another club's offer for one of ours: the money comes in, so the card says nothing of our budget.
 		var forOurs = false;
-		if (!resumed && (await WaitingOffers()).Where(o => o.Incoming && named.All(w => Fold($"{o.Player} {o.Club}").Contains(w, StringComparison.Ordinal))).ToList() is { Count: > 0 } theirs)
+		// A word may carry an ending after the name ("trabzonsporla", "galatasaraydan"): it starts with one of theirs.
+		static bool Holds(string held, string w) => held.Contains(w, StringComparison.Ordinal)
+			|| held.Split(' ', StringSplitOptions.RemoveEmptyEntries).Any(t => t.Length >= 4 && w.StartsWith(t, StringComparison.Ordinal) && w.Length - t.Length <= 5);
+		if (!resumed && (await WaitingOffers()).Where(o => o.Incoming && named.All(w => Holds(Fold($"{o.Player} {o.Club}"), w))).ToList() is { Count: > 0 } theirs)
 		{
 			if (theirs.Count > 1)
 			{
@@ -255,6 +258,7 @@ internal static partial class Program
 		if (dry)
 		{
 			Console.WriteLine(L("(dry run) Not sent; the offer screen was left open. To close it: offer --close"));
+			Ui.Hint(L($"To send it: offer \"{name}\" --yes (or say \"send the offer\")"));
 			return 0;
 		}
 

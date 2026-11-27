@@ -186,9 +186,21 @@ internal static partial class Program
 		{
 			if (call.Args[arg] is not JsonValue v || !v.TryGetValue<string>(out var typed) || typed.Length == 0) continue;
 			if (Named(typed, known, OpensPlayerPage.Contains(call.Tool)) is not { } name) return false;
-			call.Args[arg] = name;
+			call.Args[arg] = WithClub(call, name, typed);
 		}
 		return true;
+	}
+
+	/// <summary>
+	/// Another club's offer for one of ours is held by the player and the club ("Baray Samsunspor"):
+	/// the typed words that are not his name stay with it.
+	/// </summary>
+	private static string WithClub(Router.Call call, string name, string typed)
+	{
+		if (call.Tool != "fm_offer" || call.Args["negotiate"] is not JsonValue n || !n.TryGetValue<bool>(out var talks) || !talks || name.Contains('#')) return name;
+		var his = new Nl.Text(name).Words.ToList();
+		var club = new Nl.Text(typed).Words.Where(w => !his.Any(t => w.StartsWith(t[..Math.Min(4, t.Length)], StringComparison.Ordinal))).ToList();
+		return club.Count > 0 && club.Count < new Nl.Text(typed).Words.Count() ? $"{name} {string.Join(' ', club)}" : name;
 	}
 
 	/// <summary>The name to give the command for what was typed; null when a choice was left unanswered.</summary>
@@ -246,8 +258,8 @@ internal static partial class Program
 			if (shown[arg] is not JsonValue v || !v.TryGetValue<string>(out var typed) || typed.Length == 0) continue;
 			var (words, players) = Fits(typed, known);
 			var learned = players.Count > 1 ? Learned.IdFor(string.Join(' ', words), SaveName.Player, players.Select(p => p.Id)) : null;
-			if (players.Count == 1) shown[arg] = players[0].Name;
-			else if (learned != null) shown[arg] = players.First(p => p.Id == learned).Name;
+			if (players.Count == 1) shown[arg] = WithClub(call, players[0].Name, typed);
+			else if (learned != null) shown[arg] = WithClub(call, players.First(p => p.Id == learned).Name, typed);
 		}
 		return call with { Args = shown };
 	}

@@ -23,7 +23,7 @@ internal static partial class Mcp
 		foreach (var t in Tools)
 		{
 			if (NotForTheAssistant.Contains(t.Name)) continue;
-			if (t.Impact.Effect != Effect.Read && t.Impact.When.Length == 0) continue;
+			if (t.Impact.Effect != Effect.Read && (t.Impact.When.Length == 0 || t.Impact.Without != Effect.Read)) continue;
 			var schema = (JsonObject)JsonNode.Parse(t.Schema)!;
 			if (t.Impact.Effect != Effect.Read && schema["properties"] is JsonObject props)
 			{
