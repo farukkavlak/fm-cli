@@ -32,12 +32,18 @@ internal static partial class Program
 		if (words.Length > 1 && Router.Route(string.Join(' ', words)).Calls is [var call] && Typed(call) is [var command, ..] && command == words[0]) KeepLastPlayer(call);
 	}
 
-	/// <summary>Keeps the player a call that worked named, when it named one alone.</summary>
+	/// <summary>
+	/// Keeps the player a call that worked named, when it named one alone: by the name his page showed
+	/// when the command opened it ("zedadka" typed is Karim Zedadka), else as the call gave him.
+	/// </summary>
 	private static void KeepLastPlayer(Router.Call call)
 	{
+		var opened = OpenedPlayer;
+		OpenedPlayer = null;
 		if (!PlayerArgs.TryGetValue(call.Tool, out var args)) return;
 		var named = args.Select(a => call.Args[a] is JsonValue v && v.TryGetValue<string>(out var n) ? n : null).Where(n => n is { Length: > 0 }).ToList();
-		if (named is [var one]) lastPlayer = one;
+		// "Name #id" tells one of two of ours apart: it is kept as it is
+		if (named is [var one]) lastPlayer = opened != null && !one.Contains('#') ? opened : one;
 	}
 
 	/// <summary>The tools whose command opens the player's page, and so takes "Name #id" for one of two with a name.</summary>
@@ -175,6 +181,35 @@ internal static partial class Program
 			if (known.Any(k => k.Kind == SaveName.Player && NameFit.Words(k.Name).Any(w => NameFit.Fit(word, w) >= 3))) continue;
 			call.Args.Remove(arg);
 			if (!call.Ask.Contains(arg)) call.Ask.Add(arg);
+		}
+	}
+
+	/// <summary>
+	/// A word the reader takes for no name can start one: "ben" (Turkish "I") in "Ben Woodburn", "can"
+	/// in "Can Uzun". A stop word just before a player's name goes with it only when the game has a
+	/// player of both words: one of the save's, or, for a command that opens his page, one its search
+	/// finds. Otherwise the name stays as read ("ben rinaldiyi satarım" is Rinaldi).
+	/// </summary>
+	private static async Task WithLead(Router.Call call, string sentence)
+	{
+		if (!PlayerArgs.TryGetValue(call.Tool, out var args)) return;
+		var words = new Nl.Text(sentence).Words;
+		List<SaveName>? known = null;
+		foreach (var arg in args)
+		{
+			if (call.Args[arg] is not JsonValue v || !v.TryGetValue<string>(out var typed) || new Nl.Text(typed).Words is not [var first, ..] typedWords) continue;
+			var at = Array.FindIndex(words, w => w == first || Ctx.Strip(w) == first);
+			if (at < 1 || words[at - 1] is not { Length: >= 2 } lead || !Ctx.IsStop(lead) || !lead.All(char.IsAsciiLetterLower)) continue;
+			string[] both = [lead, .. typedWords];
+			bool Holds(string name) => NameFit.Words(name) is var w && w.Contains(lead) && NameFit.Score(both, name) > 0;
+			known ??= await SaveNames();
+			var held = known.Any(k => k.Kind == SaveName.Player && Holds(k.Name));
+			if (!held && OpensPlayerPage.Contains(call.Tool))
+			{
+				try { held = (await SearchFor(string.Join(' ', both))).Any(r => Field(r, "Kind") == "Player" && Holds(Field(r, "Name"))); }
+				catch (Exception e) when (e is FmError or FmUnavailable or FmBusy) { }
+			}
+			if (held) call.Args[arg] = string.Join(' ', both);
 		}
 	}
 

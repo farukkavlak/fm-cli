@@ -88,6 +88,7 @@ internal static partial class Program
 		{
 			var call = calls[i];
 			await DropWeakNames(call);
+			await WithLead(call, sentence);
 			if (!AskFor(call) || !await NamePlayers(call)) return Stopped(done, calls.Skip(i), NothingRun, calls.Count);
 			if (Typed(call) is not { } words) continue;
 			var shown = Shown(words);
@@ -103,6 +104,7 @@ internal static partial class Program
 			}
 			else Console.WriteLine(Dim($"→ {shown}"));
 			Learned.Next(words[0]);
+			OpenedPlayer = null;
 			code = await execute(words);
 			if (code == 0) KeepLastPlayer(call);
 			// what the user chose for a sentence of one ask is learned (the tool only), unless it failed

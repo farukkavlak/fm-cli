@@ -134,6 +134,7 @@ internal static class Session
 				words = [.. words, "--until", goal];
 
 			Program.ForgetNames();
+			Program.OpenedPlayer = null;
 			ran.Clear();
 			if (!Program.IsSentence(words)) Nl.Learned.Next(Program.QuietCommand(words[0]));
 			var code = await Interruptible(() => Program.IsSentence(words) ? Program.Understand(string.Join(' ', words), Run) : Run(words));

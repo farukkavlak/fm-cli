@@ -125,8 +125,9 @@ Order (before T211–T213). New work is added in this file, by id.
     offer" sends it after a yes; "X ile Y için pazarlık yap" talks their offer over (`--negotiate`), the club kept
     with the player's name, a club word with an ending ("samsunsporla") matched by its start
   - [ ] The model reads English "negotiate with X over Y" near `contract` (a real double meaning): the list shows both
-  - [ ] "Ben Woodburn": "ben" is a Turkish stop word, so the name loses "Ben"; "(Enter: zedadk)" shows the typed stem
-    of another club's player, not his name
+  - [x] "Ben Woodburn": a stop word just before a name goes with it when the game has a player of both words (the
+    save's, or the search's for a command that opens his page); "(Enter: …)" offers the name his page showed, not the
+    typed stem. TR + EN 3/3, "ben utkunun…" / "can you show utku" stay Utku
   - [x] `docs/MANUAL.md`: `listing`, bids by sentence and the "(Enter: …)" question
 - [ ] T217 The week by talking: training, intensity, the tactic and roles, who plays
 - [ ] T218 Match day by talking: the XI and tactic asked, the match played, shouts, subs and tweaks in it, half time and the end told

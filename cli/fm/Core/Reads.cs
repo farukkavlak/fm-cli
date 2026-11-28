@@ -299,7 +299,17 @@ internal static partial class Program
 		return found;
 	}
 
+	/// <summary>The player a command last opened, by the name his page shows: what "(Enter: …)" offers next.</summary>
+	internal static string? OpenedPlayer;
+
 	private static async Task<JsonElement?> OpenPlayer(string wanted, string command = "player")
+	{
+		var card = await OpenPlayerPage(wanted, command);
+		if (card is { } c && c.TryGetProperty("Player", out var p) && Field(p, "Name") is { Length: > 0 } name) OpenedPlayer = name;
+		return card;
+	}
+
+	private static async Task<JsonElement?> OpenPlayerPage(string wanted, string command)
 	{
 		// "Charlie Jones #12345": the game's own id picks one of several with the same name, as the list of
 		// them prints it; nothing else (club, age, order) tells them apart in every save.
