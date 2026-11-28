@@ -101,8 +101,13 @@ internal static partial class Program
 			return 64;
 		}
 
-		if (SlotOf(masks, words[0], L("Position")) is not { } at) return 1;
+		// A slot by its position, else by the player in it ("soldo"), held by his index in the squad
+		var at = SlotOf(masks, words[0], L("Position"), quiet: true) ?? await SlotOfPlayer(slots, words[0]) ?? -1;
+		if (at < 0 && SlotOf(masks, words[0], L("Position")) is null) return 1;
 		var spot = SpotShown(masks[at]);
+		// A role named by the game's code ("DeepLyingPlaymaker", "OPPressingFullBack") says its phase itself
+		var code = words.Count >= 2 ? RoleCodes.Of(words[1]) : null;
+		if (code is { } c) withoutBall = c.WithoutBall;
 
 		List<JsonElement> lists = [];
 		await Until(async () =>
@@ -165,7 +170,14 @@ internal static partial class Program
 			return 0;
 		}
 
-		if (Choose(roles, words[1], L("Role")) is not { } pick) return 1;
+		var codeRow = code is { } cr ? RowsOf(list).FirstOrDefault(r => r.Id == cr.Bit.ToString(System.Globalization.CultureInfo.InvariantCulture)) : default;
+		if (code != null && codeRow.Id == null)
+		{
+			Console.Error.WriteLine(L($"Role: {spot} ({phase}) does not offer that role. Options:"));
+			foreach (var r in roles) Console.Error.WriteLine($"  {GameWords.Of(r)}");
+			return 1;
+		}
+		if ((code != null ? codeRow.Name : Choose(roles, words[1], L("Role"))) is not { } pick) return 1;
 		if (pick == current)
 		{
 			Console.WriteLine(L($"{spot} ({phase}) is already {GameWords.Of(pick)}."));
@@ -392,6 +404,27 @@ internal static partial class Program
 		return Letters(a) == Letters(b) || Stems(a).Intersect(Stems(b)).Any();
 	}
 
+	/// <summary>
+	/// The slot of the starter a name fits, by his index in the squad (the slot's PlayerIndex),
+	/// or null when he is no starter or the name fits more than one.
+	/// </summary>
+	private static async Task<int?> SlotOfPlayer(List<JsonElement> slots, string typed)
+	{
+		// Just after a load the squad reads without names, or without the indexes the tactic's slots hold:
+		// waited for until every starter is in it, the seconds only an upper bound.
+		var starting = slots.Select(s => Field(s, "PlayerIndex")).Where(i => i is { Length: > 0 } and not "-1").ToList();
+		List<(string Name, string Index)> players = [];
+		await Until(async () =>
+		{
+			players = [.. (await Fm.Pull("Human.Team.Players", "Name,Index", list: true)).EnumerateArray().Select(p => (Name: Field(p, "Name"), Index: Field(p, "Index")))];
+			return players.Count > 0 && players.All(p => p.Name.Length > 0) && starting.All(i => players.Any(p => p.Index == i));
+		}, seconds: 10, every: 0.2);
+		players = [.. players.Where(p => p.Name.Length > 0)];
+		var starters = players.Where(p => slots.Any(s => Field(s, "PlayerIndex") == p.Index)).ToList();
+		var fit = Matching(starters, p => p.Name, typed);
+		return fit.Count == 1 ? slots.FindIndex(s => Field(s, "PlayerIndex") == fit[0].Index) : null;
+	}
+
 	/// <summary>"OPPressingCentralMidfielder" → "Pressing Central Midfielder".</summary>
 	internal static string Role(string entry)
 	{
@@ -428,6 +461,11 @@ internal static partial class Program
 
 	private static string RoleKey(JsonElement slot, bool withoutBall) =>
 		(withoutBall ? "oop:" : "ip:") + Field(slot, withoutBall ? "OOPRole" : "IPRole");
+
+	/// <summary>A role named by its code ("BoxToBoxMidfielder") in the game's language when seen, else spaced out.</summary>
+	internal static string RoleWord(string code) =>
+		RoleCodes.Of(code) is { } r && RoleNames.TryGetValue((r.WithoutBall ? "oop:" : "ip:") + r.Bit.ToString(System.Globalization.CultureInfo.InvariantCulture), out var name)
+			? name : RoleCodes.Of(code) != null ? Role(code) : code;
 
 	/// <summary>A slot's role in the game's language, or its name in the game's code when not yet seen.</summary>
 	internal static string RoleOf(JsonElement slot, bool withoutBall) =>

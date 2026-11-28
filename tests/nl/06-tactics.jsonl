@@ -21,23 +21,23 @@
 {"en": "tacitc", "call": "fm_tactic", "split": "dev"}
 {"tr": "mentaliteyi değiştir", "call": "fm_tactic_set", "args": {"setting": "mentality"}, "split": "dev"}
 {"tr": "mentalite seçenekleri", "call": "fm_tactic_set", "args": {"setting": "mentality"}, "split": "held"}
-{"tr": "daha hücumcu oyna", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Hücum"}, "split": "held"}
-{"tr": "mentaliteyi hücum yap", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Hücum"}, "split": "dev"}
-{"tr": "otobüsü çek", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Çok Defansif"}, "split": "held"}
-{"tr": "kapan savunmaya", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Defansif"}, "split": "held"}
-{"tr": "skoru koru defansif oyna", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Defansif"}, "split": "dev"}
-{"tr": "dengeli oynayalım", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Dengeli"}, "split": "final"}
-{"tr": "full hücum herkes ileri", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Çok Hücum"}, "split": "dev"}
-{"tr": "pozitif mentalite", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Pozitif"}, "split": "held"}
-{"tr": "temkinli oyna", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Temkinli"}, "split": "final"}
+{"tr": "daha hücumcu oyna", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Attacking"}, "split": "held"}
+{"tr": "mentaliteyi hücum yap", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Attacking"}, "split": "dev"}
+{"tr": "otobüsü çek", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Very Defensive"}, "split": "held"}
+{"tr": "kapan savunmaya", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Defensive"}, "split": "held"}
+{"tr": "skoru koru defansif oyna", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Defensive"}, "split": "dev"}
+{"tr": "dengeli oynayalım", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Balanced"}, "split": "final"}
+{"tr": "full hücum herkes ileri", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Very Attacking"}, "split": "dev"}
+{"tr": "pozitif mentalite", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Positive"}, "split": "held"}
+{"tr": "temkinli oyna", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Cautious"}, "split": "final"}
 {"tr": "mentaliteyi 5 yap", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "5"}, "split": "dev"}
-{"tr": "hücum yapsam ne olur önce göster", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Hücum", "dry": true}, "split": "dev"}
+{"tr": "hücum yapsam ne olur önce göster", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Attacking", "dry": true}, "split": "dev"}
 {"tr": "oyun stili ne", "call": "fm_tactic_set", "args": {"setting": "style"}, "split": "held"}
 {"tr": "oyun tarzını değiştir", "call": "fm_tactic_set", "args": {"setting": "style"}, "split": "dev"}
 {"tr": "stili gegenpress yap", "call": "fm_tactic_set", "args": {"setting": "style", "value": "Gegenpress"}, "split": "held"}
-{"tr": "kontra atak stiline geç", "call": "fm_tactic_set", "args": {"setting": "style", "value": "Kontra"}, "split": "final"}
+{"tr": "kontra atak stiline geç", "call": "fm_tactic_set", "args": {"setting": "style", "value": "Counter"}, "split": "final"}
 {"tr": "tiki taka oynayalım", "call": "fm_tactic_set", "args": {"setting": "style", "value": "Tiki-Taka"}, "split": "final"}
-{"tr": "gol lazım saldır", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Hücum"}, "split": "dev"}
+{"tr": "gol lazım saldır", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Attacking"}, "split": "dev"}
 {"en": "change mentality", "call": "fm_tactic_set", "args": {"setting": "mentality"}, "split": "held"}
 {"en": "go attacking", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Attacking"}, "split": "dev"}
 {"en": "park the bus", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Very Defensive"}, "split": "final"}
@@ -50,25 +50,25 @@
 {"en": "what styles are there", "call": "fm_tactic_set", "args": {"setting": "style"}, "split": "dev"}
 {"en": "play counter attacking", "call": "fm_tactic_set", "args": {"setting": "style", "value": "Counter"}, "split": "held"}
 {"tr": "forvetin rolü ne olsun", "call": "fm_tactic_role", "args": {"position": "ST"}, "split": "held"}
-{"tr": "santrforu hedef adam yap", "call": "fm_tactic_role", "args": {"position": "ST", "role": "Target Forward"}, "split": "held"}
-{"tr": "forveti pres forvet yap", "call": "fm_tactic_role", "args": {"position": "ST", "role": "Pressing Forward"}, "split": "dev"}
-{"tr": "sağ beki kanat bek yap", "call": "fm_tactic_role", "args": {"position": "DR", "role": "Wing-Back"}, "split": "dev"}
+{"tr": "santrforu hedef adam yap", "call": "fm_tactic_role", "args": {"position": "ST", "role": "TargetForward"}, "split": "held"}
+{"tr": "forveti pres forvet yap", "call": "fm_tactic_role", "args": {"position": "ST"}, "split": "dev"}
+{"tr": "sağ beki kanat bek yap", "call": "fm_tactic_role", "args": {"position": "DR", "role": "WingBack"}, "split": "dev"}
 {"tr": "sol bek rolleri neler", "call": "fm_tactic_role", "args": {"position": "DL"}, "split": "held"}
-{"tr": "dmc'yi derin oyun kurucu yap", "call": "fm_tactic_role", "args": {"position": "DM", "role": "Deep-Lying Playmaker"}, "split": "dev"}
-{"tr": "sol kanadı içe kat eden forvet yap", "call": "fm_tactic_role", "args": {"position": "AML", "role": "Inside Forward"}, "split": "final"}
-{"tr": "10 numarayı gölge forvet yap", "call": "fm_tactic_role", "args": {"position": "AMC", "role": "Shadow Striker"}, "split": "held"}
-{"tr": "kaleciyi libero kaleci yap", "call": "fm_tactic_role", "args": {"position": "GK", "role": "Sweeper Keeper"}, "split": "dev"}
+{"tr": "dmc'yi derin oyun kurucu yap", "call": "fm_tactic_role", "args": {"position": "DM", "role": "DeepLyingPlaymaker"}, "split": "dev"}
+{"tr": "sol kanadı içe kat eden forvet yap", "call": "fm_tactic_role", "args": {"position": "AML", "role": "InsideForward"}, "split": "final"}
+{"tr": "10 numarayı gölge forvet yap", "call": "fm_tactic_role", "args": {"position": "AMC", "role": "SecondStriker"}, "split": "held"}
+{"tr": "kaleciyi libero kaleci yap", "call": "fm_tactic_role", "args": {"position": "GK", "role": "OPSweeperKeeper", "without_ball": true}, "split": "dev"}
 {"tr": "sol stoperin topsuz rolü ne", "call": "fm_tactic_role", "args": {"position": "DCL", "without_ball": true}, "split": "final"}
-{"tr": "forvet topsuzken prese çıksın", "call": "fm_tactic_role", "args": {"position": "ST", "role": "Press", "without_ball": true}, "split": "held"}
+{"tr": "forvet topsuzken prese çıksın", "call": "fm_tactic_role", "args": {"position": "ST", "without_ball": true}, "split": "held"}
 {"tr": "rinaldinin rolünü değiştir", "call": "fm_tactic_role", "args": {"position": "rinaldi"}, "split": "held"}
-{"tr": "maçta ghiglione hücum bek olsun", "call": "fm_tactic_role", "args": {"position": "ghiglione", "role": "Attacking Full-Back"}, "split": "held"}
+{"tr": "maçta ghiglione hücum bek olsun", "call": "fm_tactic_role", "args": {"position": "ghiglione"}, "split": "held"}
 {"tr": "sağ kanat rolu", "call": "fm_tactic_role", "args": {"position": "AMR"}, "split": "held"}
-{"en": "make the striker a target forward", "call": "fm_tactic_role", "args": {"position": "ST", "role": "Target Forward"}, "split": "held"}
+{"en": "make the striker a target forward", "call": "fm_tactic_role", "args": {"position": "ST", "role": "TargetForward"}, "split": "held"}
 {"en": "roles for left back", "call": "fm_tactic_role", "args": {"position": "DL"}, "split": "dev"}
-{"en": "dm as deep lying playmaker", "call": "fm_tactic_role", "args": {"position": "DM", "role": "Deep-Lying Playmaker"}, "split": "dev"}
-{"en": "right back wing back", "call": "fm_tactic_role", "args": {"position": "DR", "role": "Wing-Back"}, "split": "dev"}
-{"en": "set keeper to sweeper keeper", "call": "fm_tactic_role", "args": {"position": "GK", "role": "Sweeper Keeper"}, "split": "dev"}
-{"en": "AML inside forward pls", "call": "fm_tactic_role", "args": {"position": "AML", "role": "Inside Forward"}, "split": "dev"}
+{"en": "dm as deep lying playmaker", "call": "fm_tactic_role", "args": {"position": "DM", "role": "DeepLyingPlaymaker"}, "split": "dev"}
+{"en": "right back wing back", "call": "fm_tactic_role", "args": {"position": "DR", "role": "WingBack"}, "split": "dev"}
+{"en": "set keeper to sweeper keeper", "call": "fm_tactic_role", "args": {"position": "GK", "role": "OPSweeperKeeper", "without_ball": true}, "split": "dev"}
+{"en": "AML inside forward pls", "call": "fm_tactic_role", "args": {"position": "AML", "role": "InsideForward"}, "split": "dev"}
 {"en": "out of possession role for the striker", "call": "fm_tactic_role", "args": {"position": "ST", "without_ball": true}, "split": "dev"}
 {"tr": "rinaldi forvette oynasın", "call": "fm_tactic_player", "args": {"position": "ST", "player": "rinaldi"}, "split": "dev"}
 {"tr": "kaleye pieragnolo geçsin", "call": "fm_tactic_player", "args": {"position": "GK", "player": "pieragnolo"}, "split": "dev"}
@@ -103,45 +103,45 @@
 {"tr": "takım talimatları", "call": "fm_tactic_instructions", "split": "dev"}
 {"tr": "takım talimatlarını göster", "call": "fm_tactic_instructions", "split": "dev"}
 {"tr": "topsuz talimatlar", "call": "fm_tactic_instructions", "args": {"without_ball": true}, "split": "final"}
-{"tr": "savunma çizgisini yükselt", "call": "fm_tactic_instructions", "args": {"name": "Defansif Çizgi", "value": "Daha Yüksek"}, "split": "dev"}
+{"tr": "savunma çizgisini yükselt", "call": "fm_tactic_instructions", "args": {"name": "Defensive Line", "value": "Higher"}, "split": "dev"}
 {"tr": "defans hattını geri çek", "call": "fm_tactic_instructions", "args": {"name": "Defansif Çizgi", "value": "Daha Düşük"}, "split": "final"}
-{"tr": "daha çok pres yap", "call": "fm_tactic_instructions", "args": {"name": "Pres Sıklığı", "value": "Daha Fazla"}, "split": "final"}
-{"tr": "sert müdahale etsinler", "call": "fm_tactic_instructions", "args": {"name": "Müdahale", "value": "Sert"}, "split": "dev"}
-{"tr": "ofsayt taktiği uygula", "call": "fm_tactic_instructions", "args": {"name": "Ofsayt Taktiği", "value": "Uygula"}, "split": "held"}
-{"tr": "temponu arttır", "call": "fm_tactic_instructions", "args": {"name": "Tempo", "value": "Daha Yüksek"}, "split": "held"}
-{"tr": "pas mesafesini kısalt", "call": "fm_tactic_instructions", "args": {"name": "Pas Mesafesi", "value": "Daha Kısa"}, "split": "dev"}
-{"tr": "zaman geçirsinler", "call": "fm_tactic_instructions", "args": {"name": "Zaman Geçirme", "value": "Daha Fazla"}, "split": "final"}
-{"tr": "kontra presi aç", "call": "fm_tactic_instructions", "args": {"name": "Karşı Pres"}, "split": "dev"}
-{"tr": "kanatlardan oynasınlar", "call": "fm_tactic_instructions", "args": {"name": "Hücum Genişliği", "value": "Daha Geniş"}, "split": "held"}
-{"tr": "pres hattı seçenekleri ne", "call": "fm_tactic_instructions", "args": {"name": "Pres Hattı"}, "split": "dev"}
-{"tr": "uzun top oynamasınlar", "call": "fm_tactic_instructions", "args": {"name": "Pas Mesafesi", "value": "Daha Kısa"}, "split": "final"}
-{"tr": "kaleci topu hızlı dağıtsın", "call": "fm_tactic_instructions", "args": {"name": "Kaleci Dağıtımı"}, "split": "held"}
+{"tr": "daha çok pres yap", "call": "fm_tactic_instructions", "args": {"name": "Trigger Press", "value": "More Often"}, "split": "final"}
+{"tr": "sert müdahale etsinler", "call": "fm_tactic_instructions", "args": {"name": "Tackling", "value": "Get Stuck In"}, "split": "dev"}
+{"tr": "ofsayt taktiği uygula", "call": "fm_tactic_instructions", "args": {"name": "Defensive Line Behaviour", "value": "Step Up More"}, "split": "held"}
+{"tr": "temponu arttır", "call": "fm_tactic_instructions", "args": {"name": "Tempo", "value": "Higher"}, "split": "held"}
+{"tr": "pas mesafesini kısalt", "call": "fm_tactic_instructions", "args": {"name": "Passing Directness", "value": "Shorter"}, "split": "dev"}
+{"tr": "zaman geçirsinler", "call": "fm_tactic_instructions", "args": {"name": "Time Wasting", "value": "More Often"}, "split": "final"}
+{"tr": "kontra presi aç", "call": "fm_tactic_instructions", "args": {"name": "Defensive Transition", "value": "Counter-Press"}, "split": "dev"}
+{"tr": "kanatlardan oynasınlar", "call": "fm_tactic_instructions", "args": {"name": "Attacking Width", "value": "Wider"}, "split": "held"}
+{"tr": "pres hattı seçenekleri ne", "call": "fm_tactic_instructions", "args": {"name": "Line of Engagement"}, "split": "dev"}
+{"tr": "uzun top oynamasınlar", "call": "fm_tactic_instructions", "args": {"name": "Passing Directness", "value": "Shorter"}, "split": "final"}
+{"tr": "kaleci topu hızlı dağıtsın", "call": "fm_tactic_instructions", "args": {"name": "GK Distribution"}, "split": "held"}
 {"en": "team instructions", "call": "fm_tactic_instructions", "split": "held"}
 {"en": "out of possession instructions", "call": "fm_tactic_instructions", "args": {"without_ball": true}, "split": "dev"}
 {"en": "higher defensive line", "call": "fm_tactic_instructions", "args": {"name": "Defensive Line", "value": "Higher"}, "split": "dev"}
-{"en": "press more", "call": "fm_tactic_instructions", "args": {"name": "Pressing Intensity", "value": "More"}, "split": "dev"}
-{"en": "get stuck in", "call": "fm_tactic_instructions", "args": {"name": "Tackling", "value": "Harder"}, "split": "held"}
+{"en": "press more", "call": "fm_tactic_instructions", "args": {"name": "Trigger Press", "value": "More Often"}, "split": "dev"}
+{"en": "get stuck in", "call": "fm_tactic_instructions", "args": {"name": "Tackling", "value": "Get Stuck In"}, "split": "held"}
 {"en": "play offside trap", "call": "fm_tactic_instructions", "args": {"name": "Offside Trap", "value": "Use"}, "split": "final"}
-{"en": "waste time", "call": "fm_tactic_instructions", "args": {"name": "Time Wasting", "value": "More"}, "split": "dev"}
+{"en": "waste time", "call": "fm_tactic_instructions", "args": {"name": "Time Wasting", "value": "More Often"}, "split": "dev"}
 {"en": "shorter passing", "call": "fm_tactic_instructions", "args": {"name": "Passing Directness", "value": "Shorter"}, "split": "dev"}
 {"en": "slow the tempo down", "call": "fm_tactic_instructions", "args": {"name": "Tempo", "value": "Lower"}, "split": "final"}
 {"en": "what are the choices for line of engagement", "call": "fm_tactic_instructions", "args": {"name": "Line of Engagement"}, "split": "dev"}
 {"tr": "forvetin oyuncu talimatları", "call": "fm_tactic_pi", "args": {"position": "ST"}, "split": "dev"}
-{"tr": "rinaldi daha çok şut atsın", "call": "fm_tactic_pi", "args": {"position": "rinaldi", "name": "Şut", "value": "Daha Sık"}, "split": "dev"}
-{"tr": "sağ bek bindirme yapsın", "call": "fm_tactic_pi", "args": {"position": "DR", "name": "İleri Koşular", "value": "Daha Sık"}, "split": "dev"}
-{"tr": "sol bek ileri çıkmasın", "call": "fm_tactic_pi", "args": {"position": "DL", "name": "İleri Koşular", "value": "Daha Seyrek"}, "split": "dev"}
-{"tr": "gyasi daha çok çalım atsın", "call": "fm_tactic_pi", "args": {"position": "gyasi", "name": "Top Sürme", "value": "Daha Sık"}, "split": "dev"}
-{"tr": "10 numara riskli pas atmasın", "call": "fm_tactic_pi", "args": {"position": "AMC", "name": "Pas Riski", "value": "Daha Az"}, "split": "dev"}
-{"tr": "forvet prese çıksın", "call": "fm_tactic_pi", "args": {"position": "ST", "name": "Pres Tetikleme", "value": "Daha Fazla"}, "split": "held"}
-{"tr": "dmc rakibin 10 numarasını tutsun", "call": "fm_tactic_pi", "args": {"position": "DM", "name": "Markaj Hedefi"}, "split": "final"}
+{"tr": "rinaldi daha çok şut atsın", "call": "fm_tactic_pi", "args": {"position": "rinaldi", "name": "Shooting", "value": "Shoot More Often"}, "split": "dev"}
+{"tr": "sağ bek bindirme yapsın", "call": "fm_tactic_pi", "args": {"position": "DR", "name": "Forward Runs", "value": "Make More Runs"}, "split": "dev"}
+{"tr": "sol bek ileri çıkmasın", "call": "fm_tactic_pi", "args": {"position": "DL", "name": "Forward Runs", "value": "Make Fewer Runs"}, "split": "dev"}
+{"tr": "gyasi daha çok çalım atsın", "call": "fm_tactic_pi", "args": {"position": "gyasi", "name": "Dribbling Frequency", "value": "Dribble More"}, "split": "dev"}
+{"tr": "10 numara riskli pas atmasın", "call": "fm_tactic_pi", "args": {"position": "AMC", "name": "Passing Risk", "value": "Take Fewer Risks"}, "split": "dev"}
+{"tr": "forvet prese çıksın", "call": "fm_tactic_pi", "args": {"position": "ST", "name": "Trigger Press", "value": "More Often"}, "split": "held"}
+{"tr": "dmc rakibin 10 numarasını tutsun", "call": "fm_tactic_pi", "args": {"position": "DM", "name": "Marking Target"}, "split": "final"}
 {"tr": "sağ kanadın talimatları neler", "call": "fm_tactic_pi", "args": {"position": "AMR"}, "split": "dev"}
-{"tr": "fazzininin şut seçenekleri", "call": "fm_tactic_pi", "args": {"position": "fazzini", "name": "Şut"}, "split": "final"}
-{"tr": "ghiglione daha az ileri çıksın", "call": "fm_tactic_pi", "args": {"position": "ghiglione", "name": "İleri Koşular", "value": "Daha Seyrek"}, "split": "held"}
+{"tr": "fazzininin şut seçenekleri", "call": "fm_tactic_pi", "args": {"position": "fazzini", "name": "Shooting"}, "split": "final"}
+{"tr": "ghiglione daha az ileri çıksın", "call": "fm_tactic_pi", "args": {"position": "ghiglione", "name": "Forward Runs", "value": "Make Fewer Runs"}, "split": "held"}
 {"en": "player instructions for the striker", "call": "fm_tactic_pi", "args": {"position": "ST"}, "split": "dev"}
-{"en": "rinaldi shoot more often", "call": "fm_tactic_pi", "args": {"position": "rinaldi", "name": "Shooting", "value": "More Often"}, "split": "dev"}
-{"en": "right back get forward more", "call": "fm_tactic_pi", "args": {"position": "DR", "name": "Forward Runs", "value": "More Often"}, "split": "held"}
-{"en": "tell gyasi to dribble more", "call": "fm_tactic_pi", "args": {"position": "gyasi", "name": "Dribbling Frequency", "value": "More Often"}, "split": "dev"}
-{"en": "AMC take fewer risks with passes", "call": "fm_tactic_pi", "args": {"position": "AMC", "name": "Passing Risk", "value": "Less"}, "split": "dev"}
+{"en": "rinaldi shoot more often", "call": "fm_tactic_pi", "args": {"position": "rinaldi", "name": "Shooting", "value": "Shoot More Often"}, "split": "dev"}
+{"en": "right back get forward more", "call": "fm_tactic_pi", "args": {"position": "DR", "name": "Forward Runs", "value": "Make More Runs"}, "split": "held"}
+{"en": "tell gyasi to dribble more", "call": "fm_tactic_pi", "args": {"position": "gyasi", "name": "Dribbling Frequency", "value": "Dribble More"}, "split": "dev"}
+{"en": "AMC take fewer risks with passes", "call": "fm_tactic_pi", "args": {"position": "AMC", "name": "Passing Risk", "value": "Take Fewer Risks"}, "split": "dev"}
 {"en": "dm man mark their 10", "call": "fm_tactic_pi", "args": {"position": "DM", "name": "Marking Target"}, "split": "held"}
 {"tr": "taktik slotları", "call": "fm_tactic_slot", "split": "dev"}
 {"tr": "hangi taktik aktif", "call": "fm_tactic_slot", "split": "dev"}

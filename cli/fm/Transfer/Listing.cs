@@ -63,7 +63,9 @@ internal static partial class Program
 		if (args.Contains("--status"))
 		{
 			await Fm.Get("actions", ("close", "1"));
-			if (json) Console.WriteLine(JsonOut.Of(new { Name = name, Listed = before.Value }));
+			// the asking price, in the money shown, only while he is listed (the game keeps an old one after)
+			var asking = before.Value && await AskingPriceOf(name) is > 0 and var held ? MoneyFormat.Shown(held) : (long?)null;
+			if (json) Console.WriteLine(JsonOut.Of(new { Name = name, Listed = before.Value, AskingPrice = asking }));
 			else Console.WriteLine(before.Value ? L($"{name} is already on the transfer list.") : L($"{name} is not on the transfer list."));
 			return 0;
 		}

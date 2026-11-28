@@ -223,7 +223,7 @@ internal static partial class Program
 			  tactic instructions ["<instruction>" [<value>]]  team instructions: in possession (phase by phase) and out of possession; with no value, the options
 			  tactic pi <position|player> ["<instruction>" [<value>]]  player instructions (shooting, runs, pressing, marking…)
 			  tactic slot [<n>]           tactic slots; with a number, switch to that tactic
-			  tactic role <position> [<role>]  show or change a position's role (--oop: out-of-possession role)
+			  tactic role <position|player> [<role>]  show or change a position's role (--oop: out-of-possession role)
 			                              during a match: tactic role <player> [<role>]
 			  tactic player <position> <player>  put a squad player in that position (the one there goes to the bench)
 			  tactic player <substitute> <player>  swap a substitute (an injured one) for another squad player

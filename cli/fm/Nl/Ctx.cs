@@ -247,9 +247,17 @@ internal sealed partial class Ctx(Text text, string? tool = null)
 		("kaleci", "GK"), ("kale$", "GK"), ("kalede", "GK"), ("kaleye", "GK"), ("in goal", "GK"), ("keeper", "GK"), ("goalkeeper", "GK"), ("gk$", "GK"),
 		("dmc", "DM"), ("dm$", "DM"), ("on libero", "DM"), ("defensive midfielder", "DM"),
 		("10 numara", "AMC"), ("amc$", "AMC"), ("ofansif orta saha", "AMC"),
-		("orta saha", "MC"), ("midfielder", "MC"), ("mc$", "MC"), ("cm$", "MC"));
+		("orta saha", "MC"), ("midfielder", "MC"), ("mc$", "MC"), ("cm$", "MC"),
+		// the slots as fm_tactic prints them
+		("dcr$", "DCR"), ("dcl$", "DCL"), ("wbr$", "WBR"), ("wbl$", "WBL"), ("dmr$", "DMR"), ("dml$", "DML"), ("mr$", "MR"), ("ml$", "ML"),
+		("mcr$", "MCR"), ("mcl$", "MCL"), ("amcr$", "AMCR"), ("amcl$", "AMCL"));
 
-	public List<(string Value, int At, int Len)> Positions() => LexAll(Position);
+	/// <summary>The positions named; words inside a role's name are none ("iki yönlü orta saha" is no MC).</summary>
+	public List<(string Value, int At, int Len)> Positions()
+	{
+		var roles = LexAll(Router.Roles);
+		return [.. LexAll(Position).Where(p => !roles.Any(r => p.At < r.At + r.Len && r.At < p.At + p.Len))];
+	}
 
 	/// <summary>Lengths of time: never part of a name ("2 hafta", "for a month").</summary>
 	public static readonly Lex Durations = new(
@@ -282,6 +290,8 @@ internal sealed partial class Ctx(Text text, string? tool = null)
 		"sell", "buy", "sign", "hire", "fire", "sack", "show", "give", "make", "put", "take", "send", "watch", "track", "add", "remove", "drop", "play", "start",
 		"bring", "train", "teach", "offer", "bid", "ask", "tell", "answer", "reply", "open", "read", "find", "search", "compare", "extend", "renew", "cancel",
 		"release", "loan", "scout", "swap", "replace", "keep", "let", "lets", "get", "set", "change", "move", "check", "list", "see", "look",
+		// what is done to an amount: "yoğunluğunu düşür", "make training lighter"
+		"dusur", "azalt", "artir", "arttir", "yukselt", "lower", "raise", "increase", "reduce", "decrease", "lighter", "harder", "heavier",
 		"once", "first", "before", "gondermeden", "gondermden", "another", "other", "different", "baska", "baskasi", "diger", "yolla", "gonder", "goster", "getir", "koy", "yap", "ver",
 		// what is asked about someone: "rinaldi hakkında bilgi ver" names rinaldi only
 		"hakkinda", "hakkindaki", "bilgi", "bilgisi", "bilgileri", "detay", "detaylari", "info", "details", "detail",

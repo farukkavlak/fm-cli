@@ -2920,7 +2920,7 @@ tactic advice [evaluation | xi | opposition]   the assistant's advice on the tac
 tactic instructions ["<instruction>" [<value>]]  team instructions: in possession (phase by phase) and out of possession; with no value, the options	tactic instructions ["<talimat>" [<değer>]]  takım talimatları: topa sahipken (evre evre) ve topsuz; değer verilmezse seçenekler
 tactic pi <position|player> ["<instruction>" [<value>]]  player instructions (shooting, runs, pressing, marking…)	tactic pi <mevki|oyuncu> ["<talimat>" [<değer>]]  oyuncu talimatları (şut, koşular, pres, markaj…)
 tactic slot [<n>]           tactic slots; with a number, switch to that tactic	tactic slot [<n>]           taktik yuvaları; numarayla o taktiğe geç
-tactic role <position> [<role>]  show or change a position's role (--oop: out-of-possession role)	tactic role <mevki> [<rol>]  mevkinin rolünü göster ya da değiştir (--oop: topsuz rol)
+tactic role <position|player> [<role>]  show or change a position's role (--oop: out-of-possession role)	tactic role <mevki|oyuncu> [<rol>]  mevkinin rolünü göster ya da değiştir (--oop: topsuz rol)
 during a match: tactic role <player> [<role>]	maçta: tactic role <oyuncu> [<rol>]
 tactic player <position> <player>  put a squad player in that position (the one there goes to the bench)	tactic player <mevki> <oyuncu>  kadrodan oyuncuyu o mevkiye koy (oradaki yedeğe geçer)
 tactic player <substitute> <player>  swap a substitute (an injured one) for another squad player	tactic player <yedek> <oyuncu>  yedeği (sakat olanı) kadrodan başka oyuncuyla değiştir
@@ -3573,3 +3573,4 @@ The game did not take {0}'s asking price.	Oyun {0} için istenen bedeli almadı.
 The window has no asking price box.	Pencerede istenen bedel kutusu yok.
 The asking price box has no list.	İstenen bedel kutusunun listesi yok.
 The asking price did not reach the game (it holds {0}).	İstenen bedel oyuna geçmedi (oyunda {0} duruyor).
+Role: {0} ({1}) does not offer that role. Options:	Rol: {0} ({1}) bu rolü sunmuyor. Seçenekler:

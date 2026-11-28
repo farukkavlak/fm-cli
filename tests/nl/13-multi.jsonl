@@ -3,7 +3,7 @@
 {"tr": "devam et sonra mesajlara bak", "call": ["fm_next", "fm_inbox"], "split": "dev"}
 {"tr": "rinaldiyi forvete koy tosto sol beke", "call": ["fm_tactic_player", "fm_tactic_player"], "args": [{"position": "ST", "player": "rinaldi"}, {"position": "DL", "player": "tosto"}], "split": "dev"}
 {"tr": "kerem'i sola al, musaba girsin", "call": ["fm_tactic_player", "fm_sub"], "args": [{"position": "AML", "player": "kerem"}, {"on": "musaba"}], "split": "dev"}
-{"tr": "rinaldi çıksın esposito girsin ve hücuma geç", "call": ["fm_sub", "fm_tactic_set"], "args": [{"off": "rinaldi", "on": "esposito"}, {"setting": "mentality", "value": "Hücum"}], "split": "dev"}
+{"tr": "rinaldi çıksın esposito girsin ve hücuma geç", "call": ["fm_sub", "fm_tactic_set"], "args": [{"off": "rinaldi", "on": "esposito"}, {"setting": "mentality", "value": "Attacking"}], "split": "dev"}
 {"tr": "puan durumu ve gol krallığı", "call": ["fm_table", "fm_league"], "args": [{}, {"stat": "Goals"}], "split": "held"}
 {"tr": "rakibi analiz et taktik öner", "call": ["fm_opponent", "fm_tactic"], "split": "dev"}
 {"tr": "sakatları göster sonra ilk 11i otomatik seç", "call": ["fm_health", "fm_tactic_pick"], "split": "final"}
@@ -13,7 +13,7 @@
 {"tr": "fikstür ve rakip", "call": ["fm_fixtures", "fm_opponent"], "split": "dev"}
 {"tr": "bütçe ne kadar ve hangi mevkiye ihtiyaç var", "call": ["fm_budget", "fm_targets"], "or": [{"call": "fm_targets"}], "split": "dev"}
 {"tr": "rinaldi kaptan tosto yardımcı kaptan olsun", "call": "fm_captains", "args": {"captain": "rinaldi", "vice": "tosto"}, "split": "dev"}
-{"tr": "sağ bek ve sol bek ileri çıksın", "call": ["fm_tactic_pi", "fm_tactic_pi"], "args": [{"position": "DR", "name": "İleri Koşular", "value": "Daha Sık"}, {"position": "DL", "name": "İleri Koşular", "value": "Daha Sık"}], "split": "dev"}
+{"tr": "sağ bek ve sol bek ileri çıksın", "call": ["fm_tactic_pi", "fm_tactic_pi"], "args": [{"position": "DR", "name": "Forward Runs", "value": "Make More Runs"}, {"position": "DL", "name": "Forward Runs", "value": "Make More Runs"}], "split": "dev"}
 {"tr": "rinaldi ve tosto dinlensin", "call": ["fm_intensity", "fm_intensity"], "args": [{"player": "rinaldi", "level": "rest 3"}, {"player": "tosto", "level": "rest 3"}], "split": "dev"}
 {"tr": "mesajları oku sonra 1. ye cevap ver 2 ile", "call": ["fm_inbox", "fm_reply"], "args": [{}, {"message": "1", "answer": "2"}], "split": "dev"}
 {"tr": "3 gün ilerlet sonra ne değişti söyle", "call": ["fm_next", "fm_diff"], "args": [{"times": 3}, {}], "split": "final"}
@@ -68,8 +68,8 @@
 {"tr": "colomboyla espositoyu karşılaştır sonra colomboyu forvete koy", "call": ["fm_compare", "fm_tactic_player"], "args": [{"a": "colombo", "b": "esposito"}, {"position": "ST", "player": "colombo"}], "split": "final"}
 {"tr": "rinaldiye yeni sözleşme teklif et sonra mesajlara bak", "call": ["fm_contract", "fm_inbox"], "args": [{"name": "rinaldi"}, {}], "split": "held"}
 {"tr": "maleh e 1.5 milyon teklif ver ardından kısa listeyi göster", "call": ["fm_offer", "fm_shortlist"], "args": [{"name": "maleh", "fee": "1.5M"}, {}], "split": "held"}
-{"tr": "hücuma geç sonra cesaretlendir", "call": ["fm_tactic_set", "fm_shout"], "args": [{"setting": "mentality", "value": "Hücum"}, {"shout": "Cesaretlendir"}], "split": "held"}
-{"tr": "dengeliye dön ve odaklanın diye bağır", "call": ["fm_tactic_set", "fm_shout"], "args": [{"setting": "mentality", "value": "Dengeli"}, {"shout": "Odaklan"}], "split": "dev"}
+{"tr": "hücuma geç sonra cesaretlendir", "call": ["fm_tactic_set", "fm_shout"], "args": [{"setting": "mentality", "value": "Attacking"}, {"shout": "Cesaretlendir"}], "split": "held"}
+{"tr": "dengeliye dön ve odaklanın diye bağır", "call": ["fm_tactic_set", "fm_shout"], "args": [{"setting": "mentality", "value": "Balanced"}, {"shout": "Odaklan"}], "split": "dev"}
 {"tr": "sahada kimler var sonra asistan ne öneriyor", "call": ["fm_sub", "fm_dugout"], "split": "dev"}
 {"tr": "gelir dökümü sonra gider dökümü", "call": ["fm_finances", "fm_finances"], "args": [{"breakdown": "income"}, {"breakdown": "expenditure"}], "split": "final"}
 {"tr": "yönetimden ne isteyebilirim sonra kulübe genel bakış", "call": ["fm_board_request", "fm_club"], "split": "held"}
@@ -97,10 +97,10 @@
 {"tr": "kaleci adayları bul ve kısa listeyi göster", "call": ["fm_targets", "fm_shortlist"], "args": [{"position": "GK"}, {}], "split": "final"}
 {"tr": "yeni 4-3-3 taktik kur sonra ilk 11i seç", "call": ["fm_tactic_new", "fm_tactic_pick"], "args": [{"in_possession": "4-3-3"}, {}], "split": "dev"}
 {"tr": "ikinci taktiğe geç sonra taktiği göster", "call": ["fm_tactic_slot", "fm_tactic"], "args": [{"slot": "2"}, {}], "split": "dev"}
-{"tr": "taktiği kopyala ve hücuma çevir", "call": ["fm_tactic_copy", "fm_tactic_set"], "args": [{}, {"setting": "mentality", "value": "Hücum"}], "split": "dev"}
+{"tr": "taktiği kopyala ve hücuma çevir", "call": ["fm_tactic_copy", "fm_tactic_set"], "args": [{}, {"setting": "mentality", "value": "Attacking"}], "split": "dev"}
 {"tr": "rinaldi neden mutsuz, bir de sözleşmeler ne zaman bitiyor", "call": ["fm_happiness", "fm_contracts"], "args": [{"player": "rinaldi"}, {}], "split": "dev"}
 {"tr": "sakatları göster bir de rakipte kim eksik", "call": ["fm_health", "fm_opponent"], "split": "final"}
-{"tr": "takımı defansife çek ve sakin olun diye bağır", "call": ["fm_tactic_set", "fm_shout"], "args": [{"setting": "mentality", "value": "Defansif"}, {"shout": "Sakinleştir"}], "split": "dev"}
+{"tr": "takımı defansife çek ve sakin olun diye bağır", "call": ["fm_tactic_set", "fm_shout"], "args": [{"setting": "mentality", "value": "Defensive"}, {"shout": "Sakinleştir"}], "split": "dev"}
 {"tr": "gyasi yarım yoğunluk, esposito çift yoğunluk", "call": ["fm_intensity", "fm_intensity"], "args": [{"player": "gyasi", "level": "half"}, {"player": "esposito", "level": "double"}], "split": "dev"}
 {"tr": "pieragnolo hakkında oyuncu sayfası sonra rinaldiyle kıyasla", "call": ["fm_player", "fm_compare"], "args": [{"name": "pieragnolo"}, {"a": "pieragnolo", "b": "rinaldi"}], "split": "dev"}
 {"tr": "sezonun tüm fikstürü ve puan durumu", "call": ["fm_fixtures", "fm_table"], "args": [{"all": true}, {}], "split": "final"}

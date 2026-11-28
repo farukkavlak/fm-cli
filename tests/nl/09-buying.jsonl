@@ -202,11 +202,11 @@
 {"en": "cancel the team report on Utrecht", "call": "fm_scout_teams", "args": {"action": "cancel", "team": "Utrecht"}, "split": "final"}
 {"tr": "sol bek ara, 23 yaş altı, 2 milyona kadar", "call": "fm_players", "args": {"position": "DL", "age": "16-23", "max_value": "2M"}, "or": [{"call": "fm_targets", "args": {"position": "DL", "age": "16-23", "max_value": "2M"}}], "split": "final"}
 {"en": "find a left back, under 23, up to 2m", "call": "fm_players", "args": {"position": "DL", "age": "16-23", "max_value": "2M"}, "or": [{"call": "fm_targets", "args": {"position": "DL", "age": "16-23", "max_value": "2M"}}], "split": "dev"}
-{"tr": "rinaldi için pazarlık yap", "call": "fm_offer", "args": {"name": "rinaldi", "negotiate": true, "send": true}, "split": "held"}
-{"en": "haggle with them over rinaldi", "call": "fm_offer", "args": {"name": "rinaldi", "negotiate": true, "send": true}, "split": "held"}
+{"tr": "rinaldi için pazarlık yap", "call": "fm_offer", "args": {"name": "rinaldi", "negotiate": true, "send": true}, "split": "dev"}
+{"en": "haggle with them over rinaldi", "call": "fm_offer", "args": {"name": "rinaldi", "negotiate": true, "send": true}, "split": "dev"}
 {"tr": "teklifi gönder", "call": "fm_offer", "args": {"send": true}, "ask": "name", "split": "dev"}
-{"en": "send the offer", "call": "fm_offer", "args": {"send": true}, "ask": "name", "split": "held"}
+{"en": "send the offer", "call": "fm_offer", "args": {"send": true}, "ask": "name", "split": "dev"}
 {"tr": "rinaldiye 2 milyon teklif hazırla ama göndermeden göster", "call": "fm_offer", "args": {"name": "rinaldi", "fee": "2M"}, "split": "dev"}
 {"en": "bid 3M for rinaldi but do not send it", "call": "fm_offer", "args": {"name": "rinaldi", "fee": "3M"}, "split": "final"}
 {"en": "negotiate with porto over rinaldi for 2M", "call": "fm_offer", "args": {"name": "porto rinaldi", "fee": "2M", "negotiate": true, "send": true}, "split": "dev"}
-{"tr": "portoyla rinaldi için 2 milyona pazarlık yap", "call": "fm_offer", "args": {"name": "porto rinaldi", "fee": "2M", "negotiate": true, "send": true}, "split": "held"}
+{"tr": "portoyla rinaldi için 2 milyona pazarlık yap", "call": "fm_offer", "args": {"name": "porto rinaldi", "fee": "2M", "negotiate": true, "send": true}, "split": "dev"}

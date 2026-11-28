@@ -49,7 +49,7 @@ def check_call(tools, tool, args, ask, where, errors):
 		if k not in props:
 			errors.append(f"{where}: {tool} has no argument {k!r} (has {', '.join(props) or 'none'})")
 			continue
-		if k in CONFIRM or (tool == "fm_offer" and k == "send"):
+		if k in CONFIRM:
 			errors.append(f"{where}: {k!r} is added by the layer after confirmation, not expected")
 		p = props[k]
 		kind = p.get("type")

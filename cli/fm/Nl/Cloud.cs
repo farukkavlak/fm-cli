@@ -31,6 +31,8 @@ internal static class Cloud
 	/// <summary>The provider set up, FM_AI_URL / FM_AI_KEY / FM_AI_MODEL first; null when none is.</summary>
 	public static Settings? Current()
 	{
+		// FM_AI_OFF=1: this run plays free, as one with no model set up (tests of the free path)
+		if (Environment.GetEnvironmentVariable("FM_AI_OFF") is { Length: > 0 } and not "0") return null;
 		Settings? saved = null;
 		try { saved = JsonSerializer.Deserialize<Settings>(System.IO.File.ReadAllText(File), Options); }
 		catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { }

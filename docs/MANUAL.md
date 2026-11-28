@@ -273,7 +273,7 @@ fm tactic                    # shape, style, mentality, roles, effectiveness
 fm tactic pick               # let the game pick the eleven
 fm tactic pick --youth       # youth players too, when the first team is short
 fm tactic advice             # the assistant's evaluation of the tactic; also: xi, opposition
-fm tactic role <position> [<role>] [--oop]
+fm tactic role <position|player> [<role>] [--oop]   # a role by its name or the game's code (DeepLyingPlaymaker)
 fm tactic player <position> <player>    # anyone; a starter named swaps places with the one there
 fm tactic player <substitute> <player>  # swap a substitute (an injured one) for another
 fm tactic player <position> --clear     # leave the position empty

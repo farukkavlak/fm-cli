@@ -119,7 +119,8 @@ Order (before T211–T213). New work is added in this file, by id.
   - [ ] The model reads "satış listesine koy" as `propose` (55%) and "transfer listesine koy" as `register`: examples help a little; retrain with T227
   - [x] An asking price on `listing --price`: the price box's list carries it (typing into the box does nothing in
     the game itself). TR + EN 3/3, two players, read back from the player
-  - [ ] A sentence with a price ("2.5 milyona satış listesine koy") reads as `propose`: retrain with T227
+  - [x] A sentence with a price ("2,5 milyona satış listesine koy") puts him on the list asking it: a comma between
+    digits is no cut; priced examples added. round89 TR + EN 3/3 (read back from the player)
   - [x] A bid said in a sentence is prepared only (offer screen shown, nothing sent); "teklifi gönder" / "send the
     offer" sends it after a yes; "X ile Y için pazarlık yap" talks their offer over (`--negotiate`), the club kept
     with the player's name, a club word with an ending ("samsunsporla") matched by its start
@@ -129,6 +130,20 @@ Order (before T211–T213). New work is added in this file, by id.
     typed stem. TR + EN 3/3, "ben utkunun…" / "can you show utku" stay Utku
   - [x] `docs/MANUAL.md`: `listing`, bids by sentence and the "(Enter: …)" question
 - [ ] T217 The week by talking: training, intensity, the tactic and roles, who plays
+  - [x] Roles by the game's own code (FM.UI.InPossessionRole / OutOfPossessionRole bits): `tactic role <slot|player>
+    <Code>` picks the list row by its bit; the player's slot by his squad index. Sentences in TR and EN name the
+    role ("derin oyun kurucu", "box to box"); "topsuz" turns it out of possession; a role's words are no position
+    ("iki yönlü orta saha" is no MC). The squad is waited for until it holds the starters' indexes (just after a
+    load it reads row numbers). round89 TR + EN 3/3, `FM_AI_OFF=1` (the free path)
+  - [x] Team and player instructions, mentality: the sentence gives FM27's English data names, the same in every
+    language (Turkish shown words failed in an English game; "Pressing Intensity", "Tackling=Harder" do not exist)
+  - [x] "penaltıları kim atıyor" only reads the order (it moved a "player" called "atiyor" to first)
+  - [x] "yoğunluğunu düşür", "lighter" are no names; slot codes (DML, MCR, WBL…) are positions
+  - [x] round89 TR + EN 3/3: role by player, role without the ball, penalty question, team instruction, priced listing
+  - [ ] `tactic player` (Guided.Tactic.cs "already" check) reads the squad's Index once: the same just-after-load gap
+  - [ ] Team training intensity has no tool: "bu hafta antrenmanı hafif tut" lists per-player intensity
+  - [ ] "rinaldi yedek kalsın", "bench rinaldi": asks the slot; no "out of the XI" answer yet
+  - [ ] Shouts (`Lexicons.Shouts`) still give Turkish shown words: T218
 - [ ] T218 Match day by talking: the XI and tactic asked, the match played, shouts, subs and tweaks in it, half time and the end told
 - [ ] T219 Measured: a month of a season played by sentences only, TR + EN; every stuck place a tool bug
 
@@ -146,4 +161,7 @@ Order (before T211–T213). New work is added in this file, by id.
 
 - [ ] T226 Windows: everything since v0.9.5 tried on Windows (`ask`, `plan`, memory, session stops, talking play), TR + EN
 - [ ] T227 Release: notes since v0.9.5, a clean install test (curl + brew), the NL model released again if it changed
+  - [ ] Retrained on today's dev (`mpnet-m-q`, 28 Nov): dev top-1 88.7 → 93.5, held 84.9 → 68.6, noisy held 76.4 → 59.5;
+    not taken. The shipped `mpnet-l-q` was trained on an older split, so its held is not clean either: decide how to
+    retrain (held kept out, fewer epochs) before a new model ships
 - [ ] T228 Docs: README and `docs/MANUAL.md` tell the talking play as it is now; every image refreshed with `tools/manual-shot.py`

@@ -21,6 +21,9 @@ internal static partial class Router
 	private static readonly string[] Strong = ["sonra", "ardindan", "then", "afterwards"];
 	private static readonly string[] Weak = ["ve", "and", ","];
 
+	[System.Text.RegularExpressions.GeneratedRegex(@"(\d),(\d)")]
+	private static partial System.Text.RegularExpressions.Regex DecimalComma();
+
 	public static Result Route(string sentence)
 	{
 		var whole = Score(new Text(sentence));
@@ -51,7 +54,9 @@ internal static partial class Router
 	/// </summary>
 	private static List<(string Text, bool Strong)> Parts(string sentence)
 	{
-		var words = sentence.Replace(",", " , ").Split(' ', StringSplitOptions.RemoveEmptyEntries);
+		// a comma between digits is a decimal one ("2,5 milyon"), not a cut
+		var words = DecimalComma().Replace(sentence, "$1\u0001$2").Replace(",", " , ").Replace('\u0001', ',')
+			.Split(' ', StringSplitOptions.RemoveEmptyEntries);
 		var parts = new List<(string Text, bool Strong)>();
 		var start = 0;
 		for (var i = 0; i < words.Length; i++)

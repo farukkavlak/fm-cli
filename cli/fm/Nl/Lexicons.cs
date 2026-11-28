@@ -54,45 +54,47 @@ internal static partial class Router
 		("sozlesme gorunum", "Contract"), ("contract view", "Contract"), ("transfer gorunum", "Transfer"), ("oynama sure", "Playing Time"), ("gorunumleri neler", "list"));
 
 	private static readonly Lex Styles = new(
-		("gegenpress", "Gegenpress"), ("kontra", "Kontra"), ("tiki taka", "Tiki-Taka"), ("counter", "Counter"), ("tiki-taka", "Tiki-Taka"));
+		("gegenpress", "Gegenpress"), ("kontra", "Counter"), ("tiki taka", "Tiki-Taka"), ("counter", "Counter"), ("tiki-taka", "Tiki-Taka"));
 
 	private static readonly Lex Mentalities = new(
-		("otobus", "Çok Defansif"), ("cok defansif", "Çok Defansif"), ("defansif", "Defansif"), ("kapan", "Defansif"), ("skoru koru", "Defansif"),
-		("dengeli", "Dengeli"), ("pozitif", "Pozitif"), ("hucum", "Hücum"), ("saldir", "Hücum"), ("cok hucum", "Çok Hücum"), ("temkinli", "Temkinli"),
-		("dikkatli", "Temkinli"), ("savunmaci", "Defansif"), ("geride kal", "Defansif"), ("cautious", "Cautious"), ("sit back", "Defensive"), ("defend the lead", "Defensive"),
+		("otobus", "Very Defensive"), ("cok defansif", "Very Defensive"), ("defansif", "Defensive"), ("kapan", "Defensive"), ("skoru koru", "Defensive"),
+		("dengeli", "Balanced"), ("pozitif", "Positive"), ("hucum", "Attacking"), ("saldir", "Attacking"), ("cok hucum", "Very Attacking"), ("temkinli", "Cautious"),
+		("dikkatli", "Cautious"), ("savunmaci", "Defensive"), ("geride kal", "Defensive"), ("cautious", "Cautious"), ("sit back", "Defensive"), ("defend the lead", "Defensive"),
 		("go for it", "Very Attacking"),
 		("very attacking", "Very Attacking"), ("all out attack", "Very Attacking"), ("attacking", "Attacking"), ("balanced", "Balanced"), ("positive", "Positive"),
 		("see out the game", "Defensive"), ("defensive", "Defensive"), ("very defensive", "Very Defensive"), ("park the bus", "Very Defensive"));
 
 	private static readonly Lex TeamInstructions = new(
-		("savunma cizgi", "Defansif Çizgi=Daha Yüksek"), ("defans cizgi", "Defansif Çizgi=Daha Yüksek"), ("daha cok pres", "Pres Sıklığı=Daha Fazla"),
-		("daha fazla pres", "Pres Sıklığı=Daha Fazla"), ("pres yap*", "Pres Sıklığı=Daha Fazla"), ("sert mudahale", "Müdahale=Sert"),
-		("ofsayt", "Ofsayt Taktiği=Uygula"), ("tempo", "Tempo=Daha Yüksek"), ("zaman gecir", "Zaman Geçirme=Daha Fazla"), ("kontra pres", "Karşı Pres="),
-		("kanatlardan", "Hücum Genişliği=Daha Geniş"), ("pres hatti", "Pres Hattı="), ("kaleci topu", "Kaleci Dağıtımı="),
-		("press more", "Pressing Intensity=More"), ("get stuck in", "Tackling=Harder"), ("slow the tempo", "Tempo=Lower"), ("line of engagement", "Line of Engagement="),
-		("defensive line", "Defensive Line=Higher"), ("waste time", "Time Wasting=More"),
-		("defans hatt", "Defansif Çizgi=Daha Yüksek"), ("savunma hatt", "Defansif Çizgi=Daha Yüksek"), ("pres*", "Pres Sıklığı=Daha Fazla"), ("presi azalt", "Pres Sıklığı=Daha Az"),
-		("hizli oyna", "Tempo=Daha Yüksek"), ("yavas oyna", "Tempo=Daha Düşük"), ("oyunu yavaslat", "Tempo=Daha Düşük"), ("pas mesafe", "Pas Mesafesi=Daha Kısa"),
-		("kisa pas", "Pas Mesafesi=Daha Kısa"), ("uzun pas", "Pas Mesafesi=Daha Uzun"), ("uzun top", "Pas Mesafesi=Daha Uzun"), ("genis oyna", "Hücum Genişliği=Daha Geniş"),
-		("hucum genislig", "Hücum Genişliği=Daha Geniş"), ("dar oyna", "Hücum Genişliği=Daha Dar"), ("mudahale", "Müdahale=Sert"), ("zaman kazan", "Zaman Geçirme=Daha Fazla"),
-		("back line", "Defensive Line=Higher"), ("drop deeper", "Defensive Line=Lower"), ("press*", "Pressing Intensity=More"), ("tempo", "Tempo=Higher"),
-		("slow down", "Tempo=Lower"), ("play faster", "Tempo=Higher"), ("time wasting", "Time Wasting=More"), ("tackle harder", "Tackling=Harder"));
+		("savunma cizgi", "Defensive Line=Higher"), ("defans cizgi", "Defensive Line=Higher"), ("daha cok pres", "Trigger Press=More Often"),
+		("daha fazla pres", "Trigger Press=More Often"), ("pres yap*", "Trigger Press=More Often"), ("sert mudahale", "Tackling=Get Stuck In"),
+		("ofsayt", "Defensive Line Behaviour=Step Up More"), ("tempo", "Tempo=Higher"), ("zaman gecir", "Time Wasting=More Often"), ("kontra pres", "Defensive Transition=Counter-Press"),
+		("kanatlardan", "Attacking Width=Wider"), ("pres hatti", "Line of Engagement="), ("kaleci topu", "GK Distribution="),
+		("press more", "Trigger Press=More Often"), ("get stuck in", "Tackling=Get Stuck In"), ("slow the tempo", "Tempo=Lower"), ("line of engagement", "Line of Engagement="),
+		("defensive line", "Defensive Line=Higher"), ("waste time", "Time Wasting=More Often"),
+		("defans hatt", "Defensive Line=Higher"), ("savunma hatt", "Defensive Line=Higher"), ("pres*", "Trigger Press=More Often"), ("presi azalt", "Trigger Press=Less Often"),
+		("hizli oyna", "Tempo=Higher"), ("yavas oyna", "Tempo=Lower"), ("oyunu yavaslat", "Tempo=Lower"), ("pas mesafe", "Passing Directness=Shorter"),
+		("kisa pas", "Passing Directness=Shorter"), ("uzun pas", "Passing Directness=More Direct"), ("uzun top", "Passing Directness=More Direct"), ("genis oyna", "Attacking Width=Wider"),
+		("hucum genislig", "Attacking Width=Wider"), ("dar oyna", "Attacking Width=Narrower"), ("mudahale", "Tackling=Get Stuck In"), ("zaman kazan", "Time Wasting=More Often"),
+		("back line", "Defensive Line=Higher"), ("drop deeper", "Defensive Line=Lower"), ("press*", "Trigger Press=More Often"), ("tempo", "Tempo=Higher"),
+		("slow down", "Tempo=Lower"), ("play faster", "Tempo=Higher"), ("time wasting", "Time Wasting=More Often"), ("tackle harder", "Tackling=Get Stuck In"));
 
 	private static readonly Lex PlayerInstructions = new(
-		("sut", "Şut=Daha Sık"), ("bindirme", "İleri Koşular=Daha Sık"), ("ileri cik", "İleri Koşular=Daha Sık"), ("calim", "Top Sürme=Daha Sık"),
-		("prese cik", "Pres Tetikleme=Daha Fazla"), ("tutsun", "Markaj Hedefi="), ("shoot", "Shooting=More Often"), ("dribble", "Dribbling Frequency=More Often"),
-		("fewer risks", "Passing Risk=Less"), ("man mark", "Marking Target="),
-		("sut cek*", "Şut=Daha Sık"), ("ileri kos*", "İleri Koşular=Daha Sık"), ("hucuma cik*", "İleri Koşular=Daha Sık"), ("bindir*", "İleri Koşular=Daha Sık"),
-		("top sur*", "Top Sürme=Daha Sık"), ("riskli pas", "Pas Riski=Daha Fazla"), ("pas riski", "Pas Riski=Daha Fazla"), ("risk al*", "Pas Riski=Daha Fazla"),
-		("pres*", "Pres Tetikleme=Daha Fazla"), ("markaj", "Markaj Hedefi="), ("adam adama", "Markaj Hedefi="),
-		("get forward", "Forward Runs=More Often"), ("forward runs", "Forward Runs=More Often"), ("overlap*", "Forward Runs=More Often"), ("stay back", "Forward Runs=Less Often"),
-		("run with the ball", "Dribbling Frequency=More Often"), ("risky passes", "Passing Risk=More"), ("take risks", "Passing Risk=More"), ("safer passes", "Passing Risk=Less"),
+		("sut", "Shooting=Shoot More Often"), ("bindirme", "Forward Runs=Make More Runs"), ("ileri cik", "Forward Runs=Make More Runs"), ("calim", "Dribbling Frequency=Dribble More"),
+		("prese cik", "Trigger Press=More Often"), ("tutsun", "Marking Target="), ("shoot", "Shooting=Shoot More Often"), ("dribble", "Dribbling Frequency=Dribble More"),
+		("fewer risks", "Passing Risk=Take Fewer Risks"), ("man mark", "Marking Target="),
+		("sut cek*", "Shooting=Shoot More Often"), ("ileri kos*", "Forward Runs=Make More Runs"), ("hucuma cik*", "Forward Runs=Make More Runs"), ("bindir*", "Forward Runs=Make More Runs"),
+		("top sur*", "Dribbling Frequency=Dribble More"), ("riskli pas", "Passing Risk=Take More Risks"), ("pas riski", "Passing Risk=Take More Risks"), ("risk al*", "Passing Risk=Take More Risks"),
+		("pres*", "Trigger Press=More Often"), ("markaj", "Marking Target="), ("adam adama", "Marking Target="),
+		("get forward", "Forward Runs=Make More Runs"), ("forward runs", "Forward Runs=Make More Runs"), ("overlap*", "Forward Runs=Make More Runs"), ("stay back", "Forward Runs=Make Fewer Runs"),
+		("run with the ball", "Dribbling Frequency=Dribble More"), ("risky passes", "Passing Risk=Take More Risks"), ("take risks", "Passing Risk=Take More Risks"), ("safer passes", "Passing Risk=Take Fewer Risks"),
 		("mark their", "Marking Target="));
 
 	private static readonly (string Up, string Down)[] Directions =
 	[
-		("Daha Yüksek", "Daha Düşük"), ("Daha Fazla", "Daha Az"), ("Daha Geniş", "Daha Dar"), ("Daha Uzun", "Daha Kısa"), ("Daha Sık", "Daha Seyrek"),
-		("Higher", "Lower"), ("More Often", "Less Often"), ("More", "Less"), ("Wider", "Narrower"), ("Longer", "Shorter"),
+		// FM27's settings by their English data names, the same in every language
+		("Higher", "Lower"), ("More Often", "Less Often"), ("Wider", "Narrower"), ("More Direct", "Shorter"), ("Get Stuck In", "Stay On Feet"),
+		("Step Up More", "Drop Off More"), ("Shoot More Often", "Shoot Less Often"), ("Make More Runs", "Make Fewer Runs"), ("Dribble More", "Dribble Less"),
+		("Take More Risks", "Take Fewer Risks"), ("Tackle Harder", "Ease Off Tackles"),
 	];
 
 	private static readonly string[] UpWords = ["yukselt", "yukari", "artir", "arttir", "daha cok", "daha fazla", "more", "higher", "up$", "push", "increase", "raise", "faster"];
@@ -117,11 +119,63 @@ internal static partial class Router
 		return low ? pair.Down : pair.Up;
 	}
 
-	private static readonly Lex Roles = new(
-		("hedef adam", "Target Forward"), ("target forward", "Target Forward"), ("pres forvet", "Pressing Forward"), ("pressing forward", "Pressing Forward"),
-		("kanat bek", "Wing-Back"), ("wing back", "Wing-Back"), ("derin oyun kurucu", "Deep-Lying Playmaker"), ("deep lying playmaker", "Deep-Lying Playmaker"),
-		("ice kat eden forvet", "Inside Forward"), ("inside forward", "Inside Forward"), ("golge forvet", "Shadow Striker"), ("shadow striker", "Shadow Striker"),
-		("sweeper keeper", "Sweeper Keeper"), ("libero kaleci", "Sweeper Keeper"), ("playmaker", "Playmaker"), ("box to box", "Box-To-Box Midfielder"));
+	/// <summary>
+	/// Roles as people type them, in Turkish and English, each to the game's own code for it
+	/// (FmCli.RoleCodes): the role list is then picked by the role's bit, whatever the game's language.
+	/// A name both phases share is the in-possession role; "topsuz" turns it. Names that are also
+	/// positions ("bek", "stoper", "winger") are left out: "sol bek" is a slot. "kanat bek" stays, as the
+	/// reader keeps a role's words out of the position.
+	/// </summary>
+	internal static readonly Lex Roles = new(
+		("advanced centre back", "AdvancedCentreBack"), ("topla cikan stoper", "AdvancedCentreBack"), ("advanced playmaker", "AdvancedPlaymaker"),
+		("ileri oyun kurucu", "AdvancedPlaymaker"), ("ofansif oyun kurucu", "AdvancedPlaymaker"), ("advanced wing back", "AdvancedWingBack"), ("kanat bek", "WingBack"), ("wing back", "WingBack"),
+		("anchor", "Anchor"), ("ayagi iyi stoper", "BallPlayingCentreBack"), ("ball playing centre back", "BallPlayingCentreBack"),
+		("ball playing defender", "BallPlayingCentreBack"), ("ayagi iyi kaleci", "BallPlayingGoalkeeper"),
+		("ball playing goalkeeper", "BallPlayingGoalkeeper"), ("ball winning midfielder", "BallWinningMidfielder"), ("box to box", "BoxToBoxMidfielder"),
+		("box to box midfielder", "BoxToBoxMidfielder"), ("iki yonlu orta saha", "BoxToBoxMidfielder"), ("box to box playmaker", "BoxToBoxPlaymaker"),
+		("iki yonlu oyun kurucu", "BoxToBoxPlaymaker"), ("channel forward", "ChannelForward"), ("ic forvet", "ChannelForward"),
+		("channel midfielder", "ChannelMidfielder"), ("ic merkez orta saha", "ChannelMidfielder"), ("complete forward", "CompleteForward"),
+		("deep lying forward", "DeepLyingForward"), ("yardimci forvet", "DeepLyingForward"), ("deep lying playmaker", "DeepLyingPlaymaker"),
+		("derin oyun kurucu", "DeepLyingPlaymaker"), ("defensive winger", "DefensiveWinger"), ("enganche", "Enganche"), ("false 9", "FalseNine"),
+		("false nine", "FalseNine"), ("sahte 9", "FalseNine"), ("sahte dokuz", "FalseNine"), ("free role", "FreeRole"), ("serbest oyuncu", "FreeRole"),
+		("gizli libero", "HalfBack"), ("half back", "HalfBack"), ("ice kat eden forvet", "InsideForward"), ("inside forward", "InsideForward"),
+		("kanat forvet", "InsideForward"), ("inside full back", "InsideFullBack"), ("stoperlesen bek", "InsideFullBack"),
+		("ic koridorda oynayan kanat bek", "InsideWingBack"), ("inside wing back", "InsideWingBack"), ("ic kanat oyuncusu", "InsideWinger"),
+		("inside winger", "InsideWinger"), ("mezzala", "Mezzala"), ("midfield playmaker", "MidfieldPlaymaker"),
+		("oyun kurucu orta saha", "MidfieldPlaymaker"), ("cakili stoper", "NoNonsenseCentreBack"), ("no nonsense centre back", "NoNonsenseCentreBack"),
+		("no nonsense full back", "NoNonsenseFullBack"), ("no nonsense goalkeeper", "NoNonsenseGoalkeeper"),
+		("risksiz oynayan kaleci", "NoNonsenseGoalkeeper"), ("central outlet attacking midfielder", "OPCentralOutletAttackingMidfielder"),
+		("pres kirici merkez ofansif orta saha", "OPCentralOutletAttackingMidfielder"), ("baglanti oyuncusu", "OPCentralOutletCentreForward"),
+		("central outlet centre forward", "OPCentralOutletCentreForward"), ("alan savunan stoper", "OPCoveringCentreBack"),
+		("covering centre back", "OPCoveringCentreBack"), ("covering wide centre back", "OPCoveringWideCentreBack"),
+		("dropping defensive midfielder", "OPDroppingDefensiveMidfielder"), ("iceri sarkan defansif orta saha", "OPDroppingDefensiveMidfielder"),
+		("alan savunan bek", "OPHoldingFullBack"), ("holding full back", "OPHoldingFullBack"), ("holding wing back", "OPHoldingWingBack"),
+		("ic koridorda bekleyen kanat", "OPInsideOutletWinger"), ("inside outlet winger", "OPInsideOutletWinger"), ("cizgi kalecisi", "OPLineKeeper"),
+		("line keeper", "OPLineKeeper"), ("presci merkez orta saha", "OPPressingCentralMidfielder"),
+		("pressing central midfielder", "OPPressingCentralMidfielder"), ("presci defansif orta saha", "OPPressingDefensiveMidfielder"),
+		("pressing defensive midfielder", "OPPressingDefensiveMidfielder"), ("presci bek", "OPPressingFullBack"),
+		("pressing full back", "OPPressingFullBack"), ("pressing wing back", "OPPressingWingBack"),
+		("markajci merkez orta saha", "OPScreeningCentralMidfielder"), ("screening central midfielder", "OPScreeningCentralMidfielder"),
+		("karsilayici defansif orta saha", "OPScreeningDefensiveMidfielder"), ("screening defensive midfielder", "OPScreeningDefensiveMidfielder"),
+		("splitting outlet attacking midfielder", "OPSplittingOutletAttackingMidfielder"),
+		("splitting outlet centre forward", "OPSplittingOutletCentreForward"), ("kesici stoper", "OPStoppingCentreBack"),
+		("stopping centre back", "OPStoppingCentreBack"), ("stopping wide centre back", "OPStoppingWideCentreBack"), ("libero kaleci", "OPSweeperKeeper"),
+		("sweeper keeper", "OPSweeperKeeper"), ("takipci ofansif orta saha", "OPTrackingAttackingMidfielder"),
+		("tracking attacking midfielder", "OPTrackingAttackingMidfielder"), ("takipci forvet", "OPTrackingCentreForward"),
+		("tracking centre forward", "OPTrackingCentreForward"), ("caliskan dis orta saha", "OPTrackingWideMidfielder"),
+		("tracking wide midfielder", "OPTrackingWideMidfielder"), ("takipci kanat", "OPTrackingWinger"), ("tracking winger", "OPTrackingWinger"),
+		("genis bolgede oynayan merkez orta saha", "OPWideCoverCentralMidfielder"), ("wide cover central midfielder", "OPWideCoverCentralMidfielder"),
+		("genis alanda oynayan defansif orta saha", "OPWideCoverDefensiveMidfielder"),
+		("wide cover defensive midfielder", "OPWideCoverDefensiveMidfielder"), ("pres kirici dis orta saha", "OPWideOutletWideMidfielder"),
+		("wide outlet wide midfielder", "OPWideOutletWideMidfielder"), ("hareketli kanat oyuncusu", "OPWideOutletWinger"),
+		("wide outlet winger", "OPWideOutletWinger"), ("overlapping centre back", "OverlappingCentreBack"),
+		("oyun kurucu kanat bek", "PlaymakingWingBack"), ("playmaking wing back", "PlaymakingWingBack"), ("oyun kurucu kanat", "PlaymakingWinger"),
+		("playmaking winger", "PlaymakingWinger"), ("firsatci oyuncu", "Poacher"), ("poacher", "Poacher"), ("regista", "Regista"),
+		("golge forvet", "SecondStriker"), ("ikinci forvet", "SecondStriker"), ("second striker", "SecondStriker"), ("shadow striker", "SecondStriker"),
+		("segundo volante", "SegundoVolante"), ("hedef adam", "TargetForward"), ("pivot santrafor", "TargetForward"), ("target forward", "TargetForward"),
+		("target man", "TargetForward"), ("genis alanda oynayan merkez orta saha", "WideCentralMidfielder"),
+		("wide central midfielder", "WideCentralMidfielder"), ("wide centre back", "WideCentreBack"), ("dis kanat forvet", "WideForward"),
+		("wide forward", "WideForward"), ("wide target forward", "WideTargetForward"));
 
 	private static readonly Lex SetPieceKinds = new(
 		("uzak mesafe frikik", "deep"), ("uzak frikik", "deep"), ("deep", "deep"), ("kanattan frikik", "wide"), ("wide free kick", "wide"),

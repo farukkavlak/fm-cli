@@ -119,25 +119,25 @@
 {"en": "swap fontana for ricci", "call": "fm_sub", "args": {"off": "fontana", "on": "ricci"}}
 {"en": "replace galli with marchetti", "call": "fm_sub", "args": {"off": "galli", "on": "marchetti"}}
 {"en": "take lombardi off, moretti on", "call": "fm_sub", "args": {"off": "lombardi", "on": "moretti"}}
-{"tr": "sağ bek daha çok bindirme yapsın", "call": "fm_tactic_pi", "args": {"position": "DR", "name": "İleri Koşular", "value": "Daha Sık"}}
-{"tr": "moretti daha fazla çalım atsın", "call": "fm_tactic_pi", "args": {"position": "moretti", "name": "Top Sürme", "value": "Daha Sık"}}
-{"tr": "forvet daha sık şut çeksin", "call": "fm_tactic_pi", "args": {"position": "ST", "name": "Şut", "value": "Daha Sık"}}
+{"tr": "sağ bek daha çok bindirme yapsın", "call": "fm_tactic_pi", "args": {"position": "DR", "name": "Forward Runs", "value": "Make More Runs"}}
+{"tr": "moretti daha fazla çalım atsın", "call": "fm_tactic_pi", "args": {"position": "moretti", "name": "Dribbling Frequency", "value": "Dribble More"}}
+{"tr": "forvet daha sık şut çeksin", "call": "fm_tactic_pi", "args": {"position": "ST", "name": "Shooting", "value": "Shoot More Often"}}
 {"tr": "sol kanadın oyuncu talimatları", "call": "fm_tactic_pi", "args": {"position": "AML"}}
-{"en": "striker shoot more often", "call": "fm_tactic_pi", "args": {"position": "ST", "name": "Shooting", "value": "More Often"}}
-{"en": "moretti dribble more", "call": "fm_tactic_pi", "args": {"position": "moretti", "name": "Dribbling Frequency", "value": "More Often"}}
+{"en": "striker shoot more often", "call": "fm_tactic_pi", "args": {"position": "ST", "name": "Shooting", "value": "Shoot More Often"}}
+{"en": "moretti dribble more", "call": "fm_tactic_pi", "args": {"position": "moretti", "name": "Dribbling Frequency", "value": "Dribble More"}}
 {"en": "instructions for the left winger", "call": "fm_tactic_pi", "args": {"position": "AML"}}
-{"tr": "mentaliteyi defansif yap", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Defansif"}}
-{"tr": "dengeli mentaliteye geç", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Dengeli"}}
-{"tr": "daha hücumcu bir mentalite", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Hücum"}}
+{"tr": "mentaliteyi defansif yap", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Defensive"}}
+{"tr": "dengeli mentaliteye geç", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Balanced"}}
+{"tr": "daha hücumcu bir mentalite", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Attacking"}}
 {"en": "switch to a defensive mentality", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Defensive"}}
 {"en": "go balanced", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Balanced"}}
 {"en": "play more attacking", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Attacking"}}
-{"tr": "defans çizgisini yukarı çek", "call": "fm_tactic_instructions", "args": {"name": "Defansif Çizgi", "value": "Daha Yüksek"}}
-{"tr": "daha fazla pres yapalım", "call": "fm_tactic_instructions", "args": {"name": "Pres Sıklığı", "value": "Daha Fazla"}}
-{"tr": "zaman geçirmeye başlayın", "call": "fm_tactic_instructions", "args": {"name": "Zaman Geçirme", "value": "Daha Fazla"}}
+{"tr": "defans çizgisini yukarı çek", "call": "fm_tactic_instructions", "args": {"name": "Defensive Line", "value": "Higher"}}
+{"tr": "daha fazla pres yapalım", "call": "fm_tactic_instructions", "args": {"name": "Trigger Press", "value": "More Often"}}
+{"tr": "zaman geçirmeye başlayın", "call": "fm_tactic_instructions", "args": {"name": "Time Wasting", "value": "More Often"}}
 {"en": "push the defensive line up", "call": "fm_tactic_instructions", "args": {"name": "Defensive Line", "value": "Higher"}}
-{"en": "press more often", "call": "fm_tactic_instructions", "args": {"name": "Pressing Intensity", "value": "More"}}
-{"en": "start wasting time", "call": "fm_tactic_instructions", "args": {"name": "Time Wasting", "value": "More"}}
+{"en": "press more often", "call": "fm_tactic_instructions", "args": {"name": "Trigger Press", "value": "More Often"}}
+{"en": "start wasting time", "call": "fm_tactic_instructions", "args": {"name": "Time Wasting", "value": "More Often"}}
 {"tr": "lombardi bir hafta dinlensin", "call": "fm_intensity", "args": {"player": "lombardi", "level": "rest 7"}}
 {"tr": "moretti yarım yoğunlukta çalışsın", "call": "fm_intensity", "args": {"player": "moretti", "level": "half"}}
 {"tr": "fontana normal yoğunluğa dönsün", "call": "fm_intensity", "args": {"player": "fontana", "level": "normal"}}
@@ -194,10 +194,10 @@
 {"en": "play lombardi at left back", "call": "fm_tactic_player", "args": {"position": "DL", "player": "lombardi"}}
 {"en": "ricci in goal", "call": "fm_tactic_player", "args": {"position": "GK", "player": "ricci"}}
 {"en": "start moretti up front", "call": "fm_tactic_player", "args": {"position": "ST", "player": "moretti"}}
-{"tr": "forveti hedef adam olarak oynat", "call": "fm_tactic_role", "args": {"position": "ST", "role": "Target Forward"}}
-{"tr": "sol beki kanat bek yapalım", "call": "fm_tactic_role", "args": {"position": "DL", "role": "Wing-Back"}}
+{"tr": "forveti hedef adam olarak oynat", "call": "fm_tactic_role", "args": {"position": "ST", "role": "TargetForward"}}
+{"tr": "sol beki kanat bek yapalım", "call": "fm_tactic_role", "args": {"position": "DL", "role": "WingBack"}}
 {"tr": "on liberonun rolleri neler", "call": "fm_tactic_role", "args": {"position": "DM"}}
-{"en": "left back as a wing back", "call": "fm_tactic_role", "args": {"position": "DL", "role": "Wing-Back"}}
+{"en": "left back as a wing back", "call": "fm_tactic_role", "args": {"position": "DL", "role": "WingBack"}}
 {"en": "what roles can the dm play", "call": "fm_tactic_role", "args": {"position": "DM"}}
 {"tr": "kaptanlığı lombardiye ver", "call": "fm_captains", "args": {"captain": "lombardi"}}
 {"tr": "moretti yardımcı kaptan olsun", "call": "fm_captains", "args": {"vice": "moretti"}}
@@ -335,3 +335,45 @@
 {"tr": "onu satışa listele", "call": "fm_listing", "args": {}}
 {"tr": "transfer listesine alalım şunu", "call": "fm_listing", "args": {}}
 {"en": "stick him on the transfer list", "call": "fm_listing", "args": {}}
+{"tr": "morettiyi 4 milyon bedelle satış listesine ekle", "call": "fm_listing", "args": {"player": "moretti", "price": "4M"}}
+{"tr": "contiyi transfer listesine koy, 3 milyon istiyoruz", "call": "fm_listing", "args": {"player": "conti", "price": "3M"}}
+{"tr": "esposito 1.2 milyona satış listesine girsin", "call": "fm_listing", "args": {"player": "esposito", "price": "1.2M"}}
+{"tr": "fazziniyi satış listesine 800 bine koy", "call": "fm_listing", "args": {"player": "fazzini", "price": "800K"}}
+{"tr": "lombardi için istenen bedel 6 milyon olsun, transfer listesine al", "call": "fm_listing", "args": {"player": "lombardi", "price": "6M"}}
+{"tr": "kerem satış listesine konsun 2 milyon", "call": "fm_listing", "args": {"player": "kerem", "price": "2M"}}
+{"tr": "musabayı 5 milyondan transfer listesine at", "call": "fm_listing", "args": {"player": "musaba", "price": "5M"}}
+{"tr": "bunu 3 milyona satış listesine koy", "call": "fm_listing", "args": {"price": "3M"}}
+{"tr": "satış listesine 2 milyona koy onu", "call": "fm_listing", "args": {"price": "2M"}}
+{"en": "transfer list moretti for 4 million", "call": "fm_listing", "args": {"player": "moretti", "price": "4M"}}
+{"en": "put conti on the transfer list at 3m", "call": "fm_listing", "args": {"player": "conti", "price": "3M"}}
+{"en": "add esposito to the transfer list asking 1.2m", "call": "fm_listing", "args": {"player": "esposito", "price": "1.2M"}}
+{"en": "list fazzini for transfer with an asking price of 800k", "call": "fm_listing", "args": {"player": "fazzini", "price": "800K"}}
+{"en": "put him on the transfer list for 2 million", "call": "fm_listing", "args": {"price": "2M"}}
+{"en": "transfer-list lombardi, asking price 6m", "call": "fm_listing", "args": {"player": "lombardi", "price": "6M"}}
+{"tr": "kim yorgun durumda", "call": "fm_health", "args": {}}
+{"tr": "yorgunlar kimler", "call": "fm_health", "args": {}}
+{"tr": "kondisyonu düşük olan var mı", "call": "fm_health", "args": {}}
+{"en": "who's knackered", "call": "fm_health", "args": {}}
+{"en": "which players are tired", "call": "fm_health", "args": {}}
+{"en": "anyone low on condition", "call": "fm_health", "args": {}}
+{"tr": "bu maç kim oynayacak", "call": "fm_tactic", "args": {}}
+{"tr": "ilk 11de kimler var", "call": "fm_tactic", "args": {}}
+{"tr": "hafta sonu kim başlıyor", "call": "fm_tactic", "args": {}}
+{"en": "who's in the starting lineup", "call": "fm_tactic", "args": {}}
+{"en": "who plays this weekend", "call": "fm_tactic", "args": {}}
+{"en": "who is starting the next game", "call": "fm_tactic", "args": {}}
+{"tr": "lombardiyi sahte 9 yap", "call": "fm_tactic_role", "args": {"position": "lombardi", "role": "FalseNine"}}
+{"tr": "moretti derin oyun kurucu oynasın", "call": "fm_tactic_role", "args": {"position": "moretti", "role": "DeepLyingPlaymaker"}}
+{"tr": "continin rolü iç kanat oyuncusu olsun", "call": "fm_tactic_role", "args": {"position": "conti", "role": "InsideWinger"}}
+{"tr": "dmr topsuzken karşılayıcı defansif orta saha olsun", "call": "fm_tactic_role", "args": {"position": "DMR", "role": "OPScreeningDefensiveMidfielder", "without_ball": true}}
+{"en": "make lombardi a regista", "call": "fm_tactic_role", "args": {"position": "lombardi", "role": "Regista"}}
+{"en": "play moretti as a second striker", "call": "fm_tactic_role", "args": {"position": "moretti", "role": "SecondStriker"}}
+{"en": "conti should be a channel forward", "call": "fm_tactic_role", "args": {"position": "conti", "role": "ChannelForward"}}
+{"en": "out of possession make the mcl a pressing central midfielder", "call": "fm_tactic_role", "args": {"position": "MCL", "role": "OPPressingCentralMidfielder", "without_ball": true}}
+{"tr": "penaltıları kimler kullanıyor", "call": "fm_penalties", "args": {}}
+{"tr": "lombardi gizli libero oynasın", "call": "fm_tactic_role", "args": {"position": "lombardi", "role": "HalfBack"}}
+{"tr": "conti ofansif oyun kurucu oynasın", "call": "fm_tactic_role", "args": {"position": "conti", "role": "AdvancedPlaymaker"}}
+{"tr": "moretti iki yönlü oyun kurucu olsun", "call": "fm_tactic_role", "args": {"position": "moretti", "role": "BoxToBoxPlaymaker"}}
+{"tr": "costa pivot santrafor olarak oynasın", "call": "fm_tactic_role", "args": {"position": "costa", "role": "TargetForward"}}
+{"en": "lombardi plays as a half back", "call": "fm_tactic_role", "args": {"position": "lombardi", "role": "HalfBack"}}
+{"en": "costa should play as a target forward", "call": "fm_tactic_role", "args": {"position": "costa", "role": "TargetForward"}}

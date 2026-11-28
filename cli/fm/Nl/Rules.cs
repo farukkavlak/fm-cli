@@ -511,8 +511,14 @@ internal static partial class Router
 				var pos = c.Positions().Where(p => role is not { } r || p.At < r.At || p.At >= r.At + r.Len).Select(p => p.Value).FirstOrDefault();
 				if (c.Name() is string n && pos == null) c.Set("position", n);
 				else if (pos != null) c.Set("position", pos);
-				if (role is { } rr) c.Set("role", rr.Value);
-				if (c.Has("topsuz", "out of possession", "without the ball")) c.Set("without_ball", true);
+				var oop = c.Has("topsuz", "out of possession", "without the ball");
+				if (role is { } rr)
+				{
+					var code = oop && !rr.Value.StartsWith("OP") && FmCli.RoleCodes.Of("OP" + rr.Value) != null ? "OP" + rr.Value : rr.Value;
+					c.Set("role", code);
+					oop |= code.StartsWith("OP");
+				}
+				if (oop) c.Set("without_ball", true);
 			}),
 		// "kişisel rol" would go to the role rule by its "rol"; the personalised-role tool is told by the whole phrase.
 		R("fm_tactic_personal", "kisisel rol=6; kisisel rolu=6; kisisel rolleri=6; kisisellestir=6; kisisellestirilmis=6; ozel rol=5; " +
@@ -590,6 +596,8 @@ internal static partial class Router
 					c.Set("on", !c.Has("kapat", "off"));
 					return;
 				}
+				// "penaltıyı kim atıyor", "who takes the penalties": a question reads the order, changes nothing
+				if (c.LexValue(PenaltyMoves) == null && c.Has("kim", "kimler", "hangi", "who", "which", "whos")) return;
 				if (c.Name() is string p)
 				{
 					c.Set("player", p);
