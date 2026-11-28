@@ -66,11 +66,14 @@ internal static partial class Program
 	}
 
 	/// <summary>
-	/// FM27's touchline shouts: a popup on the match bar (the floating widget inside #shouts-cooldown-disable), its
+	/// FM27's touchline shouts: a popup on the match bar (the floating widget inside #shouts-cooldown-switch, #shouts-cooldown-disable before 27.1), its
 	/// team shouts as `shout-button` rows, each sending its row (TouchlineShoutEvent) whose record names it
 	/// (`TouchlineShoutAction`, `Title` in the game's words). A shout is read back by the match tactic's
 	/// `HavePendingTouchlineShout`, or the popup closing for a while (the game's cooldown).
 	/// </summary>
+	/// <summary>The match bar's shouts element, by its name in each FM27 build.</summary>
+	private static readonly string[] ShoutBars = ["shouts-cooldown-switch", "shouts-cooldown-disable"];
+
 	private static async Task<int> Shout(string[] args)
 	{
 		if (Field(await Fm.GetJson("state"), "DuringMatch") != "True")
@@ -80,7 +83,15 @@ internal static partial class Program
 		}
 		var json = args.Contains("--json");
 		var words = Words(args).ToList();
-		var opened = await Fm.Get("popup", ("within", "shouts-cooldown-disable"));
+		// The bar's element was #shouts-cooldown-disable in FM 27.0 and is #shouts-cooldown-switch since: either is held.
+		var bar = ShoutBars[0];
+		var opened = "";
+		foreach (var name in ShoutBars)
+		{
+			opened = await Fm.Get("popup", ("within", name));
+			bar = name;
+			if (!opened.StartsWith("error", StringComparison.Ordinal) || opened.Contains("disabled", StringComparison.Ordinal)) break;
+		}
 		if (opened.Contains("disabled", StringComparison.Ordinal))
 		{
 			Console.Error.WriteLine(L("The players heard a shout a moment ago; the game does not allow a new shout for a while."));
@@ -109,7 +120,7 @@ internal static partial class Program
 			}
 			return shouts.Count > 0 && shouts.All(x => x.Title.Length > 0 && x.Action.Length > 0);
 		}, seconds: 5, every: 0.2);
-		async Task Close() => await Fm.Get("popup", ("within", "shouts-cooldown-disable"), ("close", "1"));
+		async Task Close() => await Fm.Get("popup", ("within", bar), ("close", "1"));
 		// The title in the game's language, through the game's table: the button's own words, else the row's title.
 		static string Said((string Pointer, string Title, string Action, string Shown) x) => GameWords.Of(x.Shown.Length > 0 ? x.Shown : x.Title);
 		// The titles come in English: the game's words for them are asked for before one is matched or shown.
@@ -163,7 +174,7 @@ internal static partial class Program
 		await Fm.Get("press", ("ptr", hits[0].Pointer));
 		// Heard: the match tactic holds it as pending, or the popup is closed for the cooldown.
 		var heard = await Until(async () => await Pending()
-			|| (await Fm.Get("popup", ("within", "shouts-cooldown-disable"), ("close", "1"))).Contains("disabled", StringComparison.Ordinal), seconds: 5, every: 0.2);
+			|| (await Fm.Get("popup", ("within", bar), ("close", "1"))).Contains("disabled", StringComparison.Ordinal), seconds: 5, every: 0.2);
 		if (!heard)
 		{
 			Console.Error.WriteLine(L($"{Said(hits[0])} was pressed, but the game shows no shout pending."));

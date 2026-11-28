@@ -151,7 +151,7 @@ Order (before T211–T213). New work is added in this file, by id.
     tool the model never saw; in the T227 retrain
   - [x] Shouts by the game's code (`shout --action`, TouchlineShoutAction): 2 Well Done, 4 Up Your Game, 8 No Pressure,
     16 Calm Down, 32 Dig Deeper, 64 Wake Up (read in TR and EN matches); FM26's "encourage", "fire up" list the shouts
-  - [ ] `shout --action` not yet tried in a live match (T218 round)
+  - [x] round92 TR + EN 3/3: a shout by its code and by a sentence; the bar is #shouts-cooldown-switch since FM 27.1
 - [ ] T218 Match day by talking: the XI and tactic asked, the match played, shouts, subs and tweaks in it, half time and the end told
 - [ ] T219 Measured: a month of a season played by sentences only, TR + EN; every stuck place a tool bug
 
