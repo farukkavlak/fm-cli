@@ -117,10 +117,9 @@ Order (before T211–T213). New work is added in this file, by id.
   - [x] A player not named ("bu oyuncuyu…", "teklifi 4 milyona çıkar") is asked with the one last named offered (Enter); "onu" is no name
   - [x] `listing` puts one of our players on the transfer list or takes him off it, read back from his status flag (round87 TR + EN 3/3)
   - [ ] The model reads "satış listesine koy" as `propose` (55%) and "transfer listesine koy" as `register`: examples help a little; retrain with T227
-  - [ ] An asking price on `listing`: not found a way. The window's price box (FMCombobox, `EventFmxValidateCashValue`,
-    session `SetTransferStatusAskingPrice`) snaps any typed amount to its lowest step (`setnumber`); choosing in its
-    list (`selectedAskingPrice`) writes only the datastore; `+`/`-` (`EventFmxIncrementCashValue`) moves by small steps.
-    Look further: what the list's own choice event sends, or the session's set method in `tools/sigdump`
+  - [x] An asking price on `listing --price`: the price box's list carries it (typing into the box does nothing in
+    the game itself). TR + EN 3/3, two players, read back from the player
+  - [ ] A sentence with a price ("2.5 milyona satış listesine koy") reads as `propose`: retrain with T227
   - [x] A bid said in a sentence is prepared only (offer screen shown, nothing sent); "teklifi gönder" / "send the
     offer" sends it after a yes; "X ile Y için pazarlık yap" talks their offer over (`--negotiate`), the club kept
     with the player's name, a club word with an ending ("samsunsporla") matched by its start

@@ -115,6 +115,7 @@ internal static class CallLines
 		("fm_offers offer answer", "Answers the offer {offer}: {answer}"),
 		("fm_offers", "The offers for our players"),
 		("fm_listing player off", "Takes {player} off the transfer list"),
+		("fm_listing player price", "Puts {player} on the transfer list asking {price}"),
 		("fm_listing player", "Puts {player} on the transfer list"),
 		("fm_listing", "Puts a player on the transfer list"),
 		("fm_propose player loan", "Offers {player} to other clubs on loan"),

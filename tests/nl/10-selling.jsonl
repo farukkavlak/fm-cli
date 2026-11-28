@@ -131,3 +131,6 @@
 {"en": "transfer list rinaldi", "call": "fm_listing", "args": {"player": "rinaldi"}, "split": "dev"}
 {"en": "take tosto off the transfer list", "call": "fm_listing", "args": {"player": "tosto", "off": true}, "split": "dev"}
 {"en": "remove marin from the transfer list", "call": "fm_listing", "args": {"player": "marin", "off": true}, "split": "dev"}
+{"tr": "soldoyu 2.5 milyona satış listesine koy", "call": "fm_listing", "args": {"player": "soldo", "price": "2.5M"}, "split": "held"}
+{"tr": "rinaldiyi transfer listesine koy istenen bedel 4 milyon", "call": "fm_listing", "args": {"player": "rinaldi", "price": "4M"}, "split": "dev"}
+{"en": "transfer list marin asking 1.5M", "call": "fm_listing", "args": {"player": "marin", "price": "1.5M"}, "split": "held"}

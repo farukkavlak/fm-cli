@@ -56,6 +56,7 @@ internal static partial class FmApi
 		"pathlist" => RawPath.List(q["path"]),
 		"contexts" => RawPath.Contexts(q["path"]),
 		"pathset" => RawPath.Put(q["to"], q["from"], q["int"], q["flags"]),
+		"refset" => RefSet(q["path"], q["prop"], q["int"]),
 		"pull" => RawPath.Pull(q["path"], q["props"], q["list"] == "1", q["gen"], q["shown"], q["nulls"] == "1"),
 		"pullbound" => RawPath.PullBound(q["name"], q["under"], q["props"], q["shown"], q["gen"]),
 		"rawexists" => RawExists(q["path"]),
@@ -230,7 +231,14 @@ internal static partial class FmApi
 		var key = PathKey.Of(path);
 		if (!b.Exists(ref key)) return $"error: '{path}' does not exist";
 
-		return Describe(b.Get(ref key)) ?? "<no value>";
+		var value = b.Get(ref key);
+		// A record (an event's data, a page's form) is a bag keyed by property id: its entries are listed by name.
+		var record = value?.Get()?.TryCast<SI.Core.Record>();
+		if (record == null) return Describe(value) ?? "<no value>";
+		var sb = new StringBuilder($"{Describe(value)} ({record.Count})\n");
+		foreach (var entry in record)
+			sb.AppendLine($"  {entry.Key,12}  {Schema.NameOf(new SI.Bindable.Reference.Core.PropertyID(entry.Key)),-36} {Describe(entry.Value)}");
+		return sb.ToString();
 	}
 
 	private static string Exists(string path)
@@ -436,6 +444,30 @@ internal static partial class FmApi
 	internal static Bindings.ValueChangedCallback NoOp =>
 		_noOp ??= DelegateSupport.ConvertDelegate<Bindings.ValueChangedCallback>(
 			(Action<Bindings.Key, TypedValue>)((_, _) => { }));
+
+	/// <summary>
+	/// One property of the game's object at a path set by its name, as the object's own indexer takes
+	/// it: ?path=&amp;prop=&lt;name&gt;&amp;int=&lt;whole number, set as a long&gt;. It changes what that object
+	/// holds; the page's own events carry it on to the game (the asking price list's choice copies its
+	/// selected item into the transfer status session).
+	/// </summary>
+	private static string RefSet(string path, string prop, string number)
+	{
+		if (string.IsNullOrEmpty(prop) || !long.TryParse(number, out var n)) return "error: ?path=&prop=<property name>&int=<n> required";
+		var node = Resolve(path, out var err);
+		if (err != null) return err;
+		var reference = node.Value?.Get()?.TryCast<SI.Bindable.DynamicReference>();
+		if (reference == null) return "error: no reference there";
+		var ids = new Il2CppSystem.Collections.Generic.List<SI.Bindable.Reference.Core.PropertyID>();
+		reference.GetProperties(ids);
+		uint? key = null;
+		foreach (var id in ids)
+			if (Schema.PlainNameOf(id) == prop) key = id.ID;
+		if (key is not { } k) return $"error: the object there has no property '{prop}'";
+		var before = Describe(reference[k]);
+		reference[k] = SI.Core.TypedValue.Create(n);
+		return $"set {prop} = {n} (was {before}, now {Describe(reference[k])})";
+	}
 
 	/// <summary>Ask the reference at a path which properties it accepts.</summary>
 	private static string RefProps(string path)

@@ -780,6 +780,7 @@ internal static partial class Router
 			{
 				if (c.Name() is string p) c.Set("player", p);
 				if (c.Has("listesinden", "off the", "cikar", "kaldir", "remove", "take off", "take him off", "unlist")) c.Set("off", true);
+				else if (c.Money() is string price) c.Set("price", price);
 			}),
 		R("fm_release", "fesh=5; serbest birak=5; karsilikli anlas=3; yollarimizi=2; bedavaya gonder=5; kovalim=3; release$=5; terminate=5; mutual consent=2", c =>
 			{

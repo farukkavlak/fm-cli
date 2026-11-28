@@ -169,7 +169,7 @@ internal static class NumberBoxes
 		}
 		if (box == null) return "error: no number box at that pointer";
 
-		if (q["inspect"] == "1") return Inspect(box);
+		if (q["inspect"] == "1") return q["json"] == "1" ? Paths(box) : Inspect(box);
 
 		var field = box.m_numericInput;
 		if (field == null) return "error: that box takes no typed number";
@@ -202,6 +202,18 @@ internal static class NumberBoxes
 		catch (Exception ex) { log += $" focus-out threw {ex.GetType().Name}"; }
 
 		return $"set {value} (was {before}){log}";
+	}
+
+	/// <summary>The data paths the box is bound to, as JSON: Value (its amount) and Selected (its list's choice).</summary>
+	private static string Paths(FM.UI.Widgets.FMCombobox box)
+	{
+		var b = Game.Bindings;
+		string PathOf(SI.Bindable.Bindings.Key key)
+		{
+			var k = key;
+			return b.Exists(ref k) ? b.GetPathDebug(ref k) ?? "" : "";
+		}
+		return $"{{\"Value\": \"{Report.Escape(PathOf(box.m_bindingKey))}\", \"Selected\": \"{Report.Escape(PathOf(box.m_selectedBindingKey))}\"}}";
 	}
 
 	/// <summary>What the box is bound to: its value, its selection, and the data its validation event sends.</summary>

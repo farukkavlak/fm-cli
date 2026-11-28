@@ -130,7 +130,7 @@ internal static partial class Program
 		["contract"] = ["--agent", "--term", "--wage", "--next", "--sign", "--cancel", "--yes"],
 		["release"] = ["--free", "--mutual", "--yes"],
 		["propose"] = ["--loan", "--yes"],
-		["listing"] = ["--off", "--status"],
+		["listing"] = ["--off", "--status", "--price"],
 		["mentoring"] = ["new", "remove", "--auto", "--name", "--yes"],
 		["offers"] = ["view", "accept", "stall", "reject", "--yes"],
 		["training"] = ["--report", "--coach", "--trait", "--trait-remove", "--trait-cancel", "--focus", "--position", "--role", "--yes"],
