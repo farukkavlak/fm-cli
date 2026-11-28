@@ -43,7 +43,7 @@
 {"tr": "kulübün finansları ve yönetim ne düşünüyor", "call": ["fm_finances", "fm_board"], "split": "dev"}
 {"tr": "antrenman programına bak sonra maç hazırlığına", "call": ["fm_schedule", "fm_prep"], "split": "held"}
 {"tr": "haberleri oku sonra gelen kutusuna bak", "call": ["fm_news", "fm_inbox"], "split": "dev"}
-{"tr": "esposito girsin gyasi çıksın sonra sakinleştir", "call": ["fm_sub", "fm_shout"], "args": [{"on": "esposito", "off": "gyasi"}, {"shout": "Sakinleştir"}], "split": "dev"}
+{"tr": "esposito girsin gyasi çıksın sonra sakinleştir", "call": ["fm_sub", "fm_shout"], "args": [{"on": "esposito", "off": "gyasi"}, {"action": 16}], "split": "dev"}
 {"tr": "gelişenler kim ardından gençlik akademisi", "call": ["fm_progress", "fm_youth"], "split": "dev"}
 {"tr": "kadro derinliğine bak sonra transfer hedeflerini göster", "call": ["fm_depth", "fm_targets"], "split": "held"}
 {"tr": "soyunma odası nasıl, bir de kim mutsuz", "call": ["fm_dynamics", "fm_happiness"], "split": "dev"}
@@ -68,8 +68,8 @@
 {"tr": "colomboyla espositoyu karşılaştır sonra colomboyu forvete koy", "call": ["fm_compare", "fm_tactic_player"], "args": [{"a": "colombo", "b": "esposito"}, {"position": "ST", "player": "colombo"}], "split": "final"}
 {"tr": "rinaldiye yeni sözleşme teklif et sonra mesajlara bak", "call": ["fm_contract", "fm_inbox"], "args": [{"name": "rinaldi"}, {}], "split": "held"}
 {"tr": "maleh e 1.5 milyon teklif ver ardından kısa listeyi göster", "call": ["fm_offer", "fm_shortlist"], "args": [{"name": "maleh", "fee": "1.5M"}, {}], "split": "held"}
-{"tr": "hücuma geç sonra cesaretlendir", "call": ["fm_tactic_set", "fm_shout"], "args": [{"setting": "mentality", "value": "Attacking"}, {"shout": "Cesaretlendir"}], "split": "held"}
-{"tr": "dengeliye dön ve odaklanın diye bağır", "call": ["fm_tactic_set", "fm_shout"], "args": [{"setting": "mentality", "value": "Balanced"}, {"shout": "Odaklan"}], "split": "dev"}
+{"tr": "hücuma geç sonra cesaretlendir", "call": ["fm_tactic_set", "fm_shout"], "args": [{"setting": "mentality", "value": "Attacking"}, {}], "split": "held"}
+{"tr": "dengeliye dön ve odaklanın diye bağır", "call": ["fm_tactic_set", "fm_shout"], "args": [{"setting": "mentality", "value": "Balanced"}, {}], "split": "dev"}
 {"tr": "sahada kimler var sonra asistan ne öneriyor", "call": ["fm_sub", "fm_dugout"], "split": "dev"}
 {"tr": "gelir dökümü sonra gider dökümü", "call": ["fm_finances", "fm_finances"], "args": [{"breakdown": "income"}, {"breakdown": "expenditure"}], "split": "final"}
 {"tr": "yönetimden ne isteyebilirim sonra kulübe genel bakış", "call": ["fm_board_request", "fm_club"], "split": "held"}
@@ -100,7 +100,7 @@
 {"tr": "taktiği kopyala ve hücuma çevir", "call": ["fm_tactic_copy", "fm_tactic_set"], "args": [{}, {"setting": "mentality", "value": "Attacking"}], "split": "dev"}
 {"tr": "rinaldi neden mutsuz, bir de sözleşmeler ne zaman bitiyor", "call": ["fm_happiness", "fm_contracts"], "args": [{"player": "rinaldi"}, {}], "split": "dev"}
 {"tr": "sakatları göster bir de rakipte kim eksik", "call": ["fm_health", "fm_opponent"], "split": "final"}
-{"tr": "takımı defansife çek ve sakin olun diye bağır", "call": ["fm_tactic_set", "fm_shout"], "args": [{"setting": "mentality", "value": "Defensive"}, {"shout": "Sakinleştir"}], "split": "dev"}
+{"tr": "takımı defansife çek ve sakin olun diye bağır", "call": ["fm_tactic_set", "fm_shout"], "args": [{"setting": "mentality", "value": "Defensive"}, {"action": 16}], "split": "dev"}
 {"tr": "gyasi yarım yoğunluk, esposito çift yoğunluk", "call": ["fm_intensity", "fm_intensity"], "args": [{"player": "gyasi", "level": "half"}, {"player": "esposito", "level": "double"}], "split": "dev"}
 {"tr": "pieragnolo hakkında oyuncu sayfası sonra rinaldiyle kıyasla", "call": ["fm_player", "fm_compare"], "args": [{"name": "pieragnolo"}, {"a": "pieragnolo", "b": "rinaldi"}], "split": "dev"}
 {"tr": "sezonun tüm fikstürü ve puan durumu", "call": ["fm_fixtures", "fm_table"], "args": [{"all": true}, {}], "split": "final"}
@@ -118,10 +118,10 @@
 {"en": "sim the match then show the table", "call": ["fm_match", "fm_table"], "args": [{"mode": "instant"}, {}], "split": "dev"}
 {"en": "list incoming bids and then expiring contracts", "call": ["fm_offers", "fm_contracts"], "split": "dev"}
 {"en": "finances and what the board thinks", "call": ["fm_finances", "fm_board"], "split": "dev"}
-{"en": "bring on esposito for gyasi then tell them to calm down", "call": ["fm_sub", "fm_shout"], "args": [{"on": "esposito", "off": "gyasi"}, {"shout": "Calm Down"}], "split": "dev"}
+{"en": "bring on esposito for gyasi then tell them to calm down", "call": ["fm_sub", "fm_shout"], "args": [{"on": "esposito", "off": "gyasi"}, {"action": 16}], "split": "dev"}
 {"en": "squad depth then transfer targets", "call": ["fm_depth", "fm_targets"], "split": "dev"}
 {"en": "rest fazzini then quick pick the eleven", "call": ["fm_intensity", "fm_tactic_pick"], "args": [{"player": "fazzini", "level": "rest 3"}, {}], "split": "dev"}
-{"en": "go attacking and fire them up", "call": ["fm_tactic_set", "fm_shout"], "args": [{"setting": "mentality", "value": "Attacking"}, {"shout": "Fire Up"}], "split": "dev"}
+{"en": "go attacking and fire them up", "call": ["fm_tactic_set", "fm_shout"], "args": [{"setting": "mentality", "value": "Attacking"}, {}], "split": "dev"}
 {"en": "top scorers and top assists", "call": ["fm_league", "fm_league"], "args": [{"stat": "Goals"}, {"stat": "Assists"}], "split": "dev"}
 {"en": "last match report then what changed", "call": ["fm_report", "fm_diff"], "split": "held"}
 {"en": "show fitness then morale", "call": ["fm_squad", "fm_squad"], "args": [{"view": "fitness"}, {"view": "morale"}], "split": "held"}

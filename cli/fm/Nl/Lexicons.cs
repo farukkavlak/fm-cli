@@ -22,14 +22,17 @@ internal static partial class Router
 	private static readonly Lex DialogAnswers = new(
 		("evet", "Yes"), ("yes", "Yes"), ("hayir", "No"), ("no$", "No"), ("tamam", "OK"), ("ok$", "OK"), ("iptal", "Cancel"), ("cancel", "Cancel"));
 
+	/// <summary>
+	/// The shouts by the game's own action code (TouchlineShoutAction, read in TR and EN matches): 2 Well Done,
+	/// 4 Up Your Game, 8 No Pressure, 16 Calm Down, 32 Dig Deeper, 64 Wake Up. A shout with no code seen is not guessed.
+	/// </summary>
 	private static readonly Lex Shouts = new(
-		("cesaretlendir", "Cesaretlendir"), ("sakinlestir", "Sakinleştir"), ("daha fazlasini iste", "Daha Fazlasını İste"), ("ov$", "Öv"), ("odaklan", "Odaklan"),
-		("encourage", "Encourage"), ("fire them up", "Fire Up"), ("fire up", "Fire Up"), ("demand more", "Demand More"), ("praise", "Praise"), ("no pressure", "No Pressure"),
-		("calm down", "Calm Down"), ("focus", "Focus"), ("baski yok", "Baskı Yok"),
-		("gaza getir", "Ateşle"), ("atesle", "Ateşle"), ("firca", "Azarla"), ("azarla", "Azarla"), ("tebrik", "Öv"), ("aferin", "Öv"), ("rahatla", "Baskı Yok"),
-		("rahat oyna", "Baskı Yok"), ("sakin", "Sakinleştir"), ("odaklan*", "Odaklan"), ("konsantre", "Odaklan"), ("daha fazla", "Daha Fazlasını İste"),
-		("cesaret", "Cesaretlendir"), ("get them going", "Fire Up"), ("pump them up", "Fire Up"), ("well done", "Praise"), ("good job", "Praise"),
-		("concentrate", "Focus"), ("relax", "No Pressure"), ("settle down", "Calm Down"), ("calm", "Calm Down"), ("want more", "Demand More"));
+		("aferin", "2"), ("ov$", "2"), ("tebrik", "2"), ("well done", "2"), ("praise", "2"), ("good job", "2"),
+		("daha iyi oyna*", "4"), ("daha fazlasini iste", "4"), ("up your game", "4"), ("demand more", "4"), ("want more", "4"),
+		("baski yok", "8"), ("rahat oyna", "8"), ("rahatla", "8"), ("no pressure", "8"), ("relax", "8"),
+		("sakin ol*", "16"), ("sakinlestir", "16"), ("sakin", "16"), ("calm down", "16"), ("settle down", "16"), ("calm", "16"),
+		("daha fazla cabala", "32"), ("cabala", "32"), ("mucadele", "32"), ("dig deeper", "32"), ("fight", "32"),
+		("kendinize gelin", "64"), ("uyanin", "64"), ("silkelen", "64"), ("wake up", "64"), ("firca", "64"), ("azarla", "64"), ("berate", "64"));
 
 	private static readonly Lex OppositionSets = new(
 		("baski", "Pressing=Always"), ("press$", "Pressing=Always"), ("sert", "Tackling=Hard"), ("tackle hard", "Tackling=Hard"), ("sag ayag", "Foot=Right"),

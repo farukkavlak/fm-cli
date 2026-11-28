@@ -305,7 +305,7 @@ No '{0}' in the list.	Listede '{0}' yok.
 {0}: '{1}' is a submenu; its options: {2}  (e.g. "{3}>…")	{0}: '{1}' bir alt menü; seçenekleri: {2}  (ör. "{3}>…")
 There is no option to leave the intensities to the coach.	Yoğunlukları antrenöre bırakma seçeneği yok.
 INTENSITY	YOĞUNLUK
-\nTo change: intensity <player> <automatic|half|normal|double|"rest 3"|"holiday 1">  ·  leave them all to the coach: intensity --auto	\nDeğiştirmek: intensity <oyuncu> <otomatik|yarım|normal|çift|"dinlen 3"|"tatil 1">  ·  hepsini antrenöre bırak: intensity --auto
+\nTo change: intensity <player> <automatic|half|normal|double|"rest 3"|"holiday 1">  ·  everyone: intensity --all <level>  ·  leave them all to the coach: intensity --auto	\nDeğiştirmek: intensity <oyuncu> <otomatik|yarım|normal|çift|"dinlen 3"|"tatil 1">  ·  herkes: intensity --all <seviye>  ·  hepsini antrenöre bırak: intensity --auto
 The squad could not be read.	Kadro okunamadı.
 NATION	ÜLKE
 CAPS	MİLLİ MAÇ
@@ -2792,7 +2792,7 @@ match           play the match day: asks whether to watch in the terminal or tak
 --stop-at-advice   pause and stop when the assistant gives advice that can be applied (for scripts)	--stop-at-advice   yardımcı uygulanabilir bir öneri verince duraklat ve dur (betikler için)
 --instant     do not play it, leave it to the assistants: the game simulates it in a few seconds	--instant     oynama, yardımcılara bırak: oyun birkaç saniyede simüle eder
 --pick        another of our teams playing the same day with nobody picked (the U19s): use its staff's suggested team	--pick        aynı gün oynayan, kadrosu seçilmemiş başka takımımız (U19): teknik ekibin önerdiği kadroyu kullan
-shout [<x>]     shout from the touchline during a match (Well Done, Up Your Game, Calm Down…)	shout [<x>]     maçta kenardan seslen (Well Done, Up Your Game, Calm Down…)
+shout [<x>]     shout from the touchline during a match (Well Done, Up Your Game, Calm Down…);  --action <code>: by the game's code	shout [<x>]     maçta kenardan seslen (Well Done, Up Your Game, Calm Down…);  --action <kod>: oyunun koduyla
 tweak [<x>]     during a match, the tactical tweaks (Take a Breather, Lock It Down…): which are on;  tweak <x> puts one on, --off takes it off	tweak [<x>]     maçta taktik ince ayarları (Take a Breather, Lock It Down…): hangileri açık;  tweak <x> açar, --off kapatır
 tweak [<x>] --player <player>   his individual tweaks;  tweak --reset team|individual|all	tweak [<x>] --player <oyuncu>   oyuncunun kendi ince ayarları;  tweak --reset team|individual|all
 sub             during a match: on the pitch and on the bench;  sub <off> <on>: make a substitution	sub             maçta: sahadakiler ve yedekler;  sub <çıkan> <giren>: oyuncu değişikliği yap
@@ -2897,7 +2897,7 @@ add <name> --for <length> · remove <name>   put on the list ("3 months", "1 yea
 interest <name> --top|--transfer|--loan [--yes]   declare our interest in a player	interest <ad> --top|--transfer|--loan [--yes]   oyuncuya ilgimizi bildir
 enquire <name>  ask their club what it would want	enquire <ad>  kulübüne ne isteyeceğini sor
 trial <name> --for <1-4 weeks> [--yes]   invite a player on trial	trial <ad> --for <1-4 hafta> [--yes]   oyuncuyu denemeye çağır
-intensity       training intensity player by player;  intensity <player> <double|"rest 3"|"holiday 1">, --auto [--yes]	intensity       oyuncu oyuncu antrenman yoğunluğu;  intensity <oyuncu> <double|"rest 3"|"holiday 1">, --auto [--yes]
+intensity       training intensity player by player;  intensity <player> <double|"rest 3"|"holiday 1">, --all <level>, --auto [--yes]	intensity       oyuncu oyuncu antrenman yoğunluğu;  intensity <oyuncu> <double|"rest 3"|"holiday 1">, --all <seviye>, --auto [--yes]
 coaches         coaching assignments: who is in which training area, the areas' workload and lead coach	coaches         antrenör görevleri: kim hangi antrenman alanında, alanların yükü ve baş antrenörü
 coaches <coach> <area> [--off]   assign / remove ("coaches Cohen attacking tactical");  --auto: leave it to the assistant;  --clear: remove them all	coaches <antrenör> <alan> [--off]   ata / çıkar ("coaches Cohen attacking tactical");  --auto: yardımcıya bırak;  --clear: hepsini çıkar
 opposition      player-by-player instructions against the next opponent (marking, pressing, tackling, foot)	opposition      sıradaki rakibe karşı oyuncu oyuncu talimatlar (markaj, pres, müdahale, ayak)
@@ -3574,3 +3574,20 @@ The window has no asking price box.	Pencerede istenen bedel kutusu yok.
 The asking price box has no list.	İstenen bedel kutusunun listesi yok.
 The asking price did not reach the game (it holds {0}).	İstenen bedel oyuna geçmedi (oyunda {0} duruyor).
 Role: {0} ({1}) does not offer that role. Options:	Rol: {0} ({1}) bu rolü sunmuyor. Seçenekler:
+Changed {0} players; {1} were at it already.	{0} oyuncu değişti; {1} oyuncu zaten öyleydi.
+Left as they are (away or on holiday): {0}	Olduğu gibi bırakıldı (yok ya da tatilde): {0}
+Not taken: {0}	Oyunun almadığı: {0}
+Sets every player's training intensity to {level}	Bütün oyuncuların antrenman yoğunluğunu {level} yapar
+tactic bench <player> [<who comes in>]  a starter to the bench; who comes in is asked when not given	tactic bench <oyuncu> [<giren>]  ilk 11'deki oyuncuyu yedeğe al; giren söylenmezse sorulur
+usage: tactic bench <player> [<who comes in>]	kullanım: tactic bench <oyuncu> [<giren>]
+{0} is not in the starting eleven already.	{0} zaten ilk 11'de değil.
+No starter called '{0}'.	İlk 11'de '{0}' adında oyuncu yok.
+Who comes in for him? tactic bench {0} <player>   substitutes: {1}	Yerine kim girsin? tactic bench {0} <oyuncu>   yedekler: {1}
+Who comes in for {0}?	{0} yerine kim girsin?
+Takes {player} out of the eleven, {in} comes in	{player} ilk 11'den çıkar, yerine {in} girer
+Takes {player} out of the eleven	{player} ilk 11'den çıkar
+Takes a starter out of the eleven	İlk 11'den bir oyuncuyu çıkarır
+Not in a match: the change is made to the starting eleven.	Maç oynanmıyor: değişiklik ilk 11'de yapılıyor.
+What do you say? (its number or your words; Enter: the list)	Ne diyorsun? (numarası ya da kendi sözlerinle; Enter: liste)
+That is none of the lines: say it another way, or Enter for the list.	Bu satırlardan hiçbiri değil: başka türlü söyle ya da liste için Enter.
+That shout is not offered now. Shouts: {0}	Bu bağırış şu an yok. Bağırışlar: {0}

@@ -1,0 +1,34 @@
+# T217: the team's training intensity. The game has no team-wide level: `intensity --all <level>` sets every
+# player whose list is open, one by one, read back from each player's own data. Said in a sentence
+# ("herkes yarım yoğunlukta çalışsın") it is the same; a question about the intensities changes nothing.
+
+[[test]]
+task = "T217"
+name = "everyone to half intensity by command, read back, then to normal"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "intensity", path = "?CanEdit=True.?Value=1.#", not = "0" },
+  { run = "intensity --all half", within = 240 },
+  { read = "intensity", path = "?CanEdit=True.?Value=1.#", is = "0" },
+  { read = "intensity", path = "?CanEdit=True.?Value=2.#", is = "0" },
+  { run = "intensity --all normal", within = 240 },
+  { read = "intensity", path = "?CanEdit=True.?Value=0.#", is = "0" },
+  { run = "intensity --all zzzq", rc = "fail" },
+]
+
+[[test]]
+task = "T217"
+name = "everyone to half intensity by a sentence; a question changes nothing"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "intensity", path = "?CanEdit=True.?Value=1.#", keep = "normal" },
+  { session = ["training intensity", ""], session_tr = ["antrenman yoğunluğu", ""] },
+  { read = "intensity", path = "?CanEdit=True.?Value=1.#", same_as = "normal" },
+  { session = ["everyone on half intensity", ""], session_tr = ["herkes yarım yoğunlukta çalışsın", ""], seconds = 300 },
+  { read = "intensity", path = "?CanEdit=True.?Value=1.#", is = "0" },
+  { read = "intensity", path = "?CanEdit=True.?Value=0.#", not = "0" },
+]

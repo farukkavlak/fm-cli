@@ -84,7 +84,7 @@ internal static partial class Program
 			    --stop-at-advice   pause and stop when the assistant gives advice that can be applied (for scripts)
 			    --instant     do not play it, leave it to the assistants: the game simulates it in a few seconds
 			    --pick        another of our teams playing the same day with nobody picked (the U19s): use its staff's suggested team
-			  shout [<x>]     shout from the touchline during a match (Well Done, Up Your Game, Calm Down…)
+			  shout [<x>]     shout from the touchline during a match (Well Done, Up Your Game, Calm Down…);  --action <code>: by the game's code
 			  tweak [<x>]     during a match, the tactical tweaks (Take a Breather, Lock It Down…): which are on;  tweak <x> puts one on, --off takes it off
 			    tweak [<x>] --player <player>   his individual tweaks;  tweak --reset team|individual|all
 			  sub             during a match: on the pitch and on the bench;  sub <off> <on>: make a substitution
@@ -199,7 +199,7 @@ internal static partial class Program
 			  interest <name> --top|--transfer|--loan [--yes]   declare our interest in a player
 			  enquire <name>  ask their club what it would want
 			  trial <name> --for <1-4 weeks> [--yes]   invite a player on trial
-			  intensity       training intensity player by player;  intensity <player> <double|"rest 3"|"holiday 1">, --auto [--yes]
+			  intensity       training intensity player by player;  intensity <player> <double|"rest 3"|"holiday 1">, --all <level>, --auto [--yes]
 			  coaches         coaching assignments: who is in which training area, the areas' workload and lead coach
 			    coaches <coach> <area> [--off]   assign / remove ("coaches Cohen attacking tactical");  --auto: leave it to the assistant;  --clear: remove them all
 			  opposition      player-by-player instructions against the next opponent (marking, pressing, tackling, foot)
@@ -226,6 +226,7 @@ internal static partial class Program
 			  tactic role <position|player> [<role>]  show or change a position's role (--oop: out-of-possession role)
 			                              during a match: tactic role <player> [<role>]
 			  tactic player <position> <player>  put a squad player in that position (the one there goes to the bench)
+			  tactic bench <player> [<who comes in>]  a starter to the bench; who comes in is asked when not given
 			  tactic player <substitute> <player>  swap a substitute (an injured one) for another squad player
 			  tactic player <position> --clear  leave the position empty
 			  tactic personal [<position> on|off [--dry]]  personalised roles: each starter's, or turn one on / off

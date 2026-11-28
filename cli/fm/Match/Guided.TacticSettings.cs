@@ -410,19 +410,27 @@ internal static partial class Program
 	/// </summary>
 	private static async Task<int?> SlotOfPlayer(List<JsonElement> slots, string typed)
 	{
-		// Just after a load the squad reads without names, or without the indexes the tactic's slots hold:
-		// waited for until every starter is in it, the seconds only an upper bound.
-		var starting = slots.Select(s => Field(s, "PlayerIndex")).Where(i => i is { Length: > 0 } and not "-1").ToList();
+		var players = await SquadByIndex(slots);
+		var starters = players.Where(p => slots.Any(s => Field(s, "PlayerIndex") == p.Index)).ToList();
+		var fit = Matching(starters, p => p.Name, typed);
+		return fit.Count == 1 ? slots.FindIndex(s => Field(s, "PlayerIndex") == fit[0].Index) : null;
+	}
+
+	/// <summary>
+	/// The squad's names by their index (the one the tactic's places hold). Just after a load the squad
+	/// reads without names, or with row numbers for indexes: waited for until every player in a place
+	/// is in it, the seconds only an upper bound.
+	/// </summary>
+	private static async Task<List<(string Name, string Index)>> SquadByIndex(IEnumerable<JsonElement> places)
+	{
+		var held = places.Select(s => Field(s, "PlayerIndex")).Where(i => i is { Length: > 0 } and not "-1").ToList();
 		List<(string Name, string Index)> players = [];
 		await Until(async () =>
 		{
 			players = [.. (await Fm.Pull("Human.Team.Players", "Name,Index", list: true)).EnumerateArray().Select(p => (Name: Field(p, "Name"), Index: Field(p, "Index")))];
-			return players.Count > 0 && players.All(p => p.Name.Length > 0) && starting.All(i => players.Any(p => p.Index == i));
+			return players.Count > 0 && players.All(p => p.Name.Length > 0) && held.All(i => players.Any(p => p.Index == i));
 		}, seconds: 10, every: 0.2);
-		players = [.. players.Where(p => p.Name.Length > 0)];
-		var starters = players.Where(p => slots.Any(s => Field(s, "PlayerIndex") == p.Index)).ToList();
-		var fit = Matching(starters, p => p.Name, typed);
-		return fit.Count == 1 ? slots.FindIndex(s => Field(s, "PlayerIndex") == fit[0].Index) : null;
+		return [.. players.Where(p => p.Name.Length > 0)];
 	}
 
 	/// <summary>"OPPressingCentralMidfielder" → "Pressing Central Midfielder".</summary>

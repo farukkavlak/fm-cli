@@ -135,3 +135,10 @@
 {"tr": "b takımının antrenman programını göster", "call": "fm_schedule", "args": {"team": "B"}, "split": "dev"}
 {"en": "show the U19 training schedule", "call": "fm_schedule", "args": {"team": "U19"}, "split": "final"}
 {"en": "reserve team training schedule", "call": "fm_schedule", "args": {"team": "reserve"}, "split": "final"}
+{"tr": "bu hafta antrenmanı hafif tut", "call": "fm_intensity", "args": {"all": true, "level": "half"}, "split": "dev"}
+{"tr": "herkes yarım yoğunlukta çalışsın", "call": "fm_intensity", "args": {"all": true, "level": "half"}, "split": "dev"}
+{"tr": "takımın antrenmanını ağırlaştır", "call": "fm_intensity", "args": {"all": true, "level": "double"}, "split": "final"}
+{"tr": "tum oyuncular normal yogunluk", "call": "fm_intensity", "args": {"all": true, "level": "normal"}, "split": "held"}
+{"en": "train lightly this week", "call": "fm_intensity", "args": {"all": true, "level": "half"}, "split": "held"}
+{"en": "everyone on half intensity", "call": "fm_intensity", "args": {"all": true, "level": "half"}, "split": "dev"}
+{"en": "double intensity for the whole squad", "call": "fm_intensity", "args": {"all": true, "level": "double"}, "split": "dev"}

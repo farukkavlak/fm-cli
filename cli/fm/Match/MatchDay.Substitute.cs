@@ -13,10 +13,21 @@ internal static partial class Program
 	/// </summary>
 	private static async Task<int> Substitute(bool json, string[] args)
 	{
-		if (!await Fm.InGame() || Field(await Fm.GetJson("state"), "DuringMatch") != "True")
+		if (!await Fm.InGame())
 		{
 			Console.Error.WriteLine(L("Substitutions are made only during a match."));
 			return 1;
+		}
+		// Before a match a change of who plays is one to the starting eleven: the same as tactic bench.
+		if (Field(await Fm.GetJson("state"), "DuringMatch") != "True")
+		{
+			if (Words(args).ToList() is not { Count: > 0 } outside)
+			{
+				Console.Error.WriteLine(L("Substitutions are made only during a match."));
+				return 1;
+			}
+			Console.WriteLine(L("Not in a match: the change is made to the starting eleven."));
+			return await TacticBench(outside, args.Contains("--dry"));
 		}
 
 		// A change made since a menu was first filled is only in it once it is filled again.

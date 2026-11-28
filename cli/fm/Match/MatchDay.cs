@@ -500,7 +500,7 @@ internal static partial class Program
 					return 0;
 				}
 
-				if (Ui.Ask(L("What do you say?"), lines.Select(l => GameWords.Of(l.Label)).ToList(), cancel: L("Skip the talk")) is not { } chosen)
+				if (TalkSaid(lines) is not { } chosen)
 				{
 					spoke = flow;
 					continue;
@@ -792,5 +792,28 @@ internal static partial class Program
 		}
 		if (flowAfter.Length > 0 && !Passable(flowAfter)) await Explain(after, Console.Out, flowAfter);
 		return 0;
+	}
+
+	/// <summary>
+	/// A line of a team talk, said in the user's words or by its number and held against the lines as the game
+	/// shows them (the same as a talk stop in the session, T221); sent by its place. Enter gives the list to
+	/// pick from with the arrows, where the talk can be skipped (null).
+	/// </summary>
+	private static int? TalkSaid(List<Line> lines)
+	{
+		var shown = lines.Select(l => GameWords.Of(l.Label)).ToList();
+		for (var i = 0; i < shown.Count; i++) Console.WriteLine($"  {i + 1,2}  {shown[i]}");
+		var stop = new HeldStop(LinesKind, [], [.. shown.Select((l, i) => (l, new[] { "line", i.ToString(System.Globalization.CultureInfo.InvariantCulture) }))]);
+		while (true)
+		{
+			if (Ui.Text(L("What do you say? (its number or your words; Enter: the list)")) is not { } typed)
+				return Ui.Ask(L("What do you say?"), shown, cancel: L("Skip the talk"));
+			if (StopAnswer(stop, typed) is { } said)
+			{
+				if (said.Command is ["line", var n]) return int.Parse(n, System.Globalization.CultureInfo.InvariantCulture);
+				continue;
+			}
+			Console.WriteLine(L("That is none of the lines: say it another way, or Enter for the list."));
+		}
 	}
 }

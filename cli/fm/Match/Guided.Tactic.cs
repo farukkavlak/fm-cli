@@ -41,6 +41,7 @@ internal static partial class Program
 			case "player" when args.Contains("--clear"): return await TacticClearPlace(words.Skip(1).ToList(), dry);
 			case "personal" or "kisisel": return await TacticPersonal(json, words.Skip(1).ToList(), dry);
 			case "player": return await TacticPlayer(words.Skip(1).ToList(), dry);
+			case "bench": return await TacticBench(words.Skip(1).ToList(), dry);
 			case "slot": return await TacticSlot(wanted, dry);
 			case "copy": return await TacticCopy(wanted, dry);
 			case "clear": return await TacticClear(wanted, args.Contains("--yes"), dry);
@@ -159,6 +160,53 @@ internal static partial class Program
 	/// as it does when the same is chosen from the slot's list on the planner. Only the bench
 	/// is bound with names there, so only the bench can be named.
 	/// </summary>
+	/// <summary>
+	/// A starter to the bench: his place found by his index in the squad (not his name's spot), and
+	/// someone else put in it by the same path as `tactic player`; the game moves him to the
+	/// newcomer's place on the bench when the newcomer came from it. Who comes in is asked when not given.
+	/// </summary>
+	private static async Task<int> TacticBench(List<string> words, bool dry)
+	{
+		if (words.Count == 0)
+		{
+			Console.Error.WriteLine(L("usage: tactic bench <player> [<who comes in>]"));
+			return 64;
+		}
+		if (await Planner() is not { } tactic)
+		{
+			Console.Error.WriteLine(L("The team has no tactic. To create one: tactic new"));
+			return 1;
+		}
+		var slots = tactic.GetProperty("Slots").EnumerateArray().ToList();
+		var squad = tactic.TryGetProperty("Squad", out var listed) ? listed.EnumerateArray().Where(e => Field(e, "PlayerIndex") != "-1").ToList() : [];
+		if (await SlotOfPlayer(slots, words[0]) is not { } at)
+		{
+			// Not a starter: on the bench or out of the match squad already, which is what was asked.
+			var known = await SquadByIndex(squad);
+			var onBench = known.Where(p => squad.Any(e => Field(e, "PlayerIndex") == p.Index)).ToList();
+			if (Matching(onBench, p => p.Name, words[0]) is { Count: 1 } sub)
+			{
+				Console.WriteLine(L($"{sub[0].Name} is not in the starting eleven already."));
+				return 0;
+			}
+			Console.Error.WriteLine(L($"No starter called '{words[0]}'."));
+			return 1;
+		}
+		var place = (at + 1).ToString(System.Globalization.CultureInfo.InvariantCulture);
+		if (words.Count < 2)
+		{
+			var benchNames = squad.Select(e => Field(e, "Name")).ToList();
+			if (!Ui.Interactive || benchNames.Count == 0)
+			{
+				Console.Error.WriteLine(L($"Who comes in for him? tactic bench {words[0]} <player>   substitutes: {string.Join(", ", benchNames)}"));
+				return 64;
+			}
+			if (Ui.Ask(L($"Who comes in for {Field(slots[at], "Player")}?"), benchNames) is not { } asked) return 0;
+			words.Add(benchNames[asked]);
+		}
+		return await TacticPlayer([place, words[1]], dry);
+	}
+
 	private static async Task<int> TacticPlayer(List<string> words, bool dry)
 	{
 		// Reached from sub as well as from tactic: positions are named in the game's words either way.
@@ -225,8 +273,7 @@ internal static partial class Program
 		// place's own PlayerIndex, his full name from the squad.
 		if (Matching(names, n => n, words[1]).Count == 0 && Field(place, "PlayerIndex") is { Length: > 0 } inPlace and not "-1")
 		{
-			var full = Field((await Fm.Pull("Human.Team.Players", "Name,Index", list: true)).EnumerateArray()
-				.FirstOrDefault(p => Field(p, "Index") == inPlace), "Name");
+			var full = (await SquadByIndex([place])).FirstOrDefault(p => p.Index == inPlace).Name ?? "";
 			if (Matching(new[] { full, current }.Where(n => n.Length > 0), n => n, words[1]).Count > 0)
 			{
 				Console.WriteLine(L($"{label} is already {(full.Length > 0 ? full : current)}."));

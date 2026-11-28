@@ -225,3 +225,12 @@
 {"en": "show the personalised roles", "call": "fm_tactic_personal", "args": {}, "split": "held"}
 {"en": "personalise the striker's role", "call": "fm_tactic_personal", "args": {"position": "ST", "on": true}, "split": "dev"}
 {"en": "turn off the personalised role for the left back", "call": "fm_tactic_personal", "args": {"position": "DL", "on": false}, "split": "dev"}
+{"tr": "rinaldi yedek kalsın", "call": "fm_tactic_bench", "args": {"player": "rinaldi"}, "split": "held"}
+{"tr": "tostoyu yedeğe al", "call": "fm_tactic_bench", "args": {"player": "tosto"}, "split": "final"}
+{"tr": "fazzini bu maç kulübede otursun", "call": "fm_tactic_bench", "args": {"player": "fazzini"}, "split": "dev"}
+{"tr": "esposito yedekte başlasın yerine colombo", "call": "fm_tactic_bench", "args": {"player": "esposito", "in": "colombo"}, "split": "dev"}
+{"tr": "gyasiyi ilk 11den çıkar", "call": "fm_tactic_bench", "args": {"player": "gyasi"}, "split": "final"}
+{"en": "bench rinaldi", "call": "fm_tactic_bench", "args": {"player": "rinaldi"}, "split": "final"}
+{"en": "drop tosto to the bench", "call": "fm_tactic_bench", "args": {"player": "tosto"}, "split": "dev"}
+{"en": "fazzini starts on the bench", "call": "fm_tactic_bench", "args": {"player": "fazzini"}, "split": "final"}
+{"en": "take esposito out of the eleven, colombo comes in", "call": "fm_tactic_bench", "args": {"player": "esposito", "in": "colombo"}, "split": "held"}

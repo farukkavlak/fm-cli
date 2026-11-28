@@ -48,6 +48,16 @@ internal static partial class Program
 		}
 
 		var words = Words(args).ToList();
+		if (args.Contains("--all"))
+		{
+			var level = string.Join(" ", words);
+			if (IntensityValue(level) is not { } wanted)
+			{
+				Console.Error.WriteLine(L($"'{level}' is not a level: automatic, half, normal, double, \"rest <days>\" (1–6, 7, 14), \"holiday <weeks>\" (1–4)"));
+				return 64;
+			}
+			return await IntensityAll(all, wanted);
+		}
 		if (words.Count >= 2)
 		{
 			var who = words[0];
@@ -64,81 +74,137 @@ internal static partial class Program
 				Console.Error.WriteLine(L($"'{level}' is not a level: automatic, half, normal, double, \"rest <days>\" (1–6, 7, 14), \"holiday <weeks>\" (1–4)"));
 				return 64;
 			}
-			if (player.Value == wanted)
-			{
-				Console.WriteLine(L($"{player.Player.Name}: already {IntensityShown(player)}"));
-				return 0;
-			}
-
-			// A holiday booked runs its course: the game takes nothing else over it.
-			if (player.OnHoliday)
-			{
-				Console.Error.WriteLine(HolidayRefusal(player));
-				return 1;
-			}
-
-			// A player away from training (injured, on leave) has his list shut; the game takes nothing for him.
-			if (!player.CanEdit)
-			{
-				Console.Error.WriteLine(player.Available
-					? L($"{player.Player.Name}: the game does not let his intensity be changed now ({IntensityShown(player)}).")
-					: L($"{player.Player.Name}: not available for training (injured or away); the game does not let his intensity be changed ({IntensityShown(player)})."));
-				return 1;
-			}
-
-			var control = await TrainingControl(player.Player, IntensityEvent);
-			if (control is not { } list)
-			{
-				Console.Error.WriteLine(L($"{player.Player.Name}: row not found on the individual training page."));
-				return 1;
-			}
-			var said = await Fm.Get("select", ("ptr", Field(list, "Pointer")), ("value", wanted.ToString(CultureInfo.InvariantCulture)), ("fire", "1"));
-			if (said.StartsWith("error", StringComparison.Ordinal))
-			{
-				// The list offers no such choice: a holiday is offered only to some players.
-				Console.Error.WriteLine(said.Contains("no choice stands for", StringComparison.Ordinal)
-					? L($"{player.Player.Name}: the game does not offer this option.")
-					: said);
-				return 1;
-			}
-
-			// Taken when the player's own data says so. Automatic hands him to the automatic rules,
-			// which pick a level at once: the data shows that level, not "Automatic".
-			var automatic = wanted == IntensityLevels[0].Value;
-			// A rest is counted from today: asked for one day in the evening, the game shows two (measured
-			// 27 October 2026: 1 → 2, 3 → 4). Any rest the player was not on before is the one asked for.
-			static bool Rest(int value) => value is >= 10 and <= 17;
-			bool Took(IntensityRow r) => r.Value == wanted || Rest(wanted) && Rest(r.Value) && r.Value != player.Value;
-			IntensityRow now = player;
-			await Until(async () =>
-			{
-				now = await IntensityOfPlayer(player.Player) ?? player;
-				return Took(now) || automatic && now.Value != player.Value;
-			}, seconds: 10, every: 0.25);
-			if (automatic && now.Value == player.Value && now.Holiday == 0)
-			{
-				Console.WriteLine(L($"{player.Player.Name}: automatic; the game still shows {IntensityShown(now)} (the automatic rules may pick the same level)."));
-				return 0;
-			}
-			if (automatic ? now.Value == player.Value : !Took(now))
-			{
-				Console.Error.WriteLine(now.OnHoliday ? HolidayRefusal(now) : L($"{player.Player.Name}: the game did not take the change ({IntensityShown(now)})."));
-				return 1;
-			}
-			Console.WriteLine(automatic && now.Value != wanted
-				? L($"{player.Player.Name}: {IntensityShown(player)} → automatic ({IntensityShown(now)})")
-				: $"{player.Player.Name}: {IntensityShown(player)} → {IntensityShown(now)}");
-			return 0;
+			return await SetIntensity(player, wanted);
 		}
 
 		var sorted = all.OrderBy(r => r.Player.Name, StringComparer.OrdinalIgnoreCase).ToList();
 		if (args.Contains("--json"))
 		{
-			Console.WriteLine(JsonOut.Of(sorted.Select(r => new { r.Player.Name, Intensity = GameWords.Of(r.Shown), r.Value, RestDays = r.Rest, HolidayDays = r.Holiday > 0 ? r.Holiday : (int?)null })));
+			Console.WriteLine(JsonOut.Of(sorted.Select(r => new { r.Player.Name, Intensity = GameWords.Of(r.Shown), r.Value, RestDays = r.Rest, HolidayDays = r.Holiday > 0 ? r.Holiday : (int?)null, r.CanEdit })));
 			return 0;
 		}
 		Table.Write([L("PLAYER"), L("INTENSITY")], sorted.Select(r => new[] { r.Player.Name, IntensityShown(r) }).ToList());
-		Console.WriteLine(L("\nTo change: intensity <player> <automatic|half|normal|double|\"rest 3\"|\"holiday 1\">  ·  leave them all to the coach: intensity --auto"));
+		Console.WriteLine(L("\nTo change: intensity <player> <automatic|half|normal|double|\"rest 3\"|\"holiday 1\">  ·  everyone: intensity --all <level>  ·  leave them all to the coach: intensity --auto"));
+		return 0;
+	}
+
+	/// <summary>
+	/// The game has no intensity for the team as a whole: every player whose list is open is set
+	/// one by one, by the same path as one player. A player away, on holiday or already at the level
+	/// is told and left; whoever the game does not take is named.
+	/// </summary>
+	private static async Task<int> IntensityAll(List<IntensityRow> all, int wanted)
+	{
+		var sorted = all.OrderBy(r => r.Player.Name, StringComparer.OrdinalIgnoreCase).ToList();
+		var left = new List<string>();
+		var failed = new List<IntensityRow>();
+		var changed = 0;
+		foreach (var row in sorted)
+		{
+			if (row.Value == wanted) continue;
+			if (!row.CanEdit || row.OnHoliday)
+			{
+				left.Add($"{row.Player.Name} ({IntensityShown(row)})");
+				continue;
+			}
+			if (await SetIntensity(row, wanted) == 0) changed++;
+			else failed.Add(row);
+		}
+		// A row the table had not drawn yet is missed now and then (1 of ~90): each one missed is
+		// read again from his own data and tried once more.
+		if (failed.Count > 0)
+		{
+			var now = await IntensityRows();
+			var missed = failed;
+			failed = [];
+			foreach (var was in missed)
+			{
+				var row = now.FirstOrDefault(r => r.Player.Id == was.Player.Id);
+				if (row == null) failed.Add(was);
+				else if (row.Value == wanted) changed++;
+				else if (!row.CanEdit || row.OnHoliday) left.Add($"{row.Player.Name} ({IntensityShown(row)})");
+				else if (await SetIntensity(row, wanted) == 0) changed++;
+				else failed.Add(row);
+			}
+		}
+		var already = sorted.Count(r => r.Value == wanted);
+		Console.WriteLine(L($"Changed {changed} players; {already} were at it already."));
+		if (left.Count > 0) Console.WriteLine(L($"Left as they are (away or on holiday): {string.Join(", ", left)}"));
+		if (failed.Count > 0)
+		{
+			Console.Error.WriteLine(L($"Not taken: {string.Join(", ", failed.Select(r => r.Player.Name))}"));
+			return 1;
+		}
+		return 0;
+	}
+
+	/// <summary>One player to the level asked, read back from his own data; 0 when he is at it.</summary>
+	private static async Task<int> SetIntensity(IntensityRow player, int wanted)
+	{
+		if (player.Value == wanted)
+		{
+			Console.WriteLine(L($"{player.Player.Name}: already {IntensityShown(player)}"));
+			return 0;
+		}
+
+		// A holiday booked runs its course: the game takes nothing else over it.
+		if (player.OnHoliday)
+		{
+			Console.Error.WriteLine(HolidayRefusal(player));
+			return 1;
+		}
+
+		// A player away from training (injured, on leave) has his list shut; the game takes nothing for him.
+		if (!player.CanEdit)
+		{
+			Console.Error.WriteLine(player.Available
+				? L($"{player.Player.Name}: the game does not let his intensity be changed now ({IntensityShown(player)}).")
+				: L($"{player.Player.Name}: not available for training (injured or away); the game does not let his intensity be changed ({IntensityShown(player)})."));
+			return 1;
+		}
+
+		var control = await TrainingControl(player.Player, IntensityEvent);
+		if (control is not { } list)
+		{
+			Console.Error.WriteLine(L($"{player.Player.Name}: row not found on the individual training page."));
+			return 1;
+		}
+		var said = await Fm.Get("select", ("ptr", Field(list, "Pointer")), ("value", wanted.ToString(CultureInfo.InvariantCulture)), ("fire", "1"));
+		if (said.StartsWith("error", StringComparison.Ordinal))
+		{
+			// The list offers no such choice: a holiday is offered only to some players.
+			Console.Error.WriteLine(said.Contains("no choice stands for", StringComparison.Ordinal)
+				? L($"{player.Player.Name}: the game does not offer this option.")
+				: said);
+			return 1;
+		}
+
+		// Taken when the player's own data says so. Automatic hands him to the automatic rules,
+		// which pick a level at once: the data shows that level, not "Automatic".
+		var automatic = wanted == IntensityLevels[0].Value;
+		// A rest is counted from today: asked for one day in the evening, the game shows two (measured
+		// 27 October 2026: 1 → 2, 3 → 4). Any rest the player was not on before is the one asked for.
+		static bool Rest(int value) => value is >= 10 and <= 17;
+		bool Took(IntensityRow r) => r.Value == wanted || Rest(wanted) && Rest(r.Value) && r.Value != player.Value;
+		IntensityRow now = player;
+		await Until(async () =>
+		{
+			now = await IntensityOfPlayer(player.Player) ?? player;
+			return Took(now) || automatic && now.Value != player.Value;
+		}, seconds: 10, every: 0.25);
+		if (automatic && now.Value == player.Value && now.Holiday == 0)
+		{
+			Console.WriteLine(L($"{player.Player.Name}: automatic; the game still shows {IntensityShown(now)} (the automatic rules may pick the same level)."));
+			return 0;
+		}
+		if (automatic ? now.Value == player.Value : !Took(now))
+		{
+			Console.Error.WriteLine(now.OnHoliday ? HolidayRefusal(now) : L($"{player.Player.Name}: the game did not take the change ({IntensityShown(now)})."));
+			return 1;
+		}
+		Console.WriteLine(automatic && now.Value != wanted
+			? L($"{player.Player.Name}: {IntensityShown(player)} → automatic ({IntensityShown(now)})")
+			: $"{player.Player.Name}: {IntensityShown(player)} → {IntensityShown(now)}");
 		return 0;
 	}
 

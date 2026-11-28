@@ -306,11 +306,11 @@ internal static partial class Router
 				else if (c.Has("mac", "match")) c.Set("until", "match");
 				else c.Ask("until");
 			}),
-		R("fm_shout", "bagir=3; shout=3; cesaretlendir=4; sakinlestir=4; daha fazlasini iste=4; ov$=4; encourage=4; fire them up=4; fire up=4; demand more=4; praise=4; " +
-			"no pressure=4; kenardan=3", c =>
+		R("fm_shout", "bagir=3; shout=3; sakinlestir=4; daha fazlasini iste=4; ov$=4; aferin=4; kendinize gelin=4; daha fazla cabala=4; daha iyi oyna=4; " +
+			"up your game=4; dig deeper=4; wake up=4; well done=4; calm down=4; demand more=4; praise=4; no pressure=4; kenardan=3", c =>
 			{
-				var s = c.LexValue(Shouts);
-				if (s != null) c.Set("shout", s);
+				// A shout FM27 has no code seen for ("cesaretlendir", "fire up"): no guess, the list is shown to pick from.
+				if (c.LexValue(Shouts) is string s) c.Set("action", int.Parse(s, System.Globalization.CultureInfo.InvariantCulture));
 			}),
 		R("fm_dugout", "oneri=3; tavsiye=3; asistan ne=4; dugout=3; assistant suggest=4; suggestion=3; dedigini yap=4; what the assistant says=4; yardimci ne=3; " +
 			"yardimcinin #num=3", c =>
@@ -504,6 +504,15 @@ internal static partial class Router
 				}
 				if (c.Has("once goster", "first show", "dry")) c.Set("dry", true);
 			}),
+		R("fm_tactic_bench", "yedek kalsin=4; yedege al=4; yedekte baslasin=4; yedek otursun=4; kulubede otursun=4; kulubeye al=4; ilk 11den cikar=4; " +
+			"bench #name=4; drop #name=3; start on the bench=4; to the bench=3; out of the eleven=4; out of the starting=4", c =>
+			{
+				// "rinaldi yedek kalsın, yerine tosto": the first name goes out, the one after "yerine"/"for" comes in.
+				var names = c.Names();
+				if (names.Count > 0) c.Set("player", names[0].Name);
+				if (names.Count > 1 && c.Has("yerine", "instead", "in for", "replace", "comes in")) c.Set("in", names[1].Name);
+				if (c.Has("once goster", "first show", "dry")) c.Set("dry", true);
+			}),
 		R("fm_tactic_role", "rolu=3; rol$=2; rolleri=3; role$=3; hedef adam=3; pres forvet=4; derin oyun kurucu=4; ice kat eden=4; golge forvet=4; target forward=4; " +
 			"deep lying=4; sweeper keeper=4; inside forward=4; #pos wing back=3; #pos kanat bek=3; playmaker=3", c =>
 			{
@@ -630,10 +639,14 @@ internal static partial class Router
 		R("fm_training", "bireysel=4; antrenman odak=3; kim neye calisiyo=4; calissin=3; individual training=5; train$=3; focus on=3; antrenman raporu=3; ogrenebilir=4; " +
 			"ogrendigi=4; hareket=2; ppm=4; teach=4; unlearn=4; trait=4; training report on=4; antrenman yapsin=4; calisiyor=2", Training),
 		R("fm_intensity", "yogunluk=4; dinlensin=4; dinlendir=2.5; tatil=4; rest #name=3; rest$=2; holiday=4; training intensity=5; yukunu=3; otomatige=2; fitnes hoca=3; " +
-			"cift yogunluk=1; yarim yogunluk=1; normal antrenman=3", c =>
+			"cift yogunluk=1; yarim yogunluk=1; normal antrenman=3; antrenmani hafif=4; antrenmani agir=4; hafif tut=3; train lightly=4; light training=4; go easy=3", c =>
 			{
 				if (c.Has("otomatig", "ayarlasin", "auto", "yorgun olanlari")) { c.Set("auto", true); return; }
-				if (c.Name() is string p) c.Set("player", p);
+				// The team meant: every player (the game has no team-wide intensity). "The training"
+				// alone means the team only when no one is named ("rinaldinin antrenmanı hafif").
+				var team = c.Has("herkes", "takim", "kadro", "hepsi", "tum oyuncu", "butun oyuncu", "oyuncular", "everyone", "everybody", "team", "squad", "all players", "whole", "lads");
+				if (!team && c.Name() is string p) c.Set("player", p);
+				else if (!team) team = c.Has("antrenman", "training", "train");
 				var week = c.Has("hafta", "week");
 				var days = c.Nums().Select(n => (int?)n.Value).FirstOrDefault();
 				if (c.Has("cift", "agir", "double", "heavy")) c.Set("level", "double");
@@ -641,6 +654,7 @@ internal static partial class Router
 				else if (c.Has("normal")) c.Set("level", "normal");
 				else if (c.Has("tatil", "holiday")) c.Set("level", $"holiday {days ?? 1}");
 				else if (c.Has("dinlen", "rest")) c.Set("level", week ? $"rest {7 * (days ?? 1)}" : $"rest {days ?? 3}");
+				if (team && c.Args.ContainsKey("level")) c.Set("all", true);
 			}),
 		R("fm_coaches", "antrenorler=4; antrenor gorev=4; koc atama=4; antrenor atama=4; koclari=3; kalecilere baksin=4; fiziksel antrenman=3; is yuku=4; coaches$=4; " +
 			"coaching assignments=5; put #name on=3; assign coaches=5; baksin=1.5", c =>

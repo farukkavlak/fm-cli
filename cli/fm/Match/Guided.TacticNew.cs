@@ -120,7 +120,7 @@ internal static partial class Program
 			Console.Error.WriteLine(L("The shouts popup opened with no shouts in it."));
 			return 1;
 		}
-		if (words.Count == 0)
+		if (words.Count == 0 && !args.Contains("--action"))
 		{
 			await Close();
 			if (json) Console.WriteLine(JsonOut.Of(shouts.Select((x, i) => new { No = i + 1, Shout = Said(x), Action = x.Action })));
@@ -132,7 +132,16 @@ internal static partial class Program
 			return 0;
 		}
 		var typed = string.Join(" ", words);
-		var hits = int.TryParse(typed, out var no) && no >= 1 && no <= shouts.Count ? [shouts[no - 1]]
+		// --action: the shout by the game's own code (TouchlineShoutAction), the same in every language.
+		var action = Array.IndexOf(args, "--action") is >= 0 and var ai && ai + 1 < args.Length ? args[ai + 1] : null;
+		if (action != null && shouts.All(x => x.Action != action))
+		{
+			await Close();
+			Console.Error.WriteLine(L($"That shout is not offered now. Shouts: {string.Join(" · ", shouts.Select((x, i) => $"{i + 1} {Said(x)}"))}"));
+			return 64;
+		}
+		var hits = action != null ? shouts.Where(x => x.Action == action).ToList()
+			: int.TryParse(typed, out var no) && no >= 1 && no <= shouts.Count ? [shouts[no - 1]]
 			: shouts.Where(x => Fold(x.Title).Contains(Fold(typed), StringComparison.Ordinal) || Fold(Said(x)).Contains(Fold(typed), StringComparison.Ordinal)).ToList();
 		if (hits.Count != 1)
 		{

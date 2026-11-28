@@ -277,6 +277,7 @@ fm tactic role <position|player> [<role>] [--oop]   # a role by its name or the 
 fm tactic player <position> <player>    # anyone; a starter named swaps places with the one there
 fm tactic player <substitute> <player>  # swap a substitute (an injured one) for another
 fm tactic player <position> --clear     # leave the position empty
+fm tactic bench <player> [<who comes in>]  # a starter to the bench; who comes in is asked when not given
 fm tactic instructions ["<instruction>" [<value>]]
 fm tactic pi <position|player> ["<instruction>" [<value>]]
 fm opposition [<player> <instruction>=<value>]
@@ -292,6 +293,7 @@ fm schedule                  # this week and next, three sessions a day
 fm schedule --team "<team>"  # the same for the B team or the U19s; set, style, copy, paste, clear take --team too
 fm schedule copy | paste | clear [this|<weeks ahead>]   # the week's own buttons (paste: within one team)
 fm intensity                 # per-player intensity
+fm intensity --all half      # every player whose intensity can be changed (no team-wide level in the game)
 fm coaches                   # coaching assignments
 fm prep --sessions           # match preparation sessions up to the next match
 fm setpieces new             # set-piece routines
@@ -319,8 +321,8 @@ fm match --play      # watch: commentary, goals, talks
 fm match --instant   # leave it to the assistants
 fm match --instant --pick   # the U19s play the same day: take their staff's suggested team
 fm sub               # during a match: on the pitch and the bench
-fm sub <off> <on>
-fm shout [<x>]
+fm sub <off> <on>    # before a match: the same change to the starting eleven
+fm shout [<x>]       # --action <code>: by the game's code, the same in every language
 fm tweak [<x>] [--off]   # tactical tweaks: Take a Breather, Lock It Down…
 fm tweak [<x>] --player <player>   # one player's tweaks
 fm tweak --reset team|individual|all

@@ -54,23 +54,23 @@
 {"tr": "bağır", "call": "fm_shout", "split": "final"}
 {"tr": "hangi bağırışlar var", "call": "fm_shout", "split": "dev"}
 {"tr": "kenardan ne bağırabilirim", "call": "fm_shout", "split": "dev"}
-{"tr": "takımı cesaretlendir", "call": "fm_shout", "args": {"shout": "Cesaretlendir"}, "split": "dev"}
-{"tr": "sakinleştir şunları", "call": "fm_shout", "args": {"shout": "Sakinleştir"}, "split": "held"}
-{"tr": "odaklanın diye bağır", "call": "fm_shout", "args": {"shout": "Odaklan"}, "split": "held"}
-{"tr": "gaza getir takımı", "call": "fm_shout", "args": {"shout": "Ateşle"}, "split": "held"}
-{"tr": "daha fazlasını iste", "call": "fm_shout", "args": {"shout": "Daha Fazlasını İste"}, "split": "dev"}
-{"tr": "oyuncuları öv", "call": "fm_shout", "args": {"shout": "Öv"}, "split": "dev"}
-{"tr": "fırça at takıma", "call": "fm_shout", "args": {"shout": "Azarla"}, "split": "held"}
-{"tr": "baskı yok de rahat oynasınlar", "call": "fm_shout", "args": {"shout": "Baskı Yok"}, "split": "final"}
-{"tr": "kenardan bağır biraz motive olsunlar", "call": "fm_shout", "ask": "shout", "split": "dev"}
+{"tr": "takımı cesaretlendir", "call": "fm_shout", "split": "dev"}
+{"tr": "sakinleştir şunları", "call": "fm_shout", "args": {"action": 16}, "split": "held"}
+{"tr": "odaklanın diye bağır", "call": "fm_shout", "split": "held"}
+{"tr": "gaza getir takımı", "call": "fm_shout", "split": "held"}
+{"tr": "daha fazlasını iste", "call": "fm_shout", "args": {"action": 4}, "split": "dev"}
+{"tr": "oyuncuları öv", "call": "fm_shout", "args": {"action": 2}, "split": "dev"}
+{"tr": "fırça at takıma", "call": "fm_shout", "args": {"action": 64}, "split": "held"}
+{"tr": "baskı yok de rahat oynasınlar", "call": "fm_shout", "args": {"action": 8}, "split": "final"}
+{"tr": "kenardan bağır biraz motive olsunlar", "call": "fm_shout", "split": "dev"}
 {"en": "shouts", "call": "fm_shout", "split": "held"}
-{"en": "encourage the team", "call": "fm_shout", "args": {"shout": "Encourage"}, "split": "dev"}
-{"en": "tell them to calm down from the touchline", "call": "fm_shout", "args": {"shout": "Calm Down"}, "split": "held"}
-{"en": "fire them up", "call": "fm_shout", "args": {"shout": "Fire Up"}, "split": "dev"}
-{"en": "demand more", "call": "fm_shout", "args": {"shout": "Demand More"}, "split": "dev"}
-{"en": "berate em", "call": "fm_shout", "args": {"shout": "Berate"}, "split": "dev"}
-{"en": "praise the players", "call": "fm_shout", "args": {"shout": "Praise"}, "split": "dev"}
-{"en": "no pressure shout", "call": "fm_shout", "args": {"shout": "No Pressure"}, "split": "dev"}
+{"en": "encourage the team", "call": "fm_shout", "split": "dev"}
+{"en": "tell them to calm down from the touchline", "call": "fm_shout", "args": {"action": 16}, "split": "held"}
+{"en": "fire them up", "call": "fm_shout", "split": "dev"}
+{"en": "demand more", "call": "fm_shout", "args": {"action": 4}, "split": "dev"}
+{"en": "berate em", "call": "fm_shout", "args": {"action": 64}, "split": "dev"}
+{"en": "praise the players", "call": "fm_shout", "args": {"action": 2}, "split": "dev"}
+{"en": "no pressure shout", "call": "fm_shout", "args": {"action": 8}, "split": "dev"}
 {"tr": "yardımcı ne öneriyor", "call": "fm_dugout", "split": "dev"}
 {"tr": "kulübede tavsiye var mı", "call": "fm_dugout", "split": "final"}
 {"tr": "asistan ne diyo maçta", "call": "fm_dugout", "split": "dev"}

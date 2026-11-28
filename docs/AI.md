@@ -90,7 +90,8 @@ Order (before T211–T213). New work is added in this file, by id.
   - [x] Coded: a message opened and a conversation are a stop of lines in the session (Core/StopLines.cs);
     bench `fm __lines tests/nl/lines/{cases,held}-{tr,en}.tsv` (held TR 16/23, EN 28/30, no wrong line without a yes)
   - [x] round85 live: TR + EN 3/3 all three tests
-  - [ ] Team talks and the tunnel interview in `match` are still picked with the arrows
+  - [x] Team talks and the tunnel interview in `match` (a terminal): its number or the user's words, held against the lines as
+    the session's talk stop does; Enter gives the arrow list. Not tried live yet (needs a terminal: Faruk)
 - [ ] T223 Readable output: find the outputs that read better as a table or with dividers, then do them in one round
   - [x] Offer stop: a table (#, club, player, fee, terms); "did you mean" shows the same rows for its candidates
   - [x] Session: a stop the game gives back as it was after an answer (an offer seen, one stalled) is one line;
@@ -140,10 +141,17 @@ Order (before T211–T213). New work is added in this file, by id.
   - [x] "penaltıları kim atıyor" only reads the order (it moved a "player" called "atiyor" to first)
   - [x] "yoğunluğunu düşür", "lighter" are no names; slot codes (DML, MCR, WBL…) are positions
   - [x] round89 TR + EN 3/3: role by player, role without the ball, penalty question, team instruction, priced listing
-  - [ ] `tactic player` (Guided.Tactic.cs "already" check) reads the squad's Index once: the same just-after-load gap
-  - [ ] Team training intensity has no tool: "bu hafta antrenmanı hafif tut" lists per-player intensity
-  - [ ] "rinaldi yedek kalsın", "bench rinaldi": asks the slot; no "out of the XI" answer yet
-  - [ ] Shouts (`Lexicons.Shouts`) still give Turkish shown words: T218
+  - [x] `tactic player` "already" check waits for the squad's names by index, as the role by player does (SquadByIndex)
+  - [x] Team training intensity: the game has none, so `intensity --all <level>` sets every player whose list is
+    open, one by one; "herkes yarım yoğunlukta çalışsın", "everyone on half intensity" do the same. "bu hafta
+    antrenmanı hafif tut" is offered in a list (intensity first; the nearest five examples say schedule)
+  - [x] `tactic bench <player> [<who comes in>]`: the starter's place by his squad index, the change by `tactic player`;
+    before a match `sub <off> <on>` does the same ("rinaldi çıksın tosto girsin" works now)
+  - [ ] The router does not know `fm_tactic_bench` yet ("rinaldi yedek kalsın" → tactic player, asks the slot): a new
+    tool the model never saw; in the T227 retrain
+  - [x] Shouts by the game's code (`shout --action`, TouchlineShoutAction): 2 Well Done, 4 Up Your Game, 8 No Pressure,
+    16 Calm Down, 32 Dig Deeper, 64 Wake Up (read in TR and EN matches); FM26's "encourage", "fire up" list the shouts
+  - [ ] `shout --action` not yet tried in a live match (T218 round)
 - [ ] T218 Match day by talking: the XI and tactic asked, the match played, shouts, subs and tweaks in it, half time and the end told
 - [ ] T219 Measured: a month of a season played by sentences only, TR + EN; every stuck place a tool bug
 

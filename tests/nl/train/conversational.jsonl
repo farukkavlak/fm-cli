@@ -307,3 +307,26 @@
 {"en": "undo the last match", "call": null}
 {"en": "recommend a movie", "call": null}
 {"en": "what do you think about life", "call": null}
+{"tr": "bu hafta antrenmanlar hafif olsun", "call": "fm_intensity"}
+{"tr": "antrenmanı hafiflet", "call": "fm_intensity"}
+{"tr": "takım bu hafta az yüklensin", "call": "fm_intensity"}
+{"tr": "herkesi yarım yoğunluğa al", "call": "fm_intensity"}
+{"tr": "bütün kadronun yoğunluğunu normale çek", "call": "fm_intensity"}
+{"tr": "bu hafta antrenmanı ağır tut", "call": "fm_intensity"}
+{"tr": "oyuncular bu hafta hafif çalışsın", "call": "fm_intensity"}
+{"en": "light sessions for the squad", "call": "fm_intensity"}
+{"en": "go easy on the lads in training this week", "call": "fm_intensity"}
+{"en": "put the whole team on half intensity", "call": "fm_intensity"}
+{"en": "everyone trains at normal intensity", "call": "fm_intensity"}
+{"en": "train harder this week", "call": "fm_intensity"}
+{"en": "ease off the training load for everyone", "call": "fm_intensity"}
+{"tr": "maleh yedek otursun", "call": "fm_tactic_bench"}
+{"tr": "ghiglione bu hafta yedekte", "call": "fm_tactic_bench"}
+{"tr": "contiyi kulübeye al", "call": "fm_tactic_bench"}
+{"tr": "costa ilk on birde olmasın", "call": "fm_tactic_bench"}
+{"tr": "pedersen yedekten başlasın", "call": "fm_tactic_bench"}
+{"tr": "kaleci yedek kalsın yerine diğeri oynasın", "call": "fm_tactic_bench"}
+{"en": "put maleh on the bench", "call": "fm_tactic_bench"}
+{"en": "ghiglione should be a sub this time", "call": "fm_tactic_bench"}
+{"en": "leave conti out of the starting lineup", "call": "fm_tactic_bench"}
+{"en": "costa is benched for the next game", "call": "fm_tactic_bench"}
