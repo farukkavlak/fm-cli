@@ -367,7 +367,12 @@ internal static partial class Program
 				await Fm.Get("dialog", ("press", "primary"));
 				await Until(async () => (await Fm.GetJson("dialog")).GetArrayLength() == 0, seconds: 5, every: 0.2);
 				var why = DialogWords(dialog[0], "Description");
-				if (!await Until(async () => !StillAnswerable(await Fm.GetJson("inbox"), id), seconds: 3, every: 0.25))
+				// A message answered once before (a captain warned) counts as answered either way: it is then the game still
+				// waiting, and the message open still offering its answers.
+				var waits = !await Until(async () => !StillAnswerable(await Fm.GetJson("inbox"), id), seconds: 3, every: 0.25)
+					|| Field(await Fm.GetJson("state"), "State") == "NeedAction" && await LastOpenedMessage() is { } still
+					&& Field(still, "UniqueId") == id && Field(still, "CanRespond") == "True";
+				if (waits)
 				{
 					Console.Error.WriteLine(L($"The game did not take the answer: {(why.Length > 0 ? why : title2)}"));
 					Console.Error.WriteLine(L("The message still waits for its answer; do what it asks first, then answer again."));

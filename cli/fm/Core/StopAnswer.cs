@@ -104,11 +104,23 @@ internal static partial class Program
 			if (best == 0 && SaysSaveName(words)) return null;
 			var about = candidates.Where(i => DoneBy(stop.Answers[i].Command) == null).ToList();
 			if (about.Count > 0 && (best > 0 || about.Count == 1 || LastSure && done.Overlaps(["open", "view", "answer"]))
-			    && done.Overlaps(["accept", "reject", "stall", "view", "open", "answer"]))
+			    && done.Overlaps(["accept", "reject", "stall", "view", "open", "answer"]) && !SurelyElse(stop, sentence))
 				return new SaidAnswers(about, done, LastSure);
 			return null;
 		}
-		return best > 0 ? new SaidAnswers(candidates, done) : null;
+		// A word shared with what an answer is about, and surely a command of its own ("yardımcı kaptan bekir olsun" at a
+		// message about the captain): the command.
+		return best > 0 && !SurelyElse(stop, sentence) ? new SaidAnswers(candidates, done) : null;
+	}
+
+	/// <summary>The model surely reads the sentence as a command that is none of the stop's, nor opening or answering a message.</summary>
+	private static bool SurelyElse(HeldStop stop, string sentence)
+	{
+		if (Model() is not { } model) return false;
+		var known = (saveNames?.Names ?? []).Concat(shownPeople).ToList();
+		return Nl.Router.Understand(sentence, model, NameFit.StandIn(sentence, known)) is { Calls: [var call] }
+			&& call.Tool is not ("fm_reply" or "fm_inbox" or "fm_talk" or "fm_next" or "fm_offers" or "fm_news")
+			&& !stop.Answers.Any(a => a.Command is [var c, ..] && $"fm_{c}" == call.Tool);
 	}
 
 	/// <summary>
