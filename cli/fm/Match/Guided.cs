@@ -216,6 +216,20 @@ internal static partial class Program
 		await FeeAsked(["onayla"]);
 	}
 
+	/// <summary>The lines the game marks as recommended in the open conversation.</summary>
+	private static async Task<HashSet<string>> Recommended() =>
+		(await Fm.GetJson("talk")).TryGetProperty("Answers", out var answers)
+			? answers.EnumerateArray().Where(a => Field(a, "Recommended") == "True").Select(a => Field(a, "Label")).ToHashSet()
+			: [];
+
+	/// <summary>A conversation's lines as the stop, by their place (`talk n`), what was said to us above them when there is any.</summary>
+	private static async Task HaltOnLines(List<Line> lines, string? asked = null)
+	{
+		var recommended = await Recommended();
+		await GameWords.Ask(Fm, [.. lines.Select(o => o.Label)]);
+		Halt(LinesKind, asked is { Length: > 0 } ? [asked] : null, [.. lines.Select((o, i) => (GameWords.Of(o.Label) + (recommended.Contains(o.Label) ? L("  (recommended)") : ""), new[] { "talk", $"{i + 1}" }))]);
+	}
+
 	/// <summary>
 	/// What can be said in the conversation on screen.
 	///
@@ -384,9 +398,7 @@ internal static partial class Program
 			if (!SessionShowsStops || json) return await Show(lines);
 			var code = await Show(lines, footer: false);
 			if (code != 0) return code;
-			var recommended = await Recommended();
-			await GameWords.Ask(Fm, [.. lines.Select(o => o.Label)]);
-			Halt(LinesKind, null, [.. lines.Select((o, i) => (GameWords.Of(o.Label) + (recommended.Contains(o.Label) ? L("  (recommended)") : ""), new[] { "talk", $"{i + 1}" }))]);
+			await HaltOnLines(lines);
 			return 0;
 		}
 
@@ -446,11 +458,6 @@ internal static partial class Program
 			}
 			return null;
 		}
-
-		async Task<HashSet<string>> Recommended() =>
-			(await Fm.GetJson("talk")).TryGetProperty("Answers", out var answers)
-				? answers.EnumerateArray().Where(a => Field(a, "Recommended") == "True").Select(a => Field(a, "Label")).ToHashSet()
-				: [];
 
 		static string Key(List<Line> lines) => string.Join("|", lines.Select(l => l.Label));
 

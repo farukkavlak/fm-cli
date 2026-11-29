@@ -577,7 +577,7 @@ internal static partial class Program
 					return;
 				}
 				// A conversation an answer opened holds its message until it ends; the message is not the step.
-				if ((await TalkOptions()).Count > 0)
+				if (await TalkOptions() is { Count: > 0 } lines)
 				{
 					// Contract talks are a conversation with an agent, told by their screen of terms.
 					if (await HaltOnTalks() is { } told)
@@ -585,7 +585,8 @@ internal static partial class Program
 						output.WriteLine(told);
 						return;
 					}
-					Halt("talk", null, (L("go on with the conversation"), ["talk"]));
+					if (SessionShowsStops) await HaltOnLines(lines, await OpenQuestion());
+					else Halt("talk", null, (L("go on with the conversation"), ["talk"]));
 					output.WriteLine(L("A conversation is open; the message closes when it is over. To go on: talk"));
 					return;
 				}

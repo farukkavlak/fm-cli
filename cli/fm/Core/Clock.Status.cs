@@ -178,6 +178,11 @@ internal static partial class Program
 				if (!SessionShowsStops) Console.WriteLine(talks);
 				return 0;
 			}
+			if (flow == "NeedAction" && SessionShowsStops && await TalkOptions() is { Count: > 0 } lines)
+			{
+				await HaltOnLines(lines, asked);
+				return 0;
+			}
 			Console.WriteLine(L($"There is an open question{(asked.Length > 0 ? $": \"{asked}\"" : "")}"));
 			// A conversation an answer opened holds the game (next refuses it); a question after a match does not.
 			Console.WriteLine(flow == "NeedAction" ? L("To answer: talk") : L("To answer: talk   ·   to go on without answering: next --skip"));

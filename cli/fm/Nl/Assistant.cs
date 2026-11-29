@@ -204,7 +204,7 @@ internal static partial class Program
 
 	/// <summary>
 	/// What the game cannot take now, by its own state. With a match on: every tool not in <see cref="TakenInMatch"/>.
-	/// With none: shouts, tweaks, the assistant's in-match advice and the match's pause, and a substitution that is not
+	/// With none: shouts, tweaks, the assistant's in-match advice and the match's pause, playing a match when the next is on another day, and a substitution that is not
 	/// two men (with both it is who starts, who sits). Null when the game cannot be asked.
 	/// </summary>
 	private static async Task<Func<Nl.Router.Call, bool>?> ShutNow()
@@ -216,7 +216,8 @@ internal static partial class Program
 			if (inMatch) return call => !TakenInMatch.Contains(call.Tool);
 		}
 		catch (Exception e) when (e is FmError or FmUnavailable or FmBusy or HttpRequestException or TaskCanceledException) { return null; }
-		return call => call.Tool is "fm_shout" or "fm_tweak" or "fm_dugout" or "fm_pause"
+		var noMatch = newsBefore?.MatchDays is > 0;
+		return call => call.Tool is "fm_shout" or "fm_tweak" or "fm_dugout" or "fm_pause" || noMatch && call.Tool == "fm_match"
 			|| call.Tool == "fm_sub" && !(call.Args.ContainsKey("on") && call.Args.ContainsKey("off"));
 	}
 
