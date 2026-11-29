@@ -1,0 +1,5 @@
+# Sentences said in the played month (T219, EN, 30 Nov 2026, Den Bosch, 14-18 Jul 2029 so far), as tr.txt.
+"who's the best of them" (after a list) -> opponent; "any good kids coming through" -> players 47; "show me the u19s" 60; "who's retiring" -> progress 40; "fastest player in the squad" -> league
+"i want to talk to barglan" -> interest; "take a week off" -> intensity 46; "whos the oldest player" squad 47; "let's have a team meeting" 32/32; "train touglo as a right back" role word; "bid 50k for the second one" (the list's 2nd) asks player; "who should mark their striker" -> shout
+in match "carry on with the match" 7%
+"reject every offer" -> offers every reject
