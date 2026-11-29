@@ -80,6 +80,7 @@ import shutil
 import subprocess
 import sys
 import time
+import tempfile
 import threading
 import tomllib
 
@@ -1033,6 +1034,10 @@ def play(test):
 
 
 def run(args):
+    # The free path is what a round measures: no cloud model unless asked for (FM_AI_OFF=0). What a pick teaches is kept
+    # in a file of the round's own, so the player's learned.json is not touched.
+    os.environ.setdefault("FM_AI_OFF", "1")
+    os.environ["FM_LEARNED"] = str(pathlib.Path(tempfile.mkdtemp(prefix="fm-round-")) / "learned.json")
     tests = load_list(args.list)
     if args.only:
         wanted = set(args.only.split(","))
@@ -1071,6 +1076,8 @@ def run(args):
                 tries_left -= 1
                 if len([p for p in passes if p is None]) >= test.get("repeat", 1):
                     break
+                # A pick from the list teaches the router: each try starts with nothing learned, so a repeat measures again.
+                pathlib.Path(os.environ["FM_LEARNED"]).unlink(missing_ok=True)
                 try:
                     if loaded != test["at"] or test.get("fresh"):
                         print(f"[{lang}] entering {test['at']}: {json.dumps(enter(test['at'], lang))}", flush=True)

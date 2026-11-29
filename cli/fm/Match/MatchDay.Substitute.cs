@@ -340,15 +340,32 @@ internal static partial class Program
 			await Until(async () => (status = await PullEach(asked)).Any(r => Field(r, "Position").Length > 0), seconds: 3, every: 0.1);
 			// His status flags are a list (PlayerStatus), read as one: as a single value it read nothing, and a man the
 			// game called hurt ("injuredplayer", the planner's flag 126) was never taken off (T156, 14 Nov TR, Hrelja).
-			for (var k = 0; k < status.Count && k < nodes.Count; k++)
+			// All of them in one batch a round: one at a time, up to 1.5 s each, the 22 of a match took 45 s (T218, 29 Nov).
+			var left = Enumerable.Range(0, Math.Min(status.Count, nodes.Count))
+				.Select(k => (Name: Field(status[k], "Player.Name"), Path: $"{at}.p{nodes[k]}.PlayerStatus"))
+				.Where(m => men.TryGetValue(m.Name, out var man) && man.Injury == 0 && !man.Red).ToList();
+			var round = 0;
+			await Until(async () =>
 			{
-				if (!men.TryGetValue(Field(status[k], "Player.Name"), out var man) || man.Injury != 0 || man.Red) continue;
-				JsonElement flags;
-				try { flags = await Fm.Pull($"{at}.p{nodes[k]}.PlayerStatus", "StatusFlag", list: true); }
-				catch (FmError) { continue; }
-				if (flags.ValueKind == JsonValueKind.Array && flags.EnumerateArray().Any(f => int.TryParse(Field(f, "StatusFlag"), out var flag) && InjuryFlags.Contains(flag)))
-					men[Field(status[k], "Player.Name")] = man with { Injury = -1 };
-			}
+				var asked = left.ToList();
+				var answers = await Fm.Batch([.. asked.Select(m => ("pull", new[] { ("path", m.Path), ("props", "StatusFlag"), ("list", "1"), ("gen", $"s{Environment.ProcessId}") }))]) ?? [];
+				for (var k = 0; k < answers.Count && k < asked.Count; k++)
+				{
+					if (answers[k].StartsWith("error", StringComparison.Ordinal)) continue;
+					JsonElement flags;
+					try { flags = JsonDocument.Parse(answers[k]).RootElement; }
+					catch (JsonException) { continue; }
+					if (flags.ValueKind != JsonValueKind.Array) continue;
+					var entries = flags.EnumerateArray().ToList();
+					// Bound by the first reading, filled on a later one: an empty list is believed from the second on.
+					if (entries.Any(f => Field(f, "StatusFlag").Length == 0) || (round == 0 && entries.Count == 0)) continue;
+					if (entries.Any(f => int.TryParse(Field(f, "StatusFlag"), out var flag) && InjuryFlags.Contains(flag)))
+						men[asked[k].Name] = men[asked[k].Name] with { Injury = -1 };
+					left.Remove(asked[k]);
+				}
+				round++;
+				return left.Count == 0;
+			}, seconds: 2, every: 0.1);
 		}
 		return men;
 	}

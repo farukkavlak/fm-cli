@@ -168,12 +168,11 @@ Order (before T211–T213). New work is added in this file, by id.
     round97, 29 Nov, `FM_AI_OFF=1`: TR 3/3, but reps 2–3 ran what rep 1's Enter had taught, and the read counts a waiting change
     as on (rep 3's was still waiting after 60 s, cause not known). EN failed: "tell koşar to ease off" set it, "turn off ease off
     for koşar" listed `tactic player` first (51%, `tweak` 42%). A question about his tweaks goes to `training` (TR) or `player`
-    (EN), changes nothing. Next: the T227 retrain; make round97 forget what it taught between reps
-  - [ ] `sub --json` is slow during a match: about 45 s or about 7 s a read (round96 TR and EN, 29 Nov; in EN 6 of 18 slow, with
-    no other work running for most of it), other commands mostly 1–10 s. From the source only, not measured: `MatchPlayers(atStop)`
-    reads `PlayerStatus` one man at a time (both sides), each up to 1.5 s in `Pull`. `sub <off> zzzq` reads the same
-    menus in 5 s and skips it. Three fast reads traced (`FM_TRACE=1`,
-    6.5 s) read no `PlayerStatus` at all. Next: trace one slow read, then batch it and read our side only
+    (EN), changes nothing. Next: the T227 retrain (fm-round now starts each try with nothing learned and the cloud model off)
+  - [x] `sub --json` no longer takes 45 s in a match: the opponents' status list never fills and was waited for man by man; now
+    all are asked in one batch, 2 s at most. Old and new alternated, 29 Nov, reads with the pitch up: TR old 45 s in 7 of 25,
+    new never over 17 s; EN old 46–55 s in 6 of 9, new never over 21 s; same answer each time both read in the same moment.
+    A hurt man found by it not seen live since (same flags, same rule)
   - [ ] Team talk by words in `match` (a terminal): coded, Faruk to try
 - [ ] T219 Measured: a month of a season played by sentences only, TR + EN; every stuck place a tool bug
 
