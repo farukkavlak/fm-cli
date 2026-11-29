@@ -114,6 +114,12 @@ internal static partial class Router
 		("italya kupasi", "Coppa Italia"), ("coppa italia", "Coppa Italia"), ("dunya kupasi", "World Cup"), ("world cup", "World Cup"),
 		("super lig", "Super League"), ("bundesliga", "Bundesliga"));
 
+	/// <summary>The other names a competition is known by to the reader: those that stand for the same one.</summary>
+	internal static IEnumerable<string> OtherNames(string name) =>
+		Competitions.Items.Where(i => i.Value == name || string.Join(' ', i.Words) == Text.Fold(name)).Select(i => i.Value).Distinct()
+			.SelectMany(v => Competitions.Items.Where(i => i.Value == v).Select(i => string.Join(' ', i.Words).TrimEnd('$')).Prepend(v))
+			.Where(n => n != name).Distinct();
+
 	private static readonly Lex Stages = new(
 		("ceyrek final", "Quarter-Final"), ("quarter final", "Quarter-Final"), ("yari final", "Semi-Final"), ("semi final", "Semi-Final"),
 		("play off", "Play-Off"), ("playoff", "Play-Off"), ("son 16", "Round of 16"), ("last 16", "Round of 16"));

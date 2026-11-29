@@ -3609,3 +3609,8 @@ Contract talks with {0} are open. To go on: contract   ·   to leave: contract -
 Set once the promises are confirmed: {0}	Vaatler onaylanınca girilecek: {0}
 {0}: which '{1}'?	{0}: hangi '{1}'?
 {0} is already on the pitch.	{0} zaten sahada.
+A search set before stays on in the game; to take it off: staff find --clear	Önceki arama oyunda açık kalır; kaldırmak için: staff find --clear
+How important is it?	Ne kadar önemli?
+Until when?	Ne zamana kadar?
+Top priority	Yüksek öncelik
+Standard priority	Standart öncelik

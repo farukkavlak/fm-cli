@@ -249,8 +249,12 @@ internal static partial class Program
 		{
 			var all = await Fm.GetJson("people", ("teamless", "1"));
 			return all.ValueKind != JsonValueKind.Array ? all
-				: JsonSerializer.SerializeToElement(all.EnumerateArray().Where(p => !p.TryGetProperty("JobString", out _)).ToList());
+				: JsonSerializer.SerializeToElement(Searched(all.EnumerateArray().Where(p => !p.TryGetProperty("JobString", out _)).ToList()));
 		}
+		// The page's tiles (recommendations, shortlists) hold players too, without the game's id; the search's own rows
+		// carry it in every view but one, which has to be taken whole.
+		static List<JsonElement> Searched(List<JsonElement> rows) =>
+			rows.Where(p => Field(p, "UniqueId").Length > 0).ToList() is { Count: > 0 } held ? held : rows;
 		var before = (await PlayerRows()).ToString();
 
 		// A quick filter stays on until the page's own Clear is pressed; the button is found by

@@ -116,9 +116,11 @@ internal static partial class Program
 	/// </summary>
 	private static string[] CompetitionNamed(List<string[]> every, string typed, bool quiet)
 	{
-		var wanted = Fold(typed);
-		var hits = every.Where(p => Fold(p[^1]) == wanted).ToList();
-		if (hits.Count == 0) hits = every.Where(p => Fold(p[^1]).Contains(wanted)).ToList();
+		List<string[]> Called(string name) => every.Where(p => Fold(p[^1]) == Fold(name)).ToList() is { Count: > 0 } exact ? exact
+			: every.Where(p => Fold(p[^1]).Contains(Fold(name))).ToList();
+		var hits = Called(typed);
+		// A sentence's competition is read as one name of it ("Super League" for "süper lig"), the game has another here.
+		if (hits.Count == 0) hits = Nl.Router.OtherNames(typed).Select(Called).FirstOrDefault(h => h.Count > 0) ?? [];
 		if (hits.Count > 1 && hits.Where(Senior).ToList() is { Count: > 0 } senior) hits = senior;
 		if (hits.Count == 1) return hits[0];
 		if (quiet) return null;

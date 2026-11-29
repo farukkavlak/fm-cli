@@ -196,6 +196,7 @@ internal static partial class Program
 		if (rows.Count == 0)
 		{
 			Console.WriteLine(L("Nothing matches among what the page shows."));
+			Ui.Hint(L("A search set before stays on in the game; to take it off: staff find --clear"));
 			return 0;
 		}
 		Columns(rows, L("PERSON"));
