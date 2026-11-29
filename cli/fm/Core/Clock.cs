@@ -678,7 +678,12 @@ internal static partial class Program
 			case "PressConference":
 				// The press message is the one waiting; named, it can be answered without a look at the inbox.
 				var press = (await Bound("inbox", "PortalScreen")).EnumerateArray().Where(Blocking).ToList();
-				if (press.Count == 0) press = (await FreshInbox()).EnumerateArray().Where(Blocking).ToList();
+				var inboxNow = press.Count == 0 ? (await FreshInbox()).EnumerateArray().ToList() : [];
+				if (press.Count == 0) press = inboxNow.Where(Blocking).ToList();
+				// Handed to a staff member the message counts as answered while the game goes on waiting at it (T147):
+				// the newest priority message still offering answers is the one.
+				if (press.Count == 0)
+					press = [.. inboxNow.Where(m => Field(m, "NewsItemIsPriority") == "True" && Field(m, "CanRespond") == "True").OrderBy(m => Field(m, "Date") + Field(m, "NewsItemTimeSent"), StringComparer.Ordinal).TakeLast(1)];
 				var pressTitle = press.Count == 1 ? Field(press[0], "NewsTitleString") : "";
 				HaltOnMessages("press", press);
 				output.WriteLine(pressTitle.Length > 0 && !pressTitle.Contains('"')

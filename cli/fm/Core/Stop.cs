@@ -123,6 +123,12 @@ internal static partial class Program
 	/// </summary>
 	internal static void ShowStopAgain(HeldStop stop)
 	{
+		// nothing to answer by number: shown as it was told
+		if (stop.Answers.Count == 0)
+		{
+			ShowStop(stop);
+			return;
+		}
 		Console.WriteLine();
 		if (stop.Answers.Count == 0 || stop.Table != null || stop.Answers.Count > 4)
 			Ui.Hint(L($"{StopName(stop.Kind)}: as above   ·   to answer: 1–{stop.Answers.Count}"));
