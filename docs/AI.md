@@ -153,6 +153,13 @@ Order (before T211–T213). New work is added in this file, by id.
     16 Calm Down, 32 Dig Deeper, 64 Wake Up (read in TR and EN matches); FM26's "encourage", "fire up" list the shouts
   - [x] round92 TR + EN 3/3: a shout by its code and by a sentence; the bar is #shouts-cooldown-switch since FM 27.1
 - [ ] T218 Match day by talking: the XI and tactic asked, the match played, shouts, subs and tweaks in it, half time and the end told
+  - [x] Shouts by the game's code and by a sentence (round92 TR + EN 3/3)
+  - [x] A substitution said during the match (round93 TR + EN 3/3): a save's player named in full is a name though a
+    word of it reads as a verb ("Ahmet Koşar"); the session gives the router the save's full names (`Ctx.FullNames`)
+  - [x] Half time and full time already told (score lines, then the match report)
+  - [ ] A surname alone that reads as a verb ("koşar çıksın") is still no name
+  - [ ] Mentality and tweaks said during the match: not tried live yet
+  - [ ] Team talk by words in `match` (a terminal): coded, Faruk to try
 - [ ] T219 Measured: a month of a season played by sentences only, TR + EN; every stuck place a tool bug
 
 ## Open

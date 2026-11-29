@@ -350,6 +350,9 @@ internal sealed partial class Ctx(Text text, string? tool = null)
 	/// Words that are no known word, in runs: "kenan yildiz" is one name, "rinaldi ve tosto" two.
 	/// A Turkish case ending on the last word goes ("pieragnoloya" → "pieragnolo").
 	/// </summary>
+	/// <summary>The save's players' names of two words or more, folded; set by the session before a sentence is read.</summary>
+	public static List<string[]> FullNames { get; set; } = [];
+
 	public List<(string Name, int At, int Len)> Names()
 	{
 		if (names != null) return names;
@@ -364,6 +367,17 @@ internal sealed partial class Ctx(Text text, string? tool = null)
 		// "20 bin", "3 milyon": the unit after an amount is part of it
 		foreach (var (_, at) in Moneys())
 			if (at + 1 < W.Length && Millions.Concat(Thousands).Any(u => Text.Matches(W[at + 1], u))) taken[at + 1] = true;
+		// A save's player named in full ("Ahmet Koşar") is a name though a word of it reads as a verb or a
+		// common word ("koşar" runs): two or more of his words side by side, the last with a case ending allowed.
+		foreach (var full in FullNames)
+			for (var i = 0; i + full.Length <= W.Length; i++)
+			{
+				var k = 0;
+				while (k < full.Length && !taken[i + k] && (W[i + k] == full[k] || k == full.Length - 1 && Strip(W[i + k]) == full[k])) k++;
+				if (k < full.Length) continue;
+				names.Add((string.Join(' ', full), i, full.Length));
+				for (k = 0; k < full.Length; k++) taken[i + k] = true;
+			}
 		bool Nameish(int i) => !taken[i] && Regex.IsMatch(W[i], "^[a-z][a-z0-9]{2,}$") && !Stop.Contains(W[i]) && !StopTypo(W[i]) && !IsKnown(W[i]) && !ToolTypo(W[i])
 			&& !TurkishVerb().IsMatch(W[i]);
 		for (var i = 0; i < W.Length; i++)
@@ -385,7 +399,8 @@ internal sealed partial class Ctx(Text text, string? tool = null)
 		}
 		// a common word is a name only when nothing less common is: "sell rinaldi" names rinaldi
 		if (names.Any(n => !n.Name.Split(' ').All(IsCommon)))
-			names = [.. names.Where(n => !n.Name.Split(' ').All(IsCommon))];
+			names = [.. names.Where(n => !n.Name.Split(' ').All(IsCommon) || FullNames.Any(f => string.Join(' ', f) == n.Name))];
+		names = [.. names.OrderBy(n => n.At)];
 		return names;
 	}
 
