@@ -175,3 +175,21 @@
 {"en": "tactical tweaks", "call": "fm_tweak", "split": "held"}
 {"en": "show the tweaks", "call": "fm_tweak", "split": "held"}
 {"tr": "ince ayarları sıfırla", "call": "fm_tweak", "args": {"reset": "team"}, "split": "final"}
+{"tr": "soluklanalım", "call": "fm_tweak", "args": {"tweak": "TakeABreather"}, "split": "held"}
+{"tr": "kepenkleri indir", "call": "fm_tweak", "args": {"tweak": "LockItDown"}, "split": "dev"}
+{"tr": "tüm kozları oyna", "call": "fm_tweak", "args": {"tweak": "ThrowTheKitchenSink"}, "split": "dev"}
+{"tr": "geriden oyun kuralım", "call": "fm_tweak", "args": {"tweak": "PlayOutTheBack"}, "split": "dev"}
+{"tr": "kanatları değiştir", "call": "fm_tweak", "args": {"tweak": "SwapWings"}, "split": "dev"}
+{"tr": "kaleci duran toplarda ileri çıksın", "call": "fm_tweak", "args": {"tweak": "GkUpForSetPieces"}, "split": "dev"}
+{"tr": "daha sabırlı oynayalım", "call": "fm_tweak", "args": {"tweak": "PlayWithMorePatience"}, "split": "dev"}
+{"tr": "uzun toplarla oynayın", "call": "fm_tweak", "args": {"tweak": "GoLong"}, "split": "dev"}
+{"en": "take a breather", "call": "fm_tweak", "args": {"tweak": "TakeABreather"}, "split": "dev"}
+{"en": "lock it down lads", "call": "fm_tweak", "args": {"tweak": "LockItDown"}, "split": "dev"}
+{"en": "throw the kitchen sink", "call": "fm_tweak", "args": {"tweak": "ThrowTheKitchenSink"}, "split": "dev"}
+{"en": "swap the wings over", "call": "fm_tweak", "args": {"tweak": "SwapWings"}, "split": "dev"}
+{"en": "press aggressively now", "call": "fm_tweak", "args": {"tweak": "PressAggressively"}, "split": "dev"}
+{"en": "play with more urgency", "call": "fm_tweak", "args": {"tweak": "PlayWithMoreUrgency"}, "split": "dev"}
+{"tr": "rakibin oyununu bozalım", "call": "fm_tweak", "args": {"tweak": "Disrupt"}, "split": "dev"}
+{"tr": "genişliği kullanalım", "call": "fm_tweak", "args": {"tweak": "ExploitTheWidth"}, "split": "dev"}
+{"tr": "soluklanmayı kapat", "call": "fm_tweak", "args": {"tweak": "TakeABreather", "off": true}, "split": "dev"}
+{"en": "take off lock it down", "call": "fm_tweak", "args": {"tweak": "LockItDown", "off": true}, "split": "dev"}

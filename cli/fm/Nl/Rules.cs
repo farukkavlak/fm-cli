@@ -275,10 +275,23 @@ internal static partial class Router
 			{
 				c.Set("do", c.Has("tekrar", "replay") ? "skip" : c.Has("devam ettir", "surdur", "resume", "play on") ? "resume" : "pause");
 			}),
-		R("fm_tweak", "ince ayar=5; incayar=5; taktik ince=4; tweak=5; tactical tweak=6; soluklan=4; take a breather=6; lock it down=6; kitchen sink=6; go long=3", c =>
+		R("fm_tweak", "ince ayar=5; incayar=5; taktik ince=4; tweak=5; tactical tweak=6; soluklan=5; take a breather=6; lock it down=6; shut up shop=6; kitchen sink=6; go long=5; " +
+			"kepenk=6; tum kozlari=6; kozlari oyna=6; geriden oyun kur*=6; geriden kur*=5; uzun oyna=5; uzun top=4; acil oyna=5; sabirli oyna=5; fiziksel oyna=5; " +
+			"genisligi kullan=6; dar oyna=5; oyununu boz*=5; oyunlarini boz*=5; agresif pres=6; az agresif=6; kanatlari degis=6; kaleci duran top*=6; kaleciyi ileri=6; " +
+			"swap the wings=6; swap wings=6; press aggressively=6; press less=5; play out the back=6; play out of defence=6; get physical=6; exploit the width=6; " +
+			"use the width=5; go narrower=6; more urgency=5; more patience=5; disrupt=4; keeper up=5; goalkeeper up=5", c =>
 			{
+				var tweak = c.Lex(TweakIds);
+				c.Set("tweak", tweak?.Value);
 				if (c.Has("sifirla", "reset")) c.Set("reset", c.Has("bireysel", "individual") ? "individual" : c.Has("hepsi", "all") ? "all" : "team");
-				if (c.Has("kapat", "kaldir", "turn off", " off$")) c.Set("off", true);
+				// Not inside the tweak's own words: "kanatları" is one letter off "kapat".
+				bool Outside(string cue)
+				{
+					for (var at = c.Find(cue); at >= 0; at = c.Find(cue, at + 1))
+						if (tweak is not { } t || at < t.At || at >= t.At + t.Len) return true;
+					return false;
+				}
+				if (new[] { "kapat", "kaldir", "turn off", "take off", "take it off", "off$", "stop$" }.Any(Outside)) c.Set("off", true);
 			}),
 		R("fm_read", "kulup tarihi=5; kupalarimiz=4; kulup rekor=5; tarihce=3; club history=6; honours=4; past winners=5; gecmis sampiyon=5; turnuva kural=5; competition rules=6; veri merkezi=5; data hub=6; takim analizi=5; gol analizi=5; duran top analizi=5; transfer gecmisi=5; transfer history=6; sezon onizleme=5; ceza alanlar=3; suspensions=4; manager movements=6; transfer soylenti=5; rumours=4", c =>
 			{

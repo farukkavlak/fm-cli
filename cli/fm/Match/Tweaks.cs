@@ -30,6 +30,8 @@ internal static partial class Program
 			return read.GetProperty("Active").EnumerateArray().All(a => Field(a, "TacticTweakID").Length > 0);
 		}, seconds: 5, every: 0.1);
 		if (read.ValueKind != JsonValueKind.Object) return [];
+		foreach (var t in read.GetProperty("Team").EnumerateArray())
+			if (Field(t, "Id") is { Length: > 0 } id && Field(t, "Name") is { Length: > 0 } name) TweakNames[id] = name;
 		var on = read.GetProperty("Active").EnumerateArray().Select(a => Field(a, "TacticTweakID"))
 			.Where(n => n.Length > 0).ToHashSet();
 		var team = read.GetProperty("Team").EnumerateArray().ToList();
@@ -49,6 +51,21 @@ internal static partial class Program
 		return team.Select(t => new Tweak(Field(t, "Id"), Field(t, "Name"),
 			t.GetProperty("Conflicts").EnumerateArray().Select(c => c.GetString() ?? "").ToList(),
 			now.Contains(Field(t, "Id")), will.Contains(Field(t, "Id")))).ToList();
+	}
+
+	/// <summary>The team tweaks' names in the game's language by their id, as last read.</summary>
+	private static readonly Dictionary<string, string> TweakNames = [];
+
+	/// <summary>
+	/// A team tweak by its id (LockItDown) as the game names it ("Shut Up Shop"), for the list of likely
+	/// commands; read from the game once when not yet seen, the id itself when the game offers none now.
+	/// </summary>
+	internal static string TweakWord(string id)
+	{
+		if (!TweakNames.ContainsKey(id))
+			try { ReadTweaks().GetAwaiter().GetResult(); }
+			catch (Exception e) when (e is FmError or FmUnavailable or FmBusy or HttpRequestException or JsonException or TaskCanceledException) { }
+		return TweakNames.GetValueOrDefault(id, id);
 	}
 
 	/// <summary>The periods a tweak is taken in: both halves and half time (measured); extra time is taken to be alike, not measured.</summary>

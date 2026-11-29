@@ -310,7 +310,8 @@ internal static class CallLines
 			if (parts[0] != tool || !parts.Skip(1).All(p => Holds(args, p))) continue;
 			return Fill(Raw(line), a => Mcp.ArgumentSchema(tool, a)?["enum"] is JsonArray { Count: > 0 } ? choice(a, Shown(args[a]))
 				// a role is sent by the game's code; it is said as the game says it
-				: tool == "fm_tactic_role" && a == "role" ? FmCli.Program.RoleWord(Shown(args[a])) : Shown(args[a]));
+				: tool == "fm_tactic_role" && a == "role" ? FmCli.Program.RoleWord(Shown(args[a]))
+				: tool == "fm_tweak" && a == "tweak" ? FmCli.Program.TweakWord(Shown(args[a])) : Shown(args[a]));
 		}
 		return null;
 	}

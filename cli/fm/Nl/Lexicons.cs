@@ -34,6 +34,31 @@ internal static partial class Router
 		("daha fazla cabala", "32"), ("cabala", "32"), ("mucadele", "32"), ("dig deeper", "32"), ("fight", "32"),
 		("kendinize gelin", "64"), ("uyanin", "64"), ("silkelen", "64"), ("wake up", "64"), ("firca", "64"), ("azarla", "64"), ("berate", "64"));
 
+	/// <summary>
+	/// The team tweaks of a match by the game's own id (FM.UI.TacticalTweak); `tweak` takes the id in any language.
+	/// The players' own tweaks (Keep It Simple…) need a player and are not read here.
+	/// </summary>
+	private static readonly Lex TweakIds = new(
+		("soluklan*", "TakeABreather"), ("nefeslen*", "TakeABreather"), ("take a breather", "TakeABreather"), ("breather", "TakeABreather"), ("catch our breath", "TakeABreather"),
+		("geriden oyun kur*", "PlayOutTheBack"), ("geriden kur*", "PlayOutTheBack"), ("geriden oyna*", "PlayOutTheBack"), ("play out the back", "PlayOutTheBack"),
+		("play out from the back", "PlayOutTheBack"), ("play out of defence", "PlayOutTheBack"), ("play it out from the back", "PlayOutTheBack"),
+		("tum kozlari", "ThrowTheKitchenSink"), ("butun kozlari", "ThrowTheKitchenSink"), ("kozlari oyna*", "ThrowTheKitchenSink"), ("kitchen sink", "ThrowTheKitchenSink"),
+		("throw everything", "ThrowTheKitchenSink"),
+		("kepenkleri indir*", "LockItDown"), ("kepenk*", "LockItDown"), ("lock it down", "LockItDown"), ("lock the game down", "LockItDown"), ("shut up shop", "LockItDown"), ("lock down", "LockItDown"), ("lock things down", "LockItDown"),
+		("kaleci duran top*", "GkUpForSetPieces"), ("kaleciyi ileri", "GkUpForSetPieces"), ("kaleci ileri", "GkUpForSetPieces"), ("kaleci one", "GkUpForSetPieces"),
+		("keeper up", "GkUpForSetPieces"), ("goalkeeper up", "GkUpForSetPieces"), ("gk up", "GkUpForSetPieces"),
+		("uzun oyna*", "GoLong"), ("uzun top*", "GoLong"), ("go long", "GoLong"), ("long ball*", "GoLong"),
+		("acil oyna*", "PlayWithMoreUrgency"), ("aciliyet*", "PlayWithMoreUrgency"), ("more urgency", "PlayWithMoreUrgency"), ("urgency", "PlayWithMoreUrgency"),
+		("sabirli oyna*", "PlayWithMorePatience"), ("sabirli ol*", "PlayWithMorePatience"), ("more patience", "PlayWithMorePatience"), ("patience", "PlayWithMorePatience"),
+		("fiziksel oyna*", "GetPhysical"), ("fiziksel ol*", "GetPhysical"), ("get physical", "GetPhysical"),
+		("genisligi kullan*", "ExploitTheWidth"), ("genis oyna*", "ExploitTheWidth"), ("exploit the width", "ExploitTheWidth"), ("use the width", "ExploitTheWidth"),
+		("dar oyna*", "GoNarrower"), ("daral*", "GoNarrower"), ("go narrower", "GoNarrower"), ("narrower", "GoNarrower"),
+		("oyununu boz*", "Disrupt"), ("oyunlarini boz*", "Disrupt"), ("disrupt*", "Disrupt"),
+		("agresif pres*", "PressAggressively"), ("press aggressively", "PressAggressively"), ("press harder", "PressAggressively"),
+		("az agresif", "PressLessAggressively"), ("presi azalt*", "PressLessAggressively"), ("daha az pres*", "PressLessAggressively"),
+		("press less", "PressLessAggressively"), ("less aggressive*", "PressLessAggressively"),
+		("kanatlari degis*", "SwapWings"), ("kanat degis*", "SwapWings"), ("swap the wing*", "SwapWings"), ("swap wings", "SwapWings"), ("switch the wing*", "SwapWings"));
+
 	private static readonly Lex OppositionSets = new(
 		("baski", "Pressing=Always"), ("press$", "Pressing=Always"), ("sert", "Tackling=Hard"), ("tackle hard", "Tackling=Hard"), ("sag ayag", "Foot=Right"),
 		("right foot", "Foot=Right"), ("sol ayag", "Foot=Left"), ("left foot", "Foot=Left"), ("tight mark", "Marking=Tight"));

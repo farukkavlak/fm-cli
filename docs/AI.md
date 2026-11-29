@@ -159,7 +159,10 @@ Order (before T211–T213). New work is added in this file, by id.
   - [x] Half time and full time already told (score lines, then the match report)
   - [ ] A surname alone that reads as a verb ("koşar çıksın") is still no name
   - [x] Mentality said during the match (round94 TR + EN 3/3): read back from the match bar's list; a question changes nothing
-  - [ ] Tweaks (team instructions) said during the match: not tried live yet
+  - [x] Team tweaks said during the match (round95 TR + EN 3/3): the 15 team tweaks by the game's id (`TweakIds`),
+    "kapat"/"off" takes one off, the list line names it as the game does; a question changes nothing
+  - [ ] A tweak sentence's share is often under sure (a list, or a yes/no with one choice); EN "lock it down" lists
+    `stop` second: more examples or the T227 retrain. The players' own tweaks (Keep It Simple…) are not read from a sentence
   - [ ] Team talk by words in `match` (a terminal): coded, Faruk to try
 - [ ] T219 Measured: a month of a season played by sentences only, TR + EN; every stuck place a tool bug
 

@@ -871,3 +871,179 @@
 {"en": "haggle with ajax over rinaldi for 3M", "call": "fm_offer"}
 {"en": "negotiate porto's bid for soldo up to 500K", "call": "fm_offer"}
 {"en": "negotiate the transfer fee for rinaldi with ajax, 2M", "call": "fm_offer"}
+{"tr": "biraz soluklanın", "call": "fm_tweak", "args": {"tweak": "TakeABreather"}}
+{"tr": "oyuncular soluklansın", "call": "fm_tweak", "args": {"tweak": "TakeABreather"}}
+{"tr": "soluklanma ayarını aç", "call": "fm_tweak", "args": {"tweak": "TakeABreather"}}
+{"en": "nefeslenelim biraz", "call": "fm_tweak", "args": {"tweak": "TakeABreather"}}
+{"en": "let them take a breather", "call": "fm_tweak", "args": {"tweak": "TakeABreather"}}
+{"en": "we need a breather", "call": "fm_tweak", "args": {"tweak": "TakeABreather"}}
+{"en": "catch our breath for a while", "call": "fm_tweak", "args": {"tweak": "TakeABreather"}}
+{"tr": "geriden oyun kurun", "call": "fm_tweak", "args": {"tweak": "PlayOutTheBack"}}
+{"tr": "topu geriden kuralım", "call": "fm_tweak", "args": {"tweak": "PlayOutTheBack"}}
+{"tr": "geriden oynayalım", "call": "fm_tweak", "args": {"tweak": "PlayOutTheBack"}}
+{"en": "play out the back now", "call": "fm_tweak", "args": {"tweak": "PlayOutTheBack"}}
+{"en": "play it out from the back", "call": "fm_tweak", "args": {"tweak": "PlayOutTheBack"}}
+{"en": "play out of defence lads", "call": "fm_tweak", "args": {"tweak": "PlayOutTheBack"}}
+{"tr": "tüm kozlarımızı oynayalım", "call": "fm_tweak", "args": {"tweak": "ThrowTheKitchenSink"}}
+{"tr": "bütün kozları ortaya koy", "call": "fm_tweak", "args": {"tweak": "ThrowTheKitchenSink"}}
+{"tr": "kozları oynama zamanı", "call": "fm_tweak", "args": {"tweak": "ThrowTheKitchenSink"}}
+{"en": "throw everything at them", "call": "fm_tweak", "args": {"tweak": "ThrowTheKitchenSink"}}
+{"en": "time for the kitchen sink", "call": "fm_tweak", "args": {"tweak": "ThrowTheKitchenSink"}}
+{"en": "kitchen sink it", "call": "fm_tweak", "args": {"tweak": "ThrowTheKitchenSink"}}
+{"tr": "kepenkleri indirelim", "call": "fm_tweak", "args": {"tweak": "LockItDown"}}
+{"tr": "kepenkleri kapatın", "call": "fm_tweak", "args": {"tweak": "LockItDown"}}
+{"tr": "skoru koru kepenk indir", "call": "fm_tweak", "args": {"tweak": "LockItDown"}}
+{"en": "lock it down now", "call": "fm_tweak", "args": {"tweak": "LockItDown"}}
+{"en": "lock the game down", "call": "fm_tweak", "args": {"tweak": "LockItDown"}}
+{"en": "we lock it down from here", "call": "fm_tweak", "args": {"tweak": "LockItDown"}}
+{"tr": "kaleciyi ileri gönder", "call": "fm_tweak", "args": {"tweak": "GkUpForSetPieces"}}
+{"tr": "kaleci duran toplarda öne çıksın", "call": "fm_tweak", "args": {"tweak": "GkUpForSetPieces"}}
+{"tr": "kaleciyi duran toplarda ileri yolla", "call": "fm_tweak", "args": {"tweak": "GkUpForSetPieces"}}
+{"en": "send the keeper up", "call": "fm_tweak", "args": {"tweak": "GkUpForSetPieces"}}
+{"en": "goalkeeper up for set pieces", "call": "fm_tweak", "args": {"tweak": "GkUpForSetPieces"}}
+{"en": "keeper up for the corners", "call": "fm_tweak", "args": {"tweak": "GkUpForSetPieces"}}
+{"tr": "uzun oynayalım", "call": "fm_tweak", "args": {"tweak": "GoLong"}}
+{"tr": "uzun toplara geç", "call": "fm_tweak", "args": {"tweak": "GoLong"}}
+{"tr": "uzun top oyna", "call": "fm_tweak", "args": {"tweak": "GoLong"}}
+{"en": "go long now", "call": "fm_tweak", "args": {"tweak": "GoLong"}}
+{"en": "play long balls", "call": "fm_tweak", "args": {"tweak": "GoLong"}}
+{"en": "hit it long lads", "call": "fm_tweak", "args": {"tweak": "GoLong"}}
+{"tr": "daha acil oynayın", "call": "fm_tweak", "args": {"tweak": "PlayWithMoreUrgency"}}
+{"tr": "aciliyetle oynayalım", "call": "fm_tweak", "args": {"tweak": "PlayWithMoreUrgency"}}
+{"tr": "daha acil oyna", "call": "fm_tweak", "args": {"tweak": "PlayWithMoreUrgency"}}
+{"en": "play with more urgency", "call": "fm_tweak", "args": {"tweak": "PlayWithMoreUrgency"}}
+{"en": "more urgency please", "call": "fm_tweak", "args": {"tweak": "PlayWithMoreUrgency"}}
+{"en": "show some urgency", "call": "fm_tweak", "args": {"tweak": "PlayWithMoreUrgency"}}
+{"tr": "daha sabırlı oyna", "call": "fm_tweak", "args": {"tweak": "PlayWithMorePatience"}}
+{"tr": "sabırlı olun", "call": "fm_tweak", "args": {"tweak": "PlayWithMorePatience"}}
+{"tr": "sabırla oynayalım", "call": "fm_tweak", "args": {"tweak": "PlayWithMorePatience"}}
+{"en": "more patience on the ball", "call": "fm_tweak", "args": {"tweak": "PlayWithMorePatience"}}
+{"en": "be patient with it", "call": "fm_tweak", "args": {"tweak": "PlayWithMorePatience"}}
+{"en": "play with patience", "call": "fm_tweak", "args": {"tweak": "PlayWithMorePatience"}}
+{"tr": "fiziksel oynayalım", "call": "fm_tweak", "args": {"tweak": "GetPhysical"}}
+{"en": "daha fiziksel olun", "call": "fm_tweak", "args": {"tweak": "GetPhysical"}}
+{"tr": "fiziksel oyna", "call": "fm_tweak", "args": {"tweak": "GetPhysical"}}
+{"en": "get physical with them", "call": "fm_tweak", "args": {"tweak": "GetPhysical"}}
+{"en": "lets get physical", "call": "fm_tweak", "args": {"tweak": "GetPhysical"}}
+{"en": "get more physical", "call": "fm_tweak", "args": {"tweak": "GetPhysical"}}
+{"tr": "genişliği kullanın", "call": "fm_tweak", "args": {"tweak": "ExploitTheWidth"}}
+{"tr": "geniş oynayalım", "call": "fm_tweak", "args": {"tweak": "ExploitTheWidth"}}
+{"tr": "sahayı geniş kullan", "call": "fm_tweak", "args": {"tweak": "ExploitTheWidth"}}
+{"en": "exploit the width", "call": "fm_tweak", "args": {"tweak": "ExploitTheWidth"}}
+{"en": "use the width more", "call": "fm_tweak", "args": {"tweak": "ExploitTheWidth"}}
+{"en": "use all the width", "call": "fm_tweak", "args": {"tweak": "ExploitTheWidth"}}
+{"tr": "daha dar oynayalım", "call": "fm_tweak", "args": {"tweak": "GoNarrower"}}
+{"tr": "dar oyna", "call": "fm_tweak", "args": {"tweak": "GoNarrower"}}
+{"en": "oyunu daralt", "call": "fm_tweak", "args": {"tweak": "GoNarrower"}}
+{"en": "go narrower", "call": "fm_tweak", "args": {"tweak": "GoNarrower"}}
+{"en": "play narrower", "call": "fm_tweak", "args": {"tweak": "GoNarrower"}}
+{"en": "narrower please", "call": "fm_tweak", "args": {"tweak": "GoNarrower"}}
+{"tr": "rakibin oyununu bozun", "call": "fm_tweak", "args": {"tweak": "Disrupt"}}
+{"tr": "oyunlarını bozalım", "call": "fm_tweak", "args": {"tweak": "Disrupt"}}
+{"tr": "rakibi boz", "call": "fm_tweak", "args": {"tweak": "Disrupt"}}
+{"en": "disrupt them", "call": "fm_tweak", "args": {"tweak": "Disrupt"}}
+{"en": "disrupt their play", "call": "fm_tweak", "args": {"tweak": "Disrupt"}}
+{"en": "lets disrupt their rhythm", "call": "fm_tweak", "args": {"tweak": "Disrupt"}}
+{"tr": "agresif pres yapın", "call": "fm_tweak", "args": {"tweak": "PressAggressively"}}
+{"tr": "agresif prese geç", "call": "fm_tweak", "args": {"tweak": "PressAggressively"}}
+{"tr": "agresif basalım", "call": "fm_tweak", "args": {"tweak": "PressAggressively"}}
+{"tr": "press aggressively", "call": "fm_tweak", "args": {"tweak": "PressAggressively"}}
+{"tr": "press them harder", "call": "fm_tweak", "args": {"tweak": "PressAggressively"}}
+{"tr": "press higher and harder", "call": "fm_tweak", "args": {"tweak": "PressAggressively"}}
+{"tr": "daha az agresif pres yap", "call": "fm_tweak", "args": {"tweak": "PressLessAggressively"}}
+{"tr": "presi azaltın", "call": "fm_tweak", "args": {"tweak": "PressLessAggressively"}}
+{"tr": "daha az pres yapalım", "call": "fm_tweak", "args": {"tweak": "PressLessAggressively"}}
+{"tr": "press less aggressively", "call": "fm_tweak", "args": {"tweak": "PressLessAggressively"}}
+{"tr": "press less", "call": "fm_tweak", "args": {"tweak": "PressLessAggressively"}}
+{"tr": "ease off the press", "call": "fm_tweak", "args": {"tweak": "PressLessAggressively"}}
+{"tr": "kanatları değiştirin", "call": "fm_tweak", "args": {"tweak": "SwapWings"}}
+{"tr": "kanatçılar yer değiştirsin", "call": "fm_tweak", "args": {"tweak": "SwapWings"}}
+{"tr": "kanat değiştir", "call": "fm_tweak", "args": {"tweak": "SwapWings"}}
+{"en": "swap the wings", "call": "fm_tweak", "args": {"tweak": "SwapWings"}}
+{"en": "swap the wingers over", "call": "fm_tweak", "args": {"tweak": "SwapWings"}}
+{"en": "switch the wingers", "call": "fm_tweak", "args": {"tweak": "SwapWings"}}
+{"tr": "soluklanmayı kaldır", "call": "fm_tweak", "args": {"tweak": "TakeABreather", "off": true}}
+{"tr": "kepenkleri indirmeyi kapat", "call": "fm_tweak", "args": {"tweak": "LockItDown", "off": true}}
+{"tr": "uzun oynamayı kapat", "call": "fm_tweak", "args": {"tweak": "GoLong", "off": true}}
+{"en": "stop the kitchen sink", "call": "fm_tweak", "args": {"tweak": "ThrowTheKitchenSink", "off": true}}
+{"en": "take off go long", "call": "fm_tweak", "args": {"tweak": "GoLong", "off": true}}
+{"en": "turn off lock it down", "call": "fm_tweak", "args": {"tweak": "LockItDown", "off": true}}
+{"tr": "kepenk indir", "call": "fm_tweak", "args": {"tweak": "LockItDown"}}
+{"tr": "hadi kepenkleri indirme vakti", "call": "fm_tweak", "args": {"tweak": "LockItDown"}}
+{"tr": "kepenkleri indirsinler", "call": "fm_tweak", "args": {"tweak": "LockItDown"}}
+{"tr": "maçı kilitle kepenkleri indir", "call": "fm_tweak", "args": {"tweak": "LockItDown"}}
+{"en": "lock it all down", "call": "fm_tweak", "args": {"tweak": "LockItDown"}}
+{"en": "time to lock it down", "call": "fm_tweak", "args": {"tweak": "LockItDown"}}
+{"en": "throw the kitchen sink at them", "call": "fm_tweak", "args": {"tweak": "ThrowTheKitchenSink"}}
+{"en": "throw in the kitchen sink", "call": "fm_tweak", "args": {"tweak": "ThrowTheKitchenSink"}}
+{"en": "kitchen sink time", "call": "fm_tweak", "args": {"tweak": "ThrowTheKitchenSink"}}
+{"tr": "tüm kozlarını oynasınlar", "call": "fm_tweak", "args": {"tweak": "ThrowTheKitchenSink"}}
+{"tr": "kozlarımızı ortaya koyalım", "call": "fm_tweak", "args": {"tweak": "ThrowTheKitchenSink"}}
+{"tr": "ne kozumuz varsa oynayalım", "call": "fm_tweak", "args": {"tweak": "ThrowTheKitchenSink"}}
+{"en": "take a breather now", "call": "fm_tweak", "args": {"tweak": "TakeABreather"}}
+{"en": "time to take a breather", "call": "fm_tweak", "args": {"tweak": "TakeABreather"}}
+{"en": "have a breather lads", "call": "fm_tweak", "args": {"tweak": "TakeABreather"}}
+{"en": "give them a breather", "call": "fm_tweak", "args": {"tweak": "TakeABreather"}}
+{"tr": "soluklanalım artık", "call": "fm_tweak", "args": {"tweak": "TakeABreather"}}
+{"tr": "soluklan", "call": "fm_tweak", "args": {"tweak": "TakeABreather"}}
+{"en": "lets go long", "call": "fm_tweak", "args": {"tweak": "GoLong"}}
+{"en": "go long from now on", "call": "fm_tweak", "args": {"tweak": "GoLong"}}
+{"en": "just go long", "call": "fm_tweak", "args": {"tweak": "GoLong"}}
+{"en": "go long and direct", "call": "fm_tweak", "args": {"tweak": "GoLong"}}
+{"tr": "uzun oynasınlar", "call": "fm_tweak", "args": {"tweak": "GoLong"}}
+{"tr": "geriden oyun kursunlar", "call": "fm_tweak", "args": {"tweak": "PlayOutTheBack"}}
+{"tr": "geriden oyun kurmaya geç", "call": "fm_tweak", "args": {"tweak": "PlayOutTheBack"}}
+{"tr": "topu geriden oynasınlar", "call": "fm_tweak", "args": {"tweak": "PlayOutTheBack"}}
+{"tr": "geriden kısa kısa kuralım", "call": "fm_tweak", "args": {"tweak": "PlayOutTheBack"}}
+{"en": "build from the back", "call": "fm_tweak", "args": {"tweak": "PlayOutTheBack"}}
+{"tr": "oyunlarını bozun", "call": "fm_tweak", "args": {"tweak": "Disrupt"}}
+{"tr": "rakip oyununu bozalım", "call": "fm_tweak", "args": {"tweak": "Disrupt"}}
+{"tr": "ritimlerini bozalım", "call": "fm_tweak", "args": {"tweak": "Disrupt"}}
+{"en": "disrupt their game", "call": "fm_tweak", "args": {"tweak": "Disrupt"}}
+{"tr": "genişliği kullanmaya başla", "call": "fm_tweak", "args": {"tweak": "ExploitTheWidth"}}
+{"tr": "sahanın genişliğini kullanın", "call": "fm_tweak", "args": {"tweak": "ExploitTheWidth"}}
+{"en": "exploit the width now", "call": "fm_tweak", "args": {"tweak": "ExploitTheWidth"}}
+{"tr": "takım sert müdahaleye girsin", "call": "fm_tactic_instructions", "args": {"name": "Tackling", "value": "Get Stuck In"}}
+{"tr": "müdahalelerde sert olsunlar", "call": "fm_tactic_instructions", "args": {"name": "Tackling", "value": "Get Stuck In"}}
+{"tr": "pres hattını değiştir", "call": "fm_tactic_instructions", "args": {"name": "Line of Engagement"}}
+{"tr": "pres hattı ne olsun", "call": "fm_tactic_instructions", "args": {"name": "Line of Engagement"}}
+{"tr": "pres hattı ayarları", "call": "fm_tactic_instructions", "args": {"name": "Line of Engagement"}}
+{"tr": "tam hücum oynayalım", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Very Attacking"}}
+{"tr": "full atak oynayın", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Very Attacking"}}
+{"tr": "herkes hücuma çıksın", "call": "fm_tactic_set", "args": {"setting": "mentality", "value": "Very Attacking"}}
+{"tr": "açık olan ince ayarlar hangileri", "call": "fm_tweak"}
+{"tr": "ince ayarlarda ne açık", "call": "fm_tweak"}
+{"tr": "hangi taktik ince ayarları açık", "call": "fm_tweak"}
+{"tr": "ince ayarları göster", "call": "fm_tweak"}
+{"tr": "maçtaki ince ayarlar", "call": "fm_tweak"}
+{"en": "which tweaks do we have on", "call": "fm_tweak"}
+{"en": "what tweaks are active", "call": "fm_tweak"}
+{"en": "list the tactical tweaks", "call": "fm_tweak"}
+{"en": "what tweaks can i use", "call": "fm_tweak"}
+{"en": "tweaks on right now", "call": "fm_tweak"}
+{"en": "shut up shop", "call": "fm_tweak", "args": {"tweak": "LockItDown"}}
+{"en": "shut up shop now lads", "call": "fm_tweak", "args": {"tweak": "LockItDown"}}
+{"en": "we shut up shop", "call": "fm_tweak", "args": {"tweak": "LockItDown"}}
+{"en": "time to shut up shop", "call": "fm_tweak", "args": {"tweak": "LockItDown"}}
+{"en": "lock down the result", "call": "fm_tweak", "args": {"tweak": "LockItDown"}}
+{"en": "lock it down and hold on", "call": "fm_tweak", "args": {"tweak": "LockItDown"}}
+{"en": "lock it down defensively", "call": "fm_tweak", "args": {"tweak": "LockItDown"}}
+{"en": "lock things down at the back", "call": "fm_tweak", "args": {"tweak": "LockItDown"}}
+{"en": "lock the result down", "call": "fm_tweak", "args": {"tweak": "LockItDown"}}
+{"en": "lets lock this down", "call": "fm_tweak", "args": {"tweak": "LockItDown"}}
+{"en": "lock it down for the last minutes", "call": "fm_tweak", "args": {"tweak": "LockItDown"}}
+{"en": "just lock it down", "call": "fm_tweak", "args": {"tweak": "LockItDown"}}
+{"tr": "kepenkleri indirelim artık", "call": "fm_tweak", "args": {"tweak": "LockItDown"}}
+{"tr": "kepenkleri indirin beyler", "call": "fm_tweak", "args": {"tweak": "LockItDown"}}
+{"tr": "kepenk indirme zamanı", "call": "fm_tweak", "args": {"tweak": "LockItDown"}}
+{"tr": "kepenkleri indir skoru koru", "call": "fm_tweak", "args": {"tweak": "LockItDown"}}
+{"tr": "kepenkleri hemen indir", "call": "fm_tweak", "args": {"tweak": "LockItDown"}}
+{"tr": "kepenkleri indirsinler artık", "call": "fm_tweak", "args": {"tweak": "LockItDown"}}
+{"tr": "maçın sonunda kepenkleri indir", "call": "fm_tweak", "args": {"tweak": "LockItDown"}}
+{"tr": "ince ayarlardan hangisi açık", "call": "fm_tweak"}
+{"tr": "açık ince ayar var mı", "call": "fm_tweak"}
+{"tr": "hangi ince ayar devrede", "call": "fm_tweak"}
+{"tr": "ince ayarlara bak", "call": "fm_tweak"}
+{"tr": "maç içi ince ayarlar neler", "call": "fm_tweak"}
+{"tr": "ince ayar listesi", "call": "fm_tweak"}
+{"tr": "şu an hangi ince ayarlar var", "call": "fm_tweak"}
