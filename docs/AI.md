@@ -163,11 +163,17 @@ Order (before T211–T213). New work is added in this file, by id.
   - [x] Team tweaks said during the match (round95 TR + EN 3/3): the 15 team tweaks by the game's id (`TweakIds`),
     "kapat"/"off" takes one off, the list line names it as the game does; a question changes nothing
   - [ ] A tweak sentence's share is often under sure (a list, or a yes/no with one choice); EN "lock it down" lists
-    `stop` second: more examples or the T227 retrain. The players' own tweaks (Keep It Simple…) are not read from a sentence
+    `stop` second: more examples or the T227 retrain.
+  - [ ] A player's own tweaks by a sentence (`PlayerTweakIds`, the game's ids; `/tweaks?names=1` names them in the game's language).
+    round97, 29 Nov, `FM_AI_OFF=1`: TR 3/3, but reps 2–3 ran what rep 1's Enter had taught, and the read counts a waiting change
+    as on (rep 3's was still waiting after 60 s, cause not known). EN failed: "tell koşar to ease off" set it, "turn off ease off
+    for koşar" listed `tactic player` first (51%, `tweak` 42%). A question about his tweaks goes to `training` (TR) or `player`
+    (EN), changes nothing. Next: the T227 retrain; make round97 forget what it taught between reps
   - [ ] `sub --json` is slow during a match: about 45 s or about 7 s a read (round96 TR and EN, 29 Nov; in EN 6 of 18 slow, with
     no other work running for most of it), other commands mostly 1–10 s. From the source only, not measured: `MatchPlayers(atStop)`
     reads `PlayerStatus` one man at a time (both sides), each up to 1.5 s in `Pull`. `sub <off> zzzq` reads the same
-    menus in 5 s and skips it. Next: trace one slow read, then batch it and read our side only
+    menus in 5 s and skips it. Three fast reads traced (`FM_TRACE=1`,
+    6.5 s) read no `PlayerStatus` at all. Next: trace one slow read, then batch it and read our side only
   - [ ] Team talk by words in `match` (a terminal): coded, Faruk to try
 - [ ] T219 Measured: a month of a season played by sentences only, TR + EN; every stuck place a tool bug
 

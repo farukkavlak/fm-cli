@@ -1047,3 +1047,42 @@
 {"tr": "maç içi ince ayarlar neler", "call": "fm_tweak"}
 {"tr": "ince ayar listesi", "call": "fm_tweak"}
 {"tr": "şu an hangi ince ayarlar var", "call": "fm_tweak"}
+{"tr": "rinaldi basit oynasın", "call": "fm_tweak", "args": {"tweak": "KeepItSimple", "player": "rinaldi"}}
+{"en": "rinaldi keep it simple", "call": "fm_tweak", "args": {"tweak": "KeepItSimple", "player": "rinaldi"}}
+{"tr": "tosto basit oyna", "call": "fm_tweak", "args": {"tweak": "KeepItSimple", "player": "tosto"}}
+{"en": "tell tosto to keep it simple", "call": "fm_tweak", "args": {"tweak": "KeepItSimple", "player": "tosto"}}
+{"tr": "rinaldi bir şeyler yaratsın", "call": "fm_tweak", "args": {"tweak": "MakeSomethingHappen", "player": "rinaldi"}}
+{"en": "moretti needs to make something happen", "call": "fm_tweak", "args": {"tweak": "MakeSomethingHappen", "player": "moretti"}}
+{"tr": "moretti bir şeyler üretsin", "call": "fm_tweak", "args": {"tweak": "MakeSomethingHappen", "player": "moretti"}}
+{"en": "tell rinaldi to make something happen", "call": "fm_tweak", "args": {"tweak": "MakeSomethingHappen", "player": "rinaldi"}}
+{"tr": "tosto kendini göstersin", "call": "fm_tweak", "args": {"tweak": "ExpressYourself", "player": "tosto"}}
+{"en": "let tosto express himself", "call": "fm_tweak", "args": {"tweak": "ExpressYourself", "player": "tosto"}}
+{"tr": "rinaldi özgür oynasın", "call": "fm_tweak", "args": {"tweak": "ExpressYourself", "player": "rinaldi"}}
+{"en": "rinaldi should play with freedom", "call": "fm_tweak", "args": {"tweak": "ExpressYourself", "player": "rinaldi"}}
+{"tr": "moretti plana sadık kalsın", "call": "fm_tweak", "args": {"tweak": "StickToThePlan", "player": "moretti"}}
+{"en": "moretti stick to the plan", "call": "fm_tweak", "args": {"tweak": "StickToThePlan", "player": "moretti"}}
+{"tr": "tosto plana bağlı kalsın", "call": "fm_tweak", "args": {"tweak": "StickToThePlan", "player": "tosto"}}
+{"en": "tell tosto to stick to the game plan", "call": "fm_tweak", "args": {"tweak": "StickToThePlan", "player": "tosto"}}
+{"tr": "rinaldi rakibine yüklensin", "call": "fm_tweak", "args": {"tweak": "EngageYourOpponent", "player": "rinaldi"}}
+{"en": "rinaldi should engage his man", "call": "fm_tweak", "args": {"tweak": "EngageYourOpponent", "player": "rinaldi"}}
+{"tr": "tosto rakibiyle temasa geçsin", "call": "fm_tweak", "args": {"tweak": "EngageYourOpponent", "player": "tosto"}}
+{"en": "tell moretti to engage his opponent", "call": "fm_tweak", "args": {"tweak": "EngageYourOpponent", "player": "moretti"}}
+{"tr": "moretti temkinli oynasın", "call": "fm_tweak", "args": {"tweak": "EaseOff", "player": "moretti"}}
+{"en": "moretti ease off", "call": "fm_tweak", "args": {"tweak": "EaseOff", "player": "moretti"}}
+{"tr": "rinaldi biraz geri çekilsin", "call": "fm_tweak", "args": {"tweak": "EaseOff", "player": "rinaldi"}}
+{"en": "tell rinaldi to ease off", "call": "fm_tweak", "args": {"tweak": "EaseOff", "player": "rinaldi"}}
+{"tr": "rinaldi için basit oynamayı kapat", "call": "fm_tweak", "args": {"tweak": "KeepItSimple", "player": "rinaldi", "off": true}}
+{"en": "turn keep it simple off for rinaldi", "call": "fm_tweak", "args": {"tweak": "KeepItSimple", "player": "rinaldi", "off": true}}
+{"tr": "tosto kendini göstermeyi kapat", "call": "fm_tweak", "args": {"tweak": "ExpressYourself", "player": "tosto", "off": true}}
+{"en": "turn off express yourself for tosto", "call": "fm_tweak", "args": {"tweak": "ExpressYourself", "player": "tosto", "off": true}}
+{"tr": "moretti bu maçta temkinli oynasın", "call": "fm_tweak", "args": {"tweak": "EaseOff", "player": "moretti"}}
+{"tr": "tosto temkinli oyna", "call": "fm_tweak", "args": {"tweak": "EaseOff", "player": "tosto"}}
+{"tr": "tosto için temkinli oyna ayarını kapat", "call": "fm_tweak", "args": {"tweak": "EaseOff", "player": "tosto", "off": true}}
+{"tr": "moretti plana sadık kalmayı kapat", "call": "fm_tweak", "args": {"tweak": "StickToThePlan", "player": "moretti", "off": true}}
+{"tr": "moretti için bir şeyler üret ayarını kaldır", "call": "fm_tweak", "args": {"tweak": "MakeSomethingHappen", "player": "moretti", "off": true}}
+{"en": "turn off ease off for moretti", "call": "fm_tweak", "args": {"tweak": "EaseOff", "player": "moretti", "off": true}}
+{"en": "take stick to the plan off tosto", "call": "fm_tweak", "args": {"tweak": "StickToThePlan", "player": "tosto", "off": true}}
+{"tr": "morettinin ince ayarlarını göster", "call": "fm_tweak", "args": {"player": "moretti"}}
+{"tr": "tosto için hangi ince ayarlar var", "call": "fm_tweak", "args": {"player": "tosto"}}
+{"en": "show moretti's tweaks", "call": "fm_tweak", "args": {"player": "moretti"}}
+{"en": "what tweaks are there for tosto", "call": "fm_tweak", "args": {"player": "tosto"}}

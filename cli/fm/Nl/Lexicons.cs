@@ -36,7 +36,7 @@ internal static partial class Router
 
 	/// <summary>
 	/// The team tweaks of a match by the game's own id (FM.UI.TacticalTweak); `tweak` takes the id in any language.
-	/// The players' own tweaks (Keep It Simple…) need a player and are not read here.
+	/// The players' own tweaks need a player: PlayerTweakIds.
 	/// </summary>
 	private static readonly Lex TweakIds = new(
 		("soluklan*", "TakeABreather"), ("nefeslen*", "TakeABreather"), ("take a breather", "TakeABreather"), ("breather", "TakeABreather"), ("catch our breath", "TakeABreather"),
@@ -44,7 +44,7 @@ internal static partial class Router
 		("play out from the back", "PlayOutTheBack"), ("play out of defence", "PlayOutTheBack"), ("play it out from the back", "PlayOutTheBack"),
 		("tum kozlari", "ThrowTheKitchenSink"), ("butun kozlari", "ThrowTheKitchenSink"), ("kozlari oyna*", "ThrowTheKitchenSink"), ("kitchen sink", "ThrowTheKitchenSink"),
 		("throw everything", "ThrowTheKitchenSink"),
-		("kepenkleri indir*", "LockItDown"), ("kepenk*", "LockItDown"), ("lock it down", "LockItDown"), ("lock the game down", "LockItDown"), ("shut up shop", "LockItDown"), ("lock down", "LockItDown"), ("lock things down", "LockItDown"),
+		("kepenkleri indir*", "LockItDown"), ("kepenkleri kapat*", "LockItDown"), ("kepenk*", "LockItDown"), ("lock it down", "LockItDown"), ("lock the game down", "LockItDown"), ("shut up shop", "LockItDown"), ("lock down", "LockItDown"), ("lock things down", "LockItDown"),
 		("kaleci duran top*", "GkUpForSetPieces"), ("kaleciyi ileri", "GkUpForSetPieces"), ("kaleci ileri", "GkUpForSetPieces"), ("kaleci one", "GkUpForSetPieces"),
 		("keeper up", "GkUpForSetPieces"), ("goalkeeper up", "GkUpForSetPieces"), ("gk up", "GkUpForSetPieces"),
 		("uzun oyna*", "GoLong"), ("uzun top*", "GoLong"), ("go long", "GoLong"), ("long ball*", "GoLong"),
@@ -58,6 +58,16 @@ internal static partial class Router
 		("az agresif", "PressLessAggressively"), ("presi azalt*", "PressLessAggressively"), ("daha az pres*", "PressLessAggressively"),
 		("press less", "PressLessAggressively"), ("less aggressive*", "PressLessAggressively"),
 		("kanatlari degis*", "SwapWings"), ("kanat degis*", "SwapWings"), ("swap the wing*", "SwapWings"), ("swap wings", "SwapWings"), ("switch the wing*", "SwapWings"));
+
+	/// <summary>One player's own tweaks, by the game's id (FM.UI.TacticalTweak 14-19).</summary>
+	private static readonly Lex PlayerTweakIds = new(
+		("basit oyna*", "KeepItSimple"), ("basit tut*", "KeepItSimple"), ("keep it simple", "KeepItSimple"), ("play it simple", "KeepItSimple"), ("play simple", "KeepItSimple"),
+		("bir seyler uret*", "MakeSomethingHappen"), ("bir seyler yarat*", "MakeSomethingHappen"), ("bir seyler yap*", "MakeSomethingHappen"), ("make something happen", "MakeSomethingHappen"),
+		("kendini goster*", "ExpressYourself"), ("ozgur oyna*", "ExpressYourself"), ("ozgurce oyna*", "ExpressYourself"), ("kendini ifade et*", "ExpressYourself"),
+		("express yourself", "ExpressYourself"), ("express himself", "ExpressYourself"), ("play with freedom", "ExpressYourself"),
+		("plana sadik", "StickToThePlan"), ("plana bagli", "StickToThePlan"), ("stick to the plan", "StickToThePlan"), ("stick to the game plan", "StickToThePlan"),
+		("rakibinle temas*", "EngageYourOpponent"), ("rakibiyle temas*", "EngageYourOpponent"), ("temasa gec*", "EngageYourOpponent"), ("rakibine yuklen*", "EngageYourOpponent"), ("rakibinin ustune git*", "EngageYourOpponent"), ("engage your opponent", "EngageYourOpponent"), ("engage his opponent", "EngageYourOpponent"), ("engage his man", "EngageYourOpponent"),
+		("temkinli oyna*", "EaseOff"), ("geri cekil*", "EaseOff"), ("ease off", "EaseOff"));
 
 	private static readonly Lex OppositionSets = new(
 		("baski", "Pressing=Always"), ("press$", "Pressing=Always"), ("sert", "Tackling=Hard"), ("tackle hard", "Tackling=Hard"), ("sag ayag", "Foot=Right"),

@@ -3405,6 +3405,10 @@ Shouts {shout} from the touchline	Kenardan {shout} der
 The touchline shouts	Kenar talimatları
 Match: {do}	Maç: {do}
 Turns on the in-match tweak {tweak}	Maç içi {tweak} ayarını açar
+Turns off the in-match tweak {tweak}	Maç içi {tweak} ayarını kapatır
+Turns on the in-match tweak {tweak} for {player}	Maç içi {tweak} ayarını açar: {player}
+Turns off the in-match tweak {tweak} for {player}	Maç içi {tweak} ayarını kapatır: {player}
+The in-match tweaks for {player}	Maç içi ayarlar: {player}
 Resets the in-match tweaks	Maç içi ayarları sıfırlar
 The in-match tweaks	Maç içi ayarlar
 Sets {position}'s instruction {name} to {value}	{position} mevkisinin {name} talimatını {value} yapar

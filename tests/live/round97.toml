@@ -1,0 +1,23 @@
+# T218: one player's own tweak said in a sentence during the match ("koşar temkinli oynasın"), read back from
+# his row of the game's list by the tweak's id; taken off; the same tweak for a name nobody has, and a question, change nothing.
+
+[[test]]
+task = "T218"
+name = "a player's own tweak said in a sentence during the match, read back by its id; taken off; a question changes nothing"
+at = "kickoff"
+fresh = true
+repeat = 3
+steps = [
+  { start = "match --no-talk" },
+  { until = "status", path = "DuringMatch", is = "True", seconds = 600, every = 10, live = true },
+  { until = "tweak", path = "#", not = "0", seconds = 300, every = 10, live = true, note = "tweaks are offered once the match has kicked off" },
+  { stop = true },
+  { read = "tweak --player Koşar", path = "?Id=EaseOff.0.On", is = "False", live = true },
+  { session = ["show koşar's tweaks", ""], session_tr = ["koşarın ince ayarlarını göster", ""] },
+  { run = "tweak EaseOff --player zzzq", rc = "fail" },
+  { read = "tweak --player Koşar", path = "?On=True.#", is = "0", live = true },
+  { session = ["tell koşar to ease off", ""], session_tr = ["koşar bu maçta temkinli oynasın", ""] },
+  { until = "tweak --player Koşar", path = "?Id=EaseOff.0.On", is = "True", seconds = 60, every = 5, live = true },
+  { session = ["turn off ease off for koşar", ""], session_tr = ["koşar için temkinli oyna ayarını kapat", ""] },
+  { until = "tweak --player Koşar", path = "?Id=EaseOff.0.On", is = "False", seconds = 60, every = 5, live = true },
+]

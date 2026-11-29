@@ -281,8 +281,14 @@ internal static partial class Router
 			"swap the wings=6; swap wings=6; press aggressively=6; press less=5; play out the back=6; play out of defence=6; get physical=6; exploit the width=6; " +
 			"use the width=5; go narrower=6; more urgency=5; more patience=5; disrupt=4; keeper up=5; goalkeeper up=5", c =>
 			{
-				var tweak = c.Lex(TweakIds);
+				// A player's own tweak is for a man named ("rinaldi basit oynasın"); a team tweak takes none.
+				var own = c.Lex(PlayerTweakIds);
+				var tweak = own ?? c.Lex(TweakIds);
 				c.Set("tweak", tweak?.Value);
+				if (own != null || tweak == null && c.Has("ince ayar*", "tweak*") && c.Name() != null)
+				{
+					if (c.Name() is string who) c.Set("player", who); else c.Ask("player");
+				}
 				if (c.Has("sifirla", "reset")) c.Set("reset", c.Has("bireysel", "individual") ? "individual" : c.Has("hepsi", "all") ? "all" : "team");
 				// Not inside the tweak's own words: "kanatları" is one letter off "kapat".
 				bool Outside(string cue)
@@ -291,7 +297,10 @@ internal static partial class Router
 						if (tweak is not { } t || at < t.At || at >= t.At + t.Len) return true;
 					return false;
 				}
-				if (new[] { "kapat", "kaldir", "turn off", "take off", "take it off", "off$", "stop$" }.Any(Outside)) c.Set("off", true);
+				if (tweak != null && (new[] { "kapat", "kaldir", "turn off", "take off", "take it off", "off$", "stop$" }.Any(Outside)
+					// the tweak's own verb said in the negative; "oynama" only at the end ("kozları oynama zamanı" is a noun)
+					|| c.W[^1] == "oynama" || c.Has("oynamasin$", "oynamayin$", "oynamayalim$", "kalmasin$", "do not", "don't", "dont$", "should not", "shouldn't", "shouldnt$")))
+					c.Set("off", true);
 			}),
 		R("fm_read", "kulup tarihi=5; kupalarimiz=4; kulup rekor=5; tarihce=3; club history=6; honours=4; past winners=5; gecmis sampiyon=5; turnuva kural=5; competition rules=6; veri merkezi=5; data hub=6; takim analizi=5; gol analizi=5; duran top analizi=5; transfer gecmisi=5; transfer history=6; sezon onizleme=5; ceza alanlar=3; suspensions=4; manager movements=6; transfer soylenti=5; rumours=4", c =>
 			{

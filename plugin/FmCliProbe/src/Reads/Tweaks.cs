@@ -81,11 +81,29 @@ internal static class Tweaks
 	{
 		if (q["where"] == "1") return Where();
 		if (q["period"] == "1") return Period() + "\n";
+		if (q["names"] == "1") return Names();
 		if (q["individual"] == "1") return Individual();
 		if (!string.IsNullOrEmpty(q["rows"])) return PlayerRows(q["rows"]);
 		if (!string.IsNullOrEmpty(q["toggle"]) && !string.IsNullOrEmpty(q["player"])) return TogglePlayer(q["toggle"], q["player"], q["off"] == "1", q["dry"] == "1");
 		if (!string.IsNullOrEmpty(q["toggle"])) return Toggle(q["toggle"], q["off"] == "1", q["dry"] == "1");
 		return Current(q["gen"]);
+	}
+
+	/// <summary>
+	/// Every tweak's name, a team's or a player's, by its id: the game's own entries (a ScriptableObject each),
+	/// so no list has to be bound and no popup up. A question: it changes nothing.
+	/// </summary>
+	private static string Names()
+	{
+		var rows = new List<string>();
+		foreach (var entry in UnityEngine.Resources.FindObjectsOfTypeAll<FM.UI.TacticalTweakEntry>())
+		{
+			if (entry == null) continue;
+			string name;
+			try { name = Text.Shown(entry.NameTranslationID.TranslatedString ?? ""); } catch { continue; }
+			if (name.Length > 0) rows.Add($"{Quote(entry.TweakID.ToString())}: {Quote(name)}");
+		}
+		return $"{{{string.Join(", ", rows)}}}\n";
 	}
 
 	/// <summary>The team tweaks the game offers, in its own order.</summary>
