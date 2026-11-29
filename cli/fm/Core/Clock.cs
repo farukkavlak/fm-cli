@@ -725,12 +725,13 @@ internal static partial class Program
 		Halt("match", null, (L("play the match"), ["match", "--play"]), (L("straight to the result"), ["match", "--instant"]));
 
 	/// <summary>
-	/// Match day, or a match already under way (the game's Period set): then the only answer is to watch on, and
+	/// Match day, or a match already under way (the game's Period set; at half-time there is none, and the match's own
+	/// clock has run): then the only answer is to watch on, and
 	/// a sentence (a shout, a change, the mentality) goes to the router. True when it is under way.
 	/// </summary>
 	private static bool HaltMatchDay(JsonElement state)
 	{
-		if (Field(state, "DuringMatch") == "True" && Field(state, "Period").Length > 0)
+		if (Field(state, "DuringMatch") == "True" && (Field(state, "Period").Length > 0 || Field(state, "MatchTime").Any(c => c is >= '1' and <= '9')))
 		{
 			Halt("inmatch", null, (L("watch the match on"), ["match"]));
 			return true;

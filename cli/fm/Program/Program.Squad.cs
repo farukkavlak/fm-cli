@@ -12,6 +12,8 @@ internal static partial class Program
 			return 69;
 		}
 
+		// Every view but the first team's own data needs a page, which a match does not let open.
+		if ((args.Any(a => a is "--fitness" or "--morale" or "--stats" or "--views" or "--view")) && await NotNow() is { } shut) return shut;
 		if (args.Contains("--u19")) return await SquadYouth(json);
 		if (args.Contains("--fitness")) return await SquadFitness(json);
 		if (args.Contains("--morale")) return await SquadMorale(json);
@@ -49,6 +51,8 @@ internal static partial class Program
 
 		// The plain listing reads one named view like the others do. Reading whatever happened
 		// to be bound gave a different squad depending on the command that ran before.
+		// It needs the squad page, which a match does not let open: said at once, not after the page was waited for (34 s).
+		if (await NotNow() is { } refused) return refused;
 		var squad = await SquadView(SquadTable.GeneralInfo, "Wage");
 
 		if (json)

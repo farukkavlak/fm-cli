@@ -439,6 +439,16 @@ internal static partial class Program
 			return await Refuse();
 		}
 		var going = Field(slots[at], "Player");
+		// One already playing, named to come on, would only swap places with him: no one would go off.
+		var named = await SquadByIndex(slots);
+		var eleven = named.Where(p => slots.Any(x => Field(x, "PlayerIndex") == p.Index)).ToList();
+		var others = planner.TryGetProperty("Squad", out var rows) ? rows.EnumerateArray().Select(r => Field(r, "PlayerIndex")).ToHashSet() : [];
+		var onBench = named.Where(p => others.Contains(p.Index) && eleven.All(e => e.Index != p.Index)).ToList();
+		if (Matching(onBench, p => p.Name, on).Count == 0 && Matching(eleven, p => p.Name, on) is [var playing])
+		{
+			Console.Error.WriteLine(L($"{playing.Name} is already on the pitch."));
+			return await Refuse();
+		}
 		if (await TacticPlayer([Spot(Field(slots[at], "IPPosition")), on], dry) != 0) return await Refuse();
 		if (dry) { await Refuse(); return 0; }
 		JsonElement? keep = null;

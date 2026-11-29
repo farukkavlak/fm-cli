@@ -70,6 +70,12 @@ internal static partial class Program
 		}
 		if (understood.Calls.Count == 0 && understood.Options.Count == 0)
 		{
+			// Asked for something the game does not take now: that is said, by the command itself.
+			if (shut != null && Nl.Router.Understand(sentence, model, seen) is { Calls: [var closed] } && Typed(closed) is { } refused)
+			{
+				Console.WriteLine(Dim($"→ {Shown(refused)}"));
+				return await execute(refused);
+			}
 			Console.WriteLine(L("No command does that. For the commands: `help`"));
 			return 1;
 		}
@@ -185,20 +191,37 @@ internal static partial class Program
 	}
 
 	/// <summary>
-	/// What the game cannot take now, by its own state: shouts, tweaks, the assistant's in-match advice and the clock's
-	/// pause with no match on, and a substitution that is not two men (with both it is who starts, who sits).
-	/// Null when there is a match, or the game cannot be asked.
+	/// The tools that do something while a match is on: no page opens then, and every other command is refused
+	/// (measured command by command in a match, 30 Nov 2026).
+	/// </summary>
+	private static readonly HashSet<string> TakenInMatch =
+	[
+		"fm_status", "fm_match", "fm_sub", "fm_shout", "fm_tweak", "fm_dugout", "fm_pause", "fm_talk", "fm_dialog",
+		"fm_tactic", "fm_tactic_set", "fm_tactic_role", "fm_tactic_instructions", "fm_tactic_pi", "fm_tactic_personal", "fm_tactic_file",
+		"fm_squad", "fm_board", "fm_contracts", "fm_internationals", "fm_diff", "fm_saves", "fm_save", "fm_load", "fm_continue", "fm_stop", "fm_doctor",
+		"fm_buttons", "fm_press", "fm_dropdowns", "fm_select", "fm_type", "fm_pages",
+	];
+
+	/// <summary>
+	/// What the game cannot take now, by its own state. With a match on: every tool not in <see cref="TakenInMatch"/>.
+	/// With none: shouts, tweaks, the assistant's in-match advice and the match's pause, and a substitution that is not
+	/// two men (with both it is who starts, who sits). Null when the game cannot be asked.
 	/// </summary>
 	private static async Task<Func<Nl.Router.Call, bool>?> ShutNow()
 	{
+		inMatch = false;
 		try
 		{
-			if (Field(await Fm.GetJson("state"), "DuringMatch") == "True") return null;
+			inMatch = Field(await Fm.GetJson("state"), "DuringMatch") == "True";
+			if (inMatch) return call => !TakenInMatch.Contains(call.Tool);
 		}
 		catch (Exception e) when (e is FmError or FmUnavailable or FmBusy or HttpRequestException or TaskCanceledException) { return null; }
 		return call => call.Tool is "fm_shout" or "fm_tweak" or "fm_dugout" or "fm_pause"
 			|| call.Tool == "fm_sub" && !(call.Args.ContainsKey("on") && call.Args.ContainsKey("off"));
 	}
+
+	/// <summary>A match was on when the last sentence was read (<see cref="ShutNow"/>).</summary>
+	private static bool inMatch;
 
 	private static string? learnedFrom;
 
@@ -396,6 +419,12 @@ internal static partial class Program
 	{
 		foreach (var name in call.Ask)
 		{
+			// A match already on is only played on.
+			if (inMatch && call.Tool == "fm_match" && name == "mode")
+			{
+				call.Args[name] = "play";
+				continue;
+			}
 			var schema = Mcp.ArgumentSchema(call.Tool, name);
 			var question = Question(call.Tool, name);
 			if (schema?["type"]?.GetValue<string>() == "boolean")

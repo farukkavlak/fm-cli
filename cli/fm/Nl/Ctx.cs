@@ -381,11 +381,15 @@ internal sealed partial class Ctx(Text text, string? tool = null)
 			if (at + 1 < W.Length && Millions.Concat(Thousands).Any(u => Text.Matches(W[at + 1], u))) taken[at + 1] = true;
 		// A save's player named in full ("Ahmet Koşar") is a name though a word of it reads as a verb or a
 		// common word ("koşar" runs): two or more of his words side by side, the last with a case ending allowed.
-		foreach (var full in FullNames.Where(f => f.Length >= 2))
+		// Part of a longer one counts too, its words side by side ("clarke-harris" of Jonson Clarke-Harris), the whole first.
+		var runs = FullNames.SelectMany(f => Enumerable.Range(0, f.Length).SelectMany(s => Enumerable.Range(2, Math.Max(0, f.Length - s - 1)).Select(n => f[s..(s + n)])))
+			.OrderByDescending(f => f.Length).ToList();
+		foreach (var full in runs)
 			for (var i = 0; i + full.Length <= W.Length; i++)
 			{
 				var k = 0;
-				while (k < full.Length && !taken[i + k] && (W[i + k] == full[k] || k == full.Length - 1 && Strip(W[i + k]) == full[k])) k++;
+				// a word read as something else ("harris") is his here; one already another name's is not
+				while (k < full.Length && !names.Any(n => i + k >= n.At && i + k < n.At + n.Len) && (W[i + k] == full[k] || k == full.Length - 1 && Strip(W[i + k]) == full[k])) k++;
 				if (k < full.Length) continue;
 				names.Add((string.Join(' ', full), i, full.Length));
 				for (k = 0; k < full.Length; k++) taken[i + k] = true;
@@ -414,7 +418,7 @@ internal sealed partial class Ctx(Text text, string? tool = null)
 		}
 		// a common word is a name only when nothing less common is: "sell rinaldi" names rinaldi
 		if (names.Any(n => !n.Name.Split(' ').All(IsCommon)))
-			names = [.. names.Where(n => !n.Name.Split(' ').All(IsCommon) || FullNames.Any(f => f.Length >= 2 && string.Join(' ', f) == n.Name))];
+			names = [.. names.Where(n => !n.Name.Split(' ').All(IsCommon) || runs.Any(f => string.Join(' ', f) == n.Name))];
 		names = [.. names.OrderBy(n => n.At)];
 		return names;
 	}

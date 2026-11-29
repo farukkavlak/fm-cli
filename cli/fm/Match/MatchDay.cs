@@ -500,7 +500,7 @@ internal static partial class Program
 					return 0;
 				}
 
-				if (TalkSaid(lines) is not { } chosen)
+				if (await TalkSaid(lines) is not { } chosen)
 				{
 					spoke = flow;
 					continue;
@@ -799,18 +799,27 @@ internal static partial class Program
 	/// shows them (the same as a talk stop in the session, T221); sent by its place. Enter gives the list to
 	/// pick from with the arrows, where the talk can be skipped (null).
 	/// </summary>
-	private static int? TalkSaid(List<Line> lines)
+	private static async Task<int?> TalkSaid(List<Line> lines)
 	{
 		var shown = lines.Select(l => GameWords.Of(l.Label)).ToList();
 		for (var i = 0; i < shown.Count; i++) Console.WriteLine($"  {i + 1,2}  {shown[i]}");
 		var stop = new HeldStop(LinesKind, [], [.. shown.Select((l, i) => (l, new[] { "line", i.ToString(System.Globalization.CultureInfo.InvariantCulture) }))]);
 		while (true)
 		{
-			if (Ui.Text(L("What do you say? (its number or your words; Enter: the list)")) is not { } typed)
+			// typed where the question before asked which line was meant: said again as it stands
+			var typed = NextLine ?? Ui.Text(L("What do you say? (its number or your words; Enter: the list)"));
+			NextLine = null;
+			if (typed == null)
 				return Ui.Ask(L("What do you say?"), shown, cancel: L("Skip the talk"));
 			if (StopAnswer(stop, typed) is { } said)
 			{
 				if (said.Command is ["line", var n]) return int.Parse(n, System.Globalization.CultureInfo.InvariantCulture);
+				continue;
+			}
+			// None of the lines and surely a command the game takes now: run, and the talk waits.
+			if (IsSentence(Session.Split(typed)) && Model() is { } model && Nl.Router.Understand(typed, model, null, await ShutNow()).Calls.Count > 0)
+			{
+				await Understand(typed, Run);
 				continue;
 			}
 			Console.WriteLine(L("That is none of the lines: say it another way, or Enter for the list."));

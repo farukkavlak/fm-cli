@@ -259,7 +259,13 @@ internal static partial class Program
 		// Just after the page opens both can read empty: asked again until one has come (the seconds only an upper bound).
 		List<(string Index, string Name)>? choices = null;
 		await Until(async () => (choices = await SlotChoices(slot)) != null || squad.Any(e => Field(e, "Name").Length > 0), seconds: 8, every: 0.25);
-		var offered = choices ?? squad.Select(e => (Index: Field(e, "PlayerIndex"), Name: Field(e, "Name"))).ToList();
+		var offered = choices;
+		if (offered == null)
+		{
+			// The match squad holds short names ("Mustafa"): each by his full one, as a sentence names him.
+			var full = (await SquadByIndex(squad)).GroupBy(p => p.Index).ToDictionary(g => g.Key, g => g.First().Name);
+			offered = squad.Select(e => (Index: Field(e, "PlayerIndex"), Name: full.GetValueOrDefault(Field(e, "PlayerIndex")) is { Length: > 0 } n ? n : Field(e, "Name"))).ToList();
+		}
 		var names = offered.Select(o => o.Name).ToList();
 		if (names.Count == 0)
 		{
