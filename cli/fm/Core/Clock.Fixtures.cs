@@ -74,8 +74,7 @@ internal static partial class Program
 	}
 
 	/// <summary>
-	/// The team's last results, oldest first, as the game keeps them: points per match, three
-	/// for a win, one for a draw. Drawn as coloured letters.
+	/// The team's last results, oldest first, by the game's own codes (3 won, 0 lost, else drawn), as coloured letters.
 	/// </summary>
 	private static async Task<string> Form()
 	{
@@ -84,9 +83,9 @@ internal static partial class Program
 			var points = await Fm.Numbers("Human.Team.RecentFormValuesAllComps");
 			return string.Join(" ", points.Select(p => p switch
 			{
-				3 => "[black on green1] G [/]",
-				1 => "[black on grey] B [/]",
-				0 => "[white on red] M [/]",
+				3 => $"[black on green1] {L("W")} [/]",
+				0 => $"[white on red] {L("L")} [/]",
+				1 or 2 => $"[black on grey] {L("D")} [/]",
 				_ => $"[dim]{p}[/]",
 			}));
 		}

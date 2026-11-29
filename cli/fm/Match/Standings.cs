@@ -65,9 +65,9 @@ internal static class Standings
 			if (result.Length > 0)
 				cells[^1] = (i < kinds.Count ? kinds[i] : "") switch
 				{
-					"1" or "2" or "3" or "7" => $"[black on green1] G [/] {result}",
-					"9" => $"[black on grey] B [/] {result}",
-					"10" => $"[white on red] M [/] {result}",
+					"1" or "2" or "3" or "7" => $"[black on green1] {L("W")} [/] {result}",
+					"9" => $"[black on grey] {L("D")} [/] {result}",
+					"10" => $"[white on red] {L("L")} [/] {result}",
 					_ => $"[grey] · [/] {result}",
 				};
 			else cells = cells.Select(c => $"[dim]{c}[/]").ToArray();
