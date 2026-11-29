@@ -170,12 +170,12 @@
 {"tr": "maçı sürdür", "call": "fm_pause", "args": {"do": "resume"}, "split": "dev"}
 {"en": "skip the replay", "call": "fm_pause", "args": {"do": "skip"}, "split": "held"}
 {"tr": "tekrarı geç", "call": "fm_pause", "args": {"do": "skip"}, "split": "dev"}
-{"tr": "ince ayarlar", "call": "fm_tweak", "split": "final"}
+{"tr": "ince ayarlar", "call": "fm_tweak", "split": "dev"}
 {"tr": "hangi ince ayar açık", "call": "fm_tweak", "split": "dev"}
-{"en": "tactical tweaks", "call": "fm_tweak", "split": "held"}
+{"en": "tactical tweaks", "call": "fm_tweak", "split": "dev"}
 {"en": "show the tweaks", "call": "fm_tweak", "split": "held"}
-{"tr": "ince ayarları sıfırla", "call": "fm_tweak", "args": {"reset": "team"}, "split": "final"}
-{"tr": "soluklanalım", "call": "fm_tweak", "args": {"tweak": "TakeABreather"}, "split": "held"}
+{"tr": "ince ayarları sıfırla", "call": "fm_tweak", "args": {"reset": "team"}, "split": "dev"}
+{"tr": "soluklanalım", "call": "fm_tweak", "args": {"tweak": "TakeABreather"}, "split": "dev"}
 {"tr": "kepenkleri indir", "call": "fm_tweak", "args": {"tweak": "LockItDown"}, "split": "dev"}
 {"tr": "tüm kozları oyna", "call": "fm_tweak", "args": {"tweak": "ThrowTheKitchenSink"}, "split": "dev"}
 {"tr": "geriden oyun kuralım", "call": "fm_tweak", "args": {"tweak": "PlayOutTheBack"}, "split": "dev"}

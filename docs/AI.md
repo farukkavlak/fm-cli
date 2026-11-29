@@ -191,7 +191,9 @@ Order (before T211–T213). New work is added in this file, by id.
 
 - [ ] T226 Windows: everything since v0.9.5 tried on Windows (`ask`, `plan`, memory, session stops, talking play), TR + EN
 - [ ] T227 Release: notes since v0.9.5, a clean install test (curl + brew), the NL model released again if it changed
-  - [ ] Retrained on today's dev (`mpnet-m-q`, 28 Nov): dev top-1 88.7 → 93.5, held 84.9 → 68.6, noisy held 76.4 → 59.5;
-    not taken. The shipped `mpnet-l-q` was trained on an older split, so its held is not clean either: decide how to
-    retrain (held kept out, fewer epochs) before a new model ships
+  - [ ] Retrain not taken (29 Nov). The 84.8 held top-1 is inflated: `mpnet-l-q` trained on many of those sentences. On the held
+    it never saw (195, `tools/nl-clean.py`): l-q 70.3, retrained `mpnet-n-q` 69.7 (1 epoch 67.2), 28 Nov's `mpnet-m-q` 70.1
+    (197 then); recall@3 82.8 / 82.2 / 81.2; noisy 58.8 / 58.1 (n-q). Paired 13 won, 14 lost; noisy 84 won, 93 lost: no gain.
+    n-q reads the sentences it was taught far better (tweaks, bench, listing) but was never taught the held ones l-q saw.
+    Next: train on dev + held, check once on final; held is then no longer clean for that model
 - [ ] T228 Docs: README and `docs/MANUAL.md` tell the talking play as it is now; every image refreshed with `tools/manual-shot.py`

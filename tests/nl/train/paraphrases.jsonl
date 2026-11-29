@@ -911,7 +911,6 @@
 {"tr": "daha acil oynayın", "call": "fm_tweak", "args": {"tweak": "PlayWithMoreUrgency"}}
 {"tr": "aciliyetle oynayalım", "call": "fm_tweak", "args": {"tweak": "PlayWithMoreUrgency"}}
 {"tr": "daha acil oyna", "call": "fm_tweak", "args": {"tweak": "PlayWithMoreUrgency"}}
-{"en": "play with more urgency", "call": "fm_tweak", "args": {"tweak": "PlayWithMoreUrgency"}}
 {"en": "more urgency please", "call": "fm_tweak", "args": {"tweak": "PlayWithMoreUrgency"}}
 {"en": "show some urgency", "call": "fm_tweak", "args": {"tweak": "PlayWithMoreUrgency"}}
 {"tr": "daha sabırlı oyna", "call": "fm_tweak", "args": {"tweak": "PlayWithMorePatience"}}
@@ -1076,7 +1075,6 @@
 {"tr": "tosto kendini göstermeyi kapat", "call": "fm_tweak", "args": {"tweak": "ExpressYourself", "player": "tosto", "off": true}}
 {"en": "turn off express yourself for tosto", "call": "fm_tweak", "args": {"tweak": "ExpressYourself", "player": "tosto", "off": true}}
 {"tr": "moretti bu maçta temkinli oynasın", "call": "fm_tweak", "args": {"tweak": "EaseOff", "player": "moretti"}}
-{"tr": "tosto temkinli oyna", "call": "fm_tweak", "args": {"tweak": "EaseOff", "player": "tosto"}}
 {"tr": "tosto için temkinli oyna ayarını kapat", "call": "fm_tweak", "args": {"tweak": "EaseOff", "player": "tosto", "off": true}}
 {"tr": "moretti plana sadık kalmayı kapat", "call": "fm_tweak", "args": {"tweak": "StickToThePlan", "player": "moretti", "off": true}}
 {"tr": "moretti için bir şeyler üret ayarını kaldır", "call": "fm_tweak", "args": {"tweak": "MakeSomethingHappen", "player": "moretti", "off": true}}

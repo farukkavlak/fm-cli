@@ -76,6 +76,7 @@ def main():
 	ap.add_argument("--no-noisy", action="store_true", help="leave the noisy variants out")
 	ap.add_argument("--name", help="output name (default: <base>-ft)")
 	ap.add_argument("--int8", action="store_true", help="also write <name>-q: weights in int8, a quarter of the size, same scores")
+	ap.add_argument("--each", action="store_true", help="write the model after every epoch too (<name>-e1, <name>-e2…), to pick by held")
 	a = ap.parse_args()
 
 	# a training sentence that repeats a test one makes the held numbers lie
@@ -116,6 +117,31 @@ def main():
 		v = (h * mask[..., None]).sum(1) / mask.sum(1, keepdim=True)
 		return F.normalize(v, dim=-1)
 
+	def export(out):
+		model.eval().to("cpu")
+		if out.exists():
+			shutil.rmtree(out)
+		out.mkdir(parents=True)
+		shutil.copy(hf_hub_download(repo, tokfile), out / "tokenizer.json")
+		(out / "prefix.txt").write_text(prefix)
+		model.save_pretrained(out / "torch")  # kept even if the export below fails
+		ids = torch.ones(1, 8, dtype=torch.long)
+		torch.onnx.export(model, (ids, torch.ones_like(ids)), str(out / "model.onnx"),
+			input_names=["input_ids", "attention_mask"], output_names=["last_hidden_state"],
+			dynamic_axes={"input_ids": {0: "b", 1: "n"}, "attention_mask": {0: "b", 1: "n"}, "last_hidden_state": {0: "b", 1: "n"}},
+			opset_version=14)
+		print(f"saved {out}")
+		if a.int8:
+			from onnxruntime.quantization import QuantType, quantize_dynamic
+			q = out.with_name(out.name + "-q")
+			shutil.rmtree(q, ignore_errors=True)
+			q.mkdir()
+			for f in ("tokenizer.json", "prefix.txt"):
+				shutil.copy(out / f, q / f)
+			quantize_dynamic(str(out / "model.onnx"), str(q / "model.onnx"), weight_type=QuantType.QInt8)
+			print(f"saved {q}")
+		model.to(dev).train()
+
 	model.train()
 	for ep in range(a.epochs):
 		t0 = time.time()
@@ -142,30 +168,11 @@ def main():
 				if steps % 50 == 0:
 					print(f"  step {steps}: loss {total / steps:.3f}, {time.time() - t0:.0f} s", flush=True)
 				batch, seen = [], set()
-		print(f"epoch {ep + 1}: loss {total / max(steps, 1):.3f}, {steps} steps, {time.time() - t0:.0f} s")
+		print(f"epoch {ep + 1}: loss {total / max(steps, 1):.3f}, {steps} steps, {time.time() - t0:.0f} s", flush=True)
+		if a.each and ep + 1 < a.epochs:
+			export(out.with_name(f"{out.name}-e{ep + 1}"))
+	export(out)
 
-	model.eval().to("cpu")
-	if out.exists():
-		shutil.rmtree(out)
-	out.mkdir(parents=True)
-	shutil.copy(hf_hub_download(repo, tokfile), out / "tokenizer.json")
-	(out / "prefix.txt").write_text(prefix)
-	model.save_pretrained(out / "torch")  # kept even if the export below fails
-	ids = torch.ones(1, 8, dtype=torch.long)
-	torch.onnx.export(model, (ids, torch.ones_like(ids)), str(out / "model.onnx"),
-		input_names=["input_ids", "attention_mask"], output_names=["last_hidden_state"],
-		dynamic_axes={"input_ids": {0: "b", 1: "n"}, "attention_mask": {0: "b", 1: "n"}, "last_hidden_state": {0: "b", 1: "n"}},
-		opset_version=14)
-	print(f"saved {out}")
-	if a.int8:
-		from onnxruntime.quantization import QuantType, quantize_dynamic
-		q = out.with_name(out.name + "-q")
-		shutil.rmtree(q, ignore_errors=True)
-		q.mkdir()
-		for f in ("tokenizer.json", "prefix.txt"):
-			shutil.copy(out / f, q / f)
-		quantize_dynamic(str(out / "model.onnx"), str(q / "model.onnx"), weight_type=QuantType.QInt8)
-		print(f"saved {q}")
 
 
 if __name__ == "__main__":
