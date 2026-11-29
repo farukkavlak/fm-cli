@@ -3621,3 +3621,4 @@ Ask the board for: {0}?	Yönetimden istensin mi: {0}?
 Empty slot {0} ({1})?	{0}. yuva ({1}) boşaltılsın mı?
 There is a saved tactic called '{0}'; overwrite it?	'{0}' adında kayıtlı bir taktik var; üzerine yazılsın mı?
 Load '{0}' in place of the tactic in the active slot ({1})?	'{0}', etkin yuvadaki taktiğin ({1}) yerine yüklensin mi?
+Read as a sentence instead:	Cümle olarak okununca:

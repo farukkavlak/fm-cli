@@ -36,9 +36,14 @@ internal static partial class Program
 		&& !words.Any(w => w.StartsWith("--", StringComparison.Ordinal))
 		&& (CommandNames.Contains(words[0]) ? (!Mcp.TakesText(words[0]) || TakesNoWords.Contains(words[0]))
 			&& !words.Skip(1).All(w => w.All(char.IsDigit) || CommandFlags.GetValueOrDefault(words[0], []).Contains(Nl.Text.Fold(w)))
-			: !(words[0].Length <= 2 && CommandAliases.ContainsKey(words[0]))
+			// "p rinaldi" is player; "i want to talk to him" is no inbox, which reads no words
+			: !(words[0].Length <= 2 && CommandAliases.TryGetValue(words[0], out var meant) && (words.Length == 2 || Mcp.TakesText(meant)))
 				// "sor kaç puanımız var", "hafıza sil 2": an alias of a command of the CLI's own (no tool), which reads its words itself
 				&& !(CommandAliases.TryGetValue(Nl.Text.Fold(words[0]), out var own) && Mcp.OwnCommand(own)));
+
+	/// <summary>Plain words, three or more, with no option and no quoted phrase among them.</summary>
+	internal static bool CouldBeSentence(string[] words) =>
+		words.Length >= 3 && Model() != null && !words.Any(w => w.StartsWith('-') || w.Contains(' '));
 
 	/// <summary>
 	/// A word alone that is no command ("devam") and that the model surely reads as asking for one; any other such
@@ -48,7 +53,8 @@ internal static partial class Program
 		words is [var word] && word.Length > 1 && word.All(char.IsLetter) && !IsCommandWord(word)
 		&& Model() is { } model && Nl.Router.Understand(word, model).Calls.Count == 1;
 
-	public static async Task<int> Understand(string sentence, Func<string[], Task<int>> execute)
+	/// <param name="tried">the line was run as the command it starts with, and that did not understand it</param>
+	public static async Task<int> Understand(string sentence, Func<string[], Task<int>> execute, bool tried = false)
 	{
 		if (Model() is not { } model)
 		{
@@ -83,10 +89,13 @@ internal static partial class Program
 		// A line that starts with the command it means is that command, every word kept: the command says
 		// what it does not understand, where a filled-in call would drop the word ("dugout 1 zzz" opening advice 1).
 		var typed = sentence.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-		if (understood.Calls is [var only] && only.Tool == $"fm_{typed[0]}")
+		if (!tried && understood.Calls is [var only] && only.Tool == $"fm_{typed[0]}")
 		{
 			Learned.Next(typed[0]);
-			return await execute(typed);
+			var ran = await execute(typed);
+			// The command made nothing of the words, and what the sentence asks only reads: that ("contracts running out").
+			if (ran is not (1 or 64) || !SessionShowsStops || !CouldBeSentence(typed) || Mcp.EffectOf(only.Tool, only.Args) != Mcp.Effect.Read) return ran;
+			Console.WriteLine(Dim(L("Read as a sentence instead:")));
 		}
 
 		var calls = understood.Calls;

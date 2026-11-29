@@ -148,6 +148,14 @@ internal static class Session
 			var sentence = Program.IsSentence(words) || Program.IsSureWord(words);
 			if (!sentence) Nl.Learned.Next(Program.QuietCommand(words[0]));
 			var code = await Interruptible(() => sentence ? Program.Understand(string.Join(' ', words), Run) : Run(words));
+			// A sentence can start with a command's own name ("offer wolters out on loan", "reply to it"): the command
+			// that did not understand it did nothing, and the line is read as one.
+			if (code is 1 or 64 && !sentence && Program.CouldBeSentence(words))
+			{
+				Console.WriteLine(Program.Dim(L("Read as a sentence instead:")));
+				sentence = true;
+				code = await Interruptible(() => Program.Understand(string.Join(' ', words), Run, tried: true));
+			}
 			if (code == 0 && !sentence) Program.NoteTyped(words);
 			// A save loaded or the game closed is another starting point, not news.
 			if (Program.QuietCommand(words[0]) is "load" or "continue" or "start" or "stop")
