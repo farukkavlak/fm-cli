@@ -119,7 +119,8 @@ internal static partial class Program
 		if (Model() is not { } model) return false;
 		var known = (saveNames?.Names ?? []).Concat(shownPeople).ToList();
 		return Nl.Router.Understand(sentence, model, NameFit.StandIn(sentence, known)) is { Calls: [var call] }
-			&& call.Tool is not ("fm_reply" or "fm_inbox" or "fm_talk" or "fm_next" or "fm_offers" or "fm_news")
+			&& call.Tool is not ("fm_reply" or "fm_inbox" or "fm_talk" or "fm_offers" or "fm_news")
+			&& !(call.Tool is "fm_next" or "fm_continue" && stop.Answers.Any(a => DoneBy(a.Command) is "goon" or "open" or "skip"))
 			&& !stop.Answers.Any(a => a.Command is [var c, ..] && $"fm_{c}" == call.Tool);
 	}
 

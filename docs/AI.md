@@ -175,6 +175,17 @@ Order (before T211–T213). New work is added in this file, by id.
     A hurt man found by it not seen live since (same flags, same rule)
   - [ ] Team talk by words in `match` (a terminal): coded, Faruk to try
 - [ ] T219 Measured: a month of a season played by sentences only, TR + EN; every stuck place a tool bug
+  - [x] TR: 19 Jul to 20 Aug 2028 (scn-season-lists): search, shortlist, bid, contract, sale, training, tactic, talks, press,
+    a match played and two by result. About 50 tool bugs fixed, each seen live once or twice, not 3 times
+  - [x] Sentences not understood are kept in `tests/nl/played/`, not chased one by one: they are for the T227 retrain
+  - [ ] EN: the same (another club and league)
+  - [ ] Cards (contract terms) and yes/no menus take arrow keys only, no sentence
+  - [ ] `players --view` lists the view menu's own actions (copy, rename, delete, export) and takes them: no identity found yet
+  - [ ] A free-text question ("Which player?") takes another sentence as its answer; only a length and a position are told apart
+  - [ ] Word lists read the arguments (`Rules.cs`): measured 30 Nov, examples cannot replace them with today's data
+    (right tool given, 252 held: lists 95%, nearest examples 72%, a plain classifier 76%). Next: many more examples per
+    argument value, tool and argument learned together, a list deleted only where the model beats it
+  - [ ] Once at match day the player search said "no such player" (3 later tries fine)
 
 ## Open
 

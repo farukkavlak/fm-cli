@@ -1,0 +1,24 @@
+# Sentences said in the played month (T219, TR, 29-30 Nov 2026) that were not understood: what each was read as.
+# For the retrain (T227); the wanted command is judged then.
+"onuralp'i de listeye ekle" (at registration) -> shortlist add
+"lisans kaydını göster" -> list: register 40, saves delete 33
+"yardımcı antrenör lisans listesini seçsin" -> coaches lisans (want register --auto)
+"onuralp çakıroğlu'nun lisansını çıkar" -> release 27% (want register)
+"onu biraz daha anlat" -> match --instant 33 / tweak; "takımın en iyi oyuncuları kimler", "en iyi oyuncumuz kim" -> opponent/league; "ilk sıradakini izlemeye alalım" -> match --play 54 / scout player
+a drafted offer, then "gönder gitsin" -> opened the stop's message (harmless); "teklifi gönder" is the known words
+"takım toplantısı yapmamız gerekiyor mu" -> board 45/meeting 29
+"yarın maç çalışması olsun" -> friendly 47; "hangi taktikle oynuyoruz" -> tactic slot 67 / tactic 33; "gelen teklifi reddedelim 100 bin isteyelim" -> offers (counter)
+"Mesut Özdemir i gönderelim" -> sub
+"kadro listesini yardımcı doldursun" at the squad-list message opens the message again (its word fits the label)
+"Sertaç Bal'ın sorusuna cevap verelim" -> reply 46/talk 40; "bu hafta sonu için zayıf bir rakip bul" -> sub 53
+"kaç para istiyor bu çocuk" (player's demand) -> budget 53
+"maaş beklentisi ne" -> finances 80; "23 temmuzda hazırlık maçı yapalım" -> friendly 41/prep 39
+"şartları göster" (talks open) -> contracts 80; "ne istiyorlar" -> happiness 61
+"bu maçta genç oyuncuları oynatmak istiyorum", "kaleci kim" -> player 73, "utku'yu kaleye koy" right but 74%
+"bekiri ofansif orta sahaya koy" -> tactic role 61/player 39; "maçı başlat" between play/instant
+in match: "skor kaç", "maç nasıl gidiyor" (status), "kim yorgun" (sub), "çocukları biraz gazlayalım" (shout) weak
+"soldonun sözleşmesini uzatalım" -> release 34 (weighty; 'contract' 7); "bana boşta kalan kalecileri bul" -> staff find; "kupada kiminle eşleştik" asks competition; "sol bek rotasyonumuz" -> tactic role; "yeni bir gözlemci" ok; "u19 kadrosunu göster" squad; "antrenmanda oğuzhana orta çalıştır" 61
+lines: "haklısın bedelini düşürelim" -> lines 7/5 (want 1); "bu konuyu kendisiyle görüşeyim" right but asked
+lines "görüşmek istemiyorum reddet" (Reddet | Erdem ile Görüş) -> router offers
+lines "konuşalım kendisiyle" -> Bekir den çözmesini iste (want 3)
+stop "kabul edelim gitsin erdem" -> reddet (asked [e/H]); "utkunun teklifini reddet" ok
