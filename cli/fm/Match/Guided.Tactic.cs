@@ -241,9 +241,13 @@ internal static partial class Program
 		var benched = at >= 0 ? -1 : await BenchPlace(squad, words[0]);
 		if (at < 0 && benched < 0)
 		{
-			SlotOf(masks, words[0], L("Position"));
-			if (benchNames.Count > 0) Console.Error.WriteLine(L($"substitutes: {string.Join(", ", benchNames)}"));
-			return 1;
+			// several places fit: the one asked for
+			if (SlotOf(masks, words[0], L("Position")) is not { } asked)
+			{
+				if (benchNames.Count > 0) Console.Error.WriteLine(L($"substitutes: {string.Join(", ", benchNames)}"));
+				return 1;
+			}
+			at = asked;
 		}
 		var spot = at >= 0 ? SpotShown(masks[at]) : benchNames[benched];
 		var place = at >= 0 ? slots[at] : squad[benched];
@@ -252,7 +256,10 @@ internal static partial class Program
 		var label = at >= 0 ? spot : L("bench");
 
 		// Everyone the place's own list offers, the reserves too; the match squad when it cannot be read.
-		var offered = await SlotChoices(slot) ?? squad.Select(e => (Index: Field(e, "PlayerIndex"), Name: Field(e, "Name"))).ToList();
+		// Just after the page opens both can read empty: asked again until one has come (the seconds only an upper bound).
+		List<(string Index, string Name)>? choices = null;
+		await Until(async () => (choices = await SlotChoices(slot)) != null || squad.Any(e => Field(e, "Name").Length > 0), seconds: 8, every: 0.25);
+		var offered = choices ?? squad.Select(e => (Index: Field(e, "PlayerIndex"), Name: Field(e, "Name"))).ToList();
 		var names = offered.Select(o => o.Name).ToList();
 		if (names.Count == 0)
 		{
@@ -367,9 +374,12 @@ internal static partial class Program
 		var benched = at >= 0 ? -1 : await BenchPlace(squad, words[0]);
 		if (at < 0 && benched < 0)
 		{
-			SlotOf(masks, words[0], L("Position"));
-			if (squad.Count > 0) Console.Error.WriteLine(L($"substitutes: {string.Join(", ", squad.Select(e => Field(e, "Name")))}"));
-			return 1;
+			if (SlotOf(masks, words[0], L("Position")) is not { } asked)
+			{
+				if (squad.Count > 0) Console.Error.WriteLine(L($"substitutes: {string.Join(", ", squad.Select(e => Field(e, "Name")))}"));
+				return 1;
+			}
+			at = asked;
 		}
 		var spot = at >= 0 ? SpotShown(masks[at]) : $"{L("bench")} ({Field(squad[benched], "Name")})";
 		var place = at >= 0 ? Field(slots[at], "TeamSelectionIndex") : Field(squad[benched], "Index");

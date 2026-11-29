@@ -14,6 +14,17 @@ internal static partial class Router
 
 	public const string NoTool = "(none)";
 
+	/// <summary>
+	/// A word that starts with a command's own cue word ("mentaliteyi", "antrenmanda"): as good as a typo of a
+	/// player's name it may be, it is the command's word. Short cues do not count.
+	/// </summary>
+	public static bool KnowsWord(string word) => CueWords.Any(c => word.StartsWith(c, StringComparison.Ordinal));
+
+	private static string[]? cueWords;
+
+	private static string[] CueWords => cueWords ??= [.. Rules.SelectMany(r => r.Cues).SelectMany(c => c.Words)
+		.Where(w => w.Length >= 6 && w.All(char.IsAsciiLetterLower)).Distinct()];
+
 	private static Rule R(string tool, string cues, Action<Ctx>? args = null) => new(tool,
 		[.. cues.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Select(c =>
 		{
@@ -1005,6 +1016,12 @@ internal static partial class Router
 				if (c.Find("choose") is var ch && ch >= 0 && ch + 1 < c.W.Length) c.Set("choice", Ctx.Title(c.W[ch + 1]));
 			}),
 	];
+
+	/// <summary>The length a line says alone ("3 ay", "bir hafta"); null when it says none.</summary>
+	internal static string? LengthSaid(string line) => Length(new Ctx(new Text(line)));
+
+	/// <summary>The line names a position.</summary>
+	internal static bool PositionSaid(string line) => new Ctx(new Text(line)).Pos() != null;
 
 	private static string? OrdinalWordAt(Ctx c, int at) => Ctx.OrdinalOf(c.W[at]) is int ? c.W[at] : null;
 

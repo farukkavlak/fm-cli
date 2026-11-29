@@ -81,6 +81,13 @@ internal static partial class Program
 		else
 		{
 			var hits = Matching(offers, o => $"{o.Player} {o.Club}", wanted);
+			// "ankaragücünün erdem": names said in a sentence carry endings.
+			if (hits.Count == 0)
+			{
+				var typedNames = new Nl.Text(wanted).Words;
+				var fits = offers.Select(o => (Offer: o, Fit: Nl.NameFit.Score(typedNames, $"{o.Player} {o.Club}"))).Where(f => f.Fit > 0).ToList();
+				hits = [.. fits.Where(f => f.Fit == fits.Max(x => x.Fit)).Select(f => f.Offer)];
+			}
 			if (hits.Count != 1)
 			{
 				Console.Error.WriteLine(hits.Count == 0 ? L($"No offer pending for '{wanted}'.") : L($"'{wanted}' matches {hits.Count} offers; choose by number: offers"));

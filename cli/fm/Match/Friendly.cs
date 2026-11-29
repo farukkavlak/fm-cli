@@ -109,8 +109,9 @@ internal static partial class Program
 				return 0;
 			}
 			Table.Write(["#", L("KIND"), L("CLUB")], panel.Opponents.Select((o, i) => new[] { (i + 1).ToString(), o.Group, o.Team }).ToList());
+			ShowedList("friendly", panel.Opponents.Select(o => (o.Team, new[] { "friendly", o.Team })).ToList());
 			Console.WriteLine(L($"\nOpen dates: {(panel.Dates.Count > 0 ? $"{panel.Dates[0]} … {panel.Dates[^1]} ({panel.Dates.Count})" : "-")}"));
-			Console.WriteLine(L($"Match rules: {string.Join(" · ", panel.RuleNames.Select((r, i) => $"{i + 1} {r}"))}"));
+			Console.WriteLine(L($"Match rules: {string.Join(" · ", panel.RuleNames.Select((r, i) => $"{i + 1} {GameWords.Of(r)}"))}"));
 			Console.WriteLine(L("To propose one: friendly <#> [--date yyyy-mm-dd] [--away] [--rules <no>] --yes"));
 			return 0;
 		}
@@ -188,10 +189,11 @@ internal static partial class Program
 		if (ruleAt >= 0 && panel.Rules.Length > 0) await Fm.Get("select", ("ptr", panel.Rules), ("index", ruleAt.ToString()));
 
 		var day = await GameDateAt($"{panel.Data}.selectedDate") ?? "";
-		var summary = L($"{opponent.Team} · {(home ? L("home") : L("away"))} · {day}{(ruleAt >= 0 ? $" · {panel.RuleNames[ruleAt]}" : "")}");
-		if (!args.Contains("--yes"))
+		var summary = L($"{opponent.Team} · {(home ? L("home") : L("away"))} · {day}{(ruleAt >= 0 ? $" · {GameWords.Of(panel.RuleNames[ruleAt])}" : "")}");
+		if (!args.Contains("--yes") && !(Ui.Interactive && Ui.Ask(L($"Propose it? {summary}"), [L("Yes"), L("No")]) == 0))
 		{
 			await CloseFriendlyPanel();
+			if (Ui.Interactive) return 0;
 			Console.Error.WriteLine(L($"To propose: {summary}. To confirm: friendly {panel.Opponents.IndexOf(opponent) + 1}{(date != null ? $" --date {date}" : "")}{(home ? "" : " --away")}{(rule != null ? $" --rules {rule}" : "")} --yes"));
 			return 1;
 		}

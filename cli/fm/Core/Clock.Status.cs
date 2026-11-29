@@ -171,6 +171,11 @@ internal static partial class Program
 		// while the game still calls itself free to go on; going on would pass it by unanswered.
 		if ((Passable(flow) || flow is "NeedAction" or "PressConference") && await OpenQuestion() is { } asked)
 		{
+			if (flow == "NeedAction" && await HaltOnTalks() is { } talks)
+			{
+				if (!SessionShowsStops) Console.WriteLine(talks);
+				return 0;
+			}
 			Console.WriteLine(L($"There is an open question{(asked.Length > 0 ? $": \"{asked}\"" : "")}"));
 			// A conversation an answer opened holds the game (next refuses it); a question after a match does not.
 			Console.WriteLine(flow == "NeedAction" ? L("To answer: talk") : L("To answer: talk   ·   to go on without answering: next --skip"));

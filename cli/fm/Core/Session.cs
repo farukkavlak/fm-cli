@@ -83,7 +83,14 @@ internal static class Session
 			else
 			{
 				Program.ReadAhead();
-				var line = await editor.ReadLine(Prompt(), PromptWidth());
+				string? line;
+				// Typed where the line before asked something: run as if typed here.
+				if (Program.NextLine is { } next)
+				{
+					(line, Program.NextLine) = (next, null);
+					Console.WriteLine($"{Prompt()}{line}");
+				}
+				else line = await editor.ReadLine(Prompt(), PromptWidth());
 				if (line == null) break; // ctrl-D
 
 				words = Split(line);
@@ -117,6 +124,7 @@ internal static class Session
 					Program.ForgetList();
 					// A sentence at a stop, or a word that is no command: one of the stop's answers first, the router after.
 					// In a match under way a sentence is a shout, a change or the tactic, never "watch on": it goes to the router.
+					if (Program.StopNow is { Answers.Count: > 0, Kind: not "inmatch" } && Program.IsSentence(words)) await Program.ReadyNames();
 					if (Program.StopNow is { Answers.Count: > 0, Kind: not "inmatch" } at && (Program.IsSentence(words) || words is [var one] && !Program.IsCommandWord(one))
 					    && Program.StopAnswer(at, string.Join(' ', words)) is { } said)
 					{
@@ -137,13 +145,15 @@ internal static class Session
 			Program.ForgetNames();
 			Program.OpenedPlayer = null;
 			ran.Clear();
-			if (!Program.IsSentence(words)) Nl.Learned.Next(Program.QuietCommand(words[0]));
-			var code = await Interruptible(() => Program.IsSentence(words) ? Program.Understand(string.Join(' ', words), Run) : Run(words));
-			if (code == 0 && !Program.IsSentence(words)) Program.NoteTyped(words);
+			var sentence = Program.IsSentence(words) || Program.IsSureWord(words);
+			if (!sentence) Nl.Learned.Next(Program.QuietCommand(words[0]));
+			var code = await Interruptible(() => sentence ? Program.Understand(string.Join(' ', words), Run) : Run(words));
+			if (code == 0 && !sentence) Program.NoteTyped(words);
 			// A save loaded or the game closed is another starting point, not news.
 			if (Program.QuietCommand(words[0]) is "load" or "continue" or "start" or "stop")
 			{
 				Program.ForgetStop();
+				Program.ForgetShownPeople();
 				Program.GoalNow = null;
 				shownStop = null;
 				lastShown.Clear();

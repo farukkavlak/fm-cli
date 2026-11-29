@@ -103,7 +103,7 @@ internal static partial class Program
 
 		// A slot by its position, else by the player in it ("soldo"), held by his index in the squad
 		var at = SlotOf(masks, words[0], L("Position"), quiet: true) ?? await SlotOfPlayer(slots, words[0]) ?? -1;
-		if (at < 0 && SlotOf(masks, words[0], L("Position")) is null) return 1;
+		if (at < 0 && (SlotOf(masks, words[0], L("Position")) is not { } several || (at = several) < 0)) return 1;
 		var spot = SpotShown(masks[at]);
 		// A role named by the game's code ("DeepLyingPlaymaker", "OPPressingFullBack") says its phase itself
 		var code = words.Count >= 2 ? RoleCodes.Of(words[1]) : null;
@@ -283,7 +283,8 @@ internal static partial class Program
 				quiet.Restart();
 				return false;
 			}
-			return quiet.Elapsed.TotalSeconds >= (picked != old ? 0.2 : 1.5);
+			// Ten can be read on the way to eleven: fewer is believed only once it has stayed so.
+			return quiet.Elapsed.TotalSeconds >= (picked != old && Eleven(tactic).Count == 11 ? 0.2 : 1.5);
 		}, seconds: 12, every: 0.25);
 		var full = settled && Eleven(tactic).Count == 11;
 		var names = Eleven(tactic);
@@ -371,9 +372,14 @@ internal static partial class Program
 		var paired = Enumerable.Range(0, masks.Count).Where(i => known.Count > 0 && Squash(known.GetValueOrDefault(Spot(Central(masks[i])), "")) == wanted).ToList();
 		if (paired.Count == 1) return paired[0];
 		if (paired.Count == 0 && english.FindIndex(s => Squash(s) == wanted) is >= 0 and var code) return code;
+		// The CLI's English code of a pair ("DC", what a sentence's "stopere" is read as): both its places.
+		if (paired.Count == 0) paired = Enumerable.Range(0, masks.Count).Where(i => Squash(Spot(Central(masks[i]))) == wanted).ToList();
+		if (paired.Count == 1) return paired[0];
 		var close = paired.Count > 1 ? paired : Enumerable.Range(0, masks.Count).Where(i => Squash(shown[i]).StartsWith(wanted, StringComparison.Ordinal) && wanted.Length > 0).ToList();
 		if (close.Count == 1) return close[0];
 		if (quiet) return null;
+		if (close.Count > 1 && Ui.Ask(L($"{what}: which '{typed}'?"), close.Select(i => shown[i]).ToList()) is { } picked) return close[picked];
+		if (close.Count > 1 && Ui.Interactive) return null;
 		Console.Error.WriteLine(close.Count == 0 ? L($"{what}: there is no option '{typed}'. Options:") : L($"{what}: '{typed}' matches more than one option:"));
 		foreach (var i in close.Count == 0 ? Enumerable.Range(0, masks.Count) : close) Console.Error.WriteLine($"  {shown[i]}");
 		return null;

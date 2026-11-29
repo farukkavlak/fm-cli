@@ -26,7 +26,8 @@ internal static partial class Program
 		["match"] => "goon",
 		["next", "--skip", ..] => "skip",
 		["next", ..] => "open",
-		["vision", "end", ..] => "end",
+		["contract"] => "goon",
+		["contract", "--cancel"] or ["vision", "end", ..] => "end",
 		["talk", ..] or ["setpieces", "new", ..] => "answer",
 		["tour", ..] => "goon",
 		// one offer of the list, one message: about something, said by its own words
@@ -60,6 +61,9 @@ internal static partial class Program
 		if (count == 0) return null;
 		var words = new Text(sentence).Words;
 		if (words.Length == 0) return null;
+		// An answer typed as it is shown is that answer, as its number is.
+		var whole = Enumerable.Range(0, count).Where(i => Text.Fold(stop.Answers[i].Label.Trim()) == Text.Fold(sentence.Trim())).ToList();
+		if (whole is [var same]) return new SaidAnswers([same], new HashSet<string>());
 		bool Says(string cue) => words.Any(w => Text.Matches(w, cue, typo: false));
 
 		if (sentence.TrimEnd().EndsWith('?')) return null;
@@ -95,6 +99,9 @@ internal static partial class Program
 			// Said what to do, and none of these does it: an answer about something leads to answers that may
 			// (an offer, then accepting it), when the sentence said which, or there is one; only for what such
 			// answers lead to ("kapat" at a message is not opening it).
+			// One of the save's players or clubs said, that no answer here is about: not this stop's
+			// ("ankaragücünün erdem teklifini reddet" at a message about the squad list).
+			if (best == 0 && SaysSaveName(words)) return null;
 			var about = candidates.Where(i => DoneBy(stop.Answers[i].Command) == null).ToList();
 			if (about.Count > 0 && (best > 0 || about.Count == 1 || LastSure && done.Overlaps(["open", "view", "answer"]))
 			    && done.Overlaps(["accept", "reject", "stall", "view", "open", "answer"]))
@@ -119,7 +126,11 @@ internal static partial class Program
 			ShowAnswers(stop, said.Places);
 			Console.Write(L("Which one (its number, Enter: none)? "));
 			var typed = Console.ReadLine()?.Trim();
-			if (!int.TryParse(typed, out var n) || !said.Places.Contains(n - 1)) return ([], new HashSet<string>(), true);
+			if (!int.TryParse(typed, out var n) || !said.Places.Contains(n - 1))
+			{
+				AnotherLine(typed ?? "");
+				return ([], new HashSet<string>(), true);
+			}
 			at = n - 1;
 		}
 		var (label, command) = stop.Answers[at];

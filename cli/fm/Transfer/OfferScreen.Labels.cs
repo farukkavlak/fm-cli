@@ -7,7 +7,7 @@ internal sealed partial class OfferScreen
 {
 	/// <summary>A term as one line of the edit menu: its value, and its lock when it is not the usual.</summary>
 	public static string MenuLine(Term row) =>
-		$"{Say(row.Label)}: {row.Shown}" + (row.Lock is { Value: not "Negotiable" and not "" } l ? $" ({SayLock(l.Value)})" : "");
+		$"{Say(row.Label)}: {SayValue(row.Shown)}" + (row.Lock is { Value: not "Negotiable" and not "" } l ? $" ({SayLock(l.Value)})" : "");
 
 	/// <summary>The padlock's states are the CLI's names for the game's indices (<see cref="Locks"/>).</summary>
 	public static string SayLock(string lockName) => lockName switch

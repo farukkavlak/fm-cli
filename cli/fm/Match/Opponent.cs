@@ -148,7 +148,7 @@ internal static partial class Program
 			}));
 			return 0;
 		}
-		Console.WriteLine($"{Field(team, "Name")} · {Field(team, "Description")}");
+		Console.WriteLine(string.Join(" · ", new[] { Field(team, "Name"), Field(team, "Description") }.Where(t => t.Length > 0)));
 		var inDays = days.Length > 0 ? Lf(days == "1" ? " · in {0} day" : " · in {0} days", days) : "";
 		Console.WriteLine(L($"  Match: {venue}{inDays}{(Field(fixture, "KickoffTime") is { Length: > 0 } k ? $" · {k}" : "")}"));
 		foreach (var (_, label, value) in rows)

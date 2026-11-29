@@ -133,14 +133,14 @@ internal static class NameFit
 	/// The sentence with each of the save's players in it put as a name the model was taught with,
 	/// a club named just before him left out: "pendikspor susak hakkinda bilgi" is seen as "rinaldi
 	/// hakkinda bilgi". A word only starting a name is not taken for it, nor a word under four letters, nor
-	/// a common word on its own ("usta", "emir"). Null when there is nobody to put in.
+	/// a common word on its own ("usta", "emir"), nor a command's own word that is one letter off a name ("mentaliteyi"). Null when there is nobody to put in.
 	/// </summary>
 	public static string? StandIn(string sentence, IEnumerable<SaveName> known)
 	{
 		var all = known.ToList();
 		var words = new Text(sentence).Words;
 		var players = all.Where(k => k.Kind == SaveName.Player).Select(k => (k, Words(k.Name))).ToList();
-		bool Fits(string w) => w.Length >= 4 && players.Any(p => p.Item2.Any(x => Fit(w, x) is Exact or Ended or Typo));
+		bool Fits(string w) => w.Length >= 4 && players.Any(p => p.Item2.Any(x => Fit(w, x) is Exact or Ended || Fit(w, x) == Typo && !Router.KnowsWord(w)));
 		var output = new List<string>();
 		var put = 0;
 		for (var i = 0; i < words.Length; i++)

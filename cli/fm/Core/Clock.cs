@@ -579,6 +579,12 @@ internal static partial class Program
 				// A conversation an answer opened holds its message until it ends; the message is not the step.
 				if ((await TalkOptions()).Count > 0)
 				{
+					// Contract talks are a conversation with an agent, told by their screen of terms.
+					if (await HaltOnTalks() is { } told)
+					{
+						output.WriteLine(told);
+						return;
+					}
 					Halt("talk", null, (L("go on with the conversation"), ["talk"]));
 					output.WriteLine(L("A conversation is open; the message closes when it is over. To go on: talk"));
 					return;
@@ -704,6 +710,14 @@ internal static partial class Program
 		}
 
 		if (!string.IsNullOrEmpty(button) && button is not ("Continue" or "Response Required")) output.WriteLine(L($"Continue button: {GameWords.Of(button)}"));
+	}
+
+	/// <summary>Contract talks open as a stop of their own, and the line that says it; null when their screen is not up.</summary>
+	private static async Task<string?> HaltOnTalks()
+	{
+		if (await OfferScreen.Read(Fm, "contract") is not { } talks) return null;
+		Halt("contract", [talks.Player], (L("go on with the talks"), ["contract"]), (L("leave the talks"), ["contract", "--cancel"]));
+		return L($"Contract talks with {talks.Player} are open. To go on: contract   ·   to leave: contract --cancel");
 	}
 
 	/// <summary>Match day as a stop: played as the game plays it, or straight to the result.</summary>

@@ -62,7 +62,8 @@ internal static partial class Program
 			var state = await Fm.GetJson("state");
 			var club = await Fm.Pull("Human.Club", "Name,UniqueId");
 			var key = $"{Field(state, "Date")}|{Field(club, "UniqueId")}";
-			if (saveNames is { } kept && kept.Key == key) return kept.Names;
+			List<SaveName> WithShown(List<SaveName> held) => [.. held, .. shownPeople.Where(s => held.All(h => h.Id != s.Id || h.Kind != s.Kind))];
+			if (saveNames is { } kept && kept.Key == key) return WithShown(kept.Names);
 
 			var names = new List<SaveName>();
 			void Add(string kind, JsonElement r)
@@ -91,13 +92,23 @@ internal static partial class Program
 			// The players and clubs of the transfer activity: offers made and received, by their ids.
 			foreach (var p in await TransferActivityNames()) if (names.All(n => n.Id != p.Id || n.Kind != p.Kind)) names.Add(p);
 			saveNames = (key, names);
-			return names;
+			return WithShown(names);
 		}
 		catch (Exception e) when (e is FmError or FmUnavailable or FmBusy or HttpRequestException or JsonException or TaskCanceledException or InvalidOperationException)
 		{
 			return [];
 		}
 	}
+
+	/// <summary>A player or club of the save named in the words, by the names read last; a common word or a command's is no name.</summary>
+	private static bool SaysSaveName(IEnumerable<string> words)
+	{
+		var names = (saveNames?.Names ?? []).Concat(shownPeople).SelectMany(n => NameFit.Words(n.Name)).Where(w => w.Length >= 4).ToHashSet();
+		return words.Any(w => w.Length >= 4 && !Ctx.IsCommon(w) && !Router.KnowsWord(w) && names.Any(n => NameFit.Fit(w, n) >= NameFit.Ended));
+	}
+
+	/// <summary>The save's names read ahead of a sentence that may be a stop's.</summary>
+	internal static Task ReadyNames() => SaveNames();
 
 	/// <summary>The shortlist's players and their clubs, by their ids, kept for later sentences.</summary>
 	private static async Task KeepShortlistNames(List<JsonElement> players)

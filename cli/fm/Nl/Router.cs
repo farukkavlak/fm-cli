@@ -97,9 +97,16 @@ internal static partial class Router
 	{
 		if (r.Calls.Count < 2) return false;
 		if (new Text(text).Words.Any(w => Strong.Contains(w))) return true;
-		if (tools.FirstOrDefault() is not { Weight: >= Unsure } top || r.Calls.Any(c => c.Tool == top.Tool)) return true;
+		if (tools.FirstOrDefault() is not { Weight: >= Unsure } top) return true;
+		// The pick is one part's tool: the other parts are asks of their own, unless they only read and the pick,
+		// read from the whole sentence, has arguments its own part does not ("stoper lazım, 25 yaş altı, 1 milyona kadar").
+		if (r.Calls.Where(c => c.Tool == top.Tool).ToList() is { Count: > 0 } own)
+			return own.Count > 1 || Fill(top.Tool, new Text(text), 0).Args.Count <= own[0].Args.Count
+				|| r.Calls.Any(c => c.Tool != top.Tool && Mcp.EffectOf(c.Tool, c.Args) != Mcp.Effect.Read);
 		var parts = Parts(text);
 		if (parts.Count != r.Calls.Count) return true;
+		// Surely one tool, and near in every part too: the parts are that one ask's.
+		if (top.Weight >= Sure && parts.All(p => near.Candidates(p.Text, null).Take(3).Any(c => c.Tool == top.Tool))) return false;
 		return parts.Zip(r.Calls).All(pc => near.Candidates(pc.First.Text, null).Take(3).Any(c => c.Tool == pc.Second.Tool));
 	}
 
@@ -175,15 +182,20 @@ internal static partial class Router
 	/// as a name it was taught with (<see cref="NameFit.StandIn"/>). It knows "rinaldiye bak" and
 	/// not "hreljaya bak"; the arguments are still read from the words typed.
 	/// </remarks>
-	public static Understood Understand(string text, Neighbours near, string? seen = null)
+	/// <param name="shut">says of a call that the game cannot take it now (a shout with no match on): it is neither run nor offered.</param>
+	public static Understood Understand(string text, Neighbours near, string? seen = null, Func<Call, bool>? shut = null)
 	{
 		var r = Route(text);
 		seen ??= text;
 		var vector = near.Embed([seen])[0];
 		var rank = near.Rank(seen, vector, 15);
+		bool Shut(string call) => shut != null && call.StartsWith('"') && shut(Fill(JsonNode.Parse(call)!.GetValue<string>(), new Text(text), 0));
+		// the shares stay as voted: a call left alone is no surer for it
+		rank = [.. rank.Where(v => !Shut(v.Call))];
 		var tools = rank.Where(v => v.Call.StartsWith('"')).Select(v => (Tool: JsonNode.Parse(v.Call)!.GetValue<string>(), v.Weight)).ToList();
 		if (SplitHolds(text, r, tools, near)) return new Understood(r.Calls, [], []);
 		var pick = near.Pick(seen, vector);
+		if (Shut(pick)) pick = rank.Count > 0 ? rank[0].Call : "null";
 		if (pick.StartsWith('[')) return new Understood(r.Calls, [], []);
 		List<string> voted = [.. tools.Select(t => t.Tool).Take(5)];
 		if (pick == "null")

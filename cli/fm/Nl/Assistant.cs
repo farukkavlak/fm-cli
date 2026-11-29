@@ -40,6 +40,14 @@ internal static partial class Program
 				// "sor kaç puanımız var", "hafıza sil 2": an alias of a command of the CLI's own (no tool), which reads its words itself
 				&& !(CommandAliases.TryGetValue(Nl.Text.Fold(words[0]), out var own) && Mcp.OwnCommand(own)));
 
+	/// <summary>
+	/// A word alone that is no command ("devam") and that the model surely reads as asking for one; any other such
+	/// word is told as an unknown command, with the command it is near to.
+	/// </summary>
+	internal static bool IsSureWord(string[] words) =>
+		words is [var word] && word.Length > 1 && word.All(char.IsLetter) && !IsCommandWord(word)
+		&& Model() is { } model && Nl.Router.Understand(word, model).Calls.Count == 1;
+
 	public static async Task<int> Understand(string sentence, Func<string[], Task<int>> execute)
 	{
 		if (Model() is not { } model)
@@ -52,7 +60,8 @@ internal static partial class Program
 		var known = await SaveNames();
 		Nl.Ctx.FullNames = [.. known.Where(k => k.Kind == SaveName.Player).Select(k => new Nl.Text(k.Name).Words.ToArray()).Where(w => w.Length >= 1)];
 		var seen = NameFit.StandIn(sentence, known);
-		var understood = Nl.Router.Understand(sentence, model, seen);
+		var shut = await ShutNow();
+		var understood = Nl.Router.Understand(sentence, model, seen, shut);
 		// smart mode: the cloud model the user set up, asked only when the router is not sure
 		if (understood.Calls.Count == 0 && Cloud.Current() is { } cloud)
 		{
@@ -101,7 +110,7 @@ internal static partial class Program
 			// the router agreed on runs by itself only when it changes nothing in the game
 			var agreed = understood.FromCloud && !chosen && Mcp.EffectOf(call.Tool, call.Args) != Mcp.Effect.Read;
 			// a bare Enter took the first without naming it: what cannot be taken back is still asked
-			if (IsWeighty(call) && (byEnter || !(chosen && call.Ask.Count == 0)) || agreed)
+			if (IsWeighty(call) && !AsksItself(call) && (byEnter || !(chosen && call.Ask.Count == 0)) || agreed)
 			{
 				if (!Confirm(L($"Run `{shown}`?"))) return Stopped(done, calls.Skip(i), NothingRun, calls.Count);
 				yes = true;
@@ -175,6 +184,22 @@ internal static partial class Program
 		return Taught(near, dir);
 	}
 
+	/// <summary>
+	/// What the game cannot take now, by its own state: shouts, tweaks, the assistant's in-match advice and the clock's
+	/// pause with no match on, and a substitution that is not two men (with both it is who starts, who sits).
+	/// Null when there is a match, or the game cannot be asked.
+	/// </summary>
+	private static async Task<Func<Nl.Router.Call, bool>?> ShutNow()
+	{
+		try
+		{
+			if (Field(await Fm.GetJson("state"), "DuringMatch") == "True") return null;
+		}
+		catch (Exception e) when (e is FmError or FmUnavailable or FmBusy or HttpRequestException or TaskCanceledException) { return null; }
+		return call => call.Tool is "fm_shout" or "fm_tweak" or "fm_dugout" or "fm_pause"
+			|| call.Tool == "fm_sub" && !(call.Args.ContainsKey("on") && call.Args.ContainsKey("off"));
+	}
+
 	private static string? learnedFrom;
 
 	/// <summary>The user's own sentences put in the vote, again whenever the file has changed (a session goes on learning).</summary>
@@ -196,6 +221,14 @@ internal static partial class Program
 
 	/// <summary>A call that cannot be taken back and matters (Mcp.Effect.Weighty): shown and run only on a yes.</summary>
 	internal static bool IsWeighty(Nl.Router.Call call) => Mcp.EffectOf(call.Tool, call.Args) == Mcp.Effect.Weighty;
+
+	/// <summary>
+	/// The commands that show what they will do and ask at a terminal before doing it (an offer answered, a player
+	/// offered round or let go, staff let go, a friendly proposed, contract terms on their card): asking here too would ask twice, and say less.
+	/// </summary>
+	private static bool AsksItself(Nl.Router.Call call) =>
+		Ui.Interactive && call.Tool is ("fm_offers" or "fm_propose" or "fm_release" or "fm_staff_fire" or "fm_friendly" or "fm_contract")
+		&& !(Typed(call) ?? []).Any(w => w is "--yes" or "--sign" or "--cancel");
 
 	/// <summary>
 	/// The likely commands, each with its share of the vote and a short line of what that call does
@@ -225,6 +258,7 @@ internal static partial class Program
 		var answer = Console.ReadLine()?.Trim();
 		// no input at all (a script's closed stdin) picks nothing; an empty line is Enter
 		if (answer == null) return (null, null, false);
+		if (AnotherLine(answer)) return (null, null, false);
 		if (answer.Length == 0) return (options[0].Call, null, true);
 		if (int.TryParse(answer, out var n) && n >= 1 && n <= options.Count) return (options[n - 1].Call, null, false);
 		if (answer != "0") return (null, null, false);
@@ -380,18 +414,30 @@ internal static partial class Program
 				var at = int.TryParse(typed, out var n) && n >= 1 && n <= choices.Count ? n - 1
 					: choices.FindIndex(c => c.Equals(typed, StringComparison.OrdinalIgnoreCase)) is var i2 and >= 0 ? i2
 					: shown.FindIndex(c => Nl.Text.Fold(c) == Nl.Text.Fold(typed));
-				if (at < 0) return false;
+				if (at < 0)
+				{
+					AnotherLine(typed);
+					return false;
+				}
 				call.Args[name] = choices[at];
 				continue;
 			}
 			// a player the sentence did not name: the one last named in this session is offered ("bu
 			// oyuncuyu kısa listeye ekle", "teklifi 4 milyona çıkar"), shown, never taken unasked
 			var last = PlayerArgs.TryGetValue(call.Tool, out var playerArgs) && playerArgs.Contains(name) ? lastPlayer : null;
+			// "teklifi gönder": the offer just drawn up; what runs is shown with his name and asked before it is sent
+			if (last != null && call.Tool == "fm_offer" && call.Args["send"] is JsonValue sent && sent.TryGetValue<bool>(out var send) && send)
+			{
+				call.Args[name] = last;
+				continue;
+			}
 			Console.Write(last != null ? $"{question} {L($"(Enter: {last})")} " : $"{question} ");
 			// Enter takes the one offered; the end of the input takes nothing
 			if (Console.ReadLine()?.Trim() is not { } answer) return false;
 			if (answer.Length == 0 && last != null) answer = last;
 			if (answer.Length == 0) return false;
+			// no length, no position in it: something else was said ("kimler sakat")
+			if ((name == "length" && Nl.Router.LengthSaid(answer) == null || name == "position" && !Nl.Router.PositionSaid(answer)) && AnotherLine(answer)) return false;
 			call.Args[name] = answer;
 		}
 		return true;
@@ -400,8 +446,26 @@ internal static partial class Program
 	private static bool Confirm(string question)
 	{
 		Console.Write($"{question} {L("[y/N]")} ");
-		return IsYes((Console.ReadLine() ?? "").Trim());
+		var answer = (Console.ReadLine() ?? "").Trim();
+		if (IsYes(answer)) return true;
+		AnotherLine(answer);
+		return false;
 	}
+
+	/// <summary>
+	/// A sentence typed in the session in place of the answer asked for: the answer is no, and the sentence is the
+	/// session's next line (<see cref="NextLine"/>). One that starts with a yes or a no is only an answer.
+	/// </summary>
+	private static bool AnotherLine(string answer)
+	{
+		var words = Session.Split(answer);
+		if (!SessionShowsStops || !IsSentence(words) || IsYes(words[0]) || Nl.Text.Fold(words[0]) is "n" or "no" or "h" or "hayir") return false;
+		NextLine = answer;
+		return true;
+	}
+
+	/// <summary>The line the session runs next, typed where an answer was asked for.</summary>
+	internal static string? NextLine;
 
 	private static bool IsYes(string answer) => Nl.Text.Fold(answer) is "y" or "yes" or "e" or "evet" or "true";
 }

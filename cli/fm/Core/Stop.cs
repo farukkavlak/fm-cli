@@ -57,6 +57,7 @@ internal static partial class Program
 		"bid" => L("A bid of ours was accepted"),
 		"setpieces" => L("The set piece wizard"),
 		"vision" => L("The club vision meeting"),
+		"contract" => L("Contract talks are open"),
 		"talk" => L("A conversation is open"),
 		LinesKind => L("What do you say?"),
 		"tour" => L("A guided tour"),

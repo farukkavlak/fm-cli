@@ -7,7 +7,11 @@ internal static partial class Program
 	/// <summary>At a terminal: the card, and the arrows to change it, until it is signed or put aside.</summary>
 	private static async Task<int> HoldTalks(List<string> terms)
 	{
-		var failed = await ApplyTerms(terms) is { Count: 0 } ? null : L("Some --terms are not at this step; change them on the card by hand.");
+		// A term that is not among the promises waits for the terms, and is set there.
+		var left = await ApplyTerms(terms);
+		var inPromises = await OfferScreen.Read(Fm, "contract") is { Stage: "Promises" };
+		string? Missing() => left is null or { Count: > 0 } ? L("Some --terms are not at this step; change them on the card by hand.") : null;
+		var failed = left is { Count: > 0 } && inPromises ? L($"Set once the promises are confirmed: {string.Join(", ", left)}") : Missing();
 		var said = await AgentSays();
 		var notes = new List<string>();
 		while (true)
@@ -16,6 +20,16 @@ internal static partial class Program
 			{
 				Console.WriteLine(L("The negotiation screen closed."));
 				return 0;
+			}
+			if (inPromises && now.Stage != "Promises")
+			{
+				inPromises = false;
+				if (left is { Count: > 0 })
+				{
+					left = await ApplyTerms(left);
+					failed = Missing();
+					if (await OfferScreen.Read(Fm, "contract") is { } set) now = set;
+				}
 			}
 			now = await now.WithReasons(Fm);
 			Ui.Out.Clear(true);

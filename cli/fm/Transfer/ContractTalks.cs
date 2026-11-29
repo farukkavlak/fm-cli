@@ -172,7 +172,7 @@ internal static partial class Program
 		{
 			var asked = terms[i];
 			if (await SetTerm("contract", asked) is not { } failed) { done.Add(asked); continue; }
-			if (failed.StartsWith(L("there is no such term"), StringComparison.Ordinal)) { left.Add(asked); continue; }
+			if (termMissing) { left.Add(asked); continue; }
 			Console.Error.WriteLine($"{asked}: {failed}");
 			Halfway.Stop(done, terms.Skip(i + 1), 1);
 			return null;

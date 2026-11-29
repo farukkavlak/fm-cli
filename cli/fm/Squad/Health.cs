@@ -71,8 +71,8 @@ internal static partial class Program
 		Section(L("Tired (condition under 85%)"), [L("PLAYER"), L("CONDITION")], tired.Select(p => (string[])[Field(p, "Name"), GameNumbers.Percent(Number(p, "Condition"))]));
 		Section(L("Low match sharpness (under 60%)"), [L("PLAYER"), L("MATCH SHARPNESS")], rusty.Select(p => (string[])[Field(p, "Name"), GameNumbers.Percent(Number(p, "Sharpness"))]));
 		Title(L($"Highest injury risk (the game's rating {top})"), atRisk.Count == 0);
-		if (atRisk.Count > 0) Console.WriteLine($"  {string.Join(", ", atRisk.Select(p => Field(p, "Name")))}");
-		if (tired.Count + atRisk.Count > 0) Console.WriteLine(L("\nTo rest them: intensity <player> \"rest 1\""));
+		if (atRisk.Count > 0) Console.WriteLine($"  {(atRisk.Count == risky.Count ? L("the whole squad alike") : string.Join(", ", atRisk.Select(p => Field(p, "Name"))))}");
+		if (tired.Count > 0 || atRisk.Count > 0 && atRisk.Count < risky.Count) Console.WriteLine(L("\nTo rest them: intensity <player> \"rest 1\""));
 		return 0;
 	}
 }

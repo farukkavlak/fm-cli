@@ -18,8 +18,18 @@ internal static partial class Program
 		ShowedList(from, rows.Select((r, i) => (i + 1, r)).ToDictionary(x => x.Item1, x => x.r));
 
 	/// <summary>The rows a list command just showed, each under the number it showed for it.</summary>
-	private static void ShowedList(string from, Dictionary<int, (string Label, string[] Command)> rows) =>
+	private static void ShowedList(string from, Dictionary<int, (string Label, string[] Command)> rows)
+	{
 		lastList = rows.Count > 0 ? new PickList(from, rows) : null;
+		var people = rows.Values.Select(r => r.Command is ["player", var who] && who.LastIndexOf(" #", StringComparison.Ordinal) is var cut and > 0
+			? new Nl.SaveName(Nl.SaveName.Player, who[(cut + 2)..], who[..cut]) : null).OfType<Nl.SaveName>().ToList();
+		if (people.Count > 0) shownPeople = [.. people, .. shownPeople.Where(s => people.All(p => p.Id != s.Id)).Take(60 - Math.Min(60, people.Count))];
+	}
+
+	/// <summary>The players the lists shown last named, by their ids: a sentence after the list can name one of them.</summary>
+	private static List<Nl.SaveName> shownPeople = [];
+
+	internal static void ForgetShownPeople() => shownPeople = [];
 
 	internal static void ForgetList() => lastList = null;
 

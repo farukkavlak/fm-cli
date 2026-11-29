@@ -50,6 +50,10 @@ internal static partial class Program
 			.Where(p => p >= 1 && p <= count).Distinct().ToList();
 		if (places.Count == 1 && words.Length <= 3) return new SaidAnswers([places[0] - 1], new HashSet<string>());
 
+		// A line typed as it is shown is that line, as its number is.
+		var whole = Enumerable.Range(0, count).Where(i => Nl.Text.Fold(stop.Answers[i].Label.Trim()) == Nl.Text.Fold(sentence.Trim())).ToList();
+		if (whole is [var same]) return new SaidAnswers([same], new HashSet<string>());
+
 		if (Model() is not { } router || embedder == null) return null;
 		// A line said in part is near that part: each line is held whole and by its clauses (split at its
 		// punctuation), and counts as near as the nearest of them.
@@ -79,8 +83,11 @@ internal static partial class Program
 		// A command said in words that a line also has ("kulübün kararlarını göster") comes about as near to what the
 		// router knows as asking for something: a line not clearly nearer than that is shown and said on a yes. The
 		// router's examples for saying a line (talk, reply) do not count against the lines.
-		var other = router.Nearest(vectors[0], 1, call => !call.Contains("fm_talk", StringComparison.Ordinal) && !call.Contains("fm_reply", StringComparison.Ordinal))
-			.Select(n => n.Sim).DefaultIfEmpty(0).Max();
+		var nearest = router.Nearest(vectors[0], 1, call => !call.Contains("fm_talk", StringComparison.Ordinal) && !call.Contains("fm_reply", StringComparison.Ordinal))
+			.DefaultIfEmpty(("null", 0f)).First();
+		// As good as a command's own example and far from every line ("devam edelim"): that command.
+		if (nearest.Item1 != "null" && nearest.Item2 is >= 0.9f && nearest.Item2 - best >= 0.25f) return null;
+		var other = nearest.Item2;
 		LastLineSims += $" other:{other:0.00}";
 		var clear = best - other >= LinesOther;
 		var second = count > 1 ? sims[order[1]] : -1f;

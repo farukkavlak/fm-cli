@@ -84,6 +84,9 @@ internal static partial class Program
 		}
 	}
 
+	/// <summary>The last term asked for (<see cref="SetTerm"/>) is not among this step's: it may be another step's.</summary>
+	private static bool termMissing;
+
 	/// <summary>
 	/// "Label=value[,value]": the term is added if it is not there yet, then each value goes to
 	/// its lock when it names one, to its dropdown when it is one of its choices, and to its
@@ -91,6 +94,7 @@ internal static partial class Program
 	/// </summary>
 	private static async Task<string?> SetTerm(string route, string asked)
 	{
+		termMissing = false;
 		// A name alone adds the term as it comes ("Will appoint player as captain").
 		var eq = asked.IndexOf('=');
 		if (eq == 0) return L("format: \"Term=value\", e.g. \"Percentage Of Next Sale=20%\"");
@@ -136,7 +140,11 @@ internal static partial class Program
 		if (row == null)
 		{
 			var add = now.Adds.FirstOrDefault(a => a.Choice.Named(label, Fold) != null);
-			if (add == null) return L($"there is no such term. Those that can be added: {string.Join(", ", now.Adds.SelectMany(a => a.Choice.Open))}");
+			if (add == null)
+			{
+				termMissing = true;
+				return L($"there is no such term. Those that can be added: {string.Join(", ", now.Adds.SelectMany(a => a.Choice.Open))}");
+			}
 			var full = add.Choice.Named(label, Fold)!;
 			if (add.Choice.Disabled.Contains(full)) return L($"the game does not give the '{label}' clause in this offer (closed in the list)");
 			if (await OfferScreen.Add(Fm, add, full, route) is { } failed) return failed;

@@ -365,10 +365,11 @@ internal static partial class Program
 		if (lists.Count > 1)
 		{
 			var hits = Option(args, "--to") is { } to ? Matching(lists, l => l, to) : [];
+			if (hits.Count != 1 && Option(args, "--to") == null && Ui.Ask(L($"{name} — which shortlist?"), lists) is { } chosen) hits = [lists[chosen]];
 			if (hits.Count != 1)
 			{
 				await Fm.Get("actions", ("close", "1"));
-				Console.Error.WriteLine(L($"Which shortlist? --to \"<list>\": {string.Join(" · ", lists)}"));
+				if (Option(args, "--to") != null || !Ui.Interactive) Console.Error.WriteLine(L($"Which shortlist? --to \"<list>\": {string.Join(" · ", lists)}"));
 				return 64;
 			}
 			adds = adds.Where(e => ListOf(e) == hits[0]).ToList();
