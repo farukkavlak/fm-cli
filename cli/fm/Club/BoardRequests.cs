@@ -63,7 +63,9 @@ internal static partial class Program
 		var request = hits[0];
 		var shown = Named(request);
 
-		if (!args.Contains("--yes"))
+		var agreed = Ui.Agreed(args.Contains("--yes"), L($"Ask the board for: {shown}?"));
+		if (agreed == false) return 0;
+		if (agreed == null)
 		{
 			Console.Error.WriteLine(L($"To ask the board for: {shown}. To confirm: board request {requests.IndexOf(request) + 1} --yes"));
 			return 1;

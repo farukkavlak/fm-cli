@@ -19,7 +19,11 @@ internal static partial class Program
 
 		var file = Path.Combine(SavesFolder, name + ".fm");
 		var exists = File.Exists(file);
-		if (!yes)
+		var agreed = Ui.Agreed(yes, exists
+			? L($"There is a save called '{name}'; overwrite it (with the state of {SaveDay(state)})?")
+			: L($"Save to a new file called '{name}' ({SaveDay(state)})? Later saves go there too."));
+		if (agreed == false) return 0;
+		if (agreed == null)
 		{
 			Console.Error.WriteLine(exists
 				? L($"There is a save called '{name}'; this overwrites it (with the state of {SaveDay(state)}), and cannot be undone.")

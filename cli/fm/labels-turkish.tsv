@@ -3614,3 +3614,10 @@ How important is it?	Ne kadar önemli?
 Until when?	Ne zamana kadar?
 Top priority	Yüksek öncelik
 Standard priority	Standart öncelik
+Save over the file (with the state of {0})?	Kayıt dosyasının üzerine yazılsın mı ({0} durumuyla)?
+There is a save called '{0}'; overwrite it (with the state of {1})?	'{0}' adında bir kayıt var; üzerine yazılsın mı ({1} durumuyla)?
+Save to a new file called '{0}' ({1})? Later saves go there too.	'{0}' adlı yeni bir dosyaya kaydedilsin mi ({1})? Sonraki kayıtlar da oraya gider.
+Ask the board for: {0}?	Yönetimden istensin mi: {0}?
+Empty slot {0} ({1})?	{0}. yuva ({1}) boşaltılsın mı?
+There is a saved tactic called '{0}'; overwrite it?	'{0}' adında kayıtlı bir taktik var; üzerine yazılsın mı?
+Load '{0}' in place of the tactic in the active slot ({1})?	'{0}', etkin yuvadaki taktiğin ({1}) yerine yüklensin mi?

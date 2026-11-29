@@ -250,7 +250,8 @@ internal static partial class Program
 	/// offered round or let go, staff let go, a friendly proposed, contract terms on their card): asking here too would ask twice, and say less.
 	/// </summary>
 	private static bool AsksItself(Nl.Router.Call call) =>
-		Ui.Interactive && call.Tool is ("fm_offers" or "fm_propose" or "fm_release" or "fm_staff_fire" or "fm_friendly" or "fm_contract")
+		Ui.Interactive && call.Tool is ("fm_offers" or "fm_propose" or "fm_release" or "fm_staff_fire" or "fm_friendly" or "fm_contract"
+			or "fm_save" or "fm_saves" or "fm_board_request" or "fm_tactic_clear" or "fm_tactic_file")
 		&& !(Typed(call) ?? []).Any(w => w is "--yes" or "--sign" or "--cancel");
 
 	/// <summary>

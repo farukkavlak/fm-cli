@@ -74,7 +74,7 @@ internal static partial class Program
 			if (cancelled.StartsWith("error", StringComparison.Ordinal)) return Report(cancelled);
 			if (await Until(async () => (await Fm.GetJson("dialog")).GetArrayLength() > 0, seconds: 3, every: 0.3))
 			{
-				var go = args.Contains("--yes");
+				var go = Ui.Agreed(args.Contains("--yes"), L("Send it?")) == true;
 				await AnswerDialog(go);
 				if (!go) { Console.WriteLine(L("To confirm, run the same command with --yes.")); return 0; }
 			}
@@ -112,7 +112,7 @@ internal static partial class Program
 			{
 				var dialog = (await Fm.GetJson("dialog"))[0];
 				Console.WriteLine($"{DialogWords(dialog, "Title")}\n  {DialogWords(dialog, "Description")}");
-				var go = args.Contains("--yes");
+				var go = Ui.Agreed(args.Contains("--yes"), L("Send it?")) == true;
 				await AnswerDialog(go);
 				if (!go) { Console.WriteLine(L("To confirm, run the same command with --yes.")); return 0; }
 			}
@@ -153,7 +153,7 @@ internal static partial class Program
 		{
 			var dialog = (await Fm.GetJson("dialog"))[0];
 			Console.WriteLine($"{DialogWords(dialog, "Title")}\n  {DialogWords(dialog, "Description")}");
-			var go = args.Contains("--yes");
+			var go = Ui.Agreed(args.Contains("--yes"), L("Send it?")) == true;
 			await AnswerDialog(go);
 			if (!go) { Console.WriteLine(L("To confirm, run the same command with --yes.")); return 0; }
 		}

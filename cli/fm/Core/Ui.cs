@@ -86,6 +86,13 @@ internal static class Ui
 		return picked < 0 ? null : picked;
 	}
 
+	/// <summary>
+	/// A yes to something that cannot be taken back: said already (--yes), or asked for at a terminal. Null is a script
+	/// that did not say it: the caller tells it how.
+	/// </summary>
+	public static bool? Agreed(bool yes, string question) =>
+		yes ? true : Interactive ? Ask(question, [L("Yes"), L("No")]) == 0 : null;
+
 	/// <summary>Asks for a line of text; empty or no one to ask comes back as null.</summary>
 	public static string Text(string question)
 	{

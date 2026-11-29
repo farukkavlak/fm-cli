@@ -34,7 +34,9 @@ internal static partial class Program
 			return await SaveAs(args[at + 1], state, args.Contains("--yes"));
 		}
 
-		if (!args.Contains("--yes"))
+		var agreed = Ui.Agreed(args.Contains("--yes"), L($"Save over the file (with the state of {SaveDay(state)})?"));
+		if (agreed == false) return 0;
+		if (agreed == null)
 		{
 			Console.Error.WriteLine(L($"This overwrites the save file (with the state of {SaveDay(state)}); it cannot be undone."));
 			Console.Error.WriteLine(L("To confirm: save --yes"));

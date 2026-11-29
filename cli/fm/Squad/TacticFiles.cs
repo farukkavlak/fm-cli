@@ -43,7 +43,9 @@ internal static partial class Program
 		if (words.Count > 1 && words[0] is "delete" or "sil")
 		{
 			if (Choose(files.Select(f => Composed(Path.GetFileNameWithoutExtension(f.Name))).ToList(), string.Join(" ", words.Skip(1)), L("Tactics")) is not { } gone) return 64;
-			if (!yes)
+			var delete = Ui.Agreed(yes, L($"Delete '{gone}' from disk? It cannot be undone."));
+			if (delete == false) return 0;
+			if (delete == null)
 			{
 				Console.Error.WriteLine(L($"'{gone}' is deleted from disk. To confirm: tactic saved delete \"{gone}\" --yes"));
 				return 1;
@@ -81,7 +83,9 @@ internal static partial class Program
 		}
 		var file = Path.Combine(TacticsFolder, name + ".fmf");
 		var before = File.Exists(file) ? File.GetLastWriteTimeUtc(file) : DateTime.MinValue;
-		if (File.Exists(file) && !yes)
+		var over = !File.Exists(file) || yes ? true : Ui.Agreed(yes, L($"There is a saved tactic called '{name}'; overwrite it?"));
+		if (over == false) return 0;
+		if (over == null)
 		{
 			Console.Error.WriteLine(L($"There is a saved tactic called '{name}'; to overwrite it: tactic save \"{name}\" --yes"));
 			return 1;
@@ -176,7 +180,9 @@ internal static partial class Program
 			return 1;
 		}
 		var current = Field(await TacticInfo(), "Name");
-		if (!yes || dry)
+		var agreed = dry ? null : Ui.Agreed(yes, L($"Load '{name}' in place of the tactic in the active slot ({current})?"));
+		if (agreed == false) return 0;
+		if (agreed == null)
 		{
 			Console.WriteLine(L($"'{name}' will be loaded in place of the tactic in the active slot ({current}). To confirm: tactic load \"{name}\" --yes"));
 			return dry ? 0 : 1;

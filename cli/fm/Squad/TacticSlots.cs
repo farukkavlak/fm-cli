@@ -100,7 +100,9 @@ internal static partial class Program
 			info = await TacticInfo();
 		}
 		var slot = int.TryParse(Field(info, "CurrentTacticSlot"), out var b) ? b + 1 : 0;
-		if (!yes || dry)
+		var agreed = dry ? null : Ui.Agreed(yes, L($"Empty slot {slot} ({Field(info, "Name")})?"));
+		if (agreed == false) return 0;
+		if (agreed == null)
 		{
 			Console.WriteLine(L($"Slot {slot} ({Field(info, "Name")}) will be emptied. To confirm: tactic clear {slot} --yes"));
 			return 0;
