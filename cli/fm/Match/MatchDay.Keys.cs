@@ -29,7 +29,16 @@ internal static partial class Program
 			paused = Field(await Fm.GetJson("state"), "Playing") != "True";
 		}
 		Console.WriteLine();
-		if (IsSentence(words)) await Understand(string.Join(' ', words), Run);
+		if (IsSentence(words))
+		{
+			await Understand(string.Join(' ', words), Run);
+			// said where the sentence's own question was asked
+			while (NextLine is { } next)
+			{
+				NextLine = null;
+				await Understand(next, Run);
+			}
+		}
 		else
 		{
 			Nl.Learned.Next(QuietCommand(words[0]));

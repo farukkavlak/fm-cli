@@ -222,7 +222,9 @@ internal static partial class Program
 		try
 		{
 			inMatch = Field(await Fm.GetJson("state"), "DuringMatch") == "True";
-			if (inMatch) return call => !TakenInMatch.Contains(call.Tool);
+			if (inMatch) return call => !TakenInMatch.Contains(call.Tool)
+				// the result at once is only given before the team sheet is in
+				|| call.Tool == "fm_match" && call.Args["mode"] is JsonValue mode && mode.ToString() == "instant";
 		}
 		catch (Exception e) when (e is FmError or FmUnavailable or FmBusy or HttpRequestException or TaskCanceledException) { return null; }
 		var noMatch = newsBefore?.MatchDays is > 0;
@@ -297,10 +299,12 @@ internal static partial class Program
 		if (int.TryParse(answer, out var n) && n >= 1 && n <= options.Count) return (options[n - 1].Call, null, false);
 		if (answer != "0") return (null, null, false);
 		Console.Write(L("Which command did you mean (Enter: nothing)? "));
-		var typed = (Console.ReadLine() ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries);
+		var meant = Console.ReadLine() ?? "";
+		var typed = meant.Split(' ', StringSplitOptions.RemoveEmptyEntries);
 		if (typed.Length == 0) return (null, null, false);
 		if (!CommandNames.Contains(typed[0]))
 		{
+			if (AnotherLine(meant.Trim())) return (null, null, false);
 			Console.WriteLine(L($"unknown command: {typed[0]} — for the commands: `help`"));
 			return (null, null, false);
 		}
