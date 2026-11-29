@@ -3591,3 +3591,7 @@ Not in a match: the change is made to the starting eleven.	Maç oynanmıyor: de�
 What do you say? (its number or your words; Enter: the list)	Ne diyorsun? (numarası ya da kendi sözlerinle; Enter: liste)
 That is none of the lines: say it another way, or Enter for the list.	Bu satırlardan hiçbiri değil: başka türlü söyle ya da liste için Enter.
 That shout is not offered now. Shouts: {0}	Bu bağırış şu an yok. Bağırışlar: {0}
+{0}: {1} was chosen, but the list still shows {2}.	{0}: {1} seçildi, ama liste hâlâ {2} gösteriyor.
+A match is under way. To watch on: match	Maç oynanıyor. İzlemeye devam: match
+watch the match on	maçı izlemeye devam et
+A match is under way	Maç oynanıyor

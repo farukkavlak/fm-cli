@@ -116,7 +116,8 @@ internal static class Session
 				{
 					Program.ForgetList();
 					// A sentence at a stop, or a word that is no command: one of the stop's answers first, the router after.
-					if (Program.StopNow is { Answers.Count: > 0 } at && (Program.IsSentence(words) || words is [var one] && !Program.IsCommandWord(one))
+					// In a match under way a sentence is a shout, a change or the tactic, never "watch on": it goes to the router.
+					if (Program.StopNow is { Answers.Count: > 0, Kind: not "inmatch" } at && (Program.IsSentence(words) || words is [var one] && !Program.IsCommandWord(one))
 					    && Program.StopAnswer(at, string.Join(' ', words)) is { } said)
 					{
 						// Asked about and not taken: nothing runs, the stop waits.

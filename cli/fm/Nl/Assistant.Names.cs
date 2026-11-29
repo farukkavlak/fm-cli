@@ -93,7 +93,7 @@ internal static partial class Program
 			saveNames = (key, names);
 			return names;
 		}
-		catch (Exception e) when (e is FmError or HttpRequestException or JsonException or TaskCanceledException or InvalidOperationException)
+		catch (Exception e) when (e is FmError or FmUnavailable or FmBusy or HttpRequestException or JsonException or TaskCanceledException or InvalidOperationException)
 		{
 			return [];
 		}

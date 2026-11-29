@@ -158,7 +158,8 @@ Order (before T211–T213). New work is added in this file, by id.
     word of it reads as a verb ("Ahmet Koşar"); the session gives the router the save's full names (`Ctx.FullNames`)
   - [x] Half time and full time already told (score lines, then the match report)
   - [ ] A surname alone that reads as a verb ("koşar çıksın") is still no name
-  - [ ] Mentality and tweaks said during the match: not tried live yet
+  - [x] Mentality said during the match (round94 TR + EN 3/3): read back from the match bar's list; a question changes nothing
+  - [ ] Tweaks (team instructions) said during the match: not tried live yet
   - [ ] Team talk by words in `match` (a terminal): coded, Faruk to try
 - [ ] T219 Measured: a month of a season played by sentences only, TR + EN; every stuck place a tool bug
 

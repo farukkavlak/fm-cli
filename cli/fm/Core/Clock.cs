@@ -104,8 +104,8 @@ internal static partial class Program
 			// inbox from inside the match would mean opening the portal over it.
 			if (Field(state, "DuringMatch") == "True" || Field(state, "State") is "Tactics" or "SubmitTeam")
 			{
-				HaltMatchDay();
-				if (!SessionShowsStops) (taken == 0 ? Console.Error : Console.Out).WriteLine(L("Match day. To play: match"));
+				var underway = HaltMatchDay(state);
+				if (!SessionShowsStops) (taken == 0 ? Console.Error : Console.Out).WriteLine(underway ? L("A match is under way. To watch on: match") : L("Match day. To play: match"));
 				return taken == 0 ? 1 : 0;
 			}
 
@@ -498,7 +498,7 @@ internal static partial class Program
 		var flow = Field(state, "State");
 		if (Field(state, "DuringMatch") == "True" || flow is "Tactics" or "SubmitTeam")
 		{
-			HaltMatchDay();
+			HaltMatchDay(state);
 			return false;
 		}
 		if (Passable(flow)) return true;
@@ -709,4 +709,19 @@ internal static partial class Program
 	/// <summary>Match day as a stop: played as the game plays it, or straight to the result.</summary>
 	private static void HaltMatchDay() =>
 		Halt("match", null, (L("play the match"), ["match", "--play"]), (L("straight to the result"), ["match", "--instant"]));
+
+	/// <summary>
+	/// Match day, or a match already under way (the game's Period set): then the only answer is to watch on, and
+	/// a sentence (a shout, a change, the mentality) goes to the router. True when it is under way.
+	/// </summary>
+	private static bool HaltMatchDay(JsonElement state)
+	{
+		if (Field(state, "DuringMatch") == "True" && Field(state, "Period").Length > 0)
+		{
+			Halt("inmatch", null, (L("watch the match on"), ["match"]));
+			return true;
+		}
+		HaltMatchDay();
+		return false;
+	}
 }

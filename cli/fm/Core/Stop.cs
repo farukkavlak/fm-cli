@@ -65,6 +65,7 @@ internal static partial class Program
 		"read" => L("A message to read"),
 		"press" => L("A press conference"),
 		"match" => L("Match day"),
+		"inmatch" => L("A match is under way"),
 		"teamnews" => L("Team news before the match"),
 		"teamtalk" => L("A team talk"),
 		"tunnel" => L("A tunnel interview"),

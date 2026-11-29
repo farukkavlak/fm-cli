@@ -58,12 +58,45 @@ internal static partial class Program
 			Console.WriteLine(L($"(dry run) {what}: {shown[at[0]]}"));
 			return 0;
 		}
-		var said = await Fm.Get("select", ("ptr", Field(list!.Value, "Pointer")), ("path", choices.IndexOf(hit[0]).ToString()), ("fire", "0"));
-		if (said.StartsWith("error", StringComparison.Ordinal)) return Report(said);
-
-		Console.WriteLine($"{what}: {shown[at[0]]}");
+		if (Fold(current) == Fold(shown[at[0]]) || Fold(current) == Fold(choices[at[0]]))
+		{
+			Console.WriteLine(L($"{what} is already {shown[at[0]]}."));
+			return 0;
+		}
+		// Read back: the list shows its own entry at the place chosen (the game can take a choice and keep the old one).
+		// A replay or a goal hides the match bar for a moment, the list with it: it is waited for, and chosen once more
+		// when it comes back with the old value.
+		async Task<JsonElement?> List() =>
+			(await Fm.GetJson("dropdowns", ("json", "1"))).EnumerateArray()
+				.Where(d => Field(d, "Binds") == "match.tactic.mentalitydropdown" && Field(d, "Visible") == "True").Cast<JsonElement?>().FirstOrDefault();
+		bool Holds(string label) => Fold(label) == Fold(shown[at[0]]) || Fold(label) == Fold(choices[at[0]]);
+		var now = current;
+		var took = false;
+		var pointer = Field(list!.Value, "Pointer");
+		for (var attempt = 0; attempt < 2 && !took; attempt++)
+		{
+			var said = await Fm.Get("select", ("ptr", pointer), ("path", choices.IndexOf(hit[0]).ToString()), ("fire", "0"));
+			if (said.StartsWith("error", StringComparison.Ordinal) && attempt == 0) return Report(said);
+			took = await Until(async () => await List() is { } l && Holds(now = Field(l, "Label")), seconds: 5, every: 0.25);
+			if (took) break;
+			// Gone from the screen: back within a while, the seconds only an upper bound.
+			JsonElement? back = null;
+			if (!await Until(async () => (back = await List()) != null, seconds: 15, every: 0.5)) break;
+			now = Field(back!.Value, "Label");
+			if (Holds(now)) took = true;
+			else pointer = Field(back!.Value, "Pointer");
+		}
+		if (!took)
+		{
+			Console.Error.WriteLine(L($"{what}: {shown[at[0]]} was chosen, but the list still shows {now}."));
+			return 1;
+		}
+		Console.WriteLine($"{what}: {current} → {shown[at[0]]}");
 		return 0;
 	}
+
+	/// <summary>The match bar's shouts element, by its name in each FM27 build.</summary>
+	private static readonly string[] ShoutBars = ["shouts-cooldown-switch", "shouts-cooldown-disable"];
 
 	/// <summary>
 	/// FM27's touchline shouts: a popup on the match bar (the floating widget inside #shouts-cooldown-switch, #shouts-cooldown-disable before 27.1), its
@@ -71,8 +104,6 @@ internal static partial class Program
 	/// (`TouchlineShoutAction`, `Title` in the game's words). A shout is read back by the match tactic's
 	/// `HavePendingTouchlineShout`, or the popup closing for a while (the game's cooldown).
 	/// </summary>
-	/// <summary>The match bar's shouts element, by its name in each FM27 build.</summary>
-	private static readonly string[] ShoutBars = ["shouts-cooldown-switch", "shouts-cooldown-disable"];
 
 	private static async Task<int> Shout(string[] args)
 	{

@@ -1,0 +1,22 @@
+# T218: the mentality changed in a sentence during a match ("go attacking", "hücuma geç"), read back from the match
+# screen's list (its entry at the place chosen); a question about it changes nothing; a wrong one is refused.
+
+[[test]]
+task = "T218"
+name = "the mentality said in a sentence during the match, read back; a question changes nothing"
+at = "kickoff"
+fresh = true
+repeat = 3
+steps = [
+  { start = "match --no-talk" },
+  { until = "status", path = "DuringMatch", is = "True", seconds = 600, every = 10, live = true },
+  { until = "tactic mentality", path = "Choices.#", not = "0", seconds = 300, every = 10, live = true },
+  { stop = true },
+  { read = "tactic mentality", path = "Value", keep = "m", live = true },
+  { session = ["what is our mentality", ""], session_tr = ["mentalitemiz ne", ""] },
+  { read = "tactic mentality", path = "Value", same_as = "m", live = true },
+  { run = "tactic mentality zzzq", rc = "fail" },
+  { session = ["go attacking", ""], session_tr = ["hücuma geç", ""] },
+  { until = "tactic mentality", path = "Choices.#", not = "0", seconds = 60, every = 5, live = true, note = "a replay hides the match bar for a moment" },
+  { read = "tactic mentality", path = "Value", differs_from = "m", live = true },
+]
