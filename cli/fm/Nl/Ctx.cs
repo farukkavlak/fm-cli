@@ -350,8 +350,20 @@ internal sealed partial class Ctx(Text text, string? tool = null)
 	/// Words that are no known word, in runs: "kenan yildiz" is one name, "rinaldi ve tosto" two.
 	/// A Turkish case ending on the last word goes ("pieragnoloya" → "pieragnolo").
 	/// </summary>
-	/// <summary>The save's players' names of two words or more, folded; set by the session before a sentence is read.</summary>
+	/// <summary>The save's players' names by their words, folded; set by the session before a sentence is read.</summary>
 	public static List<string[]> FullNames { get; set; } = [];
+
+	/// <summary>
+	/// The word of a save player's name a typed word is, alone or with a case ending ("kosar", "kosari" → "kosar").
+	/// Null for a word that is a common word or a command's own word as it stands ("usta", "sat"): those need the full name.
+	/// </summary>
+	private static string? OursIn(string w)
+	{
+		bool Plain(string x) => Common.Value.ContainsKey(x) || Stop.Contains(x) || Known.Value.Any(k => k.TrimEnd('$', '*') == x);
+		if (w.Length < 4 || FullNames.Count == 0 || Plain(w)) return null;
+		return FullNames.SelectMany(n => n).Where(n => n.Length >= 4).Select(n => (Word: n, Fit: NameFit.Fit(w, n)))
+			.Where(f => f.Fit >= NameFit.Ended && !Plain(f.Word)).OrderByDescending(f => f.Fit).Select(f => f.Word).FirstOrDefault();
+	}
 
 	public List<(string Name, int At, int Len)> Names()
 	{
@@ -369,7 +381,7 @@ internal sealed partial class Ctx(Text text, string? tool = null)
 			if (at + 1 < W.Length && Millions.Concat(Thousands).Any(u => Text.Matches(W[at + 1], u))) taken[at + 1] = true;
 		// A save's player named in full ("Ahmet Koşar") is a name though a word of it reads as a verb or a
 		// common word ("koşar" runs): two or more of his words side by side, the last with a case ending allowed.
-		foreach (var full in FullNames)
+		foreach (var full in FullNames.Where(f => f.Length >= 2))
 			for (var i = 0; i + full.Length <= W.Length; i++)
 			{
 				var k = 0;
@@ -378,8 +390,11 @@ internal sealed partial class Ctx(Text text, string? tool = null)
 				names.Add((string.Join(' ', full), i, full.Length));
 				for (k = 0; k < full.Length; k++) taken[i + k] = true;
 			}
-		bool Nameish(int i) => !taken[i] && Regex.IsMatch(W[i], "^[a-z][a-z0-9]{2,}$") && !Stop.Contains(W[i]) && !StopTypo(W[i]) && !IsKnown(W[i]) && !ToolTypo(W[i])
-			&& !TurkishVerb().IsMatch(W[i]);
+		// One word of a save player's name is a name too, though it reads as a verb ("koşar çıksın").
+		var ours = W.Select((w, i) => taken[i] ? null : OursIn(w)).ToArray();
+		bool Nameish(int i) => ours[i] != null || !taken[i] && Regex.IsMatch(W[i], "^[a-z][a-z0-9]{2,}$") && !Stop.Contains(W[i]) && !StopTypo(W[i]) && !IsKnown(W[i])
+			&& !ToolTypo(W[i]) && !TurkishVerb().IsMatch(W[i]);
+		bool Off(int i) => ours[i] == null && NearKnown(W[i]);
 		for (var i = 0; i < W.Length; i++)
 		{
 			if (!Nameish(i)) continue;
@@ -391,15 +406,15 @@ internal sealed partial class Ctx(Text text, string? tool = null)
 			while (b > a && CommonIn(W[b], "en") && Uncommon(a, b - 1)) b--;
 			while (a < b && CommonIn(W[a], "en") && Uncommon(a + 1, b)) a++;
 			var (i2, j2) = (a, b);
-			while (b > a && NearKnown(W[b])) b--;
-			while (a < b && NearKnown(W[a])) a++;
-			if (!(a == b && NearKnown(W[a]) && i2 != j2))
-				names.Add((string.Join(' ', W[a..(b + 1)].Select((w, k) => a + k == b ? Strip(w) : w)), a, b - a + 1));
+			while (b > a && Off(b)) b--;
+			while (a < b && Off(a)) a++;
+			if (!(a == b && Off(a) && i2 != j2))
+				names.Add((string.Join(' ', W[a..(b + 1)].Select((w, k) => ours[a + k] ?? (a + k == b ? Strip(w) : w))), a, b - a + 1));
 			i = j;
 		}
 		// a common word is a name only when nothing less common is: "sell rinaldi" names rinaldi
 		if (names.Any(n => !n.Name.Split(' ').All(IsCommon)))
-			names = [.. names.Where(n => !n.Name.Split(' ').All(IsCommon) || FullNames.Any(f => string.Join(' ', f) == n.Name))];
+			names = [.. names.Where(n => !n.Name.Split(' ').All(IsCommon) || FullNames.Any(f => f.Length >= 2 && string.Join(' ', f) == n.Name))];
 		names = [.. names.OrderBy(n => n.At)];
 		return names;
 	}

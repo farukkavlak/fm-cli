@@ -157,12 +157,17 @@ Order (before T211–T213). New work is added in this file, by id.
   - [x] A substitution said during the match (round93 TR + EN 3/3): a save's player named in full is a name though a
     word of it reads as a verb ("Ahmet Koşar"); the session gives the router the save's full names (`Ctx.FullNames`)
   - [x] Half time and full time already told (score lines, then the match report)
-  - [ ] A surname alone that reads as a verb ("koşar çıksın") is still no name
+  - [x] A surname alone that reads as a verb ("koşar çıksın") is a name (round96 TR + EN 3/3); one that is a common
+    word or a command's own word ("Usta") still needs the full name
   - [x] Mentality said during the match (round94 TR + EN 3/3): read back from the match bar's list; a question changes nothing
   - [x] Team tweaks said during the match (round95 TR + EN 3/3): the 15 team tweaks by the game's id (`TweakIds`),
     "kapat"/"off" takes one off, the list line names it as the game does; a question changes nothing
   - [ ] A tweak sentence's share is often under sure (a list, or a yes/no with one choice); EN "lock it down" lists
     `stop` second: more examples or the T227 retrain. The players' own tweaks (Keep It Simple…) are not read from a sentence
+  - [ ] `sub --json` is slow during a match: about 45 s or about 7 s a read (round96 TR and EN, 29 Nov; in EN 6 of 18 slow, with
+    no other work running for most of it), other commands mostly 1–10 s. From the source only, not measured: `MatchPlayers(atStop)`
+    reads `PlayerStatus` one man at a time (both sides), each up to 1.5 s in `Pull`. `sub <off> zzzq` reads the same
+    menus in 5 s and skips it. Next: trace one slow read, then batch it and read our side only
   - [ ] Team talk by words in `match` (a terminal): coded, Faruk to try
 - [ ] T219 Measured: a month of a season played by sentences only, TR + EN; every stuck place a tool bug
 

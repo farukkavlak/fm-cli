@@ -16,7 +16,7 @@ internal sealed record SaveName(string Kind, string Id, string Name)
 internal static class NameFit
 {
 	/// <summary>How well a typed word fits a word of a name, best first; 0 is no fit.</summary>
-	private const int Exact = 4, Ended = 3, Start = 2, Typo = 1;
+	internal const int Exact = 4, Ended = 3, Start = 2, Typo = 1;
 
 	/// <summary>
 	/// Turkish case and possessive endings, and the English plural, as the router folds them

@@ -234,7 +234,7 @@ internal static partial class Router
 		var shares = new float?[texts.Count];
 		var whole = new bool[texts.Count];
 		// --names "A B|C D": the save's players, as the session gives them (Ctx.FullNames)
-		if (Opt("--names") is { } full) Ctx.FullNames = [.. full.Split('|').Select(n => new Text(n).Words.ToArray()).Where(w => w.Length >= 2)];
+		if (Opt("--names") is { } full) Ctx.FullNames = [.. full.Split('|').Select(n => new Text(n).Words.ToArray()).Where(w => w.Length >= 1)];
 		var clouds = new Understood?[texts.Count];
 		var cloudSeconds = new double?[texts.Count];
 		if (Opt("--model") is { } model)

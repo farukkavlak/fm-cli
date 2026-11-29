@@ -50,7 +50,7 @@ internal static partial class Program
 		}
 
 		var known = await SaveNames();
-		Nl.Ctx.FullNames = [.. known.Where(k => k.Kind == SaveName.Player).Select(k => new Nl.Text(k.Name).Words.ToArray()).Where(w => w.Length >= 2)];
+		Nl.Ctx.FullNames = [.. known.Where(k => k.Kind == SaveName.Player).Select(k => new Nl.Text(k.Name).Words.ToArray()).Where(w => w.Length >= 1)];
 		var seen = NameFit.StandIn(sentence, known);
 		var understood = Nl.Router.Understand(sentence, model, seen);
 		// smart mode: the cloud model the user set up, asked only when the router is not sure
