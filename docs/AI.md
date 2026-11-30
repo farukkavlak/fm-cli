@@ -187,6 +187,7 @@ Order (before T211–T213). New work is added in this file, by id.
     - [x] round100 EN + TR: menus of choices, a menu left, words a command does not take, a friendly picked by number, search with
       an offer drawn up, a message opened from any page, what cannot be undone asked, contract talks as a stop (3 times each);
       squad numbers as a stop, a trial offer's view (2 times each)
+    - [x] Manual images with numbered menus: the squad list (picking, rules met), an offer edited and locked
     - [ ] Contract talks left for a page (`squad`, `tactic`, `inbox`): `next` shows the messages, not the talks; `contract <player>`
       opened his card again (EN not tried, TR 1x each). Whether the game kept the talks or began new ones is not known
     - [ ] round99 (written, dry run only): the match sentences below and match day's result

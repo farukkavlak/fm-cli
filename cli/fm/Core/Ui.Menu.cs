@@ -47,7 +47,7 @@ internal static partial class Ui
 			for (var i = top; i < Math.Min(rows.Count, top + page); i++)
 			{
 				var last = i == rows.Count - 1;
-				var label = numbered && !last ? $"{i + 1}. {rows[i]}" : rows[i];
+				var label = numbered && !last ? $"{(i + 1).ToString(System.Globalization.CultureInfo.InvariantCulture).PadLeft(choices.Count.ToString(System.Globalization.CultureInfo.InvariantCulture).Length)}. {rows[i]}" : rows[i];
 				Row((i == at ? "> " : "  ") + label, i == at ? "\u001b[1;33m" : last ? "\u001b[2m" : "");
 			}
 			if (top + page < rows.Count) Row(L("(more below)"), "\u001b[2m");
