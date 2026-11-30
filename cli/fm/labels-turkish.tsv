@@ -3630,3 +3630,5 @@ The game does not take that amount exactly; the fee stands at {0}.	Oyun bu tutar
 {0}: a trial; it has no terms.	{0}: deneme isteği; şartı yok.
  (made at the next break in play)	 (oyun bir sonraki duraksadığında uygulanır)
 A tactical change waits for the next break in play; the game takes no other until then.	Bir taktik değişikliği oyunun bir sonraki duraksamasını bekliyor; oyun o zamana kadar başkasını almıyor.
+A tactical change waits for the next break in play; the game takes no shout until then.	Bir taktik değişikliği oyunun bir sonraki duraksamasını bekliyor; oyun o zamana kadar bağırmaya izin vermiyor.
+The game's search did not answer in time; try again.	Oyunun araması zamanında cevap vermedi; yeniden dene.

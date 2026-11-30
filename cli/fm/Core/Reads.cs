@@ -150,7 +150,7 @@ internal static partial class Program
 		var started = false;
 		var typedAt = DateTime.UtcNow;
 		var reading = Guid.NewGuid().ToString("N")[..8];
-		await Until(async () =>
+		var answered = await Until(async () =>
 		{
 			var found = await Fm.GetJson("search");
 			var now = found.ToString();
@@ -179,11 +179,14 @@ internal static partial class Program
 			Console.Error.WriteLine($"SEARCH typed='{text}' box-before='{words}' typed-answer={typed.Trim()} before={before}");
 
 		results.RemoveAll(r => Field(r, "Kind") == "Pending");
+		// No answer in all that time is not "nobody found": said so, rather than an empty list taken for one.
+		if (!answered && results.Count == 0) throw new FmError(L("The game's search did not answer in time; try again."));
 		// A person is a player or staff by his record's IsPlayer, the same in every language (the
 		// kind the row shows is the game's word for it).
 		var people = results.Where(r => Field(r, "Kind") == "Person" && Field(r, "Path").Length > 0).ToList();
 		if (people.Count == 0) return results;
 		var players = await PullEach(people.Select(r => (Field(r, "Path"), "IsPlayer")).ToList(), r => Field(r, "IsPlayer").Length > 0);
+		if (players.All(p => Field(p, "IsPlayer").Length == 0)) throw new FmError(L("The game's search did not answer in time; try again."));
 		var isPlayer = people.Zip(players).ToDictionary(p => Field(p.First, "Path"), p => Field(p.Second, "IsPlayer"));
 		return results.Select(r =>
 		{

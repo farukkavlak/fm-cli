@@ -20,7 +20,7 @@ internal static partial class Program
 		["fm_numbers"] = ["player"], ["fm_tactic_player"] = ["player"], ["fm_training"] = ["player"], ["fm_intensity"] = ["player"],
 		["fm_release"] = ["player"], ["fm_propose"] = ["player"], ["fm_penalties"] = ["player"], ["fm_takers"] = ["player"],
 		["fm_happiness"] = ["player"], ["fm_captains"] = ["captain", "vice", "player"], ["fm_tweak"] = ["player"], ["fm_sub"] = ["on", "off"],
-		["fm_shortlist_change"] = ["player"], ["fm_listing"] = ["player"], ["fm_scout_player"] = ["player"],
+		["fm_shortlist_change"] = ["player"], ["fm_listing"] = ["player"], ["fm_scout_player"] = ["player"], ["fm_approach"] = ["player"],
 	};
 
 	/// <summary>The player the last command that worked in this session named, as the command was given him.</summary>
@@ -48,6 +48,9 @@ internal static partial class Program
 
 	/// <summary>The tools whose command opens the player's page, and so takes "Name #id" for one of two with a name.</summary>
 	private static readonly HashSet<string> OpensPlayerPage = ["fm_player", "fm_offer", "fm_contract", "fm_release"];
+
+	/// <summary>The tools whose command finds anyone by the game's search, not our own players only.</summary>
+	private static readonly HashSet<string> Searches = ["fm_player", "fm_offer", "fm_contract", "fm_approach", "fm_scout_player", "fm_shortlist_change"];
 
 	private static (string Key, List<SaveName> Names)? saveNames;
 
@@ -190,6 +193,9 @@ internal static partial class Program
 			if (words is not [var word] || !Ctx.IsCommon(word)) continue;
 			known ??= await SaveNames();
 			if (known.Any(k => k.Kind == SaveName.Player && NameFit.Words(k.Name).Any(w => NameFit.Fit(word, w) >= 3))) continue;
+			// "becker" is a common word and a name: kept when the game's own search knows a player by it
+			if (!Ctx.IsStop(word) && !Nl.Router.KnowsWord(word) && Searches.Contains(call.Tool)
+				&& await InSearch(word, name => NameFit.Words(name).Contains(word))) continue;
 			call.Args.Remove(arg);
 			if (!call.Ask.Contains(arg)) call.Ask.Add(arg);
 		}
@@ -197,12 +203,13 @@ internal static partial class Program
 
 	/// <summary>
 	/// A word the reader takes for no name can start one: "ben" (Turkish "I") in "Ben Woodburn", "can"
-	/// in "Can Uzun". A stop word just before a player's name goes with it only when the game has a
+	/// in "Can Uzun". A stop word or a common one just before a player's name, or a common one just after it ("kaid becker"), goes with it only when the game has a
 	/// player of both words: one of the save's, or, for a command that opens his page, one its search
 	/// finds. Otherwise the name stays as read ("ben rinaldiyi satarım" is Rinaldi).
 	/// </summary>
 	private static async Task WithLead(Router.Call call, string sentence)
 	{
+		foundInSearch = null;
 		if (!PlayerArgs.TryGetValue(call.Tool, out var args)) return;
 		var words = new Nl.Text(sentence).Words;
 		List<SaveName>? known = null;
@@ -210,18 +217,38 @@ internal static partial class Program
 		{
 			if (call.Args[arg] is not JsonValue v || !v.TryGetValue<string>(out var typed) || new Nl.Text(typed).Words is not [var first, ..] typedWords) continue;
 			var at = Array.FindIndex(words, w => w == first || Ctx.Strip(w) == first);
-			if (at < 1 || words[at - 1] is not { Length: >= 2 } lead || !Ctx.IsStop(lead) || !lead.All(char.IsAsciiLetterLower)) continue;
-			string[] both = [lead, .. typedWords];
-			bool Holds(string name) => NameFit.Words(name) is var w && w.Contains(lead) && NameFit.Score(both, name) > 0;
+			if (at < 0) continue;
+			// the word before, one the reader takes for no name ("ben woodburn"); the word after, a common one ("kaid becker")
+			var after = at + typedWords.Count();
+			string[][] wider = [
+				.. at >= 1 && words[at - 1] is { Length: >= 2 } lead && (Ctx.IsStop(lead) || lead.Length >= 4 && Ctx.IsCommon(lead) && !Nl.Router.KnowsWord(lead)) && lead.All(char.IsAsciiLetterLower) ? new[] { (string[])[lead, .. typedWords] } : [],
+				.. after < words.Length && words[after] is { Length: >= 4 } tail && Ctx.IsCommon(tail) && !Ctx.IsStop(tail) && !Nl.Router.KnowsWord(tail) && tail.All(char.IsAsciiLetterLower)
+					? new[] { (string[])[.. typedWords, tail] } : [],
+			];
 			known ??= await SaveNames();
-			var held = known.Any(k => k.Kind == SaveName.Player && Holds(k.Name));
-			if (!held && OpensPlayerPage.Contains(call.Tool))
+			foreach (var both in wider)
 			{
-				try { held = (await SearchFor(string.Join(' ', both))).Any(r => Field(r, "Kind") == "Player" && Holds(Field(r, "Name"))); }
-				catch (Exception e) when (e is FmError or FmUnavailable or FmBusy) { }
+				var added = both[0] == typedWords[0] ? both[^1] : both[0];
+				bool Holds(string name) => NameFit.Words(name).Contains(added) && NameFit.Score(both, name) > 0;
+				if (!known.Any(k => k.Kind == SaveName.Player && Holds(k.Name)))
+				{
+					if (!Searches.Contains(call.Tool) || !await InSearch(string.Join(' ', both), Holds)) continue;
+					foundInSearch = string.Join(' ', both);
+				}
+				call.Args[arg] = string.Join(' ', both);
+				break;
 			}
-			if (held) call.Args[arg] = string.Join(' ', both);
 		}
+	}
+
+	/// <summary>The name the game's search settled for the sentence being read, more of it than the save's own names hold.</summary>
+	private static string? foundInSearch;
+
+	/// <summary>Whether the game's search finds a player by the words whose name holds.</summary>
+	private static async Task<bool> InSearch(string words, Func<string, bool> holds)
+	{
+		try { return (await SearchFor(words)).Any(r => Field(r, "Kind") == "Player" && holds(Field(r, "Name"))); }
+		catch (Exception e) when (e is FmError or FmUnavailable or FmBusy) { return false; }
 	}
 
 	private static async Task<bool> NamePlayers(Router.Call call)
@@ -231,6 +258,8 @@ internal static partial class Program
 		foreach (var arg in args)
 		{
 			if (call.Args[arg] is not JsonValue v || !v.TryGetValue<string>(out var typed) || typed.Length == 0) continue;
+			// "kevin kelsy", found by the game's search, is no Kévin of ours
+			if (typed == foundInSearch) continue;
 			if (Named(typed, known, OpensPlayerPage.Contains(call.Tool)) is not { } name) return false;
 			call.Args[arg] = WithClub(call, name, typed);
 		}

@@ -152,6 +152,8 @@ internal static partial class Program
 			var pending = (await Fm.Get("find", ("name", "HavePendingTouchlineShout"))).Contains("(Boolean) True", StringComparison.Ordinal);
 			Console.Error.WriteLine(pending
 				? L("The players heard a shout a moment ago; the game does not allow a new shout for a while.")
+				// a tactical change that waits for a break in play takes the match bar's place, the shouts with it
+				: await TacticPending() ? L("A tactical change waits for the next break in play; the game takes no shout until then.")
 				: L("There is no shout list on the match screen."));
 			return 1;
 		}
