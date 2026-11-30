@@ -185,11 +185,13 @@ Order (before T211–T213). New work is added in this file, by id.
       (a sentence, a number, a space are no answer), "[y/N]" (a sentence there drops the whole ask), a bid drawn up, a name
       of someone else's player, the squad list as a stop
     - [x] round100 EN + TR: menus of choices, a menu left, words a command does not take, a friendly picked by number, search with
-      an offer drawn up, a message opened from any page, what cannot be undone asked, contract talks as a stop (3 times each);
-      squad numbers as a stop, a trial offer's view (2 times each)
+      an offer drawn up, what cannot be undone asked, contract talks as a stop (3 times each);
+      a message opened from any page, squad numbers as a stop, a trial offer's view (2 times each)
     - [x] Manual images with numbered menus: the squad list (picking, rules met), an offer edited and locked
-    - [ ] Contract talks left for a page (`squad`, `tactic`, `inbox`): `next` shows the messages, not the talks; `contract <player>`
-      opened his card again (EN not tried, TR 1x each). Whether the game kept the talks or began new ones is not known
+    - [x] Contract talks left for another page: the game keeps them, terms and all (6/6, three pages); the session stops for them
+      until gone on with or left (round100, 2 times each language)
+    - [ ] Known only from the tool's own opening (no record in the game found): not after the session is closed, not for talks
+      opened in the game's window or for another club's player
     - [ ] round99 (written, dry run only): the match sentences below and match day's result
     - [ ] Mentality in a match that waits for a break (5/5 EN); a shout while one waits (1x)
     - [ ] Match result asked while the event queue is held (1x EN, cleared and asked again)

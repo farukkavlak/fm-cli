@@ -726,10 +726,19 @@ internal static partial class Program
 		if (!string.IsNullOrEmpty(button) && button is not ("Continue" or "Response Required")) output.WriteLine(L($"Continue button: {GameWords.Of(button)}"));
 	}
 
+	/// <summary>Another save, or the game closed: no talks are known.</summary>
+	internal static void ForgetTalks() => openedTalks.Clear();
+
 	/// <summary>Contract talks open as a stop of their own, and the line that says it; null when their screen is not up.</summary>
 	private static async Task<string?> HaltOnTalks()
 	{
-		if (await OfferScreen.Read(Fm, "contract") is not { } talks) return null;
+		if (await OfferScreen.Read(Fm, "contract") is not { } talks)
+		{
+			// Left for another page: the game keeps them, and going on would pass them by.
+			if (openedTalks.FirstOrDefault() is not { } left) return null;
+			Halt("contract", [left], (L("go on with the talks"), ["contract", left]), (L("leave the talks"), ["contract", left, "--cancel"]));
+			return L($"Contract talks with {left} were left for another page. To go on: contract \"{left}\"   ·   to leave: contract \"{left}\" --cancel");
+		}
 		Halt("contract", [talks.Player], (L("go on with the talks"), ["contract"]), (L("leave the talks"), ["contract", "--cancel"]));
 		return L($"Contract talks with {talks.Player} are open. To go on: contract   ·   to leave: contract --cancel");
 	}

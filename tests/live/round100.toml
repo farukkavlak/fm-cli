@@ -170,3 +170,25 @@ steps = [
   ] },
   { read = "status", path = "Respond", is = "0", live = true, note = "nothing waits any more" },
 ]
+
+[[test]]
+task = "T219"
+name = "contract talks left for another page still stop the session; left by its answer they are over"
+at = "season-lists"
+fresh = true
+repeat = 2
+steps = [
+  { term = [
+    "contract onuralp çakıroğlu",
+    { say = "1", at = "menu" },
+    { key = "esc", at = "menu" },
+    "tactic",
+    "next",
+    { say = "who is injured", say_tr = "kimler sakat", at = "line", ran = "health" },
+    "tactic",
+    "next",
+    { say = "2", at = "line", ran = "contract Onuralp Çakıroğlu --cancel" },
+    "next",
+    { say = "1", at = "line", ran = "reply id:", not_ran = "contract" },
+  ], left = "any" },
+]

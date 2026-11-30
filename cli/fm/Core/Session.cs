@@ -182,6 +182,7 @@ internal static class Session
 			if (Program.QuietCommand(words[0]) is "load" or "continue" or "start" or "stop")
 			{
 				Program.ForgetStop();
+				Program.ForgetTalks();
 				Program.ForgetShownPeople();
 				Program.GoalNow = null;
 				shownStop = null;

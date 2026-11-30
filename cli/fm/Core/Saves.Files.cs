@@ -212,6 +212,7 @@ internal static partial class Program
 		var clicked = await Fm.Get("click", ("ptr", Field(load, "Pointer")));
 		if (clicked.StartsWith("error", StringComparison.Ordinal)) return Report(clicked);
 
+		ForgetTalks();
 		if (!await Launcher.Staged(async () => await Fm.InGame() ? null : L("the save is loading"), TimeSpan.FromMinutes(4)))
 		{
 			Console.Error.WriteLine(L("The save did not load."));

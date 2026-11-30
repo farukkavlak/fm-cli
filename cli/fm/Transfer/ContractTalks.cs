@@ -41,9 +41,29 @@ internal static partial class Program
 	/// </summary>
 	private const string WithdrawNegotiation = "811955833";
 
+	/// <summary>
+	/// Talks for our players opened by this run of the tool. The game keeps them, terms and all, when a page is opened
+	/// over them (measured 30 Nov: three pages, six of six), but no record of its own was found that says so: they are
+	/// known from the opening and forgotten when they end or do not open again.
+	/// </summary>
+	private static readonly List<string> openedTalks = [];
+
 	private static async Task<int> Contract(string[] args)
 	{
 		if (args.Contains("--agent")) return await AskAgent(args);
+		var name = string.Join(" ", Words(args));
+		var code = await ContractTalk(args);
+		// What the command left: the talks' screen still up, or they are over (signed, called off, not opened).
+		if (await OfferScreen.Read(Fm, "contract") == null)
+		{
+			if (name.Length == 0) openedTalks.Clear();
+			else openedTalks.RemoveAll(t => Fold(t).Contains(Fold(name), StringComparison.Ordinal));
+		}
+		return code;
+	}
+
+	private static async Task<int> ContractTalk(string[] args)
+	{
 		var wanted = string.Join(" ", Words(args));
 		var screen = await OfferScreen.Read(Fm, "contract");
 		if (screen != null) screen = await TalksSettled();
@@ -72,6 +92,7 @@ internal static partial class Program
 				Console.Error.WriteLine(L("The contract screen did not open."));
 				return 1;
 			}
+			if (screen.Player is { Length: > 0 } opened && !openedTalks.Contains(opened)) openedTalks.Add(opened);
 			// A player who is retiring is offered a job at the club for after he stops playing, not a new player
 			// contract (Troncoso, 28 May 2037: Job Scout from his retirement). Told by the game's retiring flag (20).
 			const int RetiringFlag = 20;

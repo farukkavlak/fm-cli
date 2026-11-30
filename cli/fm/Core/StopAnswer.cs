@@ -31,7 +31,8 @@ internal static partial class Program
 		["numbers" or "register", "--send"] => "send",
 		["numbers" or "register", "--auto", ..] => "auto",
 		["contract"] => "goon",
-		["contract", "--cancel"] or ["vision", "end", ..] => "end",
+		["contract", .., "--cancel"] or ["vision", "end", ..] => "end",
+		["contract", _] => "goon",
 		["talk", ..] or ["setpieces", "new", ..] => "answer",
 		["tour", ..] => "goon",
 		// one offer of the list, one message: about something, said by its own words
