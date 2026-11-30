@@ -3,3 +3,11 @@
 "i want to talk to barglan" -> interest; "take a week off" -> intensity 46; "whos the oldest player" squad 47; "let's have a team meeting" 32/32; "train touglo as a right back" role word; "bid 50k for the second one" (the list's 2nd) asks player; "who should mark their striker" -> shout
 in match "carry on with the match" 7%
 "reject every offer" -> offers every reject
+# 18 Jul to 16 Aug 2029
+"who's available for saturday" health 32; "what do the coaches think of my tactics" advice 53; "how many points did we get last season" table 41
+"reply to heracles about baltussen"; "no thanks, he stays" -> staff hire; "send it" with no draft -> save 66; "let nac have marijn on loan?" -> staff hire
+"go to the game" a day early -> match; "take me to the match" 34; "tell hartberg no" none; "no we're keeping monzialo" -> see the offer
+in match: "whos playing well" squad 60; "tell monzialo to run at them more" 27; "who looks knackered" squad 46; "go cautious" tweak 74; "carry on with the match" 7; "back to the match"; "swap wolters for a fresh striker" -> sub, nobody; "who has been our best player so far" none; "how are we doing" status 55
+"who should i sell" propose 67; "can we afford a new striker" targets 48; "find me a cheap striker on a free" staff 53; "scout him for a month" -> scout focuses; "tell laros to be fitter" -> tactic pi; "whos on set pieces"; "add a friendly on august 1" none; "sack our worst scout" none; "what would the board say if i asked for more wages" board request
+"give me a trial answer": "let karlsruhe have him on trial" -> see the offer; "close it" with no draft -> stop (asked)
+"which of them is best" -> league; "how did we do against venlo" -> opponent 47

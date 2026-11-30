@@ -178,10 +178,23 @@ Order (before T211–T213). New work is added in this file, by id.
   - [x] TR: 19 Jul to 20 Aug 2028 (scn-season-lists): search, shortlist, bid, contract, sale, training, tactic, talks, press,
     a match played and two by result. About 50 tool bugs fixed, each seen live once or twice, not 3 times
   - [x] Sentences not understood are kept in `tests/nl/played/`, not chased one by one: they are for the T227 retrain
-  - [ ] EN: the same (another club and league)
-  - [ ] Cards (contract terms) and yes/no menus take arrow keys only, no sentence
+  - [x] EN: 14 Jul to 16 Aug 2029 (scn-window-offers, Den Bosch): offers, bids, squad numbers, a match played, three by result
+  - [ ] One batch test list for the month's fixes (TR month's ~50 and the EN ones below), `tests/live`: each 3 times, TR + EN,
+    read back, with the negative case. Without the game first, then one save, then one match a language
+    - [ ] Menus: number, own words, yes/no typed; a sentence at a yes/no leaves it unanswered (a space used to pick Yes)
+    - [ ] "[y/N]" and questions: another sentence is the next line; "yeah" is asked again
+    - [ ] A drawn-up offer is a stop ("send it", "close it"); squad numbers and the squad list too
+    - [ ] A trial offer's view; "open it" at a message stop; a message opened from any page (4/4 EN)
+    - [ ] Names the game's search knows ("kaid becker", "kevin kelsy", not Monzialo); search with an offer drawn up
+    - [ ] Mentality in a match that waits for a break (5/5 EN); a shout while one waits (1x)
+    - [ ] Match result asked while the event queue is held (1x EN, cleared and asked again)
+  - [ ] An answer to their negotiable offer (300K asked) came out agreed at 245K: which button did it was not seen. Now what is
+    said is printed and the way out pressed only when it is the one answer; not tried live since
+  - [ ] The game froze once (busy loop, 11 h open, memory swapped out) some minutes after the queue was cleared; not seen again
+    after a restart, where the queue did not stick, so neither cause is shown
+  - [ ] Cards (contract terms) take arrow keys only, no sentence
   - [ ] `players --view` lists the view menu's own actions (copy, rename, delete, export) and takes them: no identity found yet
-  - [ ] A free-text question ("Which player?") takes another sentence as its answer; only a length and a position are told apart
+  - [ ] A free-text question takes another sentence as its answer; told apart for a length, a position and a player's name (not seen live)
   - [ ] Word lists read the arguments (`Rules.cs`): measured 30 Nov, examples cannot replace them with today's data
     (right tool given, 252 held: lists 95%, nearest examples 72%, a plain classifier 76%). Next: many more examples per
     argument value, tool and argument learned together, a list deleted only where the model beats it
