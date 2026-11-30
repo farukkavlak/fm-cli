@@ -1,0 +1,64 @@
+{"tr": "onuralp'i de listeye ekle", "call": "fm_register", "or": [{"call": "fm_shortlist_change"}]}
+{"tr": "lisans kaydını göster", "call": "fm_register"}
+{"tr": "yardımcı antrenör lisans listesini seçsin", "call": "fm_register"}
+{"tr": "onuralp çakıroğlu'nun lisansını çıkar", "call": "fm_register"}
+{"tr": "takımın en iyi oyuncuları kimler", "call": "fm_squad", "or": [{"call": "fm_query"}]}
+{"tr": "en iyi oyuncumuz kim", "call": "fm_squad", "or": [{"call": "fm_query"}]}
+{"tr": "takım toplantısı yapmamız gerekiyor mu", "call": "fm_meeting"}
+{"tr": "hangi taktikle oynuyoruz", "call": "fm_tactic"}
+{"tr": "yarın maç çalışması olsun", "call": "fm_schedule", "or": [{"call": "fm_schedule_week"}, {"call": "fm_prep"}, {"call": "fm_training"}]}
+{"tr": "gelen teklifi reddedelim 100 bin isteyelim", "call": "fm_offers"}
+{"tr": "Mesut Özdemir i gönderelim", "call": "fm_release", "or": [{"call": "fm_propose"}, {"call": "fm_listing"}]}
+{"tr": "Sertaç Bal'ın sorusuna cevap verelim", "call": "fm_reply", "or": [{"call": "fm_talk"}]}
+{"tr": "bu hafta sonu için zayıf bir rakip bul", "call": "fm_friendly"}
+{"tr": "23 temmuzda hazırlık maçı yapalım", "call": "fm_friendly"}
+{"tr": "kaç para istiyor bu çocuk", "call": "fm_contract", "or": [{"call": "fm_player"}]}
+{"tr": "maaş beklentisi ne", "call": "fm_contract", "or": [{"call": "fm_player"}]}
+{"tr": "şartları göster", "call": "fm_contract"}
+{"tr": "kaleci kim", "call": "fm_squad", "or": [{"call": "fm_tactic"}, {"call": "fm_depth"}]}
+{"tr": "utku'yu kaleye koy", "call": "fm_tactic_player", "or": [{"call": "fm_tactic_pick"}]}
+{"tr": "bekiri ofansif orta sahaya koy", "call": "fm_tactic_player", "or": [{"call": "fm_tactic_role"}, {"call": "fm_tactic_pick"}]}
+{"tr": "skor kaç", "call": "fm_status"}
+{"tr": "maç nasıl gidiyor", "call": "fm_status", "or": [{"call": "fm_dugout"}]}
+{"tr": "kim yorgun", "call": "fm_squad", "or": [{"call": "fm_health"}]}
+{"tr": "çocukları biraz gazlayalım", "call": "fm_shout", "or": [{"call": "fm_talk"}]}
+{"tr": "soldonun sözleşmesini uzatalım", "call": "fm_contract"}
+{"tr": "bana boşta kalan kalecileri bul", "call": "fm_players", "or": [{"call": "fm_search"}]}
+{"tr": "kupada kiminle eşleştik", "call": "fm_draw", "or": [{"call": "fm_fixtures"}, {"call": "fm_stages"}]}
+{"tr": "sol bek rotasyonumuz", "call": "fm_depth"}
+{"tr": "u19 kadrosunu göster", "call": "fm_squad", "or": [{"call": "fm_youth"}]}
+{"tr": "antrenmanda oğuzhana orta çalıştır", "call": "fm_training"}
+{"en": "any good kids coming through", "call": "fm_youth"}
+{"en": "show me the u19s", "call": "fm_squad", "or": [{"call": "fm_youth"}]}
+{"en": "who's retiring", "call": "fm_contracts", "or": [{"call": "fm_squad"}, {"call": "fm_query"}]}
+{"en": "fastest player in the squad", "call": "fm_squad", "or": [{"call": "fm_query"}]}
+{"en": "i want to talk to barglan", "call": "fm_talk", "or": [{"call": "fm_meeting"}]}
+{"en": "take a week off", "call": "fm_holiday"}
+{"en": "whos the oldest player", "call": "fm_squad", "or": [{"call": "fm_query"}]}
+{"en": "let's have a team meeting", "call": "fm_meeting"}
+{"en": "train touglo as a right back", "call": "fm_training"}
+{"en": "who should mark their striker", "call": "fm_opposition"}
+{"en": "carry on with the match", "call": "fm_match"}
+{"en": "back to the match", "call": "fm_match"}
+{"en": "reject every offer", "call": "fm_offers"}
+{"en": "who's available for saturday", "call": "fm_squad", "or": [{"call": "fm_health"}]}
+{"en": "what do the coaches think of my tactics", "call": "fm_tactic_advice", "or": [{"call": "fm_advice"}]}
+{"en": "how many points did we get last season", "call": "fm_table", "or": [{"call": "fm_league"}, {"call": "fm_progress"}]}
+{"en": "reply to heracles about baltussen", "call": "fm_offers", "or": [{"call": "fm_reply"}]}
+{"en": "let nac have marijn on loan?", "call": "fm_offers"}
+{"en": "tell hartberg no", "call": "fm_offers"}
+{"en": "whos playing well", "call": "fm_dugout", "or": [{"call": "fm_squad"}, {"call": "fm_status"}]}
+{"en": "who looks knackered", "call": "fm_squad", "or": [{"call": "fm_health"}, {"call": "fm_dugout"}]}
+{"en": "go cautious", "call": "fm_tactic", "or": [{"call": "fm_tactic_set"}]}
+{"en": "who has been our best player so far", "call": "fm_squad", "or": [{"call": "fm_dugout"}, {"call": "fm_query"}, {"call": "fm_report"}]}
+{"en": "how are we doing", "call": "fm_table", "or": [{"call": "fm_status"}, {"call": "fm_league"}]}
+{"en": "who should i sell", "call": "fm_advice", "or": [{"call": "fm_squad"}, {"call": "fm_doctor"}, {"call": "fm_planner"}]}
+{"en": "can we afford a new striker", "call": "fm_budget", "or": [{"call": "fm_finances"}]}
+{"en": "find me a cheap striker on a free", "call": "fm_players", "or": [{"call": "fm_search"}]}
+{"en": "scout him for a month", "call": "fm_scout_player"}
+{"en": "whos on set pieces", "call": "fm_takers", "or": [{"call": "fm_setpieces"}]}
+{"en": "add a friendly on august 1", "call": "fm_friendly"}
+{"en": "sack our worst scout", "call": "fm_staff_fire"}
+{"en": "what would the board say if i asked for more wages", "call": "fm_board_request"}
+{"en": "how did we do against venlo", "call": "fm_fixtures", "or": [{"call": "fm_report"}]}
+{"en": "tell laros to be fitter", "call": "fm_training"}

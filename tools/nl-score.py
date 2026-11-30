@@ -82,6 +82,15 @@ def load(which):
 					c["text"], c["group"], c["split"] = c[c["lang"]], f.stem, "dev"
 					rows.append(c)
 		sets["train"] = rows
+	if which == "played":
+		# sentences said while playing and not understood then (tests/nl/played): an exam, never taught
+		rows = []
+		for line in (CASES / "played/exam.jsonl").read_text().splitlines():
+			c = json.loads(line)
+			c["lang"] = "tr" if "tr" in c else "en"
+			c["text"], c["group"], c["split"] = c[c["lang"]], "played", "dev"
+			rows.append(c)
+		sets["played"] = rows
 	if which in ("base", "all"):
 		sets["base"] = base
 	if which in ("expanded", "all"):
@@ -291,7 +300,7 @@ def manifest(cmd, which, given_tool, final, group, only=None):
 def main():
 	ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 	ap.add_argument("--router", help="router command (default: fm __route)")
-	ap.add_argument("--set", choices=["base", "expanded", "all", "train"], default="all")
+	ap.add_argument("--set", choices=["base", "expanded", "all", "train", "played"], default="all")
 	ap.add_argument("--split", choices=["dev", "held", "all"], default="all", help="which split --fails lists")
 	ap.add_argument("--fails", type=int, default=0, help="list this many failures of the first set")
 	ap.add_argument("--group", help="only cases of this group (file stem prefix, e.g. 05)")

@@ -1,0 +1,1562 @@
+{"tr": "oyuncuları topla konuşalım", "call": "fm_meeting"}
+{"tr": "soyunma odasında toplantı yap", "call": "fm_meeting"}
+{"tr": "herkesi toplantıya çağır", "call": "fm_meeting"}
+{"tr": "takımla oturup konuşmak istiyorum", "call": "fm_meeting"}
+{"tr": "tüm kadroyla görüşme ayarla", "call": "fm_meeting"}
+{"tr": "moral toplantısı düzenle", "call": "fm_meeting"}
+{"tr": "ekibi bir araya getir konuşalım", "call": "fm_meeting"}
+{"tr": "oyunculara topluca seslenmek istiyorum", "call": "fm_meeting"}
+{"tr": "kötü gidişat için toplantı yapalım", "call": "fm_meeting"}
+{"en": "call a squad meeting", "call": "fm_meeting"}
+{"en": "gather the players for a talk", "call": "fm_meeting"}
+{"en": "hold a players meeting", "call": "fm_meeting"}
+{"en": "get everyone in the dressing room for a chat", "call": "fm_meeting"}
+{"en": "i need to address the whole squad", "call": "fm_meeting"}
+{"en": "speak to the squad together", "call": "fm_meeting"}
+{"en": "set up a meeting with the lads", "call": "fm_meeting"}
+{"en": "sit the whole team down", "call": "fm_meeting"}
+{"en": "players only meeting about our form", "call": "fm_meeting"}
+{"en": "bring the team together for a talk", "call": "fm_meeting"}
+{"tr": "kadro planlayıcısı", "call": "fm_planner"}
+{"tr": "gelecek sezonun kadro planı", "call": "fm_planner"}
+{"tr": "planlayıcıda sol bek kimler var", "call": "fm_planner"}
+{"tr": "iki sezon sonrası için kadro planı", "call": "fm_planner"}
+{"tr": "planlayıcıdan maleh i çıkar", "call": "fm_planner"}
+{"tr": "colomboyu planda ilk sıraya al", "call": "fm_planner"}
+{"tr": "planlayıcıya stoper öner", "call": "fm_planner"}
+{"tr": "önümüzdeki yıl sağ kanatta kim oynayacak", "call": "fm_planner"}
+{"tr": "kadro planında eksik mevkiler", "call": "fm_planner"}
+{"tr": "gelecek sezon planına fazzini yi ekle", "call": "fm_planner"}
+{"tr": "santrfor planımızı göster", "call": "fm_planner"}
+{"tr": "kadro planlamasına bakalım", "call": "fm_planner"}
+{"en": "what's our plan for next season at centre back", "call": "fm_planner"}
+{"en": "next season's squad plan", "call": "fm_planner"}
+{"en": "add fazzini to the plan at left back", "call": "fm_planner"}
+{"en": "take maleh out of the squad planner", "call": "fm_planner"}
+{"en": "move colombo up in the plan", "call": "fm_planner"}
+{"en": "who's planned as the striker next year", "call": "fm_planner"}
+{"en": "plan for the season after next", "call": "fm_planner"}
+{"en": "show the plan for goalkeepers", "call": "fm_planner"}
+{"en": "suggest players for the planner", "call": "fm_planner"}
+{"en": "which positions are thin in the plan", "call": "fm_planner"}
+{"en": "squad planning for the future", "call": "fm_planner"}
+{"tr": "transfer odasında neler var", "call": "fm_transferroom"}
+{"tr": "kulüplerin ilanları neler", "call": "fm_transferroom"}
+{"tr": "transfer odasındaki ilanımı sil", "call": "fm_transferroom"}
+{"tr": "hangi kulüpler oyuncu arıyor", "call": "fm_transferroom"}
+{"tr": "menajerlerin önerdiği oyuncular", "call": "fm_transferroom"}
+{"tr": "aracıların sunduğu oyuncular", "call": "fm_transferroom"}
+{"tr": "sol bek arıyoruz diye ilan çıkalım", "call": "fm_transferroom"}
+{"tr": "transfer odamızdaki ilanlar", "call": "fm_transferroom"}
+{"tr": "menajer önerilerini göster", "call": "fm_transferroom"}
+{"tr": "kimler bizden oyuncu istiyor transfer odasında", "call": "fm_transferroom"}
+{"en": "post a request for a left back", "call": "fm_transferroom"}
+{"en": "delete my transfer room ad", "call": "fm_transferroom"}
+{"en": "which clubs are looking for players", "call": "fm_transferroom"}
+{"en": "players agents are offering us", "call": "fm_transferroom"}
+{"en": "intermediary suggestions", "call": "fm_transferroom"}
+{"en": "show our transfer room requests", "call": "fm_transferroom"}
+{"en": "clubs after a striker", "call": "fm_transferroom"}
+{"en": "put an advert out for a winger", "call": "fm_transferroom"}
+{"en": "requirements other clubs posted", "call": "fm_transferroom"}
+{"tr": "kulüp rekorları", "call": "fm_read"}
+{"tr": "kazandığımız kupalar", "call": "fm_read"}
+{"tr": "kulüp efsaneleri", "call": "fm_read"}
+{"tr": "geçmiş transferlerimiz", "call": "fm_read"}
+{"tr": "turnuva kuralları", "call": "fm_read"}
+{"tr": "ligin kuralları neler", "call": "fm_read"}
+{"tr": "geçen yılların şampiyonları", "call": "fm_read"}
+{"tr": "veri merkezi analizi", "call": "fm_read"}
+{"tr": "şöhretler müzesi", "call": "fm_read"}
+{"tr": "gözlem merkezi", "call": "fm_read"}
+{"tr": "revir sayfası", "call": "fm_read"}
+{"tr": "müzemizde hangi kupalar var", "call": "fm_read"}
+{"tr": "en pahalı transferimiz kimdi", "call": "fm_read"}
+{"tr": "rekor seyirci sayımız", "call": "fm_read"}
+{"tr": "tarihimizin en golcüsü", "call": "fm_read"}
+{"en": "club history", "call": "fm_read"}
+{"en": "club records", "call": "fm_read"}
+{"en": "honours we've won", "call": "fm_read"}
+{"en": "past winners of the cup", "call": "fm_read"}
+{"en": "rules of the competition", "call": "fm_read"}
+{"en": "the club's legends", "call": "fm_read"}
+{"en": "show the data hub analysis", "call": "fm_read"}
+{"en": "hall of fame", "call": "fm_read"}
+{"en": "our record signing", "call": "fm_read"}
+{"en": "record attendance", "call": "fm_read"}
+{"en": "medical centre page", "call": "fm_read"}
+{"en": "squad rules of the league", "call": "fm_read"}
+{"en": "how many titles has the club won", "call": "fm_read"}
+{"en": "trophy cabinet", "call": "fm_read"}
+{"en": "all time top scorer of the club", "call": "fm_read"}
+{"tr": "tatile çıkayım", "call": "fm_holiday"}
+{"tr": "sonraki maça kadar tatildeyim", "call": "fm_holiday"}
+{"tr": "biraz kafa dinleyeceğim yardımcı baksın", "call": "fm_holiday"}
+{"tr": "bir ay izne çıkıyorum", "call": "fm_holiday"}
+{"tr": "izin kullanmak istiyorum", "call": "fm_holiday"}
+{"tr": "maç gününe kadar ben yokum", "call": "fm_holiday"}
+{"tr": "tatile gidiyorum işler yardımcıda", "call": "fm_holiday"}
+{"tr": "yıllık iznimi kullanayım", "call": "fm_holiday"}
+{"tr": "bir haftalığına yardımcıya bırak gidiyorum", "call": "fm_holiday"}
+{"tr": "dinlenmeye gidiyorum", "call": "fm_holiday"}
+{"tr": "kısa bir tatil iyi gelir", "call": "fm_holiday"}
+{"en": "go on vacation", "call": "fm_holiday"}
+{"en": "take a break, let the assistant run things", "call": "fm_holiday"}
+{"en": "holiday for seven days", "call": "fm_holiday"}
+{"en": "i want some time away from the club", "call": "fm_holiday"}
+{"en": "leave the assistant in charge for a month", "call": "fm_holiday"}
+{"en": "go away for a month", "call": "fm_holiday"}
+{"en": "book me a holiday", "call": "fm_holiday"}
+{"en": "time for a vacation", "call": "fm_holiday"}
+{"en": "i need a week's leave", "call": "fm_holiday"}
+{"en": "let's holiday until matchday", "call": "fm_holiday"}
+{"en": "i'll be away for a few weeks", "call": "fm_holiday"}
+{"tr": "kariyer istatistiklerim", "call": "fm_manager"}
+{"tr": "kaç maç kazandım", "call": "fm_manager"}
+{"tr": "hangi kulüpleri çalıştırdım", "call": "fm_manager"}
+{"tr": "kazandığım ödüller", "call": "fm_manager"}
+{"tr": "benim sicilim", "call": "fm_manager"}
+{"tr": "teknik direktörlük geçmişim", "call": "fm_manager"}
+{"tr": "galibiyet yüzdem kaç", "call": "fm_manager"}
+{"tr": "bu kulüpte kaç maça çıktım", "call": "fm_manager"}
+{"tr": "toplam ne kadar transfer harcadım", "call": "fm_manager"}
+{"tr": "kariyerimde en uzun nerede kaldım", "call": "fm_manager"}
+{"tr": "hoca olarak karnem", "call": "fm_manager"}
+{"tr": "kaç kupam var benim", "call": "fm_manager"}
+{"en": "my record", "call": "fm_manager"}
+{"en": "my career so far", "call": "fm_manager"}
+{"en": "how many games have i won", "call": "fm_manager"}
+{"en": "my win percentage", "call": "fm_manager"}
+{"en": "clubs i've managed", "call": "fm_manager"}
+{"en": "awards i have won", "call": "fm_manager"}
+{"en": "how much have i spent in my career", "call": "fm_manager"}
+{"en": "my managerial history", "call": "fm_manager"}
+{"en": "my stats as a manager", "call": "fm_manager"}
+{"en": "longest spell at a club", "call": "fm_manager"}
+{"en": "show my own profile", "call": "fm_manager"}
+{"en": "what have i achieved as a coach", "call": "fm_manager"}
+{"tr": "kura çekimini izle", "call": "fm_draw"}
+{"tr": "kurayı başlat", "call": "fm_draw"}
+{"tr": "kurayı görelim", "call": "fm_draw"}
+{"tr": "eşleşmeleri çek", "call": "fm_draw"}
+{"tr": "kura çekilsin", "call": "fm_draw"}
+{"tr": "kura çekimine geç", "call": "fm_draw"}
+{"tr": "kimi çektik kurada", "call": "fm_draw"}
+{"tr": "torbadan kim çıktı", "call": "fm_draw"}
+{"tr": "çekilişi yap", "call": "fm_draw"}
+{"tr": "kura ne çıktı", "call": "fm_draw"}
+{"tr": "kuradan bize kim geldi", "call": "fm_draw"}
+{"tr": "çeyrek final kurasını çekelim", "call": "fm_draw"}
+{"en": "watch the draw", "call": "fm_draw"}
+{"en": "let's see the draw", "call": "fm_draw"}
+{"en": "who did we draw", "call": "fm_draw"}
+{"en": "carry out the draw", "call": "fm_draw"}
+{"en": "start the cup draw", "call": "fm_draw"}
+{"en": "finish the draw", "call": "fm_draw"}
+{"en": "show the ties drawn", "call": "fm_draw"}
+{"en": "who did we get in the draw", "call": "fm_draw"}
+{"en": "draw the next round", "call": "fm_draw"}
+{"en": "see our draw", "call": "fm_draw"}
+{"en": "go through the draw", "call": "fm_draw"}
+{"tr": "bu haftayı kopyala", "call": "fm_schedule_week"}
+{"tr": "antrenman haftasını sıfırla", "call": "fm_schedule_week"}
+{"tr": "gelecek haftaya aynı programı yapıştır", "call": "fm_schedule_week"}
+{"tr": "haftalık programı eski haline getir", "call": "fm_schedule_week"}
+{"tr": "bu haftanın programını öbür haftaya taşı", "call": "fm_schedule_week"}
+{"tr": "iki hafta sonrasını temizle", "call": "fm_schedule_week"}
+{"tr": "haftalık antrenmanı kopyala yapıştır", "call": "fm_schedule_week"}
+{"tr": "programı başa al", "call": "fm_schedule_week"}
+{"tr": "bu haftaki antrenmanları kopyala", "call": "fm_schedule_week"}
+{"tr": "bir sonraki haftayı boşalt", "call": "fm_schedule_week"}
+{"en": "paste the week", "call": "fm_schedule_week"}
+{"en": "clear next week's schedule", "call": "fm_schedule_week"}
+{"en": "reset the training week", "call": "fm_schedule_week"}
+{"en": "use the same week again", "call": "fm_schedule_week"}
+{"en": "copy the training week and paste it", "call": "fm_schedule_week"}
+{"en": "wipe the schedule two weeks ahead", "call": "fm_schedule_week"}
+{"en": "paste it into next week", "call": "fm_schedule_week"}
+{"en": "duplicate this training week", "call": "fm_schedule_week"}
+{"en": "copy next week's sessions", "call": "fm_schedule_week"}
+{"en": "empty the training week", "call": "fm_schedule_week"}
+{"tr": "yardımcım taktiğimi nasıl buluyor", "call": "fm_tactic_advice"}
+{"tr": "taktiğimizin artıları eksileri", "call": "fm_tactic_advice"}
+{"tr": "yardımcı hangi onbiri önerir", "call": "fm_tactic_advice"}
+{"tr": "taktik değerlendirmesi", "call": "fm_tactic_advice"}
+{"tr": "asistanın önerdiği ilk 11", "call": "fm_tactic_advice"}
+{"tr": "taktiğim doğru mu sence yardımcı", "call": "fm_tactic_advice"}
+{"tr": "yardımcı antrenör taktiğe ne diyor", "call": "fm_tactic_advice"}
+{"tr": "taktikte neyi değiştirmeliyim", "call": "fm_tactic_advice"}
+{"tr": "yardımcının onbir önerisi", "call": "fm_tactic_advice"}
+{"tr": "taktik yorumu al", "call": "fm_tactic_advice"}
+{"tr": "hoca yardımcısı dizilişi beğeniyor mu", "call": "fm_tactic_advice"}
+{"tr": "taktiğin zayıf yönleri neler", "call": "fm_tactic_advice"}
+{"en": "what does my assistant think of the tactic", "call": "fm_tactic_advice"}
+{"en": "assistant's evaluation of our tactics", "call": "fm_tactic_advice"}
+{"en": "the eleven my assistant would pick", "call": "fm_tactic_advice"}
+{"en": "strengths and weaknesses of my tactic", "call": "fm_tactic_advice"}
+{"en": "is my tactic any good", "call": "fm_tactic_advice"}
+{"en": "tactical evaluation", "call": "fm_tactic_advice"}
+{"en": "which eleven does the assistant suggest", "call": "fm_tactic_advice"}
+{"en": "how would the assistant change the shape", "call": "fm_tactic_advice"}
+{"en": "review my tactic", "call": "fm_tactic_advice"}
+{"en": "assistant's view of the formation", "call": "fm_tactic_advice"}
+{"en": "what's wrong with our tactic", "call": "fm_tactic_advice"}
+{"tr": "hazırlanan takım raporları", "call": "fm_scout_teams"}
+{"tr": "takım raporu bekleyenler", "call": "fm_scout_teams"}
+{"tr": "gözlemciler hangi rakipleri inceliyor", "call": "fm_scout_teams"}
+{"tr": "takım raporunu ilk sıraya koy", "call": "fm_scout_teams"}
+{"tr": "kuyruktaki takım raporları", "call": "fm_scout_teams"}
+{"tr": "hangi takımın raporu hazırlanıyor", "call": "fm_scout_teams"}
+{"tr": "takım raporlarının sırası", "call": "fm_scout_teams"}
+{"tr": "bir sonraki takım raporunu öne çek", "call": "fm_scout_teams"}
+{"tr": "rapor istediğimiz takımlar", "call": "fm_scout_teams"}
+{"tr": "takım gözlem görevleri", "call": "fm_scout_teams"}
+{"en": "team reports in progress", "call": "fm_scout_teams"}
+{"en": "which clubs are being scouted", "call": "fm_scout_teams"}
+{"en": "team report queue", "call": "fm_scout_teams"}
+{"en": "move that team report to the top", "call": "fm_scout_teams"}
+{"en": "reports we asked for on teams", "call": "fm_scout_teams"}
+{"en": "which opponents are the scouts preparing", "call": "fm_scout_teams"}
+{"en": "order of the team reports", "call": "fm_scout_teams"}
+{"en": "push the report on them up", "call": "fm_scout_teams"}
+{"en": "teams our scouts are on", "call": "fm_scout_teams"}
+{"tr": "maçı dondur", "call": "fm_pause"}
+{"tr": "oyunu beklet maçta", "call": "fm_pause"}
+{"tr": "bi dur maçı", "call": "fm_pause"}
+{"tr": "maç dursun", "call": "fm_pause"}
+{"tr": "kaldığı yerden oynasın", "call": "fm_pause"}
+{"tr": "tekrarı atla", "call": "fm_pause"}
+{"tr": "golün tekrarını geç", "call": "fm_pause"}
+{"tr": "maça ara ver", "call": "fm_pause"}
+{"tr": "oynat tekrar", "call": "fm_pause"}
+{"tr": "durdurduğum maçı başlat", "call": "fm_pause"}
+{"en": "hold the game there", "call": "fm_pause"}
+{"en": "stop play a second", "call": "fm_pause"}
+{"en": "resume play", "call": "fm_pause"}
+{"en": "unpause", "call": "fm_pause"}
+{"en": "no need for the replay", "call": "fm_pause"}
+{"en": "freeze it", "call": "fm_pause"}
+{"en": "play on", "call": "fm_pause"}
+{"en": "let it run again", "call": "fm_pause"}
+{"tr": "ikinci taktiği kullanalım", "call": "fm_tactic_slot"}
+{"tr": "b planına geç", "call": "fm_tactic_slot"}
+{"tr": "önceki taktiğe dönelim", "call": "fm_tactic_slot"}
+{"tr": "yedek dizilişe geçelim", "call": "fm_tactic_slot"}
+{"tr": "taktik yuvaları", "call": "fm_tactic_slot"}
+{"tr": "hangi taktik seçili", "call": "fm_tactic_slot"}
+{"en": "use the other tactic", "call": "fm_tactic_slot"}
+{"en": "swap to our second tactic", "call": "fm_tactic_slot"}
+{"en": "make tactic three active", "call": "fm_tactic_slot"}
+{"en": "how many tactics do i have", "call": "fm_tactic_slot"}
+{"en": "plan b tactic please", "call": "fm_tactic_slot"}
+{"en": "go back to the first tactic", "call": "fm_tactic_slot"}
+{"en": "tactics saved in slots", "call": "fm_tactic_slot"}
+{"en": "which slot is in use", "call": "fm_tactic_slot"}
+{"en": "switch tactics", "call": "fm_tactic_slot"}
+{"en": "use the backup tactic", "call": "fm_tactic_slot"}
+{"tr": "kendi rolü", "call": "fm_tactic_personal"}
+{"tr": "sol beke kişisel rol ver", "call": "fm_tactic_personal"}
+{"tr": "tosto nun kişisel rolünü aç", "call": "fm_tactic_personal"}
+{"tr": "kimlerin kişisel rolü var", "call": "fm_tactic_personal"}
+{"tr": "stoperin rolünü ona özel yap", "call": "fm_tactic_personal"}
+{"tr": "kişisel rolü iptal et", "call": "fm_tactic_personal"}
+{"tr": "fazzini ye özel rol", "call": "fm_tactic_personal"}
+{"tr": "özel rolünü kaldır forvetin", "call": "fm_tactic_personal"}
+{"tr": "oyuncuya özel roller hangileri", "call": "fm_tactic_personal"}
+{"en": "personal roles", "call": "fm_tactic_personal"}
+{"en": "give the left back a personal role", "call": "fm_tactic_personal"}
+{"en": "who has a personalised role", "call": "fm_tactic_personal"}
+{"en": "make the role his own", "call": "fm_tactic_personal"}
+{"en": "turn personalised on for the dm", "call": "fm_tactic_personal"}
+{"en": "no personal role for tosto", "call": "fm_tactic_personal"}
+{"en": "customise the role for fazzini", "call": "fm_tactic_personal"}
+{"en": "show players with their own role", "call": "fm_tactic_personal"}
+{"en": "remove the striker's personalised role", "call": "fm_tactic_personal"}
+{"tr": "kadrodan çıkar yedeğe koy", "call": "fm_tactic_bench"}
+{"tr": "ilk onbirden al yerine maleh girsin", "call": "fm_tactic_bench"}
+{"tr": "tosto yu kes marin oynasın", "call": "fm_tactic_bench"}
+{"tr": "kulübede başlasın rinaldi", "call": "fm_tactic_bench"}
+{"tr": "bu hafta fazzini yi dinlendir yedekte otursun", "call": "fm_tactic_bench"}
+{"tr": "ilk 11 den düşür", "call": "fm_tactic_bench"}
+{"tr": "colombo yedeğe çekilsin", "call": "fm_tactic_bench"}
+{"tr": "yerine genç oynasın esposito kenarda otursun", "call": "fm_tactic_bench"}
+{"tr": "conti kulübede", "call": "fm_tactic_bench"}
+{"tr": "gyasi yi onbirden çıkaralım", "call": "fm_tactic_bench"}
+{"tr": "as takımdan kes onu", "call": "fm_tactic_bench"}
+{"tr": "maleh başlasın bandini yedek", "call": "fm_tactic_bench"}
+{"en": "leave rinaldi out of the eleven", "call": "fm_tactic_bench"}
+{"en": "drop marin, play maleh", "call": "fm_tactic_bench"}
+{"en": "take tosto out of the lineup", "call": "fm_tactic_bench"}
+{"en": "bench gyasi for this one", "call": "fm_tactic_bench"}
+{"en": "he's dropped, colombo comes in", "call": "fm_tactic_bench"}
+{"en": "put conti among the subs", "call": "fm_tactic_bench"}
+{"en": "esposito doesn't start today", "call": "fm_tactic_bench"}
+{"en": "out of the starting eleven with bandini", "call": "fm_tactic_bench"}
+{"en": "relegate him to the bench", "call": "fm_tactic_bench"}
+{"en": "replace tosto in the starting lineup with marin", "call": "fm_tactic_bench"}
+{"tr": "gözlem odaklarımız neler", "call": "fm_scout"}
+{"tr": "gözlemciler ne durumda", "call": "fm_scout"}
+{"tr": "izleme ekibi ne buldu", "call": "fm_scout"}
+{"tr": "arama sonuçları gözlemcilerden", "call": "fm_scout"}
+{"tr": "gözlemciler kaç oyuncu buldu", "call": "fm_scout"}
+{"tr": "hangi odaklar devam ediyor", "call": "fm_scout"}
+{"tr": "gözlemci raporları geldi mi", "call": "fm_scout"}
+{"tr": "scoutlar boşta mı", "call": "fm_scout"}
+{"tr": "takip odaklarımız ne alemde", "call": "fm_scout"}
+{"tr": "bulduğunuz oyuncuları göster", "call": "fm_scout"}
+{"en": "what are the scouts up to", "call": "fm_scout"}
+{"en": "players the scouts have found", "call": "fm_scout"}
+{"en": "how many did the focus find", "call": "fm_scout"}
+{"en": "list recruitment focuses", "call": "fm_scout"}
+{"en": "any results from scouting", "call": "fm_scout"}
+{"en": "status of our scouting", "call": "fm_scout"}
+{"en": "recruitment focus results", "call": "fm_scout"}
+{"en": "are the scouts busy", "call": "fm_scout"}
+{"en": "see who the scouts recommend", "call": "fm_scout"}
+{"tr": "bu sayfada ne seçebilirim", "call": "fm_dropdowns"}
+{"tr": "açılır kutularda neler var", "call": "fm_dropdowns"}
+{"tr": "seçenek kutuları", "call": "fm_dropdowns"}
+{"tr": "menü seçeneklerini listele", "call": "fm_dropdowns"}
+{"tr": "hangi filtre menüleri var burada", "call": "fm_dropdowns"}
+{"tr": "kutuların seçenekleri", "call": "fm_dropdowns"}
+{"tr": "seçilebilir alanlar", "call": "fm_dropdowns"}
+{"en": "what can i choose on this screen", "call": "fm_dropdowns"}
+{"en": "options in the dropdown", "call": "fm_dropdowns"}
+{"en": "show the dropdown choices", "call": "fm_dropdowns"}
+{"en": "list the select boxes", "call": "fm_dropdowns"}
+{"en": "which choices does the menu have", "call": "fm_dropdowns"}
+{"en": "radio buttons here", "call": "fm_dropdowns"}
+{"en": "what drop down menus are there", "call": "fm_dropdowns"}
+{"tr": "açılan kutudan ikinciyi seç", "call": "fm_select"}
+{"tr": "menüde kiralık seçeneğini işaretle", "call": "fm_select"}
+{"tr": "listeden 1 yılı seç", "call": "fm_select"}
+{"tr": "kutuda haftalığı seç", "call": "fm_select"}
+{"tr": "görünümü sözleşme yap menüden", "call": "fm_select"}
+{"tr": "açılır menüde tümünü seç", "call": "fm_select"}
+{"tr": "radyo düğmesinde evet olsun", "call": "fm_select"}
+{"en": "choose the second option in the dropdown", "call": "fm_select"}
+{"en": "set the view menu to contracts", "call": "fm_select"}
+{"en": "pick weekly from the box", "call": "fm_select"}
+{"en": "choose 1 year in the list", "call": "fm_select"}
+{"en": "select loan from the menu", "call": "fm_select"}
+{"en": "change the dropdown to defenders", "call": "fm_select"}
+{"tr": "şu düğmeye tıkla", "call": "fm_press"}
+{"tr": "tamam tuşuna bas", "call": "fm_press"}
+{"tr": "devam butonuna tıkla", "call": "fm_press"}
+{"tr": "kapat düğmesine bas", "call": "fm_press"}
+{"tr": "gönder tuşuna basıver", "call": "fm_press"}
+{"en": "hit apply on the screen", "call": "fm_press"}
+{"en": "push the close button", "call": "fm_press"}
+{"en": "press the back button", "call": "fm_press"}
+{"en": "tap send on this page", "call": "fm_press"}
+{"en": "click on that button", "call": "fm_press"}
+{"en": "press cancel on screen", "call": "fm_press"}
+{"en": "hit the ok button", "call": "fm_press"}
+{"tr": "kulüpten ayrılıyorum", "call": "fm_resign"}
+{"tr": "istifa edeyim", "call": "fm_resign"}
+{"tr": "istifamı veriyorum yönetime", "call": "fm_resign"}
+{"tr": "artık bu kulüpte kalmak istemiyorum", "call": "fm_resign"}
+{"tr": "görevden ayrılmak istiyorum", "call": "fm_resign"}
+{"tr": "teknik direktörlüğü bırak", "call": "fm_resign"}
+{"tr": "buradan gidiyorum ben", "call": "fm_resign"}
+{"en": "i'm leaving the club", "call": "fm_resign"}
+{"en": "quit as manager", "call": "fm_resign"}
+{"en": "step down from the job", "call": "fm_resign"}
+{"en": "i resign now", "call": "fm_resign"}
+{"en": "walk away from this club", "call": "fm_resign"}
+{"en": "i don't want to manage here any more", "call": "fm_resign"}
+{"en": "leave my post", "call": "fm_resign"}
+{"tr": "kayıt ne kadar büyük", "call": "fm_world"}
+{"tr": "oyunda kaç lig açık", "call": "fm_world"}
+{"tr": "kaç oyuncu yüklü", "call": "fm_world"}
+{"tr": "bu save hangisi", "call": "fm_world"}
+{"tr": "veritabanı boyutu", "call": "fm_world"}
+{"tr": "son kayıt zamanı", "call": "fm_world"}
+{"en": "size of the database", "call": "fm_world"}
+{"en": "how long have i played", "call": "fm_world"}
+{"en": "nations loaded", "call": "fm_world"}
+{"en": "save details", "call": "fm_world"}
+{"tr": "hangi sayfalar var", "call": "fm_pages"}
+{"tr": "gidebileceğim ekranlar", "call": "fm_pages"}
+{"tr": "antrenman sekmesinde neler var", "call": "fm_pages"}
+{"tr": "sayfaları listele", "call": "fm_pages"}
+{"tr": "menü sayfaları neler", "call": "fm_pages"}
+{"tr": "kulüp altındaki ekranlar", "call": "fm_pages"}
+{"en": "pages i can open", "call": "fm_pages"}
+{"en": "what's under the squad tab", "call": "fm_pages"}
+{"en": "which screens can i go to", "call": "fm_pages"}
+{"en": "show page names", "call": "fm_pages"}
+{"en": "menu of pages", "call": "fm_pages"}
+{"tr": "scouting sayfasını aç", "call": "fm_open"}
+{"tr": "antrenman ekranına git", "call": "fm_open"}
+{"tr": "raporlar sayfasına geç", "call": "fm_open"}
+{"tr": "oyunda kulüp sayfasına gir", "call": "fm_open"}
+{"tr": "istatistik sayfasını açar mısın", "call": "fm_open"}
+{"tr": "kadro sekmesine git ekranda", "call": "fm_open"}
+{"en": "go to the training screen", "call": "fm_open"}
+{"en": "open the scouting page in the game", "call": "fm_open"}
+{"en": "take me to the club page", "call": "fm_open"}
+{"en": "bring up the reports screen", "call": "fm_open"}
+{"en": "navigate to the squad tab", "call": "fm_open"}
+{"en": "open the data hub page", "call": "fm_open"}
+{"tr": "turu başlat", "call": "fm_tour"}
+{"tr": "eğitim turunu anlat", "call": "fm_tour"}
+{"tr": "rehber ne diyor", "call": "fm_tour"}
+{"tr": "turu sonuna kadar götür", "call": "fm_tour"}
+{"tr": "tanıtım turundan çık", "call": "fm_tour"}
+{"en": "walk me through the tour", "call": "fm_tour"}
+{"en": "end the introduction", "call": "fm_tour"}
+{"en": "skip the intro tour", "call": "fm_tour"}
+{"en": "go on with the tour", "call": "fm_tour"}
+{"en": "what is this guide", "call": "fm_tour"}
+{"en": "finish the introduction", "call": "fm_tour"}
+{"tr": "çıkan pencere ne", "call": "fm_dialog"}
+{"tr": "açılan kutuya hayır de", "call": "fm_dialog"}
+{"tr": "uyarıyı kapat", "call": "fm_dialog"}
+{"tr": "ekrandaki soru ne diyor", "call": "fm_dialog"}
+{"tr": "pencereyi onayla", "call": "fm_dialog"}
+{"tr": "açılan pencereyi kapat", "call": "fm_dialog"}
+{"tr": "popupa tamam de", "call": "fm_dialog"}
+{"en": "no to that window", "call": "fm_dialog"}
+{"en": "close the warning", "call": "fm_dialog"}
+{"en": "answer the confirmation with cancel", "call": "fm_dialog"}
+{"en": "accept the popup", "call": "fm_dialog"}
+{"en": "the box on screen, what's it asking", "call": "fm_dialog"}
+{"en": "dismiss the dialog", "call": "fm_dialog"}
+{"tr": "ekranda basılabilecek neler var", "call": "fm_buttons"}
+{"tr": "butonları göster", "call": "fm_buttons"}
+{"tr": "hangi tuşlara basabilirim", "call": "fm_buttons"}
+{"tr": "ekrandaki kontroller", "call": "fm_buttons"}
+{"en": "what can i press here", "call": "fm_buttons"}
+{"en": "show the buttons", "call": "fm_buttons"}
+{"en": "list the clickable things", "call": "fm_buttons"}
+{"tr": "milli arada kim yok", "call": "fm_internationals"}
+{"tr": "oyuncularımızın ülkeleri ve milli maç sayıları", "call": "fm_internationals"}
+{"tr": "milli takımdan ne zaman dönüyorlar", "call": "fm_internationals"}
+{"tr": "milli oyuncu kaç tane", "call": "fm_internationals"}
+{"en": "who's away on international duty", "call": "fm_internationals"}
+{"en": "players called up", "call": "fm_internationals"}
+{"en": "our internationals and caps", "call": "fm_internationals"}
+{"en": "when do the internationals return", "call": "fm_internationals"}
+{"en": "national team players in our squad", "call": "fm_internationals"}
+{"en": "how many caps do they have", "call": "fm_internationals"}
+{"tr": "antrenörle yolları ayır", "call": "fm_staff_fire"}
+{"tr": "kaleci antrenörünü gönder", "call": "fm_staff_fire"}
+{"tr": "analisti kov", "call": "fm_staff_fire"}
+{"tr": "baş gözlemcinin işine son ver", "call": "fm_staff_fire"}
+{"tr": "teknik ekipten birini çıkar", "call": "fm_staff_fire"}
+{"tr": "fizyoterapisti işten çıkaralım", "call": "fm_staff_fire"}
+{"tr": "yardımcının sözleşmesini fesh et", "call": "fm_staff_fire"}
+{"tr": "kötü gözlemciyi yollayalım", "call": "fm_staff_fire"}
+{"tr": "doktoru kovalım", "call": "fm_staff_fire"}
+{"tr": "ekipten bianchi yi gönder", "call": "fm_staff_fire"}
+{"en": "get rid of a coach", "call": "fm_staff_fire"}
+{"en": "fire the goalkeeping coach", "call": "fm_staff_fire"}
+{"en": "let the analyst go", "call": "fm_staff_fire"}
+{"en": "sack the physio", "call": "fm_staff_fire"}
+{"en": "terminate the assistant manager's contract", "call": "fm_staff_fire"}
+{"en": "dismiss bianchi from the staff", "call": "fm_staff_fire"}
+{"en": "release a member of staff", "call": "fm_staff_fire"}
+{"en": "fire one of the scouts", "call": "fm_staff_fire"}
+{"en": "the fitness coach has to go", "call": "fm_staff_fire"}
+{"en": "part ways with our head of youth", "call": "fm_staff_fire"}
+{"tr": "duran top taktiğini sıfırdan oluştur", "call": "fm_setpieces_new"}
+{"tr": "duran top sihirbazını çalıştır", "call": "fm_setpieces_new"}
+{"tr": "sihirbazla duran top kur", "call": "fm_setpieces_new"}
+{"tr": "duran top kurulumuna başla", "call": "fm_setpieces_new"}
+{"tr": "duran toplar için soruları yanıtla", "call": "fm_setpieces_new"}
+{"tr": "rutinleri kurmak için sihirbazı aç", "call": "fm_setpieces_new"}
+{"en": "run the set piece wizard", "call": "fm_setpieces_new"}
+{"en": "create our set piece routines", "call": "fm_setpieces_new"}
+{"en": "set piece setup from scratch", "call": "fm_setpieces_new"}
+{"en": "answer the set piece questions", "call": "fm_setpieces_new"}
+{"en": "build set pieces with the wizard", "call": "fm_setpieces_new"}
+{"en": "start the set piece creator", "call": "fm_setpieces_new"}
+{"tr": "takip listemdeki oyuncular", "call": "fm_shortlist"}
+{"tr": "izleme listem", "call": "fm_shortlist"}
+{"tr": "aday listesi", "call": "fm_shortlist"}
+{"tr": "kısa listemi aç", "call": "fm_shortlist"}
+{"tr": "listemdeki oyuncuların değeri", "call": "fm_shortlist"}
+{"tr": "listelerim neler", "call": "fm_shortlist"}
+{"tr": "yeni bir takip listesi oluştur", "call": "fm_shortlist"}
+{"tr": "favori oyuncularım", "call": "fm_shortlist"}
+{"en": "my shortlisted players", "call": "fm_shortlist"}
+{"en": "players i'm following", "call": "fm_shortlist"}
+{"en": "open my shortlist", "call": "fm_shortlist"}
+{"en": "value of the players on my list", "call": "fm_shortlist"}
+{"en": "which shortlists do i have", "call": "fm_shortlist"}
+{"en": "create a new shortlist", "call": "fm_shortlist"}
+{"en": "candidates list", "call": "fm_shortlist"}
+{"en": "show the watch list", "call": "fm_shortlist"}
+{"tr": "onu takip listeme al", "call": "fm_shortlist_change"}
+{"tr": "takipten çıkar marini", "call": "fm_shortlist_change"}
+{"tr": "kısa listeden düşür onu", "call": "fm_shortlist_change"}
+{"tr": "takibe al", "call": "fm_shortlist_change"}
+{"tr": "izleme listesine fazzini yi ekle 6 ay", "call": "fm_shortlist_change"}
+{"tr": "listemden sil tosto yu", "call": "fm_shortlist_change"}
+{"tr": "adaylarıma ekle", "call": "fm_shortlist_change"}
+{"tr": "şunu favorilere at", "call": "fm_shortlist_change"}
+{"en": "put him on my shortlist", "call": "fm_shortlist_change"}
+{"en": "add that one to the list for a year", "call": "fm_shortlist_change"}
+{"en": "stop following marin", "call": "fm_shortlist_change"}
+{"en": "take him off my shortlist", "call": "fm_shortlist_change"}
+{"en": "follow fazzini for 3 months", "call": "fm_shortlist_change"}
+{"en": "shortlist the winger", "call": "fm_shortlist_change"}
+{"en": "remove tosto from my candidates", "call": "fm_shortlist_change"}
+{"en": "keep an eye on him, add to shortlist", "call": "fm_shortlist_change"}
+{"tr": "kadromdaki en değerli kim", "call": "fm_squad"}
+{"tr": "takımda en çok gol atan kim", "call": "fm_squad"}
+{"tr": "kim formda", "call": "fm_squad"}
+{"tr": "en yüksek reytingli oyuncum", "call": "fm_squad"}
+{"tr": "en yaşlımız kaç yaşında", "call": "fm_squad"}
+{"tr": "en çok kazanan oyuncu", "call": "fm_squad"}
+{"tr": "takımın yıldızı kim", "call": "fm_squad"}
+{"tr": "kimler oynamaya müsait", "call": "fm_squad"}
+{"tr": "kadrodaki kaleciler", "call": "fm_squad"}
+{"tr": "forvetlerimiz kim", "call": "fm_squad"}
+{"tr": "cumaya hazır kim var", "call": "fm_squad"}
+{"tr": "kimin kondisyonu kötü", "call": "fm_squad"}
+{"tr": "oyuncuların moralleri nasıl", "call": "fm_squad"}
+{"tr": "kim kaç gol attı", "call": "fm_squad"}
+{"tr": "asist liderimiz kim", "call": "fm_squad"}
+{"tr": "rezerv takım", "call": "fm_squad"}
+{"en": "who's our top scorer", "call": "fm_squad"}
+{"en": "best player we have", "call": "fm_squad"}
+{"en": "our star man", "call": "fm_squad"}
+{"en": "who is in form", "call": "fm_squad"}
+{"en": "our highest paid player", "call": "fm_squad"}
+{"en": "most valuable players in my squad", "call": "fm_squad"}
+{"en": "show me the keepers", "call": "fm_squad"}
+{"en": "list our strikers", "call": "fm_squad"}
+{"en": "who is fit for the weekend", "call": "fm_squad"}
+{"en": "who's fresh", "call": "fm_squad"}
+{"en": "who is low on condition", "call": "fm_squad"}
+{"en": "the under 18 team", "call": "fm_squad"}
+{"en": "reserves squad", "call": "fm_squad"}
+{"en": "who are my youngest players", "call": "fm_squad"}
+{"en": "players by average rating", "call": "fm_squad"}
+{"en": "quickest of our lads", "call": "fm_squad"}
+{"en": "how is the morale of the players", "call": "fm_squad"}
+{"en": "goals and assists of my players", "call": "fm_squad"}
+{"en": "who has the best rating this season", "call": "fm_squad"}
+{"en": "our best performers", "call": "fm_squad"}
+{"tr": "dribling i 15 üstü oyuncularım", "call": "fm_query"}
+{"tr": "hızı 14 ten fazla olanlar", "call": "fm_query"}
+{"tr": "sözleşmesi bu yaz bitenler", "call": "fm_query"}
+{"tr": "25 yaş altı stoperler", "call": "fm_query"}
+{"tr": "değeri 5 milyondan fazla olanlar", "call": "fm_query"}
+{"tr": "yabancı oyuncularımız kaç tane", "call": "fm_query"}
+{"tr": "en uzun boylu oyuncular", "call": "fm_query"}
+{"tr": "morali kötü olan savunmacılar", "call": "fm_query"}
+{"tr": "kondisyonu 90 üstü orta sahalar", "call": "fm_query"}
+{"en": "players with pace above 15", "call": "fm_query"}
+{"en": "our players over 190cm", "call": "fm_query"}
+{"en": "under 21s with high potential", "call": "fm_query"}
+{"en": "foreigners in my squad", "call": "fm_query"}
+{"en": "wage above 10k and over 30", "call": "fm_query"}
+{"en": "midfielders with condition over 90", "call": "fm_query"}
+{"en": "who is taller than 1.90", "call": "fm_query"}
+{"en": "list defenders younger than 23", "call": "fm_query"}
+{"en": "squad members worth more than 3m", "call": "fm_query"}
+{"en": "players with contracts ending next summer", "call": "fm_query"}
+{"tr": "yorgunlar kim", "call": "fm_health"}
+{"tr": "kimin sakatlanma ihtimali yüksek", "call": "fm_health"}
+{"tr": "revir dolu mu", "call": "fm_health"}
+{"tr": "oynayamayacak durumda kim var", "call": "fm_health"}
+{"tr": "kim formsuz kaldı maç eksiği", "call": "fm_health"}
+{"tr": "bitkin olanlar", "call": "fm_health"}
+{"en": "who is out", "call": "fm_health"}
+{"en": "when are the injured back", "call": "fm_health"}
+{"en": "anyone tired", "call": "fm_health"}
+{"en": "injury risks", "call": "fm_health"}
+{"en": "players lacking match sharpness", "call": "fm_health"}
+{"en": "who's exhausted", "call": "fm_health"}
+{"en": "fitness problems", "call": "fm_health"}
+{"tr": "sağ bek yedeği kim", "call": "fm_depth"}
+{"tr": "stoperde kaç alternatif var", "call": "fm_depth"}
+{"tr": "forvet hattı derinliği", "call": "fm_depth"}
+{"tr": "orta sahada kimler oynayabilir", "call": "fm_depth"}
+{"tr": "kaleci yedeklerimiz", "call": "fm_depth"}
+{"tr": "sol kanat alternatifleri", "call": "fm_depth"}
+{"tr": "mevkilere göre kadro", "call": "fm_depth"}
+{"tr": "sağ açıkta rotasyon", "call": "fm_depth"}
+{"tr": "kim kimin yedeği", "call": "fm_depth"}
+{"en": "backup for the right back", "call": "fm_depth"}
+{"en": "how many centre backs do i have", "call": "fm_depth"}
+{"en": "where are we short", "call": "fm_depth"}
+{"en": "strikers depth", "call": "fm_depth"}
+{"en": "who else can play in midfield", "call": "fm_depth"}
+{"en": "cover at goalkeeper", "call": "fm_depth"}
+{"en": "options on the left wing", "call": "fm_depth"}
+{"en": "squad by position", "call": "fm_depth"}
+{"en": "rotation at full back", "call": "fm_depth"}
+{"en": "who's behind rinaldi", "call": "fm_depth"}
+{"tr": "kadronun dertleri ne", "call": "fm_doctor"}
+{"tr": "kadroda bir terslik var mı", "call": "fm_doctor"}
+{"tr": "genel durum kontrolü kadro", "call": "fm_doctor"}
+{"tr": "eksikler aksaklıklar ne", "call": "fm_doctor"}
+{"tr": "kadro sağlıklı mı genel olarak", "call": "fm_doctor"}
+{"tr": "cezalılar ve eksikler", "call": "fm_doctor"}
+{"en": "any problems in the team", "call": "fm_doctor"}
+{"en": "squad check up", "call": "fm_doctor"}
+{"en": "run a check on the squad", "call": "fm_doctor"}
+{"en": "suspended and unavailable players", "call": "fm_doctor"}
+{"en": "issues i should know about", "call": "fm_doctor"}
+{"tr": "oyuncular gelişiyor mu", "call": "fm_progress"}
+{"tr": "genç oyuncuların gelişimi nasıl", "call": "fm_progress"}
+{"tr": "potansiyeli en yüksek kim", "call": "fm_progress"}
+{"tr": "gerileyenler", "call": "fm_progress"}
+{"en": "whose ability is rising", "call": "fm_progress"}
+{"en": "are the youngsters developing", "call": "fm_progress"}
+{"en": "ability over the last months", "call": "fm_progress"}
+{"en": "potential of my players", "call": "fm_progress"}
+{"en": "who has improved most", "call": "fm_progress"}
+{"tr": "oyuncular halinden memnun mu", "call": "fm_happiness"}
+{"tr": "kim ayrılmak istiyor", "call": "fm_happiness"}
+{"tr": "takımda rahatsız olan biri", "call": "fm_happiness"}
+{"tr": "süre almadığı için kızgın olan", "call": "fm_happiness"}
+{"tr": "bana kızgın oyuncu var mı", "call": "fm_happiness"}
+{"tr": "fazzini niye mutsuz", "call": "fm_happiness"}
+{"en": "any unhappy players", "call": "fm_happiness"}
+{"en": "is anyone upset with me", "call": "fm_happiness"}
+{"en": "why is fazzini angry", "call": "fm_happiness"}
+{"en": "are the boys content", "call": "fm_happiness"}
+{"en": "complaints about playing time", "call": "fm_happiness"}
+{"tr": "takım içindeki gruplar", "call": "fm_dynamics"}
+{"tr": "kim lider soyunma odasında", "call": "fm_dynamics"}
+{"tr": "takım ruhu nasıl", "call": "fm_dynamics"}
+{"tr": "arkadaşlık grupları", "call": "fm_dynamics"}
+{"tr": "etkili oyuncular kim", "call": "fm_dynamics"}
+{"en": "team spirit", "call": "fm_dynamics"}
+{"en": "does the dressing room back me", "call": "fm_dynamics"}
+{"en": "influential players", "call": "fm_dynamics"}
+{"en": "cliques in the team", "call": "fm_dynamics"}
+{"tr": "sene sonunda kim bedava gider", "call": "fm_contracts"}
+{"tr": "emekli olacaklar", "call": "fm_contracts"}
+{"tr": "hangi oyuncuların kontratı seneye bitiyor", "call": "fm_contracts"}
+{"en": "whose deals run out", "call": "fm_contracts"}
+{"en": "who leaves for free in summer", "call": "fm_contracts"}
+{"en": "contracts ending soonest", "call": "fm_contracts"}
+{"en": "expiring deals", "call": "fm_contracts"}
+{"en": "who has a year left", "call": "fm_contracts"}
+{"en": "how long are our contracts", "call": "fm_contracts"}
+{"tr": "yeni kaptan seç", "call": "fm_captains"}
+{"tr": "kaptanlık pazubandı kimde", "call": "fm_captains"}
+{"tr": "yardımcı kaptan maleh olsun", "call": "fm_captains"}
+{"tr": "kaptanlığı tosto dan al", "call": "fm_captains"}
+{"tr": "takım kaptanını belirle", "call": "fm_captains"}
+{"en": "make tosto captain", "call": "fm_captains"}
+{"en": "new vice captain", "call": "fm_captains"}
+{"en": "name fazzini as skipper", "call": "fm_captains"}
+{"en": "change our captain", "call": "fm_captains"}
+{"en": "captain and vice", "call": "fm_captains"}
+{"tr": "milli takım arasında kimler gidecek", "call": "fm_internationals"}
+{"tr": "gençlere kim abilik etsin", "call": "fm_mentoring"}
+{"tr": "mentor grubu oluştur", "call": "fm_mentoring"}
+{"tr": "tecrübeli oyuncularla gençleri eşleştir", "call": "fm_mentoring"}
+{"tr": "grubu dağıtalım mentor", "call": "fm_mentoring"}
+{"tr": "maleh i mentor grubuna ekle", "call": "fm_mentoring"}
+{"en": "make a mentoring group", "call": "fm_mentoring"}
+{"en": "pair the kids with veterans", "call": "fm_mentoring"}
+{"en": "who mentors whom", "call": "fm_mentoring"}
+{"en": "add maleh to a mentoring group", "call": "fm_mentoring"}
+{"en": "break up the mentoring group", "call": "fm_mentoring"}
+{"en": "set mentors for the youngsters", "call": "fm_mentoring"}
+{"tr": "altyapıdan kimler geliyor", "call": "fm_youth"}
+{"tr": "gelecek vaat eden genç var mı", "call": "fm_youth"}
+{"tr": "altyapı nasıl", "call": "fm_youth"}
+{"tr": "genç takımdan kim yükselebilir", "call": "fm_youth"}
+{"tr": "yeni jenerasyon ne zaman", "call": "fm_youth"}
+{"tr": "u19 da iyi oyuncu var mı", "call": "fm_youth"}
+{"tr": "altyapı hocaları nasıl", "call": "fm_youth"}
+{"en": "youth setup", "call": "fm_youth"}
+{"en": "promising youngsters", "call": "fm_youth"}
+{"en": "any talent in the academy", "call": "fm_youth"}
+{"en": "who can step up from the youth team", "call": "fm_youth"}
+{"en": "when's the youth intake", "call": "fm_youth"}
+{"en": "next generation", "call": "fm_youth"}
+{"en": "academy candidates", "call": "fm_youth"}
+{"en": "how good is our youth recruitment", "call": "fm_youth"}
+{"tr": "fazzini hakkında bilgi", "call": "fm_player"}
+{"tr": "maleh nasıl biri", "call": "fm_player"}
+{"tr": "tosto nun özellikleri", "call": "fm_player"}
+{"tr": "onun maaşı ne kadar", "call": "fm_player"}
+{"tr": "kaç yaşında bu oyuncu", "call": "fm_player"}
+{"tr": "en iyi mevkisi neresi", "call": "fm_player"}
+{"tr": "piyasa değeri kaç colombo nun", "call": "fm_player"}
+{"tr": "conti nerede oynar", "call": "fm_player"}
+{"tr": "sakatlığı var mı gyasi nin", "call": "fm_player"}
+{"tr": "bandini nin potansiyeli", "call": "fm_player"}
+{"en": "tell me about fazzini", "call": "fm_player"}
+{"en": "maleh's attributes", "call": "fm_player"}
+{"en": "how old is colombo", "call": "fm_player"}
+{"en": "what's tosto worth", "call": "fm_player"}
+{"en": "his best position", "call": "fm_player"}
+{"en": "where can conti play", "call": "fm_player"}
+{"en": "gyasi's personality", "call": "fm_player"}
+{"en": "show bandini's page", "call": "fm_player"}
+{"en": "what traits does he have", "call": "fm_player"}
+{"en": "how much does marin earn", "call": "fm_player"}
+{"tr": "hangisi daha iyi tosto mu conti mi", "call": "fm_compare"}
+{"tr": "ikisini karşılaştır", "call": "fm_compare"}
+{"tr": "maleh ile bandini kıyası", "call": "fm_compare"}
+{"tr": "kim daha hızlı marin mi gyasi mi", "call": "fm_compare"}
+{"tr": "iki forveti yan yana koy", "call": "fm_compare"}
+{"tr": "fazzini mi marin mi oynasın özelliklerine bak", "call": "fm_compare"}
+{"en": "compare those two", "call": "fm_compare"}
+{"en": "who is better, conti or tosto", "call": "fm_compare"}
+{"en": "marin against gyasi", "call": "fm_compare"}
+{"en": "put maleh and bandini next to each other", "call": "fm_compare"}
+{"en": "is he better than rinaldi", "call": "fm_compare"}
+{"en": "difference between the two keepers", "call": "fm_compare"}
+{"tr": "onunla ne yapabilirim", "call": "fm_actions"}
+{"tr": "bu oyuncu için seçenekler", "call": "fm_actions"}
+{"tr": "tosto için neler mümkün", "call": "fm_actions"}
+{"tr": "personelle ne yapılabilir", "call": "fm_actions"}
+{"tr": "şu adam için menüyü aç", "call": "fm_actions"}
+{"en": "options for tosto", "call": "fm_actions"}
+{"en": "possible actions on this player", "call": "fm_actions"}
+{"en": "what are my choices with this coach", "call": "fm_actions"}
+{"en": "menu for bianchi", "call": "fm_actions"}
+{"tr": "kimi satmalıyım", "call": "fm_advice"}
+{"tr": "yardımcının tavsiyeleri", "call": "fm_advice"}
+{"tr": "ekip ne diyor", "call": "fm_advice"}
+{"tr": "hangi oyuncuyu elden çıkarayım", "call": "fm_advice"}
+{"tr": "antrenörlerin önerileri", "call": "fm_advice"}
+{"tr": "personel tavsiyesi", "call": "fm_advice"}
+{"tr": "kimi elden çıkarsak iyi olur", "call": "fm_advice"}
+{"tr": "hocalar ne öneriyor", "call": "fm_advice"}
+{"en": "which player should go", "call": "fm_advice"}
+{"en": "who could we move on", "call": "fm_advice"}
+{"en": "what do my coaches suggest", "call": "fm_advice"}
+{"en": "any advice from the backroom", "call": "fm_advice"}
+{"en": "who do you think we should sell", "call": "fm_advice"}
+{"en": "recommendations from my team", "call": "fm_advice"}
+{"en": "advice on the squad", "call": "fm_advice"}
+{"tr": "oyun nerede kaldı", "call": "fm_status"}
+{"tr": "şu an skor ne", "call": "fm_status"}
+{"tr": "neyi bekliyor oyun", "call": "fm_status"}
+{"tr": "kaçıncı dakikadayız", "call": "fm_status"}
+{"tr": "şimdi ne yapmam lazım", "call": "fm_status"}
+{"tr": "hangi gündeyiz", "call": "fm_status"}
+{"tr": "bekleyen bir şey var mı", "call": "fm_status"}
+{"en": "what's the score", "call": "fm_status"}
+{"en": "where are we now", "call": "fm_status"}
+{"en": "what day is it", "call": "fm_status"}
+{"en": "how's the match going", "call": "fm_status"}
+{"en": "what minute is it", "call": "fm_status"}
+{"en": "anything waiting on me", "call": "fm_status"}
+{"en": "what do i need to do now", "call": "fm_status"}
+{"en": "current date", "call": "fm_status"}
+{"en": "are we winning", "call": "fm_status"}
+{"tr": "sıralamamız", "call": "fm_table"}
+{"tr": "liderle fark kaç", "call": "fm_table"}
+{"tr": "düşme hattına kaç puan var", "call": "fm_table"}
+{"tr": "ligde durumumuz nasıl", "call": "fm_table"}
+{"tr": "geçen sezon kaçıncı bitirdik", "call": "fm_table"}
+{"tr": "küme düşer miyiz", "call": "fm_table"}
+{"tr": "puanlar", "call": "fm_table"}
+{"en": "league standings", "call": "fm_table"}
+{"en": "how many points do we have", "call": "fm_table"}
+{"en": "gap to the top", "call": "fm_table"}
+{"en": "who is first", "call": "fm_table"}
+{"en": "our position", "call": "fm_table"}
+{"en": "points off the leader", "call": "fm_table"}
+{"en": "where did we finish last year", "call": "fm_table"}
+{"en": "the standings please", "call": "fm_table"}
+{"tr": "önümüzde kimler var", "call": "fm_fixtures"}
+{"tr": "geçen hafta kiminle oynadık", "call": "fm_fixtures"}
+{"tr": "sıradaki rakipler", "call": "fm_fixtures"}
+{"tr": "en son inter ile kaç kaç bitti", "call": "fm_fixtures"}
+{"tr": "ligin kalan maçları", "call": "fm_fixtures"}
+{"tr": "deplasman maçlarımız", "call": "fm_fixtures"}
+{"tr": "bu ayki maç sonuçları", "call": "fm_fixtures"}
+{"tr": "venezia maçı kaç kaç bitti", "call": "fm_fixtures"}
+{"tr": "kaç maç kaldı", "call": "fm_fixtures"}
+{"en": "upcoming games", "call": "fm_fixtures"}
+{"en": "our last results", "call": "fm_fixtures"}
+{"en": "remaining fixtures", "call": "fm_fixtures"}
+{"en": "how did the inter game end", "call": "fm_fixtures"}
+{"en": "last week's result", "call": "fm_fixtures"}
+{"en": "when do we play parma", "call": "fm_fixtures"}
+{"en": "the result against parma", "call": "fm_fixtures"}
+{"en": "what was the score against lecce", "call": "fm_fixtures"}
+{"en": "games left", "call": "fm_fixtures"}
+{"en": "next few matches", "call": "fm_fixtures"}
+{"tr": "maçın oyuncusu kimdi", "call": "fm_report"}
+{"tr": "son maçta neler oldu", "call": "fm_report"}
+{"tr": "maçın istatistikleri", "call": "fm_report"}
+{"tr": "kim gol attı bizde", "call": "fm_report"}
+{"en": "who was man of the match", "call": "fm_report"}
+{"en": "how many shots did we have", "call": "fm_report"}
+{"en": "summary of the last game", "call": "fm_report"}
+{"tr": "rakibin kadrosu", "call": "fm_opponent"}
+{"tr": "karşıdakiler nasıl oynuyor", "call": "fm_opponent"}
+{"tr": "rakibin en tehlikeli oyuncusu", "call": "fm_opponent"}
+{"tr": "sıradaki takım formda mı", "call": "fm_opponent"}
+{"tr": "rakip sakatları", "call": "fm_opponent"}
+{"tr": "rakibin dizilişi", "call": "fm_opponent"}
+{"en": "next opponent's formation", "call": "fm_opponent"}
+{"en": "their danger man", "call": "fm_opponent"}
+{"en": "opponent's form", "call": "fm_opponent"}
+{"en": "their injuries", "call": "fm_opponent"}
+{"en": "what are we up against", "call": "fm_opponent"}
+{"tr": "rakip forveti marke edelim", "call": "fm_opposition"}
+{"tr": "rakibin 10 numarasına sıkı baskı", "call": "fm_opposition"}
+{"tr": "rakip stopere pres yapın", "call": "fm_opposition"}
+{"tr": "kim rakip golcüyü tutacak", "call": "fm_opposition"}
+{"tr": "karşı kanada sert girelim", "call": "fm_opposition"}
+{"tr": "şu adamı zayıf ayağına zorla", "call": "fm_opposition"}
+{"tr": "rakip oyun kurucuyu tut", "call": "fm_opposition"}
+{"tr": "rakibe özel talimat", "call": "fm_opposition"}
+{"en": "press their playmaker", "call": "fm_opposition"}
+{"en": "show their winger onto his weak foot", "call": "fm_opposition"}
+{"en": "who marks their number ten", "call": "fm_opposition"}
+{"en": "close down their centre back", "call": "fm_opposition"}
+{"en": "hard tackling on their forward", "call": "fm_opposition"}
+{"en": "set instructions for their players", "call": "fm_opposition"}
+{"en": "tight marking on their best man", "call": "fm_opposition"}
+{"tr": "gol kralı kim", "call": "fm_league"}
+{"tr": "en çok asist kimde", "call": "fm_league"}
+{"tr": "temiz kale lideri", "call": "fm_league"}
+{"tr": "ligin en iyi oyuncusu kim", "call": "fm_league"}
+{"tr": "gol krallığı sıralaması", "call": "fm_league"}
+{"tr": "hangi takım en çok gol attı", "call": "fm_league"}
+{"tr": "en çok kart gören takım", "call": "fm_league"}
+{"en": "clean sheets ranking", "call": "fm_league"}
+{"en": "best player in the division", "call": "fm_league"}
+{"en": "which team scored most", "call": "fm_league"}
+{"en": "top scorers list", "call": "fm_league"}
+{"en": "most yellow cards in the league", "call": "fm_league"}
+{"tr": "kupada neredeyiz", "call": "fm_stages"}
+{"tr": "yarı final kimler", "call": "fm_stages"}
+{"tr": "ikinci tur maçları", "call": "fm_stages"}
+{"tr": "grup durumu", "call": "fm_stages"}
+{"tr": "avrupa kupası eşleşmeleri", "call": "fm_stages"}
+{"tr": "kupanın çeyrek finali", "call": "fm_stages"}
+{"tr": "hangi turdayız", "call": "fm_stages"}
+{"en": "cup ties", "call": "fm_stages"}
+{"en": "who plays in the semi final", "call": "fm_stages"}
+{"en": "where are we in the cup", "call": "fm_stages"}
+{"en": "group stage table", "call": "fm_stages"}
+{"en": "second round games", "call": "fm_stages"}
+{"en": "champions league bracket", "call": "fm_stages"}
+{"en": "knockout round ties", "call": "fm_stages"}
+{"tr": "bu ay neler var", "call": "fm_calendar"}
+{"tr": "mart ayı", "call": "fm_calendar"}
+{"tr": "takvime bak", "call": "fm_calendar"}
+{"tr": "transfer sezonu ne zaman bitiyor", "call": "fm_calendar"}
+{"tr": "önümüzdeki ay programı", "call": "fm_calendar"}
+{"tr": "milli maç haftası ne zaman", "call": "fm_calendar"}
+{"en": "what's on this month", "call": "fm_calendar"}
+{"en": "when does the window shut", "call": "fm_calendar"}
+{"en": "important dates", "call": "fm_calendar"}
+{"en": "next month's schedule of games", "call": "fm_calendar"}
+{"tr": "maçtan önce neye çalışalım", "call": "fm_prep"}
+{"tr": "bu haftanın hazırlık odağı hücum olsun", "call": "fm_prep"}
+{"tr": "topsuz çalışma ağırlığı", "call": "fm_prep"}
+{"tr": "hazırlıkta duran top savunması", "call": "fm_prep"}
+{"en": "what are we focusing on before the game", "call": "fm_prep"}
+{"en": "prepare for set pieces", "call": "fm_prep"}
+{"en": "pre match focus on attack", "call": "fm_prep"}
+{"en": "change the preparation focus", "call": "fm_prep"}
+{"en": "work on defending before the match", "call": "fm_prep"}
+{"tr": "dostluk maçı bul", "call": "fm_friendly"}
+{"tr": "dostluk maçı yapalım", "call": "fm_friendly"}
+{"tr": "zayıf bir takımla hazırlık maçı", "call": "fm_friendly"}
+{"tr": "hazırlık maçı için rakip", "call": "fm_friendly"}
+{"tr": "ağustosta bir dostluk maçı", "call": "fm_friendly"}
+{"tr": "kampta maç ayarla", "call": "fm_friendly"}
+{"tr": "ev sahibi olacağımız bir hazırlık maçı", "call": "fm_friendly"}
+{"tr": "sezon öncesi maç yapalım", "call": "fm_friendly"}
+{"tr": "kolay bir rakiple prova", "call": "fm_friendly"}
+{"tr": "önümüzdeki hafta bir dostluk maçı koy", "call": "fm_friendly"}
+{"en": "arrange a game in pre season", "call": "fm_friendly"}
+{"en": "find an easy opponent for a friendly", "call": "fm_friendly"}
+{"en": "friendly next week", "call": "fm_friendly"}
+{"en": "book a friendly at home", "call": "fm_friendly"}
+{"en": "we need a warm up game", "call": "fm_friendly"}
+{"en": "schedule a practice match against a weaker team", "call": "fm_friendly"}
+{"en": "add a game in july", "call": "fm_friendly"}
+{"tr": "lig kadrosuna ekle", "call": "fm_register"}
+{"tr": "oyuncu tescili", "call": "fm_register"}
+{"tr": "avrupa kadrosuna marini yaz", "call": "fm_register"}
+{"tr": "kadro listesi tamam gönder", "call": "fm_register"}
+{"tr": "kayıtlı oyuncular", "call": "fm_register"}
+{"tr": "lisans çıkar", "call": "fm_register"}
+{"tr": "lisansı yardımcı halletsin", "call": "fm_register"}
+{"tr": "maleh i lisans listesinden sil", "call": "fm_register"}
+{"tr": "tescilli oyuncularımız", "call": "fm_register"}
+{"tr": "kadro bildirimini yap", "call": "fm_register"}
+{"tr": "lig listesine conti yi yazdır", "call": "fm_register"}
+{"tr": "kayıtsız oyuncu var mı", "call": "fm_register"}
+{"tr": "kadroyu asistan seçsin kaydetsin", "call": "fm_register"}
+{"tr": "listeye gyasi de girsin", "call": "fm_register"}
+{"en": "register marin for the league", "call": "fm_register"}
+{"en": "who is registered", "call": "fm_register"}
+{"en": "add conti to the registered squad", "call": "fm_register"}
+{"en": "take maleh off the registration", "call": "fm_register"}
+{"en": "let the assistant pick the registered squad", "call": "fm_register"}
+{"en": "european squad list", "call": "fm_register"}
+{"en": "fill the list automatically", "call": "fm_register"}
+{"en": "unregistered players", "call": "fm_register"}
+{"en": "send in the registration", "call": "fm_register"}
+{"en": "auto register the squad", "call": "fm_register"}
+{"en": "deregister bandini", "call": "fm_register"}
+{"en": "add gyasi to the list too", "call": "fm_register"}
+{"tr": "numarasını değiştir", "call": "fm_numbers"}
+{"tr": "10 numara kimde", "call": "fm_numbers"}
+{"tr": "formaları dağıt", "call": "fm_numbers"}
+{"tr": "tosto ya 7 numara", "call": "fm_numbers"}
+{"tr": "numaraları yardımcı versin", "call": "fm_numbers"}
+{"tr": "boşta hangi numara var", "call": "fm_numbers"}
+{"en": "give tosto the number 7 shirt", "call": "fm_numbers"}
+{"en": "who has 10", "call": "fm_numbers"}
+{"en": "free shirt numbers", "call": "fm_numbers"}
+{"en": "let the assistant assign numbers", "call": "fm_numbers"}
+{"en": "change his shirt number", "call": "fm_numbers"}
+{"tr": "fazzini ye yeni kontrat", "call": "fm_contract"}
+{"tr": "maaş talebi ne", "call": "fm_contract"}
+{"tr": "ne kadar istiyor oyuncu", "call": "fm_contract"}
+{"tr": "istediği para ne", "call": "fm_contract"}
+{"tr": "talepleri neler", "call": "fm_contract"}
+{"tr": "kontratını yenile marin in", "call": "fm_contract"}
+{"tr": "haftalığı düşür", "call": "fm_contract"}
+{"tr": "imza parası ver", "call": "fm_contract"}
+{"tr": "sözleşme yenileme konuşalım conti ile", "call": "fm_contract"}
+{"tr": "gyasi ile masaya otur", "call": "fm_contract"}
+{"tr": "serbest kalma bedeli koy", "call": "fm_contract"}
+{"tr": "3 yıllık yapalım", "call": "fm_contract"}
+{"tr": "bandini yle anlaşalım yeni mukavele", "call": "fm_contract"}
+{"en": "new deal for fazzini", "call": "fm_contract"}
+{"en": "what does he want", "call": "fm_contract"}
+{"en": "his wage demands", "call": "fm_contract"}
+{"en": "how much is the player asking for", "call": "fm_contract"}
+{"en": "show the terms", "call": "fm_contract"}
+{"en": "offer him 15k a week", "call": "fm_contract"}
+{"en": "renew marin's deal", "call": "fm_contract"}
+{"en": "add a release clause", "call": "fm_contract"}
+{"en": "lower the signing fee", "call": "fm_contract"}
+{"en": "make it a three year deal", "call": "fm_contract"}
+{"en": "what terms is he after", "call": "fm_contract"}
+{"en": "sit down with gyasi about a new deal", "call": "fm_contract"}
+{"en": "talk contract with bandini", "call": "fm_contract"}
+{"en": "improve his wages", "call": "fm_contract"}
+{"tr": "sözleşmesini feshet bedava gitsin", "call": "fm_release"}
+{"tr": "serbest bırakalım maleh i", "call": "fm_release"}
+{"tr": "bedelsiz yolla", "call": "fm_release"}
+{"tr": "bandini yi gönder gitsin kulüpten", "call": "fm_release"}
+{"tr": "karşılıklı fesih yap conti ile", "call": "fm_release"}
+{"tr": "oyuncuyla yollar ayrılsın", "call": "fm_release"}
+{"tr": "marin i salalım", "call": "fm_release"}
+{"en": "let maleh go on a free", "call": "fm_release"}
+{"en": "release bandini", "call": "fm_release"}
+{"en": "cut him loose", "call": "fm_release"}
+{"en": "mutual termination with conti", "call": "fm_release"}
+{"en": "free transfer him out", "call": "fm_release"}
+{"en": "terminate the player's deal", "call": "fm_release"}
+{"en": "get rid of marin for nothing", "call": "fm_release"}
+{"tr": "gelen tekliflere bak", "call": "fm_offers"}
+{"tr": "bütün teklifleri reddet", "call": "fm_offers"}
+{"tr": "verona nın teklifine hayır de", "call": "fm_offers"}
+{"tr": "kulüplerin teklifleri", "call": "fm_offers"}
+{"tr": "teklife karşılık 2 milyon iste", "call": "fm_offers"}
+{"tr": "gelen teklifi pazarlık et", "call": "fm_offers"}
+{"tr": "milan a olumsuz yanıt ver", "call": "fm_offers"}
+{"tr": "teklifleri geri çevir", "call": "fm_offers"}
+{"tr": "conti için gelen teklifi onayla", "call": "fm_offers"}
+{"tr": "torino nun önerisini geri çevirelim", "call": "fm_offers"}
+{"tr": "teklifi yetersiz bulduk daha fazla iste", "call": "fm_offers"}
+{"tr": "satmıyoruz deyin onlara", "call": "fm_offers"}
+{"tr": "gelen öneriye 800 bin karşı teklif", "call": "fm_offers"}
+{"en": "bids for my players", "call": "fm_offers"}
+{"en": "accept the bid", "call": "fm_offers"}
+{"en": "turn down all the bids", "call": "fm_offers"}
+{"en": "say no to verona", "call": "fm_offers"}
+{"en": "tell milan he's not for sale", "call": "fm_offers"}
+{"en": "counter with 2 million", "call": "fm_offers"}
+{"en": "negotiate the offer for conti", "call": "fm_offers"}
+{"en": "reject torino's offer", "call": "fm_offers"}
+{"en": "answer lecce's bid", "call": "fm_offers"}
+{"en": "accept the loan offer from bari", "call": "fm_offers"}
+{"en": "let them have him on loan", "call": "fm_offers"}
+{"en": "no to the bid", "call": "fm_offers"}
+{"en": "ask for more money from them", "call": "fm_offers"}
+{"en": "respond to the bid for marin", "call": "fm_offers"}
+{"en": "refuse every bid", "call": "fm_offers"}
+{"en": "reply to parma's offer for conti", "call": "fm_offers"}
+{"tr": "transfer listesine ekle gyasi yi", "call": "fm_listing"}
+{"tr": "satılık yapalım conti yi", "call": "fm_listing"}
+{"tr": "satılığa çıkar", "call": "fm_listing"}
+{"tr": "satış listesine marini ekle 1 milyon", "call": "fm_listing"}
+{"tr": "artık satılık değil bandini", "call": "fm_listing"}
+{"tr": "fazzini listede olmasın", "call": "fm_listing"}
+{"tr": "transfere açık yap", "call": "fm_listing"}
+{"tr": "satılık listesinden geri çek", "call": "fm_listing"}
+{"en": "make conti transfer listed", "call": "fm_listing"}
+{"en": "put gyasi up for transfer", "call": "fm_listing"}
+{"en": "list marin at 1m", "call": "fm_listing"}
+{"en": "he's no longer for sale, unlist him", "call": "fm_listing"}
+{"en": "remove bandini from the transfer list", "call": "fm_listing"}
+{"en": "transfer list him", "call": "fm_listing"}
+{"en": "set an asking price for fazzini", "call": "fm_listing"}
+{"en": "mark maleh as available", "call": "fm_listing"}
+{"tr": "kulüplere teklif et marini", "call": "fm_propose"}
+{"tr": "elden çıkar maleh i 500 bin", "call": "fm_propose"}
+{"tr": "kiralık gönderelim bandini yi", "call": "fm_propose"}
+{"tr": "oyuncuyu pazarla", "call": "fm_propose"}
+{"tr": "gyasi ye alıcı bul", "call": "fm_propose"}
+{"tr": "kiralamak isteyen kulüp bul conti ye", "call": "fm_propose"}
+{"tr": "başka takımlara sun", "call": "fm_propose"}
+{"tr": "satmak için kulüplere öner", "call": "fm_propose"}
+{"en": "offer marin to clubs", "call": "fm_propose"}
+{"en": "find a buyer for gyasi", "call": "fm_propose"}
+{"en": "tout maleh around", "call": "fm_propose"}
+{"en": "loan bandini out", "call": "fm_propose"}
+{"en": "offer him out for 500k", "call": "fm_propose"}
+{"en": "shop conti to other teams", "call": "fm_propose"}
+{"en": "find him a loan club", "call": "fm_propose"}
+{"en": "propose him to other clubs", "call": "fm_propose"}
+{"tr": "serbest kaleciler", "call": "fm_players"}
+{"tr": "boşta olan golcüler", "call": "fm_players"}
+{"tr": "bedavaya alınacak sol bek var mı", "call": "fm_players"}
+{"tr": "sözleşmesi bitmiş oyuncular", "call": "fm_players"}
+{"tr": "kiralık oyuncular", "call": "fm_players"}
+{"tr": "ucuz forvet", "call": "fm_players"}
+{"tr": "bonservissiz stoper bul", "call": "fm_players"}
+{"tr": "satılık genç oyuncular", "call": "fm_players"}
+{"tr": "oyuncu veritabanı", "call": "fm_players"}
+{"tr": "kulüpsüz oyuncular", "call": "fm_players"}
+{"tr": "bedelsiz bir orta saha", "call": "fm_players"}
+{"tr": "piyasadaki serbest kanatlar", "call": "fm_players"}
+{"tr": "1 milyona kadar stoper", "call": "fm_players"}
+{"en": "free goalkeepers", "call": "fm_players"}
+{"en": "a left back on a free", "call": "fm_players"}
+{"en": "cheap strikers available", "call": "fm_players"}
+{"en": "out of contract players", "call": "fm_players"}
+{"en": "unattached centre backs", "call": "fm_players"}
+{"en": "players for sale", "call": "fm_players"}
+{"en": "bargain midfielders", "call": "fm_players"}
+{"en": "who's available for nothing", "call": "fm_players"}
+{"en": "free transfer forwards", "call": "fm_players"}
+{"en": "players without a club", "call": "fm_players"}
+{"en": "player database", "call": "fm_players"}
+{"en": "cheap winger on a free transfer", "call": "fm_players"}
+{"tr": "oyunda ara", "call": "fm_search"}
+{"tr": "isme göre oyuncu ara", "call": "fm_search"}
+{"tr": "bul bakalım lautaro yu", "call": "fm_search"}
+{"tr": "roma kulübünü bul", "call": "fm_search"}
+{"tr": "şu isimde biri var mı", "call": "fm_search"}
+{"tr": "bul: donnarumma", "call": "fm_search"}
+{"en": "look for a player called silva", "call": "fm_search"}
+{"en": "find roma", "call": "fm_search"}
+{"en": "search the game for lautaro", "call": "fm_search"}
+{"en": "does a player named kone exist", "call": "fm_search"}
+{"en": "look up the club", "call": "fm_search"}
+{"en": "search by name", "call": "fm_search"}
+{"tr": "kimi alabiliriz", "call": "fm_targets"}
+{"tr": "transfer için adaylar", "call": "fm_targets"}
+{"tr": "sol kanata kim alınır", "call": "fm_targets"}
+{"tr": "golcü lazım kimi öneririsin", "call": "fm_targets"}
+{"tr": "bütçeye uygun stoper", "call": "fm_targets"}
+{"tr": "takviye önerileri", "call": "fm_targets"}
+{"en": "who should we sign", "call": "fm_targets"}
+{"en": "targets for left wing", "call": "fm_targets"}
+{"en": "we need a striker, who's out there", "call": "fm_targets"}
+{"en": "affordable centre backs", "call": "fm_targets"}
+{"en": "where do we need reinforcements", "call": "fm_targets"}
+{"en": "recommend a signing", "call": "fm_targets"}
+{"tr": "paramız yeter mi bir forvete", "call": "fm_budget"}
+{"tr": "ne kadar harcayabiliriz", "call": "fm_budget"}
+{"tr": "transfer için paramız var mı", "call": "fm_budget"}
+{"tr": "maaş boşluğu ne kadar", "call": "fm_budget"}
+{"tr": "bütçemiz kaldı mı", "call": "fm_budget"}
+{"tr": "yeni oyuncu alacak gücümüz var mı", "call": "fm_budget"}
+{"tr": "bütçe ayarı", "call": "fm_budget"}
+{"tr": "gözlem bütçesi", "call": "fm_budget"}
+{"en": "do we have money for a new player", "call": "fm_budget"}
+{"en": "is there room in the wage budget", "call": "fm_budget"}
+{"en": "can we pay for a signing", "call": "fm_budget"}
+{"en": "transfer kitty", "call": "fm_budget"}
+{"en": "money left to spend", "call": "fm_budget"}
+{"en": "can the club afford another wage", "call": "fm_budget"}
+{"tr": "borçlarımız", "call": "fm_finances"}
+{"tr": "gelir gider", "call": "fm_finances"}
+{"tr": "maaş giderleri", "call": "fm_finances"}
+{"tr": "banka hesabı", "call": "fm_finances"}
+{"en": "our debts", "call": "fm_finances"}
+{"en": "are we losing money", "call": "fm_finances"}
+{"en": "wage bill", "call": "fm_finances"}
+{"en": "financial state of the club", "call": "fm_finances"}
+{"tr": "bandini ye 2 milyon verelim", "call": "fm_offer"}
+{"tr": "teklifi yükselt", "call": "fm_offer"}
+{"tr": "teklifimi gönder", "call": "fm_offer"}
+{"tr": "ikinciye 100 bin teklif et", "call": "fm_offer"}
+{"tr": "listedeki ilkine teklif yap", "call": "fm_offer"}
+{"tr": "teklifi geri çek", "call": "fm_offer"}
+{"tr": "kiralık isteyelim onu", "call": "fm_offer"}
+{"tr": "listedekine 500 bin ver", "call": "fm_offer"}
+{"tr": "bedava istiyoruz deyin", "call": "fm_offer"}
+{"en": "bid 2 million for bandini", "call": "fm_offer"}
+{"en": "raise my bid", "call": "fm_offer"}
+{"en": "send the bid", "call": "fm_offer"}
+{"en": "offer 100k for the second one", "call": "fm_offer"}
+{"en": "bid for the first on the list", "call": "fm_offer"}
+{"en": "withdraw my offer", "call": "fm_offer"}
+{"en": "try to loan him in", "call": "fm_offer"}
+{"en": "make an offer for that player", "call": "fm_offer"}
+{"en": "put in a bid of 500k", "call": "fm_offer"}
+{"tr": "kulübüne fiyat sor", "call": "fm_approach"}
+{"tr": "ilgilendiğimizi bildir", "call": "fm_approach"}
+{"tr": "denemeye çağır", "call": "fm_approach"}
+{"tr": "ilgimizi belli et conti ye", "call": "fm_approach"}
+{"tr": "fiyatını öğren", "call": "fm_approach"}
+{"tr": "deneme antrenmanına davet et", "call": "fm_approach"}
+{"en": "ask his club for a price", "call": "fm_approach"}
+{"en": "express interest in conti", "call": "fm_approach"}
+{"en": "invite him for a trial", "call": "fm_approach"}
+{"en": "take him on trial for two weeks", "call": "fm_approach"}
+{"en": "find out what it would take", "call": "fm_approach"}
+{"en": "let them know we're interested", "call": "fm_approach"}
+{"tr": "onu izlesin gözlemci", "call": "fm_scout_player"}
+{"tr": "bir gözlemci gönder conti ye", "call": "fm_scout_player"}
+{"tr": "üç ay takip ettir", "call": "fm_scout_player"}
+{"tr": "raporunu iste", "call": "fm_scout_player"}
+{"tr": "şu oyuncuyu bir ay gözlemlet", "call": "fm_scout_player"}
+{"tr": "iki maç izlettir", "call": "fm_scout_player"}
+{"tr": "kapsamlı gözlem yap", "call": "fm_scout_player"}
+{"en": "send a scout to conti", "call": "fm_scout_player"}
+{"en": "have him watched for three months", "call": "fm_scout_player"}
+{"en": "get a report on him", "call": "fm_scout_player"}
+{"en": "watch that player for 2 matches", "call": "fm_scout_player"}
+{"en": "put a scout on the winger", "call": "fm_scout_player"}
+{"en": "full scouting report on him", "call": "fm_scout_player"}
+{"tr": "gözlem odağı oluştur", "call": "fm_scout_focus"}
+{"tr": "brezilya da kanat arat", "call": "fm_scout_focus"}
+{"tr": "yeni arama odağı stoper", "call": "fm_scout_focus"}
+{"tr": "genç kaleci arayın", "call": "fm_scout_focus"}
+{"tr": "odağı iptal et", "call": "fm_scout_focus"}
+{"tr": "fransa da oyuncu arasınlar", "call": "fm_scout_focus"}
+{"en": "set up a scouting focus", "call": "fm_scout_focus"}
+{"en": "look for wingers in brazil", "call": "fm_scout_focus"}
+{"en": "new recruitment focus for a centre back", "call": "fm_scout_focus"}
+{"en": "search for young keepers", "call": "fm_scout_focus"}
+{"en": "cancel the focus", "call": "fm_scout_focus"}
+{"en": "scout france", "call": "fm_scout_focus"}
+{"tr": "iyi bir gözlemci bul", "call": "fm_staff_find"}
+{"tr": "boşta yardımcı antrenör", "call": "fm_staff_find"}
+{"tr": "fizyo arıyoruz", "call": "fm_staff_find"}
+{"tr": "veri analisti bul", "call": "fm_staff_find"}
+{"en": "find a coach", "call": "fm_staff_find"}
+{"en": "look for a scout", "call": "fm_staff_find"}
+{"en": "free agent assistants", "call": "fm_staff_find"}
+{"en": "we need a physio", "call": "fm_staff_find"}
+{"en": "find a data analyst", "call": "fm_staff_find"}
+{"en": "search for a goalkeeping coach", "call": "fm_staff_find"}
+{"tr": "bu hocayı al", "call": "fm_staff_hire"}
+{"tr": "fizyoyla anlaş", "call": "fm_staff_hire"}
+{"tr": "gözlemciyi kadroya kat", "call": "fm_staff_hire"}
+{"tr": "yardımcı olarak verdi yi getir", "call": "fm_staff_hire"}
+{"tr": "analiste iş teklif et", "call": "fm_staff_hire"}
+{"en": "bring in the physio", "call": "fm_staff_hire"}
+{"en": "offer the scout a job", "call": "fm_staff_hire"}
+{"en": "get verdi as assistant", "call": "fm_staff_hire"}
+{"en": "sign the analyst", "call": "fm_staff_hire"}
+{"tr": "antrenörlerim", "call": "fm_staff"}
+{"tr": "kaç gözlemcimiz var", "call": "fm_staff"}
+{"tr": "ekibimdeki kişiler", "call": "fm_staff"}
+{"tr": "baş fizyo kim", "call": "fm_staff"}
+{"tr": "personel maaşları", "call": "fm_staff"}
+{"en": "people on my staff", "call": "fm_staff"}
+{"en": "who's the head physio", "call": "fm_staff"}
+{"en": "staff wages", "call": "fm_staff"}
+{"tr": "başkan memnun mu", "call": "fm_board"}
+{"tr": "yönetimin notu", "call": "fm_board"}
+{"tr": "koltuğum sağlam mı", "call": "fm_board"}
+{"en": "is the chairman happy", "call": "fm_board"}
+{"en": "am i getting the sack", "call": "fm_board"}
+{"en": "board's verdict", "call": "fm_board"}
+{"tr": "yönetimden maaş bütçesi isteyelim", "call": "fm_board_request"}
+{"tr": "yeni stat isteyelim", "call": "fm_board_request"}
+{"tr": "tesis geliştirme talebi", "call": "fm_board_request"}
+{"tr": "yönetim ek bütçe verir mi", "call": "fm_board_request"}
+{"tr": "daha fazla personel hakkı iste", "call": "fm_board_request"}
+{"tr": "yönetimden istekte bulun", "call": "fm_board_request"}
+{"tr": "pilot takım isteyelim", "call": "fm_board_request"}
+{"en": "ask for a bigger wage budget", "call": "fm_board_request"}
+{"en": "request a new stadium", "call": "fm_board_request"}
+{"en": "would the board give more money", "call": "fm_board_request"}
+{"en": "ask the board to upgrade training", "call": "fm_board_request"}
+{"en": "what can i ask the board for", "call": "fm_board_request"}
+{"en": "ask for more scouts", "call": "fm_board_request"}
+{"en": "request an affiliate", "call": "fm_board_request"}
+{"en": "get the board to raise the budget", "call": "fm_board_request"}
+{"en": "ask for extra funds", "call": "fm_board_request"}
+{"tr": "kulüp hedeflerini konuş", "call": "fm_vision"}
+{"tr": "hedef ekle vizyona", "call": "fm_vision"}
+{"tr": "vizyondaki hedefi sil", "call": "fm_vision"}
+{"en": "club vision talks", "call": "fm_vision"}
+{"en": "propose a change to the objectives", "call": "fm_vision"}
+{"en": "add an objective", "call": "fm_vision"}
+{"en": "drop an objective from the vision", "call": "fm_vision"}
+{"tr": "sezon beklentisi", "call": "fm_club"}
+{"tr": "hedeflerimiz", "call": "fm_club"}
+{"tr": "kulübün itibarı", "call": "fm_club"}
+{"en": "club summary", "call": "fm_club"}
+{"en": "season expectations", "call": "fm_club"}
+{"en": "our objectives", "call": "fm_club"}
+{"en": "club reputation", "call": "fm_club"}
+{"tr": "stadımız", "call": "fm_facilities"}
+{"tr": "antrenman sahası nasıl", "call": "fm_facilities"}
+{"tr": "zemin durumu", "call": "fm_facilities"}
+{"tr": "akademi seviyesi", "call": "fm_facilities"}
+{"en": "our stadium", "call": "fm_facilities"}
+{"en": "pitch condition", "call": "fm_facilities"}
+{"en": "youth facilities grade", "call": "fm_facilities"}
+{"tr": "taraftar ne diyor", "call": "fm_supporters"}
+{"tr": "kombine sayısı", "call": "fm_supporters"}
+{"tr": "seyircimiz", "call": "fm_supporters"}
+{"en": "what do the fans think", "call": "fm_supporters"}
+{"en": "season tickets", "call": "fm_supporters"}
+{"en": "attendance figures", "call": "fm_supporters"}
+{"tr": "basını yardımcıya bırak", "call": "fm_responsibilities"}
+{"tr": "transferleri sportif direktör yapsın", "call": "fm_responsibilities"}
+{"tr": "görevleri geri al", "call": "fm_responsibilities"}
+{"en": "hand press to the assistant", "call": "fm_responsibilities"}
+{"en": "let the director handle transfers", "call": "fm_responsibilities"}
+{"en": "take that duty back", "call": "fm_responsibilities"}
+{"tr": "açık teknik direktörlükler", "call": "fm_jobs"}
+{"tr": "yeni bir iş arıyorum", "call": "fm_jobs"}
+{"tr": "başka kulüplerde iş", "call": "fm_jobs"}
+{"en": "i'm looking for a new club", "call": "fm_jobs"}
+{"en": "managerial openings", "call": "fm_jobs"}
+{"tr": "okunmamış var mı", "call": "fm_inbox"}
+{"tr": "mesaj kutusu", "call": "fm_inbox"}
+{"tr": "cevaplanacak mesajlar", "call": "fm_inbox"}
+{"tr": "postalarım", "call": "fm_inbox"}
+{"en": "my messages", "call": "fm_inbox"}
+{"en": "anything unread", "call": "fm_inbox"}
+{"en": "mail", "call": "fm_inbox"}
+{"en": "messages to answer", "call": "fm_inbox"}
+{"en": "check the inbox", "call": "fm_inbox"}
+{"tr": "o mesajı cevapla", "call": "fm_reply"}
+{"tr": "mesajı aç oku", "call": "fm_reply"}
+{"tr": "sorusunu yanıtla conti nin", "call": "fm_reply"}
+{"tr": "menajerin mesajına cevap yaz", "call": "fm_reply"}
+{"tr": "ikinci mesaja evet de", "call": "fm_reply"}
+{"tr": "başkanın yazısını oku", "call": "fm_reply"}
+{"tr": "mailine dönelim", "call": "fm_reply"}
+{"tr": "oyuncunun mesajına karşılık ver", "call": "fm_reply"}
+{"en": "answer that message", "call": "fm_reply"}
+{"en": "open the message", "call": "fm_reply"}
+{"en": "reply to the agent", "call": "fm_reply"}
+{"en": "respond to conti's question", "call": "fm_reply"}
+{"en": "read the chairman's mail", "call": "fm_reply"}
+{"en": "say yes to the second message", "call": "fm_reply"}
+{"en": "get back to him on that message", "call": "fm_reply"}
+{"en": "write back to the agent", "call": "fm_reply"}
+{"tr": "conti ile konuş", "call": "fm_talk"}
+{"tr": "oyuncuyla konuşmak istiyorum", "call": "fm_talk"}
+{"tr": "birinci cevabı ver", "call": "fm_talk"}
+{"tr": "ona söz ver", "call": "fm_talk"}
+{"tr": "övgüde bulun", "call": "fm_talk"}
+{"tr": "eleştir performansını", "call": "fm_talk"}
+{"tr": "oyuncuyla özel görüş", "call": "fm_talk"}
+{"tr": "fazzini yle baş başa konuşalım", "call": "fm_talk"}
+{"tr": "gyasi yi uyar", "call": "fm_talk"}
+{"tr": "marin i tebrik et", "call": "fm_talk"}
+{"tr": "konuşmayı bitir", "call": "fm_talk"}
+{"en": "speak to conti", "call": "fm_talk"}
+{"en": "have a word with fazzini", "call": "fm_talk"}
+{"en": "talk to him privately", "call": "fm_talk"}
+{"en": "praise his training", "call": "fm_talk"}
+{"en": "warn gyasi about his form", "call": "fm_talk"}
+{"en": "give the first answer", "call": "fm_talk"}
+{"en": "i'd like a chat with marin", "call": "fm_talk"}
+{"en": "promise him game time", "call": "fm_talk"}
+{"en": "criticise his performance", "call": "fm_talk"}
+{"en": "end the conversation", "call": "fm_talk"}
+{"en": "private chat with the keeper", "call": "fm_talk"}
+{"tr": "gazetede ne var", "call": "fm_news"}
+{"tr": "basında hakkımızda ne diyor", "call": "fm_news"}
+{"tr": "transfer dedikoduları", "call": "fm_news"}
+{"en": "what's in the papers", "call": "fm_news"}
+{"en": "press about us", "call": "fm_news"}
+{"en": "transfer gossip", "call": "fm_news"}
+{"tr": "son baktığımdan beri değişen", "call": "fm_diff"}
+{"tr": "neler oldu bu arada", "call": "fm_diff"}
+{"tr": "ne yenilik var", "call": "fm_diff"}
+{"en": "what's changed", "call": "fm_diff"}
+{"tr": "taktiğimiz ne", "call": "fm_tactic"}
+{"tr": "nasıl oynuyoruz", "call": "fm_tactic"}
+{"tr": "onbirimizi göster", "call": "fm_tactic"}
+{"tr": "kalede kim oynuyor", "call": "fm_tactic"}
+{"tr": "sahadaki dizilim", "call": "fm_tactic"}
+{"tr": "mentalitemiz nedir", "call": "fm_tactic"}
+{"tr": "ilk onbirde kimler var", "call": "fm_tactic"}
+{"tr": "savunma dörtlüsü kim", "call": "fm_tactic"}
+{"tr": "formasyonumuz", "call": "fm_tactic"}
+{"en": "our tactic", "call": "fm_tactic"}
+{"en": "what formation do we play", "call": "fm_tactic"}
+{"en": "who's in goal for us", "call": "fm_tactic"}
+{"en": "how do we set up", "call": "fm_tactic"}
+{"en": "who starts up front", "call": "fm_tactic"}
+{"en": "back four", "call": "fm_tactic"}
+{"en": "team shape", "call": "fm_tactic"}
+{"tr": "dikkatli oyna", "call": "fm_tactic_set"}
+{"tr": "savunmaya çekil", "call": "fm_tactic_set"}
+{"tr": "çok hücum mentalitesi", "call": "fm_tactic_set"}
+{"tr": "kontra atak tarzı", "call": "fm_tactic_set"}
+{"tr": "defansif mentalite", "call": "fm_tactic_set"}
+{"tr": "topa sahip olma tarzına geç", "call": "fm_tactic_set"}
+{"en": "be more cautious", "call": "fm_tactic_set"}
+{"en": "play it safe", "call": "fm_tactic_set"}
+{"en": "more attacking mentality", "call": "fm_tactic_set"}
+{"en": "go defensive", "call": "fm_tactic_set"}
+{"en": "set mentality to positive", "call": "fm_tactic_set"}
+{"en": "balanced mentality", "call": "fm_tactic_set"}
+{"en": "counter attack style", "call": "fm_tactic_set"}
+{"en": "very attacking", "call": "fm_tactic_set"}
+{"en": "switch to a possession style", "call": "fm_tactic_set"}
+{"en": "defend the lead with a cautious mentality", "call": "fm_tactic_set"}
+{"tr": "onu kanat forvet yap", "call": "fm_tactic_role"}
+{"tr": "ön libero savaşçı orta saha olsun", "call": "fm_tactic_role"}
+{"tr": "golcünün rolünü hedef adam yap", "call": "fm_tactic_role"}
+{"tr": "rolünü değiştir sağ açığın", "call": "fm_tactic_role"}
+{"tr": "stoper oyun kurucu olsun", "call": "fm_tactic_role"}
+{"tr": "kanat oyuncusunun rolü", "call": "fm_tactic_role"}
+{"tr": "rol seçenekleri santrfor", "call": "fm_tactic_role"}
+{"tr": "hücumcu orta saha rolü oyun kurucu", "call": "fm_tactic_role"}
+{"en": "make him an inside forward", "call": "fm_tactic_role"}
+{"en": "left back's role", "call": "fm_tactic_role"}
+{"en": "dm as a ball winner", "call": "fm_tactic_role"}
+{"en": "striker as a target man", "call": "fm_tactic_role"}
+{"en": "change the right winger's role", "call": "fm_tactic_role"}
+{"en": "ball playing centre back", "call": "fm_tactic_role"}
+{"en": "roles for the striker", "call": "fm_tactic_role"}
+{"en": "attacking midfielder as a playmaker", "call": "fm_tactic_role"}
+{"en": "what role is the keeper in", "call": "fm_tactic_role"}
+{"tr": "fazzini kaleye geçsin", "call": "fm_tactic_player"}
+{"tr": "marin sol açıkta oynasın", "call": "fm_tactic_player"}
+{"tr": "conti yi stopere koy", "call": "fm_tactic_player"}
+{"tr": "ileri uçta gyasi", "call": "fm_tactic_player"}
+{"tr": "colombo yu orta sahaya yerleştir", "call": "fm_tactic_player"}
+{"tr": "maleh sağ bek oynasın", "call": "fm_tactic_player"}
+{"tr": "bandini ilk onbirde başlasın", "call": "fm_tactic_player"}
+{"tr": "forvet arkasına rinaldi", "call": "fm_tactic_player"}
+{"tr": "kaleyi tosto korusun", "call": "fm_tactic_player"}
+{"tr": "onu on numaraya al", "call": "fm_tactic_player"}
+{"tr": "tosto yu ofansif ortaya yerleştir", "call": "fm_tactic_player"}
+{"tr": "sol stopere conti", "call": "fm_tactic_player"}
+{"tr": "kadroya al ilk 11 marin", "call": "fm_tactic_player"}
+{"en": "put fazzini in goal", "call": "fm_tactic_player"}
+{"en": "play marin on the left wing", "call": "fm_tactic_player"}
+{"en": "conti at centre back", "call": "fm_tactic_player"}
+{"en": "gyasi up front", "call": "fm_tactic_player"}
+{"en": "move colombo into midfield", "call": "fm_tactic_player"}
+{"en": "maleh at right back", "call": "fm_tactic_player"}
+{"en": "start bandini", "call": "fm_tactic_player"}
+{"en": "rinaldi behind the striker", "call": "fm_tactic_player"}
+{"en": "tosto in nets", "call": "fm_tactic_player"}
+{"en": "play him in the hole", "call": "fm_tactic_player"}
+{"en": "use conti as the left centre back", "call": "fm_tactic_player"}
+{"en": "marin in the starting eleven", "call": "fm_tactic_player"}
+{"en": "put him at number ten", "call": "fm_tactic_player"}
+{"tr": "kadroyu sen diz", "call": "fm_tactic_pick"}
+{"tr": "otomatik onbir", "call": "fm_tactic_pick"}
+{"tr": "yardımcı ilk onbiri seçsin", "call": "fm_tactic_pick"}
+{"tr": "en iyi onbiri kur", "call": "fm_tactic_pick"}
+{"tr": "gençleri oynat bu maç", "call": "fm_tactic_pick"}
+{"en": "pick the team for me", "call": "fm_tactic_pick"}
+{"en": "auto lineup", "call": "fm_tactic_pick"}
+{"en": "best eleven", "call": "fm_tactic_pick"}
+{"en": "select the side automatically", "call": "fm_tactic_pick"}
+{"tr": "daha hızlı oynayalım", "call": "fm_tactic_instructions"}
+{"tr": "önde baskı", "call": "fm_tactic_instructions"}
+{"tr": "geniş oynayın", "call": "fm_tactic_instructions"}
+{"tr": "kısa pas oyunu", "call": "fm_tactic_instructions"}
+{"tr": "geriye yaslanmayalım savunma hattı önde", "call": "fm_tactic_instructions"}
+{"tr": "tempo yükselsin", "call": "fm_tactic_instructions"}
+{"en": "play faster", "call": "fm_tactic_instructions"}
+{"en": "press high", "call": "fm_tactic_instructions"}
+{"en": "play wider", "call": "fm_tactic_instructions"}
+{"en": "raise the tempo", "call": "fm_tactic_instructions"}
+{"en": "attack down the flanks", "call": "fm_tactic_instructions"}
+{"tr": "oyuncuya özel talimat", "call": "fm_tactic_pi"}
+{"tr": "bek ileri çıksın", "call": "fm_tactic_pi"}
+{"tr": "daha az şut çeksin", "call": "fm_tactic_pi"}
+{"tr": "riskli pas denesin marin", "call": "fm_tactic_pi"}
+{"tr": "kanat içeri kat etsin", "call": "fm_tactic_pi"}
+{"tr": "santrfor geri gelsin top alsın", "call": "fm_tactic_pi"}
+{"en": "shoot less often", "call": "fm_tactic_pi"}
+{"en": "riskier passes from marin", "call": "fm_tactic_pi"}
+{"en": "striker drop deep", "call": "fm_tactic_pi"}
+{"tr": "yeni diziliş kur", "call": "fm_tactic_new"}
+{"tr": "4-2-3-1 yapalım", "call": "fm_tactic_new"}
+{"tr": "dizilişi 4-4-2 yap", "call": "fm_tactic_new"}
+{"tr": "formasyonu değiştir", "call": "fm_tactic_new"}
+{"en": "new formation", "call": "fm_tactic_new"}
+{"en": "make it 4-2-3-1", "call": "fm_tactic_new"}
+{"en": "change to 4-4-2", "call": "fm_tactic_new"}
+{"en": "set up a 4-3-3", "call": "fm_tactic_new"}
+{"tr": "aynısından bir tane daha yap taktik", "call": "fm_tactic_copy"}
+{"en": "clone our tactic", "call": "fm_tactic_copy"}
+{"tr": "taktiği tamamen sil", "call": "fm_tactic_clear"}
+{"tr": "ikinci taktiği kaldır", "call": "fm_tactic_clear"}
+{"en": "wipe the tactic", "call": "fm_tactic_clear"}
+{"en": "delete our second tactic", "call": "fm_tactic_clear"}
+{"tr": "taktiği dışarı kaydet", "call": "fm_tactic_file"}
+{"en": "save the tactic to file", "call": "fm_tactic_file"}
+{"tr": "frikikçi değişsin", "call": "fm_takers"}
+{"tr": "kornerleri marin atsın", "call": "fm_takers"}
+{"tr": "serbest vuruşlar kimde", "call": "fm_takers"}
+{"tr": "uzun taç kimde", "call": "fm_takers"}
+{"tr": "duran top görevlileri", "call": "fm_takers"}
+{"en": "who's on corners", "call": "fm_takers"}
+{"en": "marin on free kicks", "call": "fm_takers"}
+{"en": "change the corner taker", "call": "fm_takers"}
+{"en": "who takes our throws", "call": "fm_takers"}
+{"en": "dead ball specialists", "call": "fm_takers"}
+{"tr": "penaltı atıcımız", "call": "fm_penalties"}
+{"tr": "penaltı listesi sırası", "call": "fm_penalties"}
+{"en": "penalty taker", "call": "fm_penalties"}
+{"en": "conti on penalties", "call": "fm_penalties"}
+{"en": "order of penalty takers", "call": "fm_penalties"}
+{"tr": "serbest vuruş rutini", "call": "fm_setpieces"}
+{"tr": "kornerde kim içeri giriyor", "call": "fm_setpieces"}
+{"tr": "köşe vuruşu düzeni", "call": "fm_setpieces"}
+{"en": "free kick setup", "call": "fm_setpieces"}
+{"en": "who goes up for corners", "call": "fm_setpieces"}
+{"en": "set piece routines", "call": "fm_setpieces"}
+{"tr": "fazzini ye bitiricilik çalıştır", "call": "fm_training"}
+{"tr": "conti sağ bek antrenmanı yapsın", "call": "fm_training"}
+{"tr": "oyuncuya yeni mevki öğret", "call": "fm_training"}
+{"tr": "marin şut çalışsın", "call": "fm_training"}
+{"tr": "kondisyon çalışsın gyasi", "call": "fm_training"}
+{"tr": "yeni özellik öğret", "call": "fm_training"}
+{"tr": "maleh i sol bek olarak yetiştir", "call": "fm_training"}
+{"tr": "güç çalışsın tosto", "call": "fm_training"}
+{"tr": "colombo fiziğini geliştirsin", "call": "fm_training"}
+{"tr": "pas çalıştır rinaldi ye", "call": "fm_training"}
+{"tr": "dayanıklılığını artır gyasi nin", "call": "fm_training"}
+{"en": "train fazzini on finishing", "call": "fm_training"}
+{"en": "teach conti right back", "call": "fm_training"}
+{"en": "retrain marin as a winger", "call": "fm_training"}
+{"en": "work on gyasi's fitness", "call": "fm_training"}
+{"en": "individual training for bandini", "call": "fm_training"}
+{"en": "extra shooting work for marin", "call": "fm_training"}
+{"en": "train him in a new position", "call": "fm_training"}
+{"en": "develop maleh as a left back", "call": "fm_training"}
+{"en": "strength work for tosto", "call": "fm_training"}
+{"en": "get colombo stronger", "call": "fm_training"}
+{"en": "improve rinaldi's passing in training", "call": "fm_training"}
+{"en": "stamina training for gyasi", "call": "fm_training"}
+{"tr": "yarın duran top çalışalım", "call": "fm_schedule"}
+{"tr": "salı günü dinlenme koy", "call": "fm_schedule"}
+{"tr": "cuma maç provası yap", "call": "fm_schedule"}
+{"tr": "bu haftaki idmanlar", "call": "fm_schedule"}
+{"tr": "yarına taktik antrenmanı koy", "call": "fm_schedule"}
+{"tr": "perşembe ikinci seans kondisyon", "call": "fm_schedule"}
+{"tr": "maçtan önceki gün hazırlık seansı", "call": "fm_schedule"}
+{"en": "tomorrow's training", "call": "fm_schedule"}
+{"en": "set piece session tomorrow", "call": "fm_schedule"}
+{"en": "training timetable", "call": "fm_schedule"}
+{"en": "give them tuesday off in the schedule", "call": "fm_schedule"}
+{"en": "match practice on friday", "call": "fm_schedule"}
+{"en": "this week's sessions", "call": "fm_schedule"}
+{"en": "put a tactical session on thursday", "call": "fm_schedule"}
+{"en": "add a match preview session tomorrow", "call": "fm_schedule"}
+{"tr": "dinlensin biraz conti", "call": "fm_intensity"}
+{"tr": "yorgunları az çalıştır", "call": "fm_intensity"}
+{"tr": "marin e çift idman", "call": "fm_intensity"}
+{"tr": "takımın antrenman temposu", "call": "fm_intensity"}
+{"tr": "kimse çalışmasın bugün", "call": "fm_intensity"}
+{"en": "rest conti from training", "call": "fm_intensity"}
+{"en": "lighter training for the tired ones", "call": "fm_intensity"}
+{"en": "lower the training load", "call": "fm_intensity"}
+{"en": "double sessions for marin", "call": "fm_intensity"}
+{"en": "training intensity for the squad", "call": "fm_intensity"}
+{"en": "no training today for him", "call": "fm_intensity"}
+{"tr": "antrenörleri dağıt", "call": "fm_coaches"}
+{"tr": "savunmayı kim çalıştırıyor", "call": "fm_coaches"}
+{"tr": "hoca görevleri", "call": "fm_coaches"}
+{"tr": "verdi kalecileri çalıştırsın", "call": "fm_coaches"}
+{"en": "assign the coaches", "call": "fm_coaches"}
+{"en": "who coaches defending", "call": "fm_coaches"}
+{"en": "verdi on goalkeeping", "call": "fm_coaches"}
+{"tr": "maça devam", "call": "fm_match"}
+{"tr": "maça dönelim", "call": "fm_match"}
+{"tr": "kaldığımız yerden maç", "call": "fm_match"}
+{"tr": "maça başla", "call": "fm_match"}
+{"tr": "maçı izlemeye devam edelim", "call": "fm_match"}
+{"tr": "maça geri dön", "call": "fm_match"}
+{"tr": "sahaya çıkalım", "call": "fm_match"}
+{"tr": "maçı sürdürelim", "call": "fm_match"}
+{"tr": "oynayalım şu maçı", "call": "fm_match"}
+{"tr": "sonuca atla", "call": "fm_match"}
+{"tr": "maçı bitir", "call": "fm_match"}
+{"en": "continue the match", "call": "fm_match"}
+{"en": "return to the game", "call": "fm_match"}
+{"en": "watch on", "call": "fm_match"}
+{"en": "let's play the match", "call": "fm_match"}
+{"en": "resume watching", "call": "fm_match"}
+{"en": "go on with the game", "call": "fm_match"}
+{"en": "back on the pitch", "call": "fm_match"}
+{"en": "skip to the result", "call": "fm_match"}
+{"en": "keep playing", "call": "fm_match"}
+{"en": "get on with the game", "call": "fm_match"}
+{"tr": "yorgunu çıkar", "call": "fm_sub"}
+{"tr": "conti yerine marin girsin", "call": "fm_sub"}
+{"tr": "değişiklik yapalım", "call": "fm_sub"}
+{"tr": "sahadan al gyasi yi", "call": "fm_sub"}
+{"tr": "fazzini oyuna girsin", "call": "fm_sub"}
+{"tr": "forvet değişikliği", "call": "fm_sub"}
+{"en": "take the tired one off", "call": "fm_sub"}
+{"en": "marin on for conti", "call": "fm_sub"}
+{"en": "make a change", "call": "fm_sub"}
+{"en": "bring gyasi off", "call": "fm_sub"}
+{"en": "get fazzini on", "call": "fm_sub"}
+{"en": "fresh legs up front", "call": "fm_sub"}
+{"tr": "motive et onları", "call": "fm_shout"}
+{"tr": "hadi çocuklar diye bağır", "call": "fm_shout"}
+{"tr": "daha çok koşun diye seslen", "call": "fm_shout"}
+{"tr": "aferin de takıma", "call": "fm_shout"}
+{"tr": "gaz ver", "call": "fm_shout"}
+{"tr": "kenardan ateşle onları", "call": "fm_shout"}
+{"en": "shout at them to push", "call": "fm_shout"}
+{"en": "tell the lads well done", "call": "fm_shout"}
+{"en": "focus shout", "call": "fm_shout"}
+{"en": "gee them up", "call": "fm_shout"}
+{"en": "encourage them", "call": "fm_shout"}
+{"tr": "yardımcı maçta ne diyor", "call": "fm_dugout"}
+{"tr": "asistan önerisi maç içi", "call": "fm_dugout"}
+{"tr": "kim iyi oynuyor maçta yardımcı", "call": "fm_dugout"}
+{"en": "advice from the bench", "call": "fm_dugout"}
+{"en": "apply that touchline advice", "call": "fm_dugout"}
+{"en": "bench suggestions", "call": "fm_dugout"}
+{"en": "who's struggling out there according to the assistant", "call": "fm_dugout"}
+{"tr": "bir sonraki güne geç", "call": "fm_next"}
+{"tr": "devam edelim bakalım", "call": "fm_next"}
+{"tr": "ilerleyelim", "call": "fm_next"}
+{"tr": "sonraki olaya geç", "call": "fm_next"}
+{"en": "move on", "call": "fm_next"}
+{"en": "let's get on", "call": "fm_next"}
+{"en": "carry on to the next event", "call": "fm_next"}
+{"tr": "kayıt yapalım", "call": "fm_save"}
+{"tr": "oyunu sakla", "call": "fm_save"}
+{"tr": "kayıt dosyalarını sil", "call": "fm_saves"}
+{"tr": "kayıtlar listesi", "call": "fm_saves"}
+{"en": "list of saves", "call": "fm_saves"}
+{"tr": "dili değiştir", "call": "fm_settings"}
+{"tr": "para birimi", "call": "fm_settings"}
+{"tr": "öne çıkan anlar ayarı", "call": "fm_settings"}
+{"en": "change the language", "call": "fm_settings"}
+{"en": "currency setting", "call": "fm_settings"}
+{"en": "highlight setting", "call": "fm_settings"}
+{"tr": "kapat gitsin", "call": "fm_stop"}
+{"en": "shut it down", "call": "fm_stop"}
+{"tr": "eski kaydı aç", "call": "fm_load"}
+{"en": "switch saves", "call": "fm_load"}
+{"en": "open the old save", "call": "fm_load"}
+{"tr": "kutuya yaz Kaptan", "call": "fm_type"}
+{"en": "type Captain", "call": "fm_type"}
