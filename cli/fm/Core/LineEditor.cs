@@ -22,7 +22,7 @@ internal sealed class LineEditor(Func<string[], string, Task<IReadOnlyList<strin
 		if (!Usable)
 		{
 			Console.Write(prompt);
-			var read = Console.ReadLine();
+			var read = TestMarks.ReadLine("line");
 			// Lines piped in to a terminal are not echoed by it: said after the prompt, so what answered shows.
 			if (read != null && Console.IsInputRedirected && !Console.IsOutputRedirected) Console.WriteLine(read);
 			return read;
@@ -63,6 +63,7 @@ internal sealed class LineEditor(Func<string[], string, Task<IReadOnlyList<strin
 		try
 		{
 			Console.Write(prompt);
+			TestMarks.Reads("line");
 			while (true)
 			{
 				var key = Console.ReadKey(true);

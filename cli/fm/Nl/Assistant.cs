@@ -292,7 +292,7 @@ internal static partial class Program
 			Console.WriteLine($"  {i + 1}. {rows[i].shown.PadRight(width)}  {rows[i].share}  {Dim(rows[i].about)}");
 		if (options.Count == 1) return (Confirm(L("Run it?")) ? options[0].Call : null, null, false);
 		Console.Write(L($"Which one (1-{options.Count}, Enter: 1, 0: none)? "));
-		var answer = Console.ReadLine()?.Trim();
+		var answer = TestMarks.ReadLine("list")?.Trim();
 		// no input at all (a script's closed stdin) picks nothing; an empty line is Enter
 		if (answer == null) return (null, null, false);
 		if (AnotherLine(answer)) return (null, null, false);
@@ -300,7 +300,7 @@ internal static partial class Program
 		if (int.TryParse(answer, out var n) && n >= 1 && n <= options.Count) return (options[n - 1].Call, null, false);
 		if (answer != "0") return (null, null, false);
 		Console.Write(L("Which command did you mean (Enter: nothing)? "));
-		var meant = Console.ReadLine() ?? "";
+		var meant = TestMarks.ReadLine("command") ?? "";
 		var typed = meant.Split(' ', StringSplitOptions.RemoveEmptyEntries);
 		if (typed.Length == 0) return (null, null, false);
 		if (!CommandNames.Contains(typed[0]))
@@ -451,6 +451,8 @@ internal static partial class Program
 			if (schema?["type"]?.GetValue<string>() == "boolean")
 			{
 				call.Args[name] = Confirm(question);
+				// another sentence typed there is no "no": nothing of this one is done
+				if (NextLine != null) return false;
 				continue;
 			}
 			var choices = schema?["enum"] is JsonArray e ? e.Select(c => c!.GetValue<string>()).ToList() : [];
@@ -467,7 +469,7 @@ internal static partial class Program
 				Console.WriteLine(question);
 				for (var i = 0; i < choices.Count; i++) Console.WriteLine($"  {i + 1}. {shown[i]}");
 				Console.Write(L($"Which one (1-{choices.Count}, Enter: none)? "));
-				var typed = Console.ReadLine()?.Trim() ?? "";
+				var typed = TestMarks.ReadLine("which")?.Trim() ?? "";
 				var at = int.TryParse(typed, out var n) && n >= 1 && n <= choices.Count ? n - 1
 					: choices.FindIndex(c => c.Equals(typed, StringComparison.OrdinalIgnoreCase)) is var i2 and >= 0 ? i2
 					: shown.FindIndex(c => Nl.Text.Fold(c) == Nl.Text.Fold(typed));
@@ -490,7 +492,7 @@ internal static partial class Program
 			}
 			Console.Write(last != null ? $"{question} {L($"(Enter: {last})")} " : $"{question} ");
 			// Enter takes the one offered; the end of the input takes nothing
-			if (Console.ReadLine()?.Trim() is not { } answer) return false;
+			if (TestMarks.ReadLine("text")?.Trim() is not { } answer) return false;
 			if (answer.Length == 0 && last != null) answer = last;
 			if (answer.Length == 0) return false;
 			// no length, no position in it: something else was said ("kimler sakat")
@@ -506,7 +508,7 @@ internal static partial class Program
 		while (true)
 		{
 			Console.Write($"{question} {L("[y/N]")} ");
-			if (Console.ReadLine()?.Trim() is not { Length: > 0 } answer) return false;
+			if (TestMarks.ReadLine("yesno")?.Trim() is not { Length: > 0 } answer) return false;
 			if (IsYes(answer)) return true;
 			if (IsNo(answer) || AnotherLine(answer)) return false;
 			// "yeah", "hm": neither, so asked again

@@ -181,18 +181,23 @@ Order (before T211–T213). New work is added in this file, by id.
   - [x] EN: 14 Jul to 16 Aug 2029 (scn-window-offers, Den Bosch): offers, bids, squad numbers, a match played, three by result
   - [ ] One batch test list for the month's fixes (TR month's ~50 and the EN ones below), `tests/live`: each 3 times, TR + EN,
     read back, with the negative case. Without the game first, then one save, then one match a language
-    - [ ] Menus: number, own words, yes/no typed; a sentence at a yes/no leaves it unanswered (a space used to pick Yes)
-    - [ ] "[y/N]" and questions: another sentence is the next line; "yeah" is asked again
-    - [ ] A drawn-up offer is a stop ("send it", "close it"); squad numbers and the squad list too
+    - [x] round98 EN + TR 3/3 (a `term` step types at a real terminal; `FM_MARKS` says what it reads and ran): yes/no menus
+      (a sentence, a number, a space are no answer), "[y/N]" (a sentence there drops the whole ask), a bid drawn up, a name
+      of someone else's player, the squad list as a stop
+    - [ ] Menus of choices: number, own words (not in round98)
+    - [ ] Squad numbers as a stop (the squad list is done)
     - [ ] A trial offer's view; "open it" at a message stop; a message opened from any page (4/4 EN)
-    - [ ] Names the game's search knows ("kaid becker", "kevin kelsy", not Monzialo); search with an offer drawn up
+    - [ ] Search with an offer drawn up
+    - [ ] round99 (written, dry run only): the match sentences below and match day's result
     - [ ] Mentality in a match that waits for a break (5/5 EN); a shout while one waits (1x)
     - [ ] Match result asked while the event queue is held (1x EN, cleared and asked again)
   - [ ] An answer to their negotiable offer (300K asked) came out agreed at 245K: which button did it was not seen. Now what is
     said is printed and the way out pressed only when it is the one answer; not tried live since
   - [ ] The game froze once (busy loop, 11 h open, memory swapped out) some minutes after the queue was cleared; not seen again
     after a restart, where the queue did not stick, so neither cause is shown
-  - [ ] Cards (contract terms) take arrow keys only, no sentence
+  - [ ] At the squad list stop "listeyi gönder", "send the list" go to the router (nothing wrong runs); in the retrain
+  - [ ] A save sometimes takes 235–411 s to load (else 75–120 s; once "The save did not load", then loaded): cause not known
+  - [ ] Cards (contract terms) take arrow keys only: a sentence leaves them
   - [ ] `players --view` lists the view menu's own actions (copy, rename, delete, export) and takes them: no identity found yet
   - [ ] A free-text question takes another sentence as its answer; told apart for a length, a position and a player's name (not seen live)
   - [ ] Word lists read the arguments (`Rules.cs`): measured 30 Nov, examples cannot replace them with today's data

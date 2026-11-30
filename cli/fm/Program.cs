@@ -79,6 +79,7 @@ internal static partial class Program
 	/// <summary>Runs one command, whether it came from argv or from the session prompt.</summary>
 	public static async Task<int> Run(string[] args)
 	{
+		TestMarks.Runs(args);
 		var formats = new[] { "--json", "--csv", "--md" }.Where(args.Contains).ToList();
 		if (formats.Count > 1)
 		{

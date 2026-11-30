@@ -1,0 +1,123 @@
+# T219: the fixes of the played month, on a terminal, without a match. What a line ran and what the tool asked are told by its
+# own marks (FM_MARKS), what it did by a read; nothing printed is compared.
+
+# ---- menus and yes/no questions
+
+[[test]]
+task = "T219"
+name = "a sentence at a yes/no leaves it unanswered and is the next line; a space or a number is no answer"
+at = "offer-stop"
+repeat = 3
+steps = [
+  { read = "next", path = "Stop.Answers.#", keep = "count", live = true },
+  { read = "next", path = "Stop.Answers.0.Command", keep = "pick", live = true },
+  { term = [
+    "{pick} reject",
+    { say = "who is injured", say_tr = "kimler sakat", at = "yes", ran = "health", not_ran = "offers" },
+    "{pick} reject",
+    { say = "2", at = "yes", ran = "" },
+    { say = " ", at = "yes", ran = "" },
+    { say = "hmm", at = "yes", ran = "" },
+    { say = "no", say_tr = "hayır", at = "yes" },
+    "{pick} reject",
+    { key = "esc", at = "yes" },
+  ] },
+  { read = "next", path = "Stop.Answers.#", same_as = "count", live = true },
+]
+
+[[test]]
+task = "T219"
+name = "a yes typed at a yes/no is the answer, once"
+at = "offer-stop"
+fresh = true
+repeat = 3
+steps = [
+  { read = "next", path = "Stop.Answers.#", keep = "count", live = true },
+  { read = "next", path = "Stop.Answers.0.Command", keep = "pick", live = true },
+  { term = [ "{pick} reject", { say = "yes", say_tr = "evet", at = "yes" }, { say = "who is injured", say_tr = "kimler sakat", at = "line", ran = "health" } ] },
+  { read = "next", path = "Stop.Answers.#", differs_from = "count", live = true },
+]
+
+[[test]]
+task = "T219"
+name = "a [y/N]: a sentence is the next line, yeah and hm are asked again, no runs nothing"
+at = "offer-stop"
+repeat = 3
+steps = [
+  { term = [
+    { say = "shut the game down now please", say_tr = "oyunu kapat" },
+    { say = "hm", at = "yesno", ran = "" },
+    { say = "yeah", say_tr = "he", at = "yesno", ran = "" },
+    { say = "who is injured", say_tr = "kimler sakat", at = "yesno", ran = "health", not_ran = "stop" },
+    { say = "shut the game down now please", say_tr = "oyunu kapat" },
+    { say = "no", say_tr = "hayır", at = "yesno", ran = "" },
+    { say = "no", say_tr = "hayır", at = "yesno", ran = "" },
+  ] },
+  { read = "status", path = "State", present = true },
+]
+
+# ---- an offer drawn up
+
+[[test]]
+task = "T219"
+name = "a bid drawn up waits as a stop; a question is answered and it waits; closed by a sentence nothing is sent"
+at = "season-lists"
+repeat = 3
+steps = [
+  { term = [
+    { say = "search kevin kelsy", ran = "search" },
+    "offer \"kevin kelsy\" 50k",
+    { say = "who is injured", say_tr = "kimler sakat", at = "menu", ran = "health" },
+  ] },
+  { read = "next", path = "Stop.Kind", is = "draft", live = true },
+  { read = "next", path = "Moved", is = false, live = true },
+  { read = "offer", path = "Player", present = true, live = true },
+  { term = [ { say = "who is injured", say_tr = "kimler sakat", at = "line", ran = "health" }, { say = "close it", say_tr = "vazgeçtim", at = "line", ran = "offer --close" } ] },
+  { read = "next", path = "Stop.Kind", not = "draft", live = true },
+]
+
+[[test]]
+task = "T219"
+name = "a bid drawn up is sent by a sentence; asked with none drawn up it sends nothing"
+at = "season-lists"
+fresh = true
+repeat = 3
+steps = [
+  { run = "search \"kevin kelsy\"" },
+  { term = [ "offer \"kevin kelsy\" 50k", { key = "up enter", at = "menu" }, { say = "send it", say_tr = "gönder gitsin", at = "line", ran = "offer Kevin Kelsy --yes" } ] },
+  { run = "offer \"kevin kelsy\" 60k --dry", rc = "fail", note = "an offer is in: the game gives none to make" },
+]
+
+# ---- names the game's search knows
+
+[[test]]
+task = "T219"
+name = "a name of someone else's player is found in a sentence, not bent to one of ours"
+at = "season-lists"
+repeat = 3
+steps = [
+  { term = [ { say = "show me kevin kelsy", say_tr = "kevin kelsyi göster", ran = "player kevin kelsy" } ] },
+  { term = [ { say = "search kaid becker", ran = "search" } ] },
+  { term = [ { say = "bid 50k for zzqqx vvrt", say_tr = "zzqqx vvrt için 50 bin teklif et" } ], left = "any" },
+  { read = "next", path = "Stop.Kind", not = "draft", live = true },
+]
+
+# ---- the squad list and the numbers
+
+[[test]]
+task = "T219"
+name = "the squad list waits as a stop: a question is answered and it waits, sent by a sentence"
+at = "season-lists"
+fresh = true
+repeat = 3
+steps = [
+  { read = "next", path = "Stop.Kind", is = "message", live = true },
+  { read = "status", path = "Respond", not = "0", live = true },
+  { term = [
+    { say = "open it", say_tr = "aç bakalım", at = "line", ran = "reply id:" },
+    { say = "1", at = "line", not_ran = "register" },
+    { say = "who is injured", say_tr = "kimler sakat", at = "line", ran = "health", not_ran = "register" },
+    { say = "send it", say_tr = "gönder gitsin", at = "line", ran = "register --send", not_ran = "register --auto" },
+  ] },
+  { read = "status", path = "Respond", is = "0", live = true, note = "the game waits for nothing any more" },
+]

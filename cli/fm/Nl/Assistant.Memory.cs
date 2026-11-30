@@ -172,7 +172,7 @@ internal static partial class Program
 				? $"{L("Change the note?")} #{r}: {offer.Text}  {Dim(KindShown(offer.Kind))}"
 				: $"{L("Keep a note?")} {offer.Text}  {Dim(KindShown(offer.Kind))}";
 		Console.Write($"{shown} {L("[y/N]")} ");
-		if (!IsYes((Console.ReadLine() ?? "").Trim())) return new Ask.Offered(offer, true, false, null);
+		if (!IsYes((TestMarks.ReadLine("yesno") ?? "").Trim())) return new Ask.Offered(offer, true, false, null);
 		Memory.Note? kept = null;
 		if (offer.Forget is { } gone) book.Notes.RemoveAll(n => n.N == gone);
 		else kept = Memory.Write(book, offer.Text, offer.Kind, day, "assistant", offer.Replaces);

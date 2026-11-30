@@ -51,7 +51,7 @@ internal static partial class Program
 			if (!go && !json && Ui.Interactive)
 			{
 				Console.Write($"{L("Run the plan?")} {L("[y/N]")} ");
-				go = IsYes((Console.ReadLine() ?? "").Trim());
+				go = IsYes((TestMarks.ReadLine("yesno") ?? "").Trim());
 				asked = true;
 			}
 			if (go)
@@ -102,7 +102,7 @@ internal static partial class Program
 			return false;
 		}
 		Console.Write($"{L($"`{step.Command}` cannot be taken back. Run it?")} {L("[y/N]")} ");
-		return IsYes((Console.ReadLine() ?? "").Trim());
+		return IsYes((TestMarks.ReadLine("yesno") ?? "").Trim());
 	}
 
 	private static void ShowPlan(Plan.Draft draft, string modelName)

@@ -264,8 +264,7 @@ internal static partial class Program
 			// In the session the open draft waits as a stop of its own: sent or closed by a number or a sentence ("send it").
 			if (SessionShowsStops && Ui.Interactive)
 			{
-				Halt("draft", [name], (L("send the offer"), ["offer", name, .. args.Contains("--negotiate") ? new[] { "--negotiate" } : [], "--yes"]),
-					(L("close it without sending"), ["offer", "--close"]));
+				HaltDraft(name, args.Contains("--negotiate"));
 				return 0;
 			}
 			Console.WriteLine(L("(dry run) Not sent; the offer screen was left open. To close it: offer --close"));
@@ -282,7 +281,12 @@ internal static partial class Program
 				Console.Error.WriteLine(L("An offer cannot be taken back. Add --yes to send it (or look first with --dry)."));
 				return 1;
 			}
-			if (!await EditOffer()) return 0;
+			if (!await EditOffer())
+			{
+				// Left unsent: it waits as the stop it is.
+				if (SessionShowsStops && !forOurs) await HaltOnDraft();
+				return 0;
+			}
 		}
 
 		// Another club's offer for one of ours (the director offers to reject it) goes back to them

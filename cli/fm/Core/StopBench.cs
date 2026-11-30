@@ -20,6 +20,8 @@ internal static partial class Program
 		"answer" => ["talk"],
 		"send" => ["offer", "Rinaldi", "--yes"],
 		"close" => ["offer", "--close"],
+		"sendlist" => ["register", "--send"],
+		"auto" => ["register", "--auto", "--send"],
 		// an offer of the list: about something, leading to its own answers
 		"about" => ["offers", "9"],
 		_ => throw new ArgumentException(kind),

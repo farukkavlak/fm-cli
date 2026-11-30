@@ -173,7 +173,7 @@ internal static partial class Program
 		// while the game still calls itself free to go on; going on would pass it by unanswered.
 		if ((Passable(flow) || flow is "NeedAction" or "PressConference") && await OpenQuestion() is { } asked)
 		{
-			if (flow == "NeedAction" && await HaltOnTalks() is { } talks)
+			if (flow == "NeedAction" && (await HaltOnTalks() ?? await HaltOnDraft()) is { } talks)
 			{
 				if (!SessionShowsStops) Console.WriteLine(talks);
 				return 0;

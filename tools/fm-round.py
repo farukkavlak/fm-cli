@@ -49,6 +49,15 @@ Steps:
   session = ["<line>", …]  lines typed into an `fm` session, one after another, then quit; rc as for run.
                            session_<lang> = the lines as typed in that language (session in the others)
                            What it prints is not compared: the reads after it say what it did
+  term = [<entry>, …]      an `fm` session on a terminal, typed at as a player does, then quit. The tool's own marks (FM_MARKS)
+                           say when it reads a line and what it ran; nothing printed is compared. An entry is a line, or
+                           { say = "<line>", say_<lang> = "…", key = "up|down|enter|esc" (in place of say: keys, in order),
+                             at = "line"     what it must be reading when this is typed (line, menu, yes, yesno, list, which, text, live)
+                             ran = "squad"   a command run after it, until it reads again, starts with this; "" = none was run
+                             not_ran = "…"   none that starts with it }
+                           `ran` on a line answered by a question is checked at the next reading: put it on the last entry.
+                           At the end it must be back at the prompt ("line"), unless left = "any" on the step. A live entry (in a match) is typed as it is,
+                           { raw = ":" } being keys the panel takes while it plays
   {name} in a command      the value kept under that name, as one word; {name!} as words (a kept command)
 
 A hunt list (tests/live/hunt*.toml): scenarios taken in turn while a moment they serve is short of its quota;
@@ -71,14 +80,19 @@ Checks read only --json and exit codes, never printed words: a test holds in eve
 """
 import argparse
 import datetime
+import fcntl
 import json
 import os
 import pathlib
+import pty
 import re
 import shlex
 import shutil
+import signal
+import struct
 import subprocess
 import sys
+import termios
 import time
 import tempfile
 import threading
@@ -180,6 +194,103 @@ def session(lines, timeout=COMMAND_LIMIT):
         LOG.write(f"{datetime.datetime.now():%H:%M:%S} fm session {lines!r} rc={result[0]} {result[3]:.1f}s\n{result[1][:12000]}{result[2][:500]}\n")
         LOG.flush()
     return result
+
+
+KEYS = {"up": "\x1b[A", "down": "\x1b[B", "enter": "\r", "esc": "\x1b"}
+
+
+def term(entries, kept, timeout, left=None):
+    """Entries typed at an `fm` session on a pty, each when the tool's own mark says it reads. Raises Failed."""
+    marks = pathlib.Path(tempfile.mkdtemp(prefix="fm-term-")) / "marks"
+    marks.touch()
+    pid, fd = pty.fork()
+    if pid == 0:
+        os.execvpe("fm", ["fm"], dict(os.environ, FM_MARKS=str(marks), TERM="xterm-256color"))
+    fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack("HHHH", 60, 150, 0, 0))
+    screen = bytearray()
+    ended = threading.Event()
+
+    def drain():
+        while True:
+            try:
+                got = os.read(fd, 65536)
+            except OSError:
+                got = b""
+            if not got:
+                ended.set()
+                return
+            screen.extend(got)
+            for _ in range(got.count(b"\x1b[6n")):
+                os.write(fd, b"\x1b[1;1R")  # the terminal's answer to where its cursor is
+
+    threading.Thread(target=drain, daemon=True).start()
+    seen = 0  # marks already told
+
+    def wait_read(limit, quiet_ok=False):
+        """The marks until the next one that reads: what was run, and the kind read."""
+        nonlocal seen
+        end = time.time() + limit
+        ran = []
+        while True:
+            lines = marks.read_text().splitlines()
+            while seen < len(lines):
+                kind, _, what = lines[seen].partition(" ")
+                seen += 1
+                if kind == "run":
+                    ran.append(what)
+                elif kind == "read":
+                    return ran, what
+            if ended.is_set():
+                raise Failed("the session ended")
+            if time.time() > end:
+                raise Failed(f"nothing read in {limit} s; ran {ran}")
+            time.sleep(0.05)
+
+    told = []
+    try:
+        ran, at = wait_read(timeout)
+        for entry in entries:
+            entry = {"say": entry} if isinstance(entry, str) else dict(entry)
+            if "raw" in entry:
+                end = time.time() + entry.get("seconds", timeout)
+                os.write(fd, entry["raw"].encode())
+                ran, at = wait_read(end - time.time())
+            else:
+                if "at" in entry and at != entry["at"]:
+                    raise Failed(f"{entry}: reads {at}, wanted {entry['at']}; ran {ran}")
+                if "key" in entry:
+                    for key in entry["key"].split():
+                        os.write(fd, KEYS[key].encode())
+                        time.sleep(0.1)  # only so that the keys are read as keys, not as one escape sequence
+                    said = entry["key"]
+                else:
+                    said = filled(entry.get(f"say_{LANG_NOW}", entry["say"]), kept, quote=False)
+                    os.write(fd, (said + "\r").encode())
+                # A match's own panel reads no line: the keys go on with it, and the next entry is raw.
+                if entry.get("plays"):
+                    continue
+                ran, at = wait_read(entry.get("seconds", timeout))
+            told.append(f"  {entry.get('raw') or said!r} -> ran {ran}, reads {at}")
+            if "ran" in entry and not (any(r.lower().startswith(entry["ran"].lower()) for r in ran) if entry["ran"] else not ran):
+                raise Failed(f"{said!r}: ran {ran}, wanted {entry['ran']!r}")
+            if "not_ran" in entry and any(r.startswith(entry["not_ran"]) for r in ran):
+                raise Failed(f"{said!r}: ran {ran}, wanted no {entry['not_ran']!r}")
+        if at != "line" and left == "any":
+            return  # a question left open: the session is ended at it
+        if at != "line":
+            raise Failed(f"left at {at}, not the prompt")
+        os.write(fd, b"quit\r")
+        ended.wait(30)
+    finally:
+        # Its own way out was asked; whatever is still there goes with its terminal.
+        if not ended.is_set():
+            os.kill(pid, signal.SIGKILL)
+        os.waitpid(pid, 0)
+        os.close(fd)
+        if LOG:
+            shown = re.sub(r"\x1b\[[0-9;?]*[A-Za-z]|\r", "", screen.decode(errors="replace"))
+            LOG.write(f"{datetime.datetime.now():%H:%M:%S} fm terminal\n" + "\n".join(told) + f"\n{shown[-14000:]}\n")
+            LOG.flush()
 
 
 def must(command, timeout=COMMAND_LIMIT):
@@ -657,7 +768,7 @@ def load_list(path):
         return tomllib.load(file).get("test", [])
 
 
-STEP_KINDS = ("run", "read", "until", "start", "finish", "stop", "session")
+STEP_KINDS = ("run", "read", "until", "start", "finish", "stop", "session", "term")
 READ_KEYS = {"read", "until", "path", "keep", "is", "not", "same_as", "differs_from", "present", "absent", "seconds", "every", "live", "note", "doing", "again", "moment", "steer"}
 
 
@@ -705,6 +816,13 @@ def problems_in(tests):
             allowed_session = {"session", "rc", "seconds", "note"} | {f"session_{lang}" for lang in LANGUAGES}
             if kind == "session" and set(step) - allowed_session:
                 found.append(f"{where} step {number}: unknown {sorted(set(step) - allowed_session)}")
+            if kind == "term":
+                if set(step) - {"term", "seconds", "left", "note"}:
+                    found.append(f"{where} step {number}: unknown {sorted(set(step) - {'term', 'seconds', 'left', 'note'})}")
+                for entry in step["term"]:
+                    if isinstance(entry, dict) and (set(entry) - {"say", "key", "raw", "at", "ran", "not_ran", "plays", "seconds"} - {f"say_{lang}" for lang in LANGUAGES}
+                                                    or len({"say", "key", "raw"} & set(entry)) != 1):
+                        found.append(f"{where} step {number}: entry {entry}")
             if kind == "start":
                 running = True
             if kind in ("finish", "stop"):
@@ -788,9 +906,9 @@ def holds(step, value, kept):
     return None
 
 
-def filled(command, kept):
+def filled(command, kept, quote=True):
     """{name} is the kept value as one word; {name!} is it as words of the command (a stop's answer, `offers 2`)."""
-    return re.sub(r"\{(\w+)(!?)\}", lambda m: str(kept[m.group(1)]) if m.group(2) else shlex.quote(str(kept[m.group(1)])), command)
+    return re.sub(r"\{(\w+)(!?)\}", lambda m: str(kept[m.group(1)]) if m.group(2) or not quote else shlex.quote(str(kept[m.group(1)])), command)
 
 
 SPEEDS = ("highlight speed", "speed between highlights")
@@ -968,6 +1086,11 @@ def play(test):
                 wanted = step.get("rc", 0)
                 if wanted != "any" and ((wanted == "fail" and rc == 0) or (wanted != "fail" and rc != wanted)):
                     raise Failed(f"step {number} session {lines!r}: rc={rc}, wanted {wanted}: {(err or out).strip()[-300:]}")
+            elif "term" in step:
+                try:
+                    term(step["term"], kept, step.get("seconds", COMMAND_LIMIT), step.get("left"))
+                except Failed as error:
+                    raise Failed(f"step {number} terminal: {error}") from error
             elif "start" in step:
                 started = step["start"]
                 side = subprocess.Popen(["fm", *shlex.split(step["start"])], stdin=subprocess.DEVNULL, stdout=LOG or subprocess.DEVNULL, stderr=subprocess.STDOUT)

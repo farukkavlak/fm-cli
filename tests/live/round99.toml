@@ -1,0 +1,41 @@
+# T219: match sentences of the played month, one short match each time. Marks say what ran; the reads say what it did.
+
+[[test]]
+task = "T219"
+name = "in a match: a change that waits, what the game does not take then, a man already on, watching on"
+at = "kickoff"
+fresh = true
+repeat = 3
+steps = [
+  { start = "match --no-talk" },
+  { until = "status", path = "DuringMatch", is = "True", seconds = 600, every = 10, live = true },
+  { until = "sub", path = "OnPitch.#", is = "11", seconds = 300, every = 10, live = true },
+  { stop = true },
+  { read = "next", path = "Stop.Kind", is = "inmatch", live = true },
+  { read = "tactic mentality", path = "Value", keep = "m", live = true },
+  { read = "sub", path = "OnPitch.9", keep = "a", live = true },
+  { read = "sub", path = "OnPitch.10", keep = "b", live = true },
+  { run = "sub {a} {b}", rc = "fail", note = "both are on the pitch" },
+  { read = "sub", path = "OnPitch.10", same_as = "b", live = true },
+  { term = [
+    { say = "what is our mentality", say_tr = "mentalitemiz ne", ran = "tactic mentality" },
+    { say = "go attacking", say_tr = "hücuma geç", ran = "tactic mentality" },
+    { say = "calm down shout", say_tr = "sakin olun diye bağır", ran = "shout" },
+    { say = "show me the transfer market players", say_tr = "transfer bütçemiz ne kadar", not_ran = "next" },
+  ] },
+  { until = "tactic mentality", path = "Choices.#", not = "0", seconds = 60, every = 5, live = true },
+  { read = "tactic mentality", path = "Value", differs_from = "m", live = true },
+  { read = "next", path = "Stop.Kind", is = "inmatch", live = true },
+]
+
+[[test]]
+task = "T219"
+name = "match day: result asked by a sentence, the next stop is past the match"
+at = "kickoff"
+fresh = true
+repeat = 3
+steps = [
+  { read = "next", path = "Stop.Kind", is = "match", live = true },
+  { term = [ { say = "straight to the result", say_tr = "sonucu göster geç", seconds = 600 } ], seconds = 600 },
+  { read = "next", path = "Stop.Kind", not = "match", live = true },
+]

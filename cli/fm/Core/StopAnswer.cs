@@ -29,6 +29,7 @@ internal static partial class Program
 		["offer", "--close"] => "end",
 		["offer", .., "--yes"] => "send",
 		["numbers" or "register", "--send"] => "send",
+		["numbers" or "register", "--auto", ..] => "auto",
 		["contract"] => "goon",
 		["contract", "--cancel"] or ["vision", "end", ..] => "end",
 		["talk", ..] or ["setpieces", "new", ..] => "answer",
@@ -141,7 +142,7 @@ internal static partial class Program
 			Console.WriteLine(L("Did you mean one of these?"));
 			ShowAnswers(stop, said.Places);
 			Console.Write(L("Which one (its number, Enter: none)? "));
-			var typed = Console.ReadLine()?.Trim();
+			var typed = TestMarks.ReadLine("which")?.Trim();
 			if (!int.TryParse(typed, out var n) || !said.Places.Contains(n - 1))
 			{
 				AnotherLine(typed ?? "");

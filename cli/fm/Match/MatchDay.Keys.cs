@@ -46,6 +46,7 @@ internal static partial class Program
 			await Run(words);
 		}
 		Console.WriteLine(L("Any key: back to the match"));
+		TestMarks.Reads("key");
 		Console.ReadKey(true);
 		if (paused) await Quietly(MatchPause("resume"));
 		MatchLive.Redraw();
@@ -61,7 +62,7 @@ internal static partial class Program
 			paused = Field(await Fm.GetJson("state"), "Playing") != "True";
 		}
 		Console.Write("\n\u001b[2mfm›\u001b[0m ");
-		var words = Session.Split(Console.ReadLine() ?? "");
+		var words = Session.Split(TestMarks.ReadLine("live") ?? "");
 		if (words.Length > 0 && words[0] == "fm") words = words[1..];
 		if (words.Length > 0 && words[0] is not ("match" or "quit" or "exit" or "q"))
 		{

@@ -21,6 +21,7 @@ internal static partial class Ui
 		var at = current >= 0 && current < choices.Count ? current : 0;
 		var typed = new StringBuilder();
 		var said = "";
+		var spaced = false;
 		var drawn = 0;
 
 		void Wipe()
@@ -58,6 +59,7 @@ internal static partial class Ui
 		}
 
 		Console.Write("\u001b[?25l");
+		TestMarks.Reads(yesNo ? "yes" : "menu");
 		try
 		{
 			while (true)
@@ -84,11 +86,20 @@ internal static partial class Ui
 					default:
 						if (!char.IsControl(key.KeyChar) && (typed.Length > 0 || key.KeyChar != ' ')) typed.Append(key.KeyChar);
 						said = "";
+						spaced |= key.KeyChar == ' ' && typed.Length == 0;
 						continue;
 				}
 				var line = typed.ToString().Trim();
 				typed.Clear();
-				if (line.Length == 0) return at == rows.Count - 1 ? null : at;
+				// a space is something typed: only Enter alone takes the row
+				var blank = spaced;
+				spaced = false;
+				if (line.Length == 0 && !blank) return at == rows.Count - 1 ? null : at;
+				if (line.Length == 0)
+				{
+					TestMarks.Reads(yesNo ? "yes" : "menu");
+					continue;
+				}
 				// what is said and asked about it stays on screen, under a line of its own
 				Wipe();
 				Console.Write("\u001b[?25h");
@@ -101,6 +112,7 @@ internal static partial class Ui
 				}
 				said = yesNo ? L("Yes or no, or the arrows and Enter.") : L("That is none of these: its number, its words, or the arrows and Enter.");
 				Console.Write("\u001b[?25l");
+				TestMarks.Reads(yesNo ? "yes" : "menu");
 			}
 		}
 		finally

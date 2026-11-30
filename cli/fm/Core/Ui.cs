@@ -90,6 +90,7 @@ internal static partial class Ui
 	{
 		if (!Interactive) return null;
 		Asked++;
+		TestMarks.Reads("text");
 		var answer = Out.Prompt(new TextPrompt<string>(Safe(question)).AllowEmpty());
 		return string.IsNullOrWhiteSpace(answer) ? null : answer.Trim();
 	}

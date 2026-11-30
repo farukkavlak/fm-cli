@@ -109,6 +109,13 @@ internal static partial class Program
 				return taken == 0 ? 1 : 0;
 			}
 
+			// A bid drawn up and not sent: reading the messages on the way would open pages over it and lose it.
+			if (taken == 0 && !args.Contains("--skip") && await HaltOnDraft() is { } drawn)
+			{
+				if (!SessionShowsStops) Console.Error.WriteLine(drawn);
+				return 1;
+			}
+
 			var inbox = (await TopInbox()).EnumerateArray().ToList();
 
 			// Straight after a load the game still calls itself free to continue while messages
@@ -579,8 +586,9 @@ internal static partial class Program
 				// A conversation an answer opened holds its message until it ends; the message is not the step.
 				if (await TalkOptions() is { Count: > 0 } lines)
 				{
-					// Contract talks are a conversation with an agent, told by their screen of terms.
-					if (await HaltOnTalks() is { } told)
+					// Contract talks are a conversation with an agent, told by their screen of terms; a bid of ours not
+					// sent has the director's words beside it, and is told by its card.
+					if ((await HaltOnTalks() ?? await HaltOnDraft()) is { } told)
 					{
 						output.WriteLine(told);
 						return;
@@ -725,6 +733,19 @@ internal static partial class Program
 		Halt("contract", [talks.Player], (L("go on with the talks"), ["contract"]), (L("leave the talks"), ["contract", "--cancel"]));
 		return L($"Contract talks with {talks.Player} are open. To go on: contract   ·   to leave: contract --cancel");
 	}
+
+	/// <summary>A bid of ours drawn up and not sent as a stop, and the line that says it; null when there is none. Only our own bid has the game's answer that sends one, and no answer that rejects.</summary>
+	private static async Task<string?> HaltOnDraft()
+	{
+		if (await OfferScreen.Read(Fm) is not { } draft || draft.Player.Length == 0 || await SpeakToActionWith("ActionResponseValue", SendOffer) == null
+		    || await SpeakToActionWith("ActionResponseValue", RejectOffer) != null) return null;
+		HaltDraft(draft.Player, false);
+		return L($"An offer for {draft.Player} is drawn up, not sent. To look at it: offer   ·   to send: offer \"{draft.Player}\" --yes   ·   to close: offer --close");
+	}
+
+	private static void HaltDraft(string name, bool negotiate) =>
+		Halt("draft", [name], (L("send the offer"), ["offer", name, .. negotiate ? new[] { "--negotiate" } : [], "--yes"]),
+			(L("close it without sending"), ["offer", "--close"]));
 
 	/// <summary>Match day as a stop: played as the game plays it, or straight to the result.</summary>
 	private static void HaltMatchDay() =>

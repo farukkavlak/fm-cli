@@ -138,3 +138,18 @@ send,close	puan durumu	-
 send,close	make it 300k	-
 send,close	500 bin yap	-
 send,close	how much money do we have	-
+sendlist,auto	gönderelim	send
+sendlist,auto	bu şekilde gönder	send
+sendlist,auto	send it	send
+sendlist,auto	send the list	send
+sendlist,auto	listeyi gönder	send
+sendlist,auto	submit the list as it is	send
+sendlist,auto	yardımcıya bırakalım	auto
+sendlist,auto	yardımcı antrenör lisans listesini seçsin	auto
+sendlist,auto	kadro listesini yardımcı doldursun	auto
+sendlist,auto	my assistant should pick it	auto
+sendlist,auto	let the assistant handle this	auto
+sendlist,auto	auto pick	auto
+sendlist,auto	kimler sakat	-
+sendlist,auto	who is injured	-
+sendlist,auto	kaç yabancımız var	-
