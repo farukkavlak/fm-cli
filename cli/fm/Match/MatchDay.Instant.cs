@@ -50,6 +50,17 @@ internal static partial class Program
 		var asked = await Arriving("press", [("event", "OpenPanel"), ("within", "InstantResultEnabled")]);
 		if (asked.StartsWith("error", StringComparison.Ordinal)) return Report(asked);
 
+		// The window can be asked for before what it shows is bound: the press then waits in the queue for good, holding
+		// everything after it. With no question up and the queue still held, it is emptied and the result asked for again.
+		for (var again = 0; again < 2; again++)
+		{
+			if (await Until(async () => (await Fm.GetJson("dialog")).GetArrayLength() > 0 || Field(await Fm.GetJson("state"), "State") != "SubmitTeam"
+				|| (await Fm.Get("queue")).Split(' ')[0] == "0", seconds: 10, every: 0.25)) break;
+			if (!await ClearStuckQueue()) break;
+			asked = await Arriving("press", [("event", "OpenPanel"), ("within", "InstantResultEnabled")]);
+			if (asked.StartsWith("error", StringComparison.Ordinal)) return Report(asked);
+		}
+
 		var deadline = DateTime.UtcNow + TimeSpan.FromMinutes(2);
 		var quiet = 0;
 		var answered = "";

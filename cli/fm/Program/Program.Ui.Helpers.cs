@@ -86,9 +86,22 @@ internal static partial class Program
 		// for it only spends the whole wait (measured: nine requests and nine seconds to the same
 		// answer).
 		await Until(async () => !Unanswered(answer = await Fm.Get(route, query)), seconds: 8, every: 1);
+		// Held all that time by an event that never resolves (a window asked for before what it shows was bound), the
+		// queue takes nothing more, whatever is pressed: it is emptied, and this is asked again.
+		if (answer.StartsWith("error: the event queue is blocked", StringComparison.Ordinal) && await ClearStuckQueue())
+			await Until(async () => !Unanswered(answer = await Fm.Get(route, query)), seconds: 8, every: 1);
 		if (Environment.GetEnvironmentVariable("FM_TRACE") == "1")
 			Console.Error.WriteLine($"    -> {answer.Split('\n')[0]}");
 		return answer;
+	}
+
+	/// <summary>Empties the game's event queue when it is held and the game is at no work of its own; true when it did.</summary>
+	private static async Task<bool> ClearStuckQueue()
+	{
+		var state = await Fm.GetJson("state");
+		if (Field(state, "Processing") == "True" || Field(state, "Saving") == "True" || (await Fm.Get("queue")).Split(' ')[0] == "0") return false;
+		await Fm.Get("queue", ("clear", "1"));
+		return (await Fm.Get("queue")).Split(' ')[0] == "0";
 	}
 
 	/// <summary>An answer the game has yet to give: the thing asked for is not drawn yet, or the press that would draw it is still queued.</summary>
