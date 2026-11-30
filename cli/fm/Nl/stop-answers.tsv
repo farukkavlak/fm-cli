@@ -210,3 +210,141 @@ auto	assistant can sort it out
 auto	pick them for me
 auto	do it automatically
 auto	let him hand them out
+play	maça çıkalım
+play	kendim yönetmek istiyorum
+play	sahaya inelim
+play	canlı oynat
+play	izleyerek oynayalım
+play	maçı baştan sona izleyeceğim
+play	takımın başında olayım
+play	maçı kendim oynarım
+play	i want to manage the game
+play	let's go live
+play	take the touchline
+play	i'll watch the whole match
+play	kick off
+play	start the match
+instant	maçın sonucunu hemen ver
+instant	doğrudan sonucu ver
+instant	sonuca atla
+instant	maçı geç skoru söyle
+instant	oynamadan sonuca geçelim
+instant	sonuç gelsin yeter
+instant	izlemeye gerek yok sonuç ver
+instant	maçı yardımcıya bırak
+instant	otomatik oynansın maç
+instant	maçı hızlıca bitir
+instant	anlık sonuç alalım
+instant	skip the match, give me the score
+instant	go straight to full time
+instant	instant result please
+instant	get the result now
+instant	no need to watch it
+instant	let him manage this game
+instant	quick sim
+instant	sonucu göster de geçelim
+instant	direk sonuca gidelim
+skip	cevabı es geç
+skip	buna cevap vermeyeyim
+skip	geçelim bunu
+skip	bunu pas geçiyorum
+skip	leave it unanswered
+skip	pass on this one
+skip	let's skip this question
+skip	no comment, move past it
+auto	liste yardımcıda olsun
+auto	asistan halletsin listeyi
+auto	numaraları o dağıtsın
+auto	lisansları yardımcı belirlesin
+auto	kadro listesini hoca seçsin
+auto	the assistant can choose the list
+auto	you choose them
+auto	assistant picks
+auto	numbers by the assistant
+send	listeyi yolla
+send	listeyi ilet
+send	kadroyu bildir
+send	bu kadroyla yolla
+send	teklifi ilet karşı tarafa
+send	hadi yolla
+send	submit the squad list
+send	hand the list in
+send	fire it off
+send	go ahead and submit
+end	toplantıyı kapatalım
+end	görüşmeyi sonlandıralım
+end	vaz geçelim
+end	wrap it up
+accept	peki kabul
+accept	anlaştık
+accept	tamamdır olsun
+accept	teklif güzel satalım
+accept	onay ver
+accept	razıyım
+accept	i'm fine with that
+accept	go for it, accept
+accept	that'll do, sold
+accept	let them have him
+accept	good price, take it
+accept	agreed
+accept	alsınlar onu
+reject	kalsın bizde
+reject	göndermiyoruz onu
+reject	teklif az, hayır
+reject	olumsuz yanıt ver
+reject	he's staying
+reject	not enough money, no
+reject	we keep him
+reject	knock it back
+reject	hard no
+stall	beklesinler bakalım
+stall	ağırdan alalım
+stall	zaman kazanalım
+stall	geciktir
+stall	make them sweat
+stall	drag it out
+stall	give it some time
+stall	don't answer yet
+view	teklifin ayrıntıları
+view	neymiş bakayım
+view	şu teklifi bir açalım
+view	hedefleri görelim
+view	koşullara göz atalım
+view	let's have a look
+view	open up the offer
+view	what are the details
+view	check the terms
+view	see what they offer
+open	açıver
+open	mesaja bak
+open	içinde ne yazıyor
+open	mesajı oku bakalım
+open	open that message
+open	let me read it
+open	see the message
+answer	soruya yanıt ver
+answer	karşılık verelim
+answer	cevabımı vereyim
+answer	give an answer
+answer	say something back
+answer	respond to that
+goon	sıradakine geç
+goon	hadi devam
+goon	bir sonrakine
+goon	yola devam
+goon	onwards
+goon	next one
+goon	proceed
+goon	let's continue
+-	make it 2 million
+-	teklifi 500 bine çıkar
+-	put it up to 750k
+-	bir milyon isteyelim
+-	fiyatı düşürelim
+-	ask for more
+-	haftalığı artır
+-	sıra kimde
+-	how is he playing
+-	başka teklif var mı
+end	iptal edelim
+end	cancel it
