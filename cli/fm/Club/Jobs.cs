@@ -224,7 +224,7 @@ internal static partial class Program
 				Console.WriteLine(L($"To send it: jobs \"{job.Club}\" {(applies ? "apply" : "interest")} --yes"));
 				return 0;
 			}
-			if (Ui.Ask(L("Send it?"), [L("Yes"), L("No")]) != 0) return 0;
+			if (!Ui.Yes(L("Send it?"))) return 0;
 		}
 
 		// The post's own status, as the game keeps it (not its words): read back after the press.

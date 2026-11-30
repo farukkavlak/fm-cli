@@ -97,7 +97,7 @@ internal static partial class Program
 				Console.WriteLine(L($"To send it: propose \"{name}\"{(fee != null ? " " + fee : "")}{(loan ? " --loan" : "")} --yes"));
 				return 0;
 			}
-			if (Ui.Ask(L("Offer them?"), [L("Yes"), L("No")]) != 0) return 0;
+			if (!Ui.Yes(L("Offer them?"))) return 0;
 		}
 
 		if (await SpeakToActionEvent(offerResponse) is not { } send)

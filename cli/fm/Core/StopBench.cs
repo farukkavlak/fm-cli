@@ -18,6 +18,8 @@ internal static partial class Program
 		"open" => ["next"],
 		"end" => ["vision", "end"],
 		"answer" => ["talk"],
+		"send" => ["offer", "Rinaldi", "--yes"],
+		"close" => ["offer", "--close"],
 		// an offer of the list: about something, leading to its own answers
 		"about" => ["offers", "9"],
 		_ => throw new ArgumentException(kind),

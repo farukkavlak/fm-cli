@@ -353,6 +353,9 @@ internal sealed partial class Ctx(Text text, string? tool = null)
 	/// <summary>The save's players' names by their words, folded; set by the session before a sentence is read.</summary>
 	public static List<string[]> FullNames { get; set; } = [];
 
+	/// <summary>The words of the save's clubs, folded: one of them as typed has no case ending to lose ("Leonesa").</summary>
+	public static HashSet<string> ClubWords { get; set; } = [];
+
 	/// <summary>
 	/// The word of a save player's name a typed word is, alone or with a case ending ("kosar", "kosari" → "kosar").
 	/// Null for a word that is a common word or a command's own word as it stands ("usta", "sat"): those need the full name.
@@ -447,6 +450,7 @@ internal sealed partial class Ctx(Text text, string? tool = null)
 
 	public static string Strip(string w)
 	{
+		if (ClubWords.Contains(w)) return w;
 		string[] tails = ["ndan", "nden", "nin", "nun", "yla", "yle", "dan", "den", "yi", "yu", "ya", "ye", "a", "e"];
 		foreach (var t in tails)
 		{

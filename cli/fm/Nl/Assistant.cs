@@ -64,6 +64,7 @@ internal static partial class Program
 		}
 
 		var known = await SaveNames();
+		Nl.Ctx.ClubWords = [.. known.Where(k => k.Kind == SaveName.Club).SelectMany(k => new Nl.Text(k.Name).Words)];
 		Nl.Ctx.FullNames = [.. known.Where(k => k.Kind == SaveName.Player).Select(k => new Nl.Text(k.Name).Words.ToArray()).Where(w => w.Length >= 1)];
 		var seen = NameFit.StandIn(sentence, known);
 		var shut = await ShutNow();
@@ -455,8 +456,15 @@ internal static partial class Program
 			var choices = schema?["enum"] is JsonArray e ? e.Select(c => c!.GetValue<string>()).ToList() : [];
 			if (choices.Count > 0)
 			{
-				Console.WriteLine(question);
 				var shown = choices.Select(c => ChoiceText(call.Tool, name, c)).ToList();
+				// the menu takes its number, its words or the arrows; a sentence that is none of them is the next line
+				if (Ui.Interactive)
+				{
+					if (Ui.Ask(question, shown, cancel: L("None")) is not { } row) return false;
+					call.Args[name] = choices[row];
+					continue;
+				}
+				Console.WriteLine(question);
 				for (var i = 0; i < choices.Count; i++) Console.WriteLine($"  {i + 1}. {shown[i]}");
 				Console.Write(L($"Which one (1-{choices.Count}, Enter: none)? "));
 				var typed = Console.ReadLine()?.Trim() ?? "";
@@ -486,7 +494,8 @@ internal static partial class Program
 			if (answer.Length == 0 && last != null) answer = last;
 			if (answer.Length == 0) return false;
 			// no length, no position in it: something else was said ("kimler sakat")
-			if ((name == "length" && Nl.Router.LengthSaid(answer) == null || name == "position" && !Nl.Router.PositionSaid(answer)) && AnotherLine(answer)) return false;
+			if ((name == "length" && Nl.Router.LengthSaid(answer) == null || name == "position" && !Nl.Router.PositionSaid(answer)
+				|| (name is "player" or "name" or "person") && !NamesSomeone(answer)) && AnotherLine(answer)) return false;
 			call.Args[name] = answer;
 		}
 		return true;
@@ -494,27 +503,71 @@ internal static partial class Program
 
 	private static bool Confirm(string question)
 	{
-		Console.Write($"{question} {L("[y/N]")} ");
-		var answer = (Console.ReadLine() ?? "").Trim();
-		if (IsYes(answer)) return true;
-		AnotherLine(answer);
-		return false;
+		while (true)
+		{
+			Console.Write($"{question} {L("[y/N]")} ");
+			if (Console.ReadLine()?.Trim() is not { Length: > 0 } answer) return false;
+			if (IsYes(answer)) return true;
+			if (IsNo(answer) || AnotherLine(answer)) return false;
+			// "yeah", "hm": neither, so asked again
+			if (!Ui.Interactive || Session.Split(answer).Length > 1) return false;
+		}
+	}
+
+	/// <summary>
+	/// Whether the answer to "which player?" can be a name: one of the save's, a word or two, or words that are
+	/// for the most part no words of a sentence ("ok send it", "let nac have marijn on loan" are sentences).
+	/// </summary>
+	private static bool NamesSomeone(string answer)
+	{
+		var words = new Nl.Text(answer).Words;
+		return words.Length < 3 || words.Count(w => Ctx.IsStop(w) || Ctx.IsCommon(w) || Nl.Router.KnowsWord(w)) * 2 < words.Length;
 	}
 
 	/// <summary>
 	/// A sentence typed in the session in place of the answer asked for: the answer is no, and the sentence is the
-	/// session's next line (<see cref="NextLine"/>). One that starts with a yes or a no is only an answer.
+	/// session's next line (<see cref="NextLine"/>); so is a command with its words ("ask leonesa for 300k"). One that
+	/// starts with a yes or a no is only an answer.
 	/// </summary>
 	private static bool AnotherLine(string answer)
 	{
 		var words = Session.Split(answer);
-		if (!SessionShowsStops || !IsSentence(words) || IsYes(words[0]) || Nl.Text.Fold(words[0]) is "n" or "no" or "h" or "hayir") return false;
+		if (!SessionShowsStops || !(IsSentence(words) || words.Length > 1 && CommandNames.Contains(words[0])) || IsYes(words[0]) || IsNo(words[0])) return false;
 		NextLine = answer;
 		return true;
 	}
 
+	/// <summary>
+	/// A line typed at a menu (<see cref="Ui.Menu"/>): the row it says, by its number, its text or the user's own
+	/// words; the rows' count for the way out. Not Taken: none of them, and it is the session's next line. Null: none
+	/// of them, and the menu waits. A yes or a no is only ever said by its own word.
+	/// </summary>
+	internal static (int? Row, bool Taken)? MenuSaid(List<string> rows, string cancel, string line, bool yesNo)
+	{
+		var words = Session.Split(line);
+		if (words.Length == 0) return null;
+		var typed = Nl.Text.Fold(line);
+		if (!yesNo && int.TryParse(line, out var n)) return n >= 1 && n <= rows.Count ? (n - 1, true) : null;
+		if (yesNo && words.Length <= 2 && IsYes(words[0])) return (0, true);
+		if (yesNo && IsNo(words[0])) return (1, true);
+		// as shown, whole or its start
+		List<string> all = [.. rows, cancel];
+		var at = Enumerable.Range(0, all.Count).Where(i => Nl.Text.Fold(all[i].Trim()) == typed).ToList();
+		if (at.Count == 0) at = [.. Enumerable.Range(0, all.Count).Where(i => Nl.Text.Fold(all[i].Trim()).StartsWith(typed, StringComparison.Ordinal))];
+		if (at is [var row]) return (row, true);
+		if (!yesNo)
+		{
+			var stop = new HeldStop(LinesKind, [], [.. rows.Select((r, i) => (r, new[] { "row", i.ToString(System.Globalization.CultureInfo.InvariantCulture) }))]);
+			if (StopAnswer(stop, line) is { } said)
+				return said.Command is ["row", var r] ? (int.Parse(r, System.Globalization.CultureInfo.InvariantCulture), true) : NextLine != null ? (null, false) : null;
+		}
+		return AnotherLine(line) ? (null, false) : null;
+	}
+
 	/// <summary>The line the session runs next, typed where an answer was asked for.</summary>
 	internal static string? NextLine;
+
+	private static bool IsNo(string answer) => Nl.Text.Fold(answer) is "n" or "no" or "h" or "hayir";
 
 	private static bool IsYes(string answer) => Nl.Text.Fold(answer) is "y" or "yes" or "e" or "evet" or "true";
 }

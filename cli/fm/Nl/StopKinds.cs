@@ -49,6 +49,8 @@ internal sealed class StopKinds
 		// Anything else: the router's examples, and the questions asked at a stop ("-" in stop-answers.tsv).
 		var other = Math.Max(Near(_router.Nearest(q, Top, Other).Select(n => n.Sim)), by.GetValueOrDefault("-"));
 		by.Remove("-");
+		// Sending is asked only where an offer is drawn up: at another stop it stands for nothing.
+		if (!kinds.Contains("send")) by.Remove("send");
 		var ranked = by.Select(b => (Label: b.Key, Share: b.Value)).Append((Label: "-", Share: other)).OrderByDescending(r => r.Share).ToList();
 		// The best kind the stop has, ahead of anything else (by the bias) and of the kinds it has not; the kinds it
 		// has within the margin of the best are asked between, not guessed ("decline" came near "accept").

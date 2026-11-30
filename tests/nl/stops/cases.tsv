@@ -120,3 +120,21 @@ about=Başakşehir FK → Baray Yenilmez,about=Samsunspor → Baray Yenilmez,abo
 about=Başakşehir FK → Baray Yenilmez,about=Samsunspor → Baray Yenilmez,about=Eyüpspor → Ahmet Karademir	eyüpspor teklifine bakalım	about>view
 about=Başakşehir FK → Baray Yenilmez,about=Samsunspor → Baray Yenilmez,about=Eyüpspor → Ahmet Karademir	accept the eyupspor offer	about>accept
 about=Başakşehir FK → Baray Yenilmez,about=Samsunspor → Baray Yenilmez,about=Eyüpspor → Ahmet Karademir	stall the fifth one	-
+send,close	gönderelim	send
+send,close	teklifi yolla	send
+send,close	tamamdır gönder	send
+send,close	hadi bakalım gitsin teklif	send
+send,close	send the bid	send
+send,close	yeah send it over	send
+send,close	make the offer	send
+send,close	iptal	end
+send,close	vazgeç	end
+send,close	kapat gitsin	end
+send,close	cancel	end
+send,close	drop it	end
+send,close	close	end
+send,close	rinaldi ne kadar maaş alıyor	-
+send,close	puan durumu	-
+send,close	make it 300k	-
+send,close	500 bin yap	-
+send,close	how much money do we have	-

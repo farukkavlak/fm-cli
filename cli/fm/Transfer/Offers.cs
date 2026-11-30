@@ -18,6 +18,10 @@ internal static partial class Program
 		public bool CanAccept { get; init; }
 		public bool CanStall { get; init; }
 		public bool CanReject { get; init; }
+		/// <summary>The game's own kind of offer (TransferOfferType), the same in every language: 1 a transfer, 4 a trial.</summary>
+		public string Type { get; init; } = "";
+		/// <summary>A trial asks for the player for a while: it has no terms, so its card stays empty.</summary>
+		public bool Trial => Type == "4";
 		/// <summary>The player's own id: which tile of the page's player list his offers are under.</summary>
 		public string PersonId { get; init; } = "";
 	}
@@ -120,7 +124,12 @@ internal static partial class Program
 				Console.Error.WriteLine(failed);
 				return 1;
 			}
-			var card = await Offer(offer.Incoming ? ["offer", "--incoming"] : ["offer"]);
+			if (offer.Trial)
+			{
+				Console.WriteLine(L($"{what}: a trial; it has no terms."));
+				foreach (var line in await Said()) Console.WriteLine($"  {line}");
+			}
+			var card = offer.Trial ? 0 : await Offer(offer.Incoming ? ["offer", "--incoming"] : ["offer"]);
 			// The card stays up in the game with the director's conversation beside it, which reads as a
 			// question waiting (status, next) though there is nothing to answer there. The offers list is
 			// the row already chosen in its menu and does not reopen, so the portal is opened instead.
@@ -151,7 +160,7 @@ internal static partial class Program
 				Console.WriteLine(L($"{what}: {(verb == "accept" ? L("accepting") : L("rejecting"))} goes through in the game without asking. To send it: offers \"{offer.Player} {offer.Club}\" {verb} --yes"));
 				return 0;
 			}
-			if (Ui.Ask($"{what}: {(verb == "accept" ? L("accept it?") : L("reject it?"))}", [L("Yes"), L("No")]) != 0) return 0;
+			if (!Ui.Yes($"{what}: {(verb == "accept" ? L("accept it?") : L("reject it?"))}")) return 0;
 		}
 
 		// Each row's answers send their own event; the row is the offer's record.
@@ -184,6 +193,10 @@ internal static partial class Program
 		return 0;
 	}
 
+	/// <summary>What is said on the conversation panel now.</summary>
+	private static async Task<List<string>> Said() =>
+		await Fm.GetJson("talk") is var talk && talk.TryGetProperty("Says", out var says) ? [.. says.EnumerateArray().Select(l => l.GetString() ?? "").Where(l => l.Length > 0)] : [];
+
 	/// <summary>
 	/// Opens the card of an offer in the club's transfer activity by its row's link, and waits for
 	/// the game's own answer that it is up; null once it is, else what went wrong.
@@ -200,6 +213,20 @@ internal static partial class Program
 		// card still there from an earlier look names someone else, and one drawn a frame ago
 		// carries its rows empty.
 		var was = "";
+		// A trial has no terms to read: its page is up once the director's answers to it are, the same on two reads.
+		if (offer.Trial)
+		{
+			if (await Until(async () =>
+				{
+					var now = await SpeakToActionWith("ActionResponseValue", RejectOffer) != null ? string.Join("|", await Said()) : "";
+					var settled = now.Length > 0 && now == was;
+					was = now;
+					return settled;
+				}, seconds: 8, every: 0.25))
+				return null;
+			await OpenPage(Screen.Home);
+			return L($"{what}: offer card did not open.");
+		}
 		if (await Until(async () =>
 			{
 				if (await OfferScreen.Read(Fm) is not { } seen || seen.Player != offer.Player || seen.Club != offer.Club
@@ -241,7 +268,7 @@ internal static partial class Program
 			try
 			{
 				rows = await Fm.Pull($"{Field(player, "Row")}.TransferOffers",
-					"UniqueId,Person.UniqueId,Person.Name,BuyingClub.Name,SellingClub.Name,SellingClub.UniqueId,TransferOfferStatusString,TransferOfferTypeString,TransferActivityTableFeeString1,TransferActivityTableFeeString2,TransferActivityTableClausesString1,TransferActivityTableClausesString2,TransferActivityTableOptionsString1,TransferActivityTableOptionsString2,CanAcceptOffer,CanStallOffer,CanRejectCancelWithdrawOffer",
+					"UniqueId,Person.UniqueId,Person.Name,BuyingClub.Name,SellingClub.Name,SellingClub.UniqueId,TransferOfferStatusString,TransferOfferType,TransferOfferTypeString,TransferActivityTableFeeString1,TransferActivityTableFeeString2,TransferActivityTableClausesString1,TransferActivityTableClausesString2,TransferActivityTableOptionsString1,TransferActivityTableOptionsString2,CanAcceptOffer,CanStallOffer,CanRejectCancelWithdrawOffer",
 					list: true,
 					shown: "TransferOfferStatusString,TransferOfferTypeString,TransferActivityTableClausesString1,TransferActivityTableClausesString2,TransferActivityTableOptionsString1,TransferActivityTableOptionsString2");
 			}
@@ -257,6 +284,7 @@ internal static partial class Program
 					Plain(Field(row, "TransferActivityTableFeeString1")), incoming)
 				{
 					Terms = string.Join(" · ", terms),
+					Type = Field(row, "TransferOfferType"),
 					CanAccept = Field(row, "CanAcceptOffer") == "True",
 					CanStall = Field(row, "CanStallOffer") == "True",
 					CanReject = Field(row, "CanRejectCancelWithdrawOffer") == "True",

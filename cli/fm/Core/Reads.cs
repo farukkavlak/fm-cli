@@ -105,7 +105,10 @@ internal static partial class Program
 		{
 			// The button is addressed by the panel it opens and its template name, not by the
 			// word it shows: the label is the game's own string and differs by language.
-			var opened = await Arriving("press", [("event", "OpenPanel"), ("name", "dashboard-hud-search-button")]);
+			// A second one, hidden and bound to nothing, can be loaded beside it (an offer screen left open): the one shown is pressed.
+			var shown = (await Fm.GetJson("buttons", ("json", "1"))).EnumerateArray()
+				.Where(b => Field(b, "Name") == "dashboard-hud-search-button" && Field(b, "Visible") == "True" && Field(b, "Enabled") == "True").ToList();
+			var opened = await Arriving("press", shown is [var one] ? [("ptr", Field(one, "Pointer"))] : [("event", "OpenPanel"), ("name", "dashboard-hud-search-button")]);
 			// A screen without the menu (the news pages after a match) has no search button and no pages:
 			// that is said, with the way past it, rather than the button not being found.
 			if (opened.StartsWith("error", StringComparison.Ordinal))

@@ -36,7 +36,8 @@ internal static partial class Program
 			while (NextLine is { } next)
 			{
 				NextLine = null;
-				await Understand(next, Run);
+				var line = Session.Split(next);
+				await (IsSentence(line) ? Understand(next, Run) : Run(line));
 			}
 		}
 		else

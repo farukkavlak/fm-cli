@@ -6,7 +6,7 @@ namespace FmCli;
 /// Drawing for a terminal. Whatever is drawn here is only drawn when someone is looking: a
 /// pipe, a script or the MCP server gets the plain tables, which are what a program wants.
 /// </summary>
-internal static class Ui
+internal static partial class Ui
 {
 	public static bool Rich => Format == null && !Captured && !Console.IsOutputRedirected;
 
@@ -54,7 +54,7 @@ internal static class Ui
 	public static bool Interactive => Rich && !Console.IsInputRedirected;
 
 	/// <summary>
-	/// Asks for one of a list with the arrow keys. The last entry always lets the question go
+	/// Asks for one of a list, by the arrow keys or typed. The last entry always lets the question go
 	/// unanswered, which comes back as null; so does a terminal with no one to ask. The list wraps,
 	/// so that entry is one key up from the first, not thirty down (a press question naming the squad).
 	/// </summary>
@@ -67,23 +67,7 @@ internal static class Ui
 		Asked++;
 		cancel ??= L("Cancel");
 
-		var prompt = new SelectionPrompt<int>()
-			.Title(Safe(title))
-			.PageSize(Math.Clamp(choices.Count + 1, 3, 20))
-			.HighlightStyle(new Style(Color.Yellow, decoration: Decoration.Bold))
-			.WrapAround()
-			.MoreChoicesText(L("[dim](more below)[/]"))
-			.UseConverter(i => cancel != null && i < 0
-				? $"[dim]{Safe(L(cancel))}[/]"
-				: Safe(choices[i]) + (i == current ? L(" [dim]← now[/]") : ""))
-			.AddChoices(Enumerable.Range(0, choices.Count));
-		if (cancel != null) prompt.AddChoices(-1);
-
-		// Starting on the current choice saves the walk down to it.
-		if (current >= 0) prompt.DefaultValue(current);
-
-		var picked = Out.Prompt(prompt);
-		return picked < 0 ? null : picked;
+		return Menu(title, choices, current, cancel, yesNo: false);
 	}
 
 	/// <summary>
@@ -91,7 +75,15 @@ internal static class Ui
 	/// that did not say it: the caller tells it how.
 	/// </summary>
 	public static bool? Agreed(bool yes, string question) =>
-		yes ? true : Interactive ? Ask(question, [L("Yes"), L("No")]) == 0 : null;
+		yes ? true : Interactive ? Yes(question) : null;
+
+	/// <summary>A yes or a no, by the arrows or typed; false too where nobody can be asked or it is left.</summary>
+	public static bool Yes(string question)
+	{
+		if (!Interactive) return false;
+		Asked++;
+		return Menu(question, [L("Yes"), L("No")], -1, L("Cancel"), yesNo: true) == 0;
+	}
 
 	/// <summary>Asks for a line of text; empty or no one to ask comes back as null.</summary>
 	public static string Text(string question)

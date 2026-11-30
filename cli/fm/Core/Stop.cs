@@ -55,6 +55,7 @@ internal static partial class Program
 	{
 		"offer" => L("Offers for our players"),
 		"bid" => L("A bid of ours was accepted"),
+		"draft" => L("An offer is drawn up, not sent"),
 		"setpieces" => L("The set piece wizard"),
 		"vision" => L("The club vision meeting"),
 		"contract" => L("Contract talks are open"),

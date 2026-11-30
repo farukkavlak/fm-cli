@@ -355,7 +355,7 @@ internal static partial class Program
 		else if (Choose(focuses.Select(f => f.Name).Distinct().ToList(), string.Join(" ", words), L("Focus")) is { } name) wanted = focuses.First(f => f.Name == name);
 		else return 64;
 
-		var go = args.Contains("--yes") || (Ui.Interactive && Ui.Ask(L($"Stop the focus '{wanted.Name}'? ({wanted.Matched} matching, {wanted.Near} near)"), [L("Yes"), L("No")]) == 0);
+		var go = args.Contains("--yes") || Ui.Yes(L($"Stop the focus '{wanted.Name}'? ({wanted.Matched} matching, {wanted.Near} near)"));
 		if (!go)
 		{
 			if (!Ui.Interactive) Console.WriteLine(L($"'{wanted.Name}' ({wanted.Matched} matching, {wanted.Near} near) is taken off the scouting priorities. To confirm: scout remove {wanted.Index + 1} --yes"));

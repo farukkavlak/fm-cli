@@ -26,6 +26,8 @@ internal static partial class Program
 		["match"] => "goon",
 		["next", "--skip", ..] => "skip",
 		["next", ..] => "open",
+		["offer", "--close"] => "end",
+		["offer", .., "--yes"] => "send",
 		["contract"] => "goon",
 		["contract", "--cancel"] or ["vision", "end", ..] => "end",
 		["talk", ..] or ["setpieces", "new", ..] => "answer",

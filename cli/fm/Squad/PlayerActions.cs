@@ -449,7 +449,7 @@ internal static partial class Program
 		Console.WriteLine($"{DialogWords(dialog, "Title")}\n  {DialogWords(dialog, "Description").Replace("\n\n", "\n  ")}");
 		if (buttons.Count > 1)
 		{
-			var go = args.Contains("--yes") || (Ui.Interactive && Ui.Ask(L("Send it?"), [L("Yes"), L("No")]) == 0);
+			var go = args.Contains("--yes") || Ui.Yes(L("Send it?"));
 			if (DialogAnswer(dialog, go) is not { } answer)
 			{
 				Console.WriteLine(L($"\nTo answer: dialog <{string.Join(" | ", buttons.Select(b => DialogWords(b, "Label")))}>"));

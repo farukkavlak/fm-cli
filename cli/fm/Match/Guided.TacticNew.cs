@@ -5,6 +5,14 @@ namespace FmCli;
 internal static partial class Program
 {
 	/// <summary>
+	/// A tactical change chosen in the match that waits for a break in play: the game shows the button that takes it
+	/// back (EventFmxCancelPendingTacticalChanges).
+	/// </summary>
+	private static async Task<bool> TacticPending() =>
+		(await Fm.GetJson("buttons", ("json", "1"))).EnumerateArray()
+			.Any(b => Field(b, "Visible") == "True" && Field(b, "Events").Split(", ").Contains("EventToPlugin:EventFmxCancelPendingTacticalChanges"));
+
+	/// <summary>
 	/// The match screen's mentality list, known by the data it writes. Choosing only writes its bound value.
 	/// </summary>
 	private static async Task<int> MatchMentality(string wanted, bool dry)
@@ -14,6 +22,12 @@ internal static partial class Program
 			.Where(d => Field(d, "Binds") == "match.tactic.mentalitydropdown" && Field(d, "Visible") == "True").ToList() is [var only] ? only : null;
 		if (list == null)
 		{
+			// A change that waits for a break in play takes the list's place until it is made.
+			if (await TacticPending())
+			{
+				Console.Error.WriteLine(L("A tactical change waits for the next break in play; the game takes no other until then."));
+				return 1;
+			}
 			Console.Error.WriteLine(L($"There is no {what.ToLowerInvariant()} list on the match screen."));
 			return 1;
 		}
@@ -72,18 +86,22 @@ internal static partial class Program
 		bool Holds(string label) => Fold(label) == Fold(shown[at[0]]) || Fold(label) == Fold(choices[at[0]]);
 		var now = current;
 		var took = false;
+		// in play, the game can keep the choice for the next break: nothing waited before it, and now one does
+		var waits = false;
+		var before = await TacticPending();
 		var pointer = Field(list!.Value, "Pointer");
 		for (var attempt = 0; attempt < 2 && !took; attempt++)
 		{
 			var said = await Fm.Get("select", ("ptr", pointer), ("path", choices.IndexOf(hit[0]).ToString()), ("fire", "0"));
 			if (said.StartsWith("error", StringComparison.Ordinal) && attempt == 0) return Report(said);
-			took = await Until(async () => await List() is { } l && Holds(now = Field(l, "Label")), seconds: 5, every: 0.25);
+			took = await Until(async () => await List() is { } l && Holds(now = Field(l, "Label"))
+				|| !before && (waits = await TacticPending()), seconds: 5, every: 0.25);
 			if (took) break;
 			// Gone from the screen: back within a while, the seconds only an upper bound.
 			JsonElement? back = null;
-			if (!await Until(async () => (back = await List()) != null, seconds: 15, every: 0.5)) break;
-			now = Field(back!.Value, "Label");
-			if (Holds(now)) took = true;
+			if (!await Until(async () => (back = await List()) != null || !before && (waits = await TacticPending()), seconds: 15, every: 0.5)) break;
+			if (back is { } b) now = Field(b, "Label");
+			if (waits || Holds(now)) took = true;
 			else pointer = Field(back!.Value, "Pointer");
 		}
 		if (!took)
@@ -91,7 +109,7 @@ internal static partial class Program
 			Console.Error.WriteLine(L($"{what}: {shown[at[0]]} was chosen, but the list still shows {now}."));
 			return 1;
 		}
-		Console.WriteLine($"{what}: {current} → {shown[at[0]]}");
+		Console.WriteLine($"{what}: {current} → {shown[at[0]]}" + (waits ? L(" (made at the next break in play)") : ""));
 		return 0;
 	}
 

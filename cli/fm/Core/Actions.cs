@@ -686,7 +686,7 @@ internal static partial class Program
 
 		if (way == mutual && !args.Contains("--yes"))
 		{
-			if (!Ui.Interactive || Ui.Ask(L($"Offer {name} a mutual termination of their contract?"), [L("Yes"), L("No")]) != 0)
+			if (!Ui.Yes(L($"Offer {name} a mutual termination of their contract?")))
 			{
 				await Fm.Get("actions", ("close", "1"));
 				if (!Ui.Interactive) Console.WriteLine(L($"The game carries out a mutual termination without asking. To send it: staff fire \"{name}\" --mutual --yes"));
@@ -710,7 +710,7 @@ internal static partial class Program
 		}
 		var dialog = dialogs[0];
 		Console.WriteLine($"{DialogWords(dialog, "Title")}\n  {DialogWords(dialog, "Description").Replace("\n\n", "\n  ")}");
-		var go = args.Contains("--yes") || (Ui.Interactive && Ui.Ask(L("Terminate their contract?"), [L("Yes"), L("No")]) == 0);
+		var go = args.Contains("--yes") || Ui.Yes(L("Terminate their contract?"));
 		if (!await AnswerDialog(go))
 		{
 			Console.Error.WriteLine(L("The confirmation window did not close; answer it with: dialog"));

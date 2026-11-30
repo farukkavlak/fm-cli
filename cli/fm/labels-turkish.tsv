@@ -1338,7 +1338,6 @@ no '{0}'; options: {1}	'{0}' yok; seçenekler: {1}
 week of {0} {1}	{0} {1} haftası
 loan offer	kiralık teklif
 transfer offer	transfer teklifi
- [dim]← now[/]	 [dim]← şu an[/]
 Pleased with	Memnun oldukları
 Concerns	Endişeleri
 Transfers {0,-14} · Wages {1}	Transfer {0,-14} · Maaş {1}
@@ -1507,7 +1506,7 @@ Trait	Alışkanlık
 {0}: will try to drop "{1}".	{0}: "{1}" bırakılmaya çalışılacak.
 {0}: training on "{1}" has begun.	{0}: "{1}" eğitimi başladı.
 Send the offer	Teklifi gönder
-[dim](more below)[/]	[dim](aşağıda daha fazlası)[/]
+(more below)	(aşağıda daha fazlası)
 Vision confirmed. To finish the meeting: vision end	Vizyon onaylandı. Toplantıyı bitirmek için: vision end
 The last change was undone.	Son değişiklik geri alındı.
 The objectives are back as they were at the start of the meeting.	Hedefler toplantının başındaki haline döndü.
@@ -3622,3 +3621,12 @@ Empty slot {0} ({1})?	{0}. yuva ({1}) boşaltılsın mı?
 There is a saved tactic called '{0}'; overwrite it?	'{0}' adında kayıtlı bir taktik var; üzerine yazılsın mı?
 Load '{0}' in place of the tactic in the active slot ({1})?	'{0}', etkin yuvadaki taktiğin ({1}) yerine yüklensin mi?
 Read as a sentence instead:	Cümle olarak okununca:
+Yes or no, or the arrows and Enter.	Evet ya da hayır, ya da oklar ve Enter.
+That is none of these: its number, its words, or the arrows and Enter.	Bunların hiçbiri değil: numarası, sözleri ya da oklar ve Enter.
+An offer is drawn up, not sent	Teklif hazır, gönderilmedi
+send the offer	teklifi gönder
+close it without sending	göndermeden kapat
+The game does not take that amount exactly; the fee stands at {0}.	Oyun bu tutarı tam almıyor; bedel {0} olarak duruyor.
+{0}: a trial; it has no terms.	{0}: deneme isteği; şartı yok.
+ (made at the next break in play)	 (oyun bir sonraki duraksadığında uygulanır)
+A tactical change waits for the next break in play; the game takes no other until then.	Bir taktik değişikliği oyunun bir sonraki duraksamasını bekliyor; oyun o zamana kadar başkasını almıyor.

@@ -179,7 +179,7 @@ internal static partial class Program
 				Console.WriteLine(L($"The game carries out a mutual termination without asking. To send it: release \"{name}\" --mutual --yes"));
 				return 0;
 			}
-			if (Ui.Ask(L($"Offer {name} a mutual termination of their contract?"), [L("Yes"), L("No")]) != 0)
+			if (!Ui.Yes(L($"Offer {name} a mutual termination of their contract?")))
 			{
 				await Fm.Get("actions", ("close", "1"));
 				return 0;
@@ -205,7 +205,7 @@ internal static partial class Program
 			}
 			var dialog = dialogs[0];
 			Console.WriteLine($"{DialogWords(dialog, "Title")}\n  {DialogWords(dialog, "Description").Replace("\n\n", "\n  ")}");
-			var go = args.Contains("--yes") || (Ui.Interactive && Ui.Ask(L("Release them?"), [L("Yes"), L("No")]) == 0);
+			var go = args.Contains("--yes") || Ui.Yes(L("Release them?"));
 			// Answered until the window is gone: a click while it is still being drawn is lost.
 			if (!await AnswerDialog(go))
 			{

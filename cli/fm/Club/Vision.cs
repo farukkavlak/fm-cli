@@ -132,7 +132,7 @@ internal static partial class Program
 		{
 			case "confirm" or "onayla":
 				// Accepting sets what the board will judge the coming seasons by; it is not taken back.
-				if (!args.Contains("--yes") && !(Ui.Interactive && Ui.Ask(L("Accept the board's vision as it is?"), [L("Yes"), L("No")]) == 0))
+				if (!args.Contains("--yes") && !Ui.Yes(L("Accept the board's vision as it is?")))
 				{
 					if (!Ui.Interactive) Console.Error.WriteLine(L("Accepting the vision cannot be undone. To confirm: vision confirm --yes"));
 					return 1;

@@ -229,6 +229,10 @@ internal static partial class Program
 			}
 		}
 
+		// The game's own step: said, so what goes is what was looked at.
+		if (target is { } asked && fee is { } stands && stands != asked && await FeeLabel() is { } taken)
+			Console.WriteLine(L($"The game does not take that amount exactly; the fee stands at {taken}."));
+
 		// Other terms asked for by name: --term "Percentage Of Next Sale=20%".
 		for (var i = 0; i < args.Length - 1; i++)
 		{
@@ -257,6 +261,13 @@ internal static partial class Program
 
 		if (dry)
 		{
+			// In the session the open draft waits as a stop of its own: sent or closed by a number or a sentence ("send it").
+			if (SessionShowsStops && Ui.Interactive)
+			{
+				Halt("draft", [name], (L("send the offer"), ["offer", name, .. args.Contains("--negotiate") ? new[] { "--negotiate" } : [], "--yes"]),
+					(L("close it without sending"), ["offer", "--close"]));
+				return 0;
+			}
 			Console.WriteLine(L("(dry run) Not sent; the offer screen was left open. To close it: offer --close"));
 			Ui.Hint(L($"To send it: offer \"{name}\" --yes (or say \"send the offer\")"));
 			return 0;
@@ -301,13 +312,32 @@ internal static partial class Program
 			var club = open?.Club ?? "";
 			WaitingOffer? Theirs(List<WaitingOffer> all) => all.FirstOrDefault(o => o.Incoming && o.Player == name && o.Club == club);
 			var was = Theirs(await WaitingOffers());
+			var saidBefore = await Said();
 			await Fm.Get("press", ("ptr", Field(send.Value, "Pointer")));
 			WaitingOffer? left = was;
-			var moved = await Until(async () => (left = Theirs(await WaitingOffers())) is not { } still || still.Status != was?.Status, seconds: 12, every: 0.25);
-			if (await SpeakToActionWith("IsExitButton", "True") is { } way) await Fm.Get("press", ("ptr", Field(way, "Pointer")));
+			bool Same() => left is { } still && was is { } w && still.Status == w.Status && still.Fee == w.Fee && still.Terms == w.Terms;
+			var told = saidBefore;
+			// Their answer can come at once, as new terms of their own: the offer changes, or what is said beside it does.
+			await Until(async () =>
+			{
+				left = Theirs(await WaitingOffers());
+				told = await Said();
+				return !Same() || told != saidBefore;
+			}, seconds: 12, every: 0.25);
+			if (told != saidBefore && told.Length > 0) Console.WriteLine(told);
+			// Left by its way out only when that is all it offers: with other answers open, the choice is the user's.
+			var answers = await Fm.GetJson("talk") is var talk && talk.TryGetProperty("Answers", out var open2) ? open2.GetArrayLength() : 0;
+			if (answers <= 1 && await SpeakToActionWith("IsExitButton", "True") is { } way)
+			{
+				await Fm.Get("press", ("ptr", Field(way, "Pointer")));
+				await Until(async () => await SpeakToActionWith("IsExitButton", "True") == null, seconds: 5, every: 0.25);
+			}
+			left = Theirs(await WaitingOffers());
+			var moved = !Same();
 			Console.WriteLine(!moved ? L($"Sent, but {club}'s offer stays the same in the list.")
 				: left == null ? L($"{club}'s offer is no longer in the list.")
-				: L($"{club}'s offer — status: {left.Status}"));
+				: L($"{club}'s offer — status: {left.Status}") + (left.Fee.Length > 0 ? $" · {left.Fee}{(left.Terms.Length > 0 ? $" · {left.Terms}" : "")}" : ""));
+			if (answers > 1) Console.WriteLine(L($"\nThe options on screen: {string.Join(" · ", open2.EnumerateArray().Select(a => GameWords.Of(Field(a, "Label"))))}  (talk <no>)"));
 			return moved ? 0 : 1;
 		}
 
@@ -324,11 +354,7 @@ internal static partial class Program
 		Console.WriteLine(L("The answer will come to the inbox in a few days."));
 		return 0;
 
-		async Task<string> Said()
-		{
-			var talk = await Fm.GetJson("talk");
-			return talk.TryGetProperty("Says", out var says) ? string.Join(" ", says.EnumerateArray().Select(l => l.GetString() ?? "")) : "";
-		}
+		async Task<string> Said() => string.Join(" ", await Program.Said());
 
 		// Walks the terms with the arrows until the offer is sent (true) or left (false).
 		async Task<bool> EditOffer()

@@ -190,7 +190,7 @@ internal static partial class Program
 
 		var day = await GameDateAt($"{panel.Data}.selectedDate") ?? "";
 		var summary = L($"{opponent.Team} · {(home ? L("home") : L("away"))} · {day}{(ruleAt >= 0 ? $" · {GameWords.Of(panel.RuleNames[ruleAt])}" : "")}");
-		if (!args.Contains("--yes") && !(Ui.Interactive && Ui.Ask(L($"Propose it? {summary}"), [L("Yes"), L("No")]) == 0))
+		if (!args.Contains("--yes") && !Ui.Yes(L($"Propose it? {summary}")))
 		{
 			await CloseFriendlyPanel();
 			if (Ui.Interactive) return 0;
