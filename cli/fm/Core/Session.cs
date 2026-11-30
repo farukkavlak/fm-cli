@@ -191,7 +191,8 @@ internal static class Session
 				await Program.NoteSave(loaded: Program.QuietCommand(words[0]) is not "stop");
 				continue;
 			}
-			if (!Console.IsOutputRedirected) await Program.SayNews(again: Program.QuietCommand(words[0]) is "reply" or "talk" or "dialog" or "offers" or "contract" or "meeting" or "press");
+			// What ran is asked, not what was typed: a sentence runs these too. A match's result is in before the clock moves.
+			if (!Console.IsOutputRedirected) await Program.SayNews(again: ran.Any(w => Program.QuietCommand(w[0]) is "reply" or "talk" or "dialog" or "offers" or "contract" or "meeting" or "press" or "match"));
 
 			// The stop answered: forgotten, and the way on taken again to where it was going (match day is
 			// where it was going, so answering that one ends it).

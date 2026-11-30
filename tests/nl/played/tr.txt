@@ -22,3 +22,5 @@ lines: "haklısın bedelini düşürelim" -> lines 7/5 (want 1); "bu konuyu kend
 lines "görüşmek istemiyorum reddet" (Reddet | Erdem ile Görüş) -> router offers
 lines "konuşalım kendisiyle" -> Bekir den çözmesini iste (want 3)
 stop "kabul edelim gitsin erdem" -> reddet (asked [e/H]); "utkunun teklifini reddet" ok
+stop match day "sonucu göster geç" -> instant right but asked [e/H] (round99, 30 Nov)
+stop match day "maçı direkt sonuca geç" -> instant right but asked [e/H], though an example in cases.tsv (round99, 30 Nov)

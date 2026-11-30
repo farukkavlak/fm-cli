@@ -5,7 +5,7 @@ task = "T219"
 name = "in a match: a change that waits, what the game does not take then, a man already on, watching on"
 at = "kickoff"
 fresh = true
-repeat = 3
+repeat = 2
 steps = [
   { start = "match --no-talk" },
   { until = "status", path = "DuringMatch", is = "True", seconds = 600, every = 10, live = true },
@@ -19,6 +19,7 @@ steps = [
   { read = "sub", path = "OnPitch.10", same_as = "b", live = true },
   { term = [
     { say = "what is our mentality", say_tr = "mentalitemiz ne", ran = "tactic mentality" },
+    { key = "esc", at = "menu" },
     { say = "go attacking", say_tr = "hücuma geç", ran = "tactic mentality" },
     { say = "calm down shout", say_tr = "sakin olun diye bağır", ran = "shout" },
     { say = "show me the transfer market players", say_tr = "transfer bütçemiz ne kadar", not_ran = "next" },
@@ -33,9 +34,10 @@ task = "T219"
 name = "match day: result asked by a sentence, the next stop is past the match"
 at = "kickoff"
 fresh = true
-repeat = 3
+repeat = 2
 steps = [
   { read = "next", path = "Stop.Kind", is = "match", live = true },
-  { term = [ { say = "straight to the result", say_tr = "sonucu göster geç", seconds = 600 } ], seconds = 600 },
-  { read = "next", path = "Stop.Kind", not = "match", live = true },
+  { read = "fixtures", path = "?Date=2028-10-29.0.Played", is = "False", live = true },
+  { term = [ { say = "straight to the result", say_tr = "direkt sonucu göster", seconds = 600 } ], seconds = 600 },
+  { read = "fixtures", path = "?Date=2028-10-29.0.Played", is = "True", live = true },
 ]

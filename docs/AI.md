@@ -192,9 +192,10 @@ Order (before T211–T213). New work is added in this file, by id.
       until gone on with or left (round100, 2 times each language)
     - [ ] Known only from the tool's own opening (no record in the game found): not after the session is closed, not for talks
       opened in the game's window or for another club's player
-    - [ ] round99 (written, dry run only): the match sentences below and match day's result
-    - [ ] Mentality in a match that waits for a break (5/5 EN); a shout while one waits (1x)
-    - [ ] Match result asked while the event queue is held (1x EN, cleared and asked again)
+    - [x] round99 EN + TR (2 times each): in a match a mentality that waits for a break and is then read back, a shout and
+      another page not taken while it waits, a man already on; match day's result by a sentence, the prompt past the match after
+    - [ ] Match result asked while the event queue is held (1x EN, cleared and asked again): not brought about
+    - [ ] Match day in Turkish: some ways to say the result are read right but asked first ("maçı direkt sonuca geç"); in the retrain
   - [ ] An answer to their negotiable offer (300K asked) came out agreed at 245K: which button did it was not seen. Now what is
     said is printed and the way out pressed only when it is the one answer; not tried live since
   - [ ] The game froze once (busy loop, 11 h open, memory swapped out) some minutes after the queue was cleared; not seen again
