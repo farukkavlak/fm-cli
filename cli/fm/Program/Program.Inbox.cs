@@ -280,6 +280,11 @@ internal static partial class Program
 		// The portal's Overview carries a short list of its own, which never holds an older message: the inbox page's
 		// list is scrolled instead (a grievance answered and waited on again, 2034 career, T173).
 		if ((await OpenPage(Screen.Inbox)).StartsWith("error", StringComparison.Ordinal)) return false;
+		// The page's list is drawn a moment after it opens (from another page it was asked too soon, and nothing was
+		// scrolled): a list that can be scrolled with rows in it is waited for.
+		await Until(async () => await Rows() is { ValueKind: JsonValueKind.Array } drawn && drawn.GetArrayLength() > 0
+			&& (await Fm.Get("inboxlist")).Trim() is var list && !list.StartsWith("error", StringComparison.Ordinal)
+			&& !(await Fm.Get("scroll", ("ptr", list))).StartsWith("error", StringComparison.Ordinal), seconds: 8, every: 0.1);
 		return Drawn(await Rows()) || await ScrollTo();
 
 		async Task<bool> ScrollTo()

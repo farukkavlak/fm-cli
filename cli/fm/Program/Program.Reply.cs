@@ -407,6 +407,11 @@ internal static partial class Program
 		else if (talking && SessionShowsStops) return await TalkTo(false, []);
 		else if (talking) Console.WriteLine(L("A conversation opened; the message closes when the conversation is over. To go on: talk"));
 		else if (!settled && await VisionControls() != null) Console.WriteLine(L("A club vision meeting opened; the message closes when the meeting is over. To go on: vision"));
+		// in a session the list waits as a stop: sent as it stands or left to the assistant; a change to it leaves it waiting
+		else if (!settled && SessionShowsStops && await RegistrationOnScreen())
+			Halt("register", null, (L("let the assistant pick the squad list and send it"), ["register", "--auto", "--send"]), (L("send the squad list as it is"), ["register", "--send"]));
+		else if (!settled && SessionShowsStops && (await NumbersInView()).Count > 0)
+			Halt("numbers", null, (L("let the assistant hand the numbers out and send them"), ["numbers", "--auto"]), (L("send the numbers as they are"), ["numbers", "--send"]));
 		else if (!settled && await RegistrationOnScreen()) Console.WriteLine(L("The squad registration screen opened; the message closes when the list is sent. The list and the rules: register   (the assistant's choice: register --auto, then register --send)"));
 		else if (!settled && (await NumbersInView()).Count > 0)
 			Console.WriteLine(L("The squad numbers screen opened; the message closes when the numbers are sent. To see them: numbers   (to leave it to the assistant: numbers --auto)"));

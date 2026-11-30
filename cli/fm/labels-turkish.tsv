@@ -3632,3 +3632,9 @@ The game does not take that amount exactly; the fee stands at {0}.	Oyun bu tutar
 A tactical change waits for the next break in play; the game takes no other until then.	Bir taktik değişikliği oyunun bir sonraki duraksamasını bekliyor; oyun o zamana kadar başkasını almıyor.
 A tactical change waits for the next break in play; the game takes no shout until then.	Bir taktik değişikliği oyunun bir sonraki duraksamasını bekliyor; oyun o zamana kadar bağırmaya izin vermiyor.
 The game's search did not answer in time; try again.	Oyunun araması zamanında cevap vermedi; yeniden dene.
+let the assistant pick the squad list and send it	kadro listesini yardımcı seçsin ve göndersin
+send the squad list as it is	kadro listesini bu haliyle gönder
+let the assistant hand the numbers out and send them	numaraları yardımcı dağıtsın ve göndersin
+send the numbers as they are	numaraları bu haliyle gönder
+The squad list to send	Gönderilecek kadro listesi
+The squad numbers to send	Gönderilecek forma numaraları

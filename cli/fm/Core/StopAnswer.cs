@@ -28,6 +28,7 @@ internal static partial class Program
 		["next", ..] => "open",
 		["offer", "--close"] => "end",
 		["offer", .., "--yes"] => "send",
+		["numbers" or "register", "--send"] => "send",
 		["contract"] => "goon",
 		["contract", "--cancel"] or ["vision", "end", ..] => "end",
 		["talk", ..] or ["setpieces", "new", ..] => "answer",

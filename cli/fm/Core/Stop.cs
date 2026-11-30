@@ -55,6 +55,8 @@ internal static partial class Program
 	{
 		"offer" => L("Offers for our players"),
 		"bid" => L("A bid of ours was accepted"),
+		"register" => L("The squad list to send"),
+		"numbers" => L("The squad numbers to send"),
 		"draft" => L("An offer is drawn up, not sent"),
 		"setpieces" => L("The set piece wizard"),
 		"vision" => L("The club vision meeting"),
@@ -158,7 +160,7 @@ internal static partial class Program
 
 	/// <summary>Whether a command run is an answer to the stop: one of its own, or the same command with more said.</summary>
 	internal static bool Answers(HeldStop stop, string[] ran) =>
-		ran.Length > 0 && stop.Answers.Any(a =>
+		ran.Length > 0 && (stop.Kind is not ("register" or "numbers") || stop.Answers.Any(a => ran.SequenceEqual(a.Command))) && stop.Answers.Any(a =>
 			a.Command.Length > 0 && QuietCommand(ran[0]) == QuietCommand(a.Command[0])
 			&& (ran.SequenceEqual(a.Command) || ran.Length > 1 || a.Command.Length == 1));
 }

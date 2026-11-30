@@ -150,14 +150,14 @@ internal static class Session
 			var code = await Interruptible(() => sentence ? Program.Understand(string.Join(' ', words), Run) : Run(words));
 			// A sentence can start with a command's own name ("offer wolters out on loan", "reply to it"): the command
 			// that did not understand it did nothing, and the line is read as one.
-			if (code is 1 or 64 && !sentence && !answering && Program.CouldBeSentence(words))
+			var waiting = code is 1 or 64 && !sentence && !answering && Program.StopNow is { Answers.Count: > 0, Kind: not "inmatch" } held
+				&& words.Length > 1 && !words.Any(w => w.StartsWith('-')) ? held : null;
+			if (waiting != null || code is 1 or 64 && !sentence && !answering && Program.CouldBeSentence(words))
 			{
-				Console.WriteLine(Program.Dim(L("Read as a sentence instead:")));
-				sentence = true;
 				// the command it was tried as answered nothing
 				ran.Clear();
-				// One of the stop's answers first, as for any sentence ("ask leonesa for 300k" at their offer).
-				if (Program.StopNow is { Answers.Count: > 0, Kind: not "inmatch" } waiting)
+				// One of the stop's answers first, as for any sentence ("ask leonesa for 300k" at their offer, "open it").
+				if (waiting != null)
 				{
 					await Program.ReadyNames();
 					if (Program.StopAnswer(waiting, string.Join(' ', words)) is { } said)
@@ -167,7 +167,12 @@ internal static class Session
 						continue;
 					}
 				}
-				code = await Interruptible(() => Program.Understand(string.Join(' ', words), Run, tried: true));
+				if (Program.CouldBeSentence(words))
+				{
+					Console.WriteLine(Program.Dim(L("Read as a sentence instead:")));
+					sentence = true;
+					code = await Interruptible(() => Program.Understand(string.Join(' ', words), Run, tried: true));
+				}
 			}
 			if (code == 0 && !sentence) Program.NoteTyped(words);
 			// A save loaded or the game closed is another starting point, not news.
