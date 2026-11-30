@@ -228,6 +228,7 @@ Order (before T211–T213). New work is added in this file, by id.
   - [x] Examples for the thin tools (30 Nov, `train/more.jsonl`, 2119): no training, `mpnet-l-q` as it is. Held it never saw (195):
     top-1 70.3 to 76.9, recall@3 82.8 to 91.4; final, once (146): 67.1 to 73.3, 79.4 to 85.7 (11 won, 2 lost); run without
     asking and wrong: 29 to 18 (held), 15 to 8 (final). Stop answers: 137 to 142 of 153, held 52 to 54 of 59
+  - [x] With the new examples in: round100 EN + TR, 13 tests each, 2 times (nothing in the game's sentences changed for the worse)
   - [x] Retrained twice on them, not taken: `mpnet-p-e1-q` (1 epoch) 79.5 on held but 70.5 on final (`mpnet-l-q` 73.3; 10 won,
     14 lost; run without asking and wrong 13, was 8); 2 epochs hurt the lines and the stops; `mpnet-r-q` (1 epoch, all
     examples) 76.4 on held. Held and final are now used for choosing: a next model needs fresh sentences to be judged on
