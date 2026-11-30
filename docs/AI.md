@@ -225,9 +225,12 @@ Order (before T211–T213). New work is added in this file, by id.
 
 - [ ] T226 Windows: everything since v0.9.5 tried on Windows (`ask`, `plan`, memory, session stops, talking play), TR + EN
 - [ ] T227 Release: notes since v0.9.5, a clean install test (curl + brew), the NL model released again if it changed
-  - [ ] Retrain not taken (29 Nov). The 84.8 held top-1 is inflated: `mpnet-l-q` trained on many of those sentences. On the held
-    it never saw (195, `tools/nl-clean.py`): l-q 70.3, retrained `mpnet-n-q` 69.7 (1 epoch 67.2), 28 Nov's `mpnet-m-q` 70.1
-    (197 then); recall@3 82.8 / 82.2 / 81.2; noisy 58.8 / 58.1 (n-q). Paired 13 won, 14 lost; noisy 84 won, 93 lost: no gain.
-    n-q reads the sentences it was taught far better (tweaks, bench, listing) but was never taught the held ones l-q saw.
-    Next: train on dev + held, check once on final; held is then no longer clean for that model
+  - [x] Examples for the thin tools (30 Nov, `train/more.jsonl`, 2119): no training, `mpnet-l-q` as it is. Held it never saw (195):
+    top-1 70.3 to 76.9, recall@3 82.8 to 91.4; final, once (146): 67.1 to 73.3, 79.4 to 85.7 (11 won, 2 lost); run without
+    asking and wrong: 29 to 18 (held), 15 to 8 (final). Stop answers: 137 to 142 of 153, held 52 to 54 of 59
+  - [x] Retrained twice on them, not taken: `mpnet-p-e1-q` (1 epoch) 79.5 on held but 70.5 on final (`mpnet-l-q` 73.3; 10 won,
+    14 lost; run without asking and wrong 13, was 8); 2 epochs hurt the lines and the stops; `mpnet-r-q` (1 epoch, all
+    examples) 76.4 on held. Held and final are now used for choosing: a next model needs fresh sentences to be judged on
+  - [x] `tests/nl/played/exam.jsonl`: 64 sentences not understood while playing, never taught: 39.1 to 68.8 top-1 (seen
+    by the writer of the examples, so a little kind). Score: `nl-score.py --set played`
 - [ ] T228 Docs: README and `docs/MANUAL.md` tell the talking play as it is now; every image refreshed with `tools/manual-shot.py`
