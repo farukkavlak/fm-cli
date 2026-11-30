@@ -155,7 +155,7 @@ internal static partial class Program
 	/// <summary>The stop's answers as the list a number alone picks from.</summary>
 	internal static void PickStop(HeldStop stop)
 	{
-		if (stop.Answers.Count > 0) ShowedList(L("answers"), stop.Answers.ToList());
+		if (stop.Answers.Count > 0) ShowedList(L("answers"), stop.Answers.Select((a, i) => (i + 1, a)).ToDictionary(x => x.Item1, x => x.a), stop: true);
 	}
 
 	/// <summary>Whether a command run is an answer to the stop: one of its own, or the same command with more said.</summary>

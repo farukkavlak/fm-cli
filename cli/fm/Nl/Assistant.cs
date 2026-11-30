@@ -41,9 +41,12 @@ internal static partial class Program
 				// "sor kaç puanımız var", "hafıza sil 2": an alias of a command of the CLI's own (no tool), which reads its words itself
 				&& !(CommandAliases.TryGetValue(Nl.Text.Fold(words[0]), out var own) && Mcp.OwnCommand(own)));
 
-	/// <summary>Plain words, three or more, with no option and no quoted phrase among them.</summary>
-	internal static bool CouldBeSentence(string[] words) =>
-		words.Length >= 3 && Model() != null && !words.Any(w => w.StartsWith('-') || w.Contains(' '));
+	/// <summary>
+	/// Plain words, three or more, with no option and no quoted phrase among them; two, when the command they start
+	/// with took none of them (its usage, 64: "shortlist him").
+	/// </summary>
+	internal static bool CouldBeSentence(string[] words, int code = 1) =>
+		words.Length >= (code == 64 ? 2 : 3) && Model() != null && !words.Any(w => w.StartsWith('-') || w.Contains(' '));
 
 	/// <summary>
 	/// A word alone that is no command ("devam") and that the model surely reads as asking for one; any other such
@@ -516,12 +519,17 @@ internal static partial class Program
 		}
 	}
 
+	/// <summary>A command's own name typed alone ("squad"), unless it is a name in the save as well.</summary>
+	private static bool CommandAlone(string[] words) =>
+		words is [{ Length: > 2 } word] && (CommandNames.Contains(word) || CommandAliases.ContainsKey(Nl.Text.Fold(word))) && !SaysSaveName([Nl.Text.Fold(word)]);
+
 	/// <summary>
 	/// Whether the answer to "which player?" can be a name: one of the save's, a word or two, or words that are
 	/// for the most part no words of a sentence ("ok send it", "let nac have marijn on loan" are sentences).
 	/// </summary>
 	private static bool NamesSomeone(string answer)
 	{
+		if (CommandAlone(Session.Split(answer))) return false;
 		var words = new Nl.Text(answer).Words;
 		return words.Length < 3 || words.Count(w => Ctx.IsStop(w) || Ctx.IsCommon(w) || Nl.Router.KnowsWord(w)) * 2 < words.Length;
 	}
@@ -534,7 +542,7 @@ internal static partial class Program
 	private static bool AnotherLine(string answer)
 	{
 		var words = Session.Split(answer);
-		if (!SessionShowsStops || !(IsSentence(words) || words.Length > 1 && CommandNames.Contains(words[0])) || IsYes(words[0]) || IsNo(words[0])) return false;
+		if (!SessionShowsStops || words.Length == 0 || !(IsSentence(words) || words.Length > 1 && CommandNames.Contains(words[0]) || CommandAlone(words)) || IsYes(words[0]) || IsNo(words[0])) return false;
 		NextLine = answer;
 		return true;
 	}

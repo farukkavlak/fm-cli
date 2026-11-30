@@ -3639,3 +3639,4 @@ send the numbers as they are	numaraları bu haliyle gönder
 The squad list to send	Gönderilecek kadro listesi
 The squad numbers to send	Gönderilecek forma numaraları
 An offer for {0} is drawn up, not sent. To look at it: offer   ·   to send: offer "{1}" --yes   ·   to close: offer --close	{0} için teklif hazır, gönderilmedi. Bakmak: offer   ·   göndermek: offer "{1}" --yes   ·   kapatmak: offer --close
+shortlist does not take '{0}'. To add someone: shortlist add "<player>"	shortlist '{0}' almaz. Birini eklemek için: shortlist add "<oyuncu>"

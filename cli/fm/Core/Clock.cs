@@ -109,8 +109,8 @@ internal static partial class Program
 				return taken == 0 ? 1 : 0;
 			}
 
-			// A bid drawn up and not sent: reading the messages on the way would open pages over it and lose it.
-			if (taken == 0 && !args.Contains("--skip") && await HaltOnDraft() is { } drawn)
+			// Contract talks open, or a bid drawn up and not sent: reading the messages on the way would open pages over it and lose it.
+			if (taken == 0 && !args.Contains("--skip") && (await HaltOnTalks() ?? await HaltOnDraft()) is { } drawn)
 			{
 				if (!SessionShowsStops) Console.Error.WriteLine(drawn);
 				return 1;

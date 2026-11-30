@@ -13,6 +13,12 @@ internal static partial class Program
 	private static async Task<int> Shortlist(bool json, string[]? args = null)
 	{
 		args ??= [];
+		// words it does not know are said, not left out ("shortlist him")
+		if (Enumerable.Range(1, Math.Max(0, args.Length - 1)).Where(i => !args[i].StartsWith('-') && args[i - 1] is not ("--list" or "--new")).Select(i => args[i]).FirstOrDefault() is { } unknown)
+		{
+			Console.Error.WriteLine(L($"shortlist does not take '{unknown}'. To add someone: shortlist add \"<player>\""));
+			return 64;
+		}
 		if (await NotNow() is { } refused) return refused;
 
 		// The Shortlists page by its own GUID (it was a tile of the recruitment overview, found by its words).

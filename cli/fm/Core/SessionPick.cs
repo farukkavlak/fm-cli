@@ -9,7 +9,7 @@ namespace FmCli;
 /// </summary>
 internal static partial class Program
 {
-	private sealed record PickList(string From, Dictionary<int, (string Label, string[] Command)> Rows);
+	private sealed record PickList(string From, Dictionary<int, (string Label, string[] Command)> Rows, bool Stop = false);
 
 	private static PickList? lastList;
 
@@ -18,9 +18,9 @@ internal static partial class Program
 		ShowedList(from, rows.Select((r, i) => (i + 1, r)).ToDictionary(x => x.Item1, x => x.r));
 
 	/// <summary>The rows a list command just showed, each under the number it showed for it.</summary>
-	private static void ShowedList(string from, Dictionary<int, (string Label, string[] Command)> rows)
+	private static void ShowedList(string from, Dictionary<int, (string Label, string[] Command)> rows, bool stop = false)
 	{
-		lastList = rows.Count > 0 ? new PickList(from, rows) : null;
+		lastList = rows.Count > 0 ? new PickList(from, rows, stop) : null;
 		var people = rows.Values.Select(r => r.Command is ["player", var who] && who.LastIndexOf(" #", StringComparison.Ordinal) is var cut and > 0
 			? new Nl.SaveName(Nl.SaveName.Player, who[(cut + 2)..], who[..cut]) : null).OfType<Nl.SaveName>().ToList();
 		if (people.Count > 0) shownPeople = [.. people, .. shownPeople.Where(s => people.All(p => p.Id != s.Id)).Take(60 - Math.Min(60, people.Count))];
@@ -36,7 +36,7 @@ internal static partial class Program
 	internal static bool HasList => lastList != null;
 
 	/// <summary>The list shown last is a stop's answers.</summary>
-	internal static bool ListIsStop => lastList?.From == L("answers");
+	internal static bool ListIsStop => lastList is { Stop: true };
 
 	/// <summary>The command a number alone stands for, having said which list it came from; null having said why not.</summary>
 	internal static string[]? Picked(int number)

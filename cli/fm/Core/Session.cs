@@ -147,12 +147,15 @@ internal static class Session
 			ran.Clear();
 			var sentence = Program.IsSentence(words) || Program.IsSureWord(words);
 			if (!sentence) Nl.Learned.Next(Program.QuietCommand(words[0]));
+			var asked = Ui.Asked;
 			var code = await Interruptible(() => sentence ? Program.Understand(string.Join(' ', words), Run) : Run(words));
 			// A sentence can start with a command's own name ("offer wolters out on loan", "reply to it"): the command
-			// that did not understand it did nothing, and the line is read as one.
-			var waiting = code is 1 or 64 && !sentence && !answering && Program.StopNow is { Answers.Count: > 0, Kind: not "inmatch" } held
+			// that did not understand it did nothing, and the line is read as one. A command that asked something
+			// understood it: its question left (Esc, or another line typed there) is not that.
+			var lost = code is 1 or 64 && !sentence && !answering && Ui.Asked == asked && Program.NextLine == null;
+			var waiting = lost && Program.StopNow is { Answers.Count: > 0, Kind: not "inmatch" } held
 				&& words.Length > 1 && !words.Any(w => w.StartsWith('-')) ? held : null;
-			if (waiting != null || code is 1 or 64 && !sentence && !answering && Program.CouldBeSentence(words))
+			if (waiting != null || lost && Program.CouldBeSentence(words, code))
 			{
 				// the command it was tried as answered nothing
 				ran.Clear();
@@ -167,7 +170,7 @@ internal static class Session
 						continue;
 					}
 				}
-				if (Program.CouldBeSentence(words))
+				if (Program.CouldBeSentence(words, code))
 				{
 					Console.WriteLine(Program.Dim(L("Read as a sentence instead:")));
 					sentence = true;

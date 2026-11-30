@@ -184,10 +184,11 @@ Order (before T211–T213). New work is added in this file, by id.
     - [x] round98 EN + TR 3/3 (a `term` step types at a real terminal; `FM_MARKS` says what it reads and ran): yes/no menus
       (a sentence, a number, a space are no answer), "[y/N]" (a sentence there drops the whole ask), a bid drawn up, a name
       of someone else's player, the squad list as a stop
-    - [ ] Menus of choices: number, own words (not in round98)
-    - [ ] Squad numbers as a stop (the squad list is done)
-    - [ ] A trial offer's view; "open it" at a message stop; a message opened from any page (4/4 EN)
-    - [ ] Search with an offer drawn up
+    - [x] round100 EN + TR: menus of choices, a menu left, words a command does not take, a friendly picked by number, search with
+      an offer drawn up, a message opened from any page, what cannot be undone asked, contract talks as a stop (3 times each);
+      squad numbers as a stop, a trial offer's view (2 times each)
+    - [ ] Contract talks left for a page (`squad`, `tactic`, `inbox`): `next` shows the messages, not the talks; `contract <player>`
+      opened his card again (EN not tried, TR 1x each). Whether the game kept the talks or began new ones is not known
     - [ ] round99 (written, dry run only): the match sentences below and match day's result
     - [ ] Mentality in a match that waits for a break (5/5 EN); a shout while one waits (1x)
     - [ ] Match result asked while the event queue is held (1x EN, cleared and asked again)
@@ -196,7 +197,8 @@ Order (before T211–T213). New work is added in this file, by id.
   - [ ] The game froze once (busy loop, 11 h open, memory swapped out) some minutes after the queue was cleared; not seen again
     after a restart, where the queue did not stick, so neither cause is shown
   - [ ] At the squad list stop "listeyi gönder", "send the list" go to the router (nothing wrong runs); in the retrain
-  - [ ] A save sometimes takes 235–411 s to load (else 75–120 s; once "The save did not load", then loaded): cause not known
+  - [ ] A start sometimes takes about 5 minutes more (30 Nov): the game stays at 540 MB before its main menu, the save is not
+    the slow part. Not seen since the Mac was restarted; cause not known
   - [ ] Cards (contract terms) take arrow keys only: a sentence leaves them
   - [ ] `players --view` lists the view menu's own actions (copy, rename, delete, export) and takes them: no identity found yet
   - [ ] A free-text question takes another sentence as its answer; told apart for a length, a position and a player's name (not seen live)

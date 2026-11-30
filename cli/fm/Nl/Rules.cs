@@ -70,9 +70,12 @@ internal static partial class Router
 		["twice"] = 2, ["thrice"] = 3,
 	};
 
+	/// <summary>What "on" counts when it is ten ("on gün"); English "on" ("carry on", "on the") is before none of them.</summary>
+	private static readonly string[] TenOf = ["gun*", "hafta*", "kere", "kez", "defa"];
+
 	/// <summary>
 	/// How many times, as said: "3 kere", "x5", "beş gün", "twice", "bi hafta" (7), "2 weeks" (14),
-	/// "devam et devam et" (2). English "on" is a word, not ten.
+	/// "devam et devam et" (2).
 	/// </summary>
 	private static int Times(Ctx c)
 	{
@@ -82,7 +85,7 @@ internal static partial class Router
 			var w = c.W[i];
 			var m = System.Text.RegularExpressions.Regex.Match(w, @"^x?(\d{1,2})x?$");
 			if (m.Success) n = int.Parse(m.Groups[1].Value);
-			else if (CountWords.TryGetValue(w, out var v) && !(w == "on" && c.Has("go on", "on$ off", "turn on", "on the"))) n = v;
+			else if (CountWords.TryGetValue(w, out var v) && (w != "on" || i + 1 < c.W.Length && TenOf.Any(u => Text.Matches(c.W[i + 1], u, typo: false)))) n = v;
 			else if (w is "bi" or "bir" or "a" or "one" && i + 1 < c.W.Length && Text.Matches(c.W[i + 1], "hafta") | Text.Matches(c.W[i + 1], "week")) n = 1;
 			if (n > 0 && i + 1 < c.W.Length && (Text.Matches(c.W[i + 1], "hafta") || Text.Matches(c.W[i + 1], "week"))) n *= 7;
 		}

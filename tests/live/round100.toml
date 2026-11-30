@@ -1,0 +1,172 @@
+# T219: what round98 left of the played month's fixes, on a terminal, without a match. Marks say what ran and what is asked; the
+# reads say what it did; nothing printed is compared.
+
+[[test]]
+task = "T219"
+name = "a menu of choices: number, the game's own words, a number past the end, a sentence, the way out"
+at = "season-lists"
+repeat = 2
+steps = [
+  { run = "tactic mentality 4" , rc = "any" },
+  { read = "tactic mentality", path = "Choices.0", keep = "first" },
+  { read = "tactic mentality", path = "Choices.5", keep = "sixth" },
+  { term = [ "tactic mentality", { say = "99", at = "menu", ran = "" }, { say = "1", at = "menu" } ] },
+  { read = "tactic mentality", path = "Value", same_as = "first" },
+  { term = [ "tactic mentality", { say = "attacking", say_tr = "hücum ağırlıklı", at = "menu" } ] },
+  { read = "tactic mentality", path = "Value", same_as = "sixth" },
+  { term = [ "tactic mentality", { say = "who is injured", say_tr = "kimler sakat", at = "menu", ran = "health" }, "tactic mentality", { key = "esc", at = "menu" } ] },
+  { read = "tactic mentality", path = "Value", same_as = "sixth" },
+]
+
+[[test]]
+task = "T219"
+name = "a menu left is left: Esc or a command there does not ask the same again"
+at = "season-lists"
+repeat = 2
+steps = [
+  { run = "search \"kaid becker\"" },
+  { term = [
+    "shortlist add kaid becker",
+    { key = "esc", at = "menu", ran = "" },
+    { say = "shortlist add kaid becker", at = "line" },
+    { say = "2", at = "menu", ran = "" },
+    { say = "shortlist --lists", at = "menu", ran = "shortlist --lists", not_ran = "shortlist add" },
+  ] },
+]
+
+[[test]]
+task = "T219"
+name = "words a command does not take are read as a sentence; a command's name is no player's"
+at = "season-lists"
+repeat = 2
+steps = [
+  { run = "search \"kaid becker\"" },
+  { term = [
+    "player kaid becker",
+    { say = "shortlist him", say_tr = "shortlist onu", at = "line" },
+    { say = "squad", at = "text", ran = "squad" },
+    { say = "who is injured", say_tr = "kimler sakat", at = "line", ran = "health" },
+  ] },
+]
+
+[[test]]
+task = "T219"
+name = "going on said in words goes on once"
+at = "season-lists"
+repeat = 2
+steps = [
+  { term = [ { say = "carry on", say_tr = "devam edelim", at = "line", not_ran = "next 10" } ], left = "any" },
+]
+
+[[test]]
+task = "T219"
+name = "a friendly is picked by its number and asked about; a sentence there proposes nothing"
+at = "season-lists"
+repeat = 2
+steps = [
+  { read = "fixtures --all", path = "#", keep = "n" },
+  { term = [ "friendly", { say = "2", at = "line", ran = "friendly" } ], left = "any" },
+  { term = [ "friendly 1", { say = "who is injured", say_tr = "kimler sakat", at = "yes", ran = "health" }, "friendly 1", { say = "no", say_tr = "hayır", at = "yes" } ] },
+  { read = "fixtures --all", path = "#", same_as = "n" },
+]
+
+[[test]]
+task = "T219"
+name = "a search with an offer drawn up: found, and the offer still waits"
+at = "season-lists"
+repeat = 2
+steps = [
+  { run = "search \"kaid becker\"" },
+  { term = [
+    "offer \"kaid becker\" 50k",
+    { say = "search kevin kelsy", at = "menu", ran = "search kevin kelsy" },
+    { say = "search kevin kelsy", at = "line", ran = "search kevin kelsy" },
+  ] },
+  { read = "next", path = "Stop.Kind", is = "draft", live = true },
+  { read = "offer", path = "Player", present = true, live = true },
+  { run = "offer --close" },
+  { read = "next", path = "Stop.Kind", not = "draft", live = true },
+]
+
+[[test]]
+task = "T219"
+name = "a waiting message opens from any page, by its number and by a sentence"
+at = "season-lists"
+repeat = 2
+steps = [
+  { term = [ "squad", { say = "open it", say_tr = "aç bakalım", at = "line", ran = "reply id:" } ], left = "any" },
+  { term = [ "finances", { say = "open it", say_tr = "aç bakalım", at = "line", ran = "reply id:" } ], left = "any" },
+  { run = "tactic" },
+  { term = [ { say = "1", at = "line", ran = "reply id:" } ], left = "any" },
+  { read = "next", path = "Stop.Kind", is = "message", live = true },
+]
+
+[[test]]
+task = "T219"
+name = "what cannot be undone is asked at a terminal; a no, Esc or a sentence does nothing"
+at = "season-lists"
+repeat = 2
+steps = [
+  { read = "squad", path = "#", keep = "n" },
+  { term = [ "save", { key = "esc", at = "yes" }, "save", { say = "no", say_tr = "hayır", at = "yes" }, "save", { say = "who is injured", say_tr = "kimler sakat", at = "yes", ran = "health" },
+             "release erdem gökçe", { say = "who is injured", say_tr = "kimler sakat", at = "menu", ran = "health" } ] },
+  { read = "squad", path = "#", same_as = "n" },
+]
+
+[[test]]
+task = "T219"
+name = "outside a match a shout is not run as something else"
+at = "season-lists"
+repeat = 2
+steps = [
+  { term = [ { say = "shout at them to demand more", say_tr = "daha fazlasını isteyin diye bağır", at = "line", not_ran = "next" } ], left = "any" },
+  { read = "status", path = "DuringMatch", is = "False" },
+]
+
+[[test]]
+task = "T219"
+name = "contract talks are a stop of their own until left"
+at = "season-lists"
+fresh = true
+repeat = 2
+steps = [
+  { term = [ "contract erdem gökçe", { key = "esc", at = "menu" }, { say = "who is injured", say_tr = "kimler sakat", at = "line", ran = "health" } ] },
+  { read = "next", path = "Stop.Kind", is = "contract", live = true },
+  { run = "contract --cancel --yes" },
+  { read = "next", path = "Stop.Kind", not = "contract", live = true },
+]
+
+[[test]]
+task = "T219"
+name = "a trial offer is shown as one, by its player; a sentence about it asks, and the offer stays"
+at = "window-offers"
+repeat = 2
+steps = [
+  { read = "offers", path = "12.Kind", keep = "kind" },
+  { read = "offers", path = "12.Player", keep = "who" },
+  { run = "offers {who} view" },
+  { term = [ "offers {who} view", { say = "who is injured", say_tr = "kimler sakat", at = "line", ran = "health" } ], left = "any" },
+  { read = "offers", path = "12.CanAccept", is = "True" },
+]
+
+[[test]]
+task = "T219"
+name = "squad numbers wait as a stop: a question is answered and they wait, sent by their number"
+at = "squad-numbers"
+fresh = true
+repeat = 2
+steps = [
+  { read = "next", path = "Stop.Kind", is = "message", live = true },
+  { term = [
+    { say = "1", at = "line", ran = "reply id:" },
+    { say = "1", at = "line", ran = "reply id:" },
+    { say = "who is injured", say_tr = "kimler sakat", at = "line", ran = "health", not_ran = "numbers" },
+  ] },
+  { read = "next", path = "Stop.Kind", is = "message", live = true, note = "not sent yet" },
+  { term = [
+    { say = "1", at = "line", ran = "reply id:" },
+    { say = "1", at = "line", ran = "reply id:" },
+    { say = "2", at = "line", ran = "numbers --send" },
+  ] },
+  { read = "status", path = "Respond", is = "0", live = true, note = "nothing waits any more" },
+]
