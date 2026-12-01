@@ -67,6 +67,7 @@ internal static partial class Program
 		}
 
 		var known = await SaveNames();
+		sentence = NameFit.ClubsNamed(sentence, known);
 		Nl.Ctx.ClubWords = [.. known.Where(k => k.Kind == SaveName.Club).SelectMany(k => new Nl.Text(k.Name).Words)];
 		Nl.Ctx.FullNames = [.. known.Where(k => k.Kind == SaveName.Player).Select(k => new Nl.Text(k.Name).Words.ToArray()).Where(w => w.Length >= 1)];
 		var seen = NameFit.StandIn(sentence, known);

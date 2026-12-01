@@ -72,7 +72,7 @@ internal static partial class Program
 			void Add(string kind, JsonElement r)
 			{
 				if (Field(r, "UniqueId") is { Length: > 0 } id && Field(r, "Name") is { Length: > 0 } name && names.All(n => n.Id != id || n.Kind != kind))
-					names.Add(new SaveName(kind, id, name));
+					names.Add(new SaveName(kind, id, name, kind == SaveName.Club ? Field(r, "Nickname") : ""));
 			}
 			// Just after a load the squad can read as ids without names: waited for, the seconds only an upper bound.
 			List<JsonElement> players = [];
@@ -83,13 +83,13 @@ internal static partial class Program
 			}, seconds: 10, every: 0.1);
 			foreach (var p in players.Concat(await YouthPlayers())) Add(SaveName.Player, p);
 			Add(SaveName.Club, club);
-			Add(SaveName.Club, await Fm.Pull("Human.Team.NextMatchOpponent", "Name,UniqueId"));
+			Add(SaveName.Club, await Fm.Pull("Human.Team.NextMatchOpponent", "Name,UniqueId,Nickname"));
 			// Every club we play this season, from our own fixture list (no page opened): a league's whole field.
-			if (await FixtureList(100, 100, "HomeTeam.Name,HomeTeam.UniqueId,AwayTeam.Name,AwayTeam.UniqueId") is { ValueKind: JsonValueKind.Array } fixtures)
+			if (await FixtureList(100, 100, "HomeTeam.Name,HomeTeam.UniqueId,HomeTeam.Nickname,AwayTeam.Name,AwayTeam.UniqueId,AwayTeam.Nickname") is { ValueKind: JsonValueKind.Array } fixtures)
 				foreach (var f in fixtures.EnumerateArray())
 					foreach (var side in new[] { "HomeTeam", "AwayTeam" })
 						if (Field(f, $"{side}.UniqueId") is { Length: > 0 } id && Field(f, $"{side}.Name") is { Length: > 0 } name && names.All(n => n.Id != id))
-							names.Add(new SaveName(SaveName.Club, id, name));
+							names.Add(new SaveName(SaveName.Club, id, name, Field(f, $"{side}.Nickname")));
 			// The shortlist as `shortlist` last read it here (it is read only with its page open).
 			foreach (var s in SeenNames.At(await SeenKey())) if (names.All(n => n.Id != s.Id || n.Kind != s.Kind)) names.Add(s);
 			// The players and clubs of the transfer activity: offers made and received, by their ids.
@@ -143,7 +143,7 @@ internal static partial class Program
 
 	private static async Task<int> PrintSaveNames()
 	{
-		foreach (var n in await SaveNames()) Console.WriteLine($"{n.Kind}\t{n.Id}\t{n.Name}");
+		foreach (var n in await SaveNames()) Console.WriteLine($"{n.Kind}\t{n.Id}\t{n.Name}{(n.Nick.Length > 0 ? $"\t{n.Nick}" : "")}");
 		return 0;
 	}
 
@@ -162,12 +162,12 @@ internal static partial class Program
 			{
 				if (Field(player, "Person.UniqueId") is { Length: > 0 } pid && Field(player, "Person.Name") is { Length: > 0 } pname)
 					found.Add(new SaveName(SaveName.Player, pid, pname));
-				var offers = await Fm.Pull($"{Field(player, "Row")}.TransferOffers", "BuyingClub.Name,BuyingClub.UniqueId,SellingClub.Name,SellingClub.UniqueId", list: true);
+				var offers = await Fm.Pull($"{Field(player, "Row")}.TransferOffers", "BuyingClub.Name,BuyingClub.UniqueId,BuyingClub.MainTeam.Nickname,SellingClub.Name,SellingClub.UniqueId,SellingClub.MainTeam.Nickname", list: true);
 				if (offers.ValueKind != JsonValueKind.Array) continue;
 				foreach (var o in offers.EnumerateArray())
 					foreach (var side in new[] { "BuyingClub", "SellingClub" })
 						if (Field(o, $"{side}.UniqueId") is { Length: > 0 } cid && Field(o, $"{side}.Name") is { Length: > 0 } cname)
-							found.Add(new SaveName(SaveName.Club, cid, cname));
+							found.Add(new SaveName(SaveName.Club, cid, cname, Field(o, $"{side}.MainTeam.Nickname")));
 			}
 		}
 		catch (Exception e) when (e is FmError or FmUnavailable or FmBusy) { }

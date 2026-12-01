@@ -189,7 +189,7 @@ internal static partial class Program
 			return 1;
 		}
 		var now = after.FirstOrDefault(o => o.Id == offer.Id);
-		Console.WriteLine($"{what}: {(verb == "accept" ? L("accepted") : verb == "stall" ? L("stalled") : L("rejected"))}{(now != null ? L($" — status: {now.Status}") : "")}");
+		Console.WriteLine($"{what}: {(verb == "accept" ? L("accepted") : verb == "stall" ? L("stalled") : L("rejected"))}{(now != null ? L($" — status: {now.Status}") : "")}{(now != null && now.Fee != offer.Fee && now.Fee.Length > 0 ? $" · {now.Fee}" : "")}");
 		return 0;
 	}
 

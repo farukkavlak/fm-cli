@@ -30,7 +30,8 @@ internal static partial class Program
 			Console.Error.WriteLine(L("The staff search page did not show the lists expected."));
 			return 1;
 		}
-		var viewNames = views.Value.GetProperty("Choices").EnumerateArray().Select(c => c.GetString() ?? "").ToList();
+		var offered = TableViews(views.Value) ?? [];
+		var viewNames = offered.Select(v => v.Name).ToList();
 		var filterNames = (filters.Value.TryGetProperty("Shown", out var shownFilters) ? shownFilters : filters.Value.GetProperty("Choices")).EnumerateArray().Select(c => c.GetString() ?? "").ToList();
 		if (args.Contains("--filters")) { foreach (var name in filterNames) Console.WriteLine(name); return 0; }
 		if (args.Contains("--views")) { foreach (var name in viewNames) Console.WriteLine(name); return 0; }
@@ -164,7 +165,7 @@ internal static partial class Program
 		if (Option(args, "--view") is { } wantedView)
 		{
 			if (Choose(viewNames, wantedView, L("View")) is not { } view) return 1;
-			var chosen = await Fm.Get("select", ("ptr", Field(views.Value, "Pointer")), ("choice", view));
+			var chosen = await Fm.Get("select", ("ptr", Field(views.Value, "Pointer")), ("index", offered[viewNames.IndexOf(view)].Row.ToString()));
 			if (chosen.StartsWith("error", StringComparison.Ordinal)) return Report(chosen);
 			asked = true;
 		}

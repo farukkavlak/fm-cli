@@ -317,6 +317,8 @@ internal static partial class Program
 			WaitingOffer? Theirs(List<WaitingOffer> all) => all.FirstOrDefault(o => o.Incoming && o.Player == name && o.Club == club);
 			var was = Theirs(await WaitingOffers());
 			var saidBefore = await Said();
+			static string Terms(OfferScreen? s) => s == null ? "" : string.Join("|", s.Rows.Select(r => $"{r.Label}={r.Shown}"));
+			var sentTerms = Terms(await OfferScreen.Read(Fm));
 			await Fm.Get("press", ("ptr", Field(send.Value, "Pointer")));
 			WaitingOffer? left = was;
 			bool Same() => left is { } still && was is { } w && still.Status == w.Status && still.Fee == w.Fee && still.Terms == w.Terms;
@@ -331,14 +333,37 @@ internal static partial class Program
 			if (told != saidBefore && told.Length > 0) Console.WriteLine(told);
 			// Left by its way out only when that is all it offers: with other answers open, the choice is the user's.
 			var answers = await Fm.GetJson("talk") is var talk && talk.TryGetProperty("Answers", out var open2) ? open2.GetArrayLength() : 0;
-			if (answers <= 1 && await SpeakToActionWith("IsExitButton", "True") is { } way)
+			if (answers <= 1 && await OfferWayOut() is { } way)
 			{
 				await Fm.Get("press", ("ptr", Field(way, "Pointer")));
-				await Until(async () => await SpeakToActionWith("IsExitButton", "True") == null, seconds: 5, every: 0.25);
+				await Until(async () => await OfferWayOut() == null, seconds: 5, every: 0.25);
 			}
 			left = Theirs(await WaitingOffers());
-			var moved = !Same();
-			Console.WriteLine(!moved ? L($"Sent, but {club}'s offer stays the same in the list.")
+			// New terms of theirs stand on the offer's card; its record keeps the old fee until it is agreed.
+			OfferScreen? countered = null;
+			if (Same() && told != saidBefore)
+			{
+				var last = "";
+				await Until(async () =>
+				{
+					countered = await OfferScreen.Read(Fm) is { } card && card.Player == name && card.Club == club ? card : null;
+					var now = Terms(countered);
+					var settled = now.Length > 0 && now == last;
+					last = now;
+					return settled;
+				}, seconds: 6, every: 0.25);
+				if (last.Length == 0 || last == sentTerms) countered = null;
+			}
+			if (countered != null)
+			{
+				countered.Incoming = true;
+				countered.Draw();
+				var all = await WaitingOffers();
+				var at = all.FindIndex(o => o.Id == was!.Id);
+				if (at >= 0) HoldOffer(all[at], (at + 1).ToString(), L($"{club} → {name}: terms of their own, as on the card"));
+			}
+			var moved = !Same() || countered != null;
+			Console.WriteLine(countered != null ? L($"{club} answered with terms of their own (above). Accepting takes these, though the list still shows the old fee.") : !moved ? L($"Sent, but {club}'s offer stays the same in the list.")
 				: left == null ? L($"{club}'s offer is no longer in the list.")
 				: L($"{club}'s offer — status: {left.Status}") + (left.Fee.Length > 0 ? $" · {left.Fee}{(left.Terms.Length > 0 ? $" · {left.Terms}" : "")}" : ""));
 			if (answers > 1) Console.WriteLine(L($"\nThe options on screen: {string.Join(" · ", open2.EnumerateArray().Select(a => GameWords.Of(Field(a, "Label"))))}  (talk <no>)"));
@@ -352,7 +377,7 @@ internal static partial class Program
 
 		var said = before;
 		JsonElement? exit = null;
-		await Until(async () => (said = await Said()) != before && (exit = await SpeakToActionWith("IsExitButton", "True")) != null, seconds: 12, every: 0.25);
+		await Until(async () => (said = await Said()) != before && (exit = await OfferWayOut()) != null, seconds: 12, every: 0.25);
 		Console.WriteLine(said != before && said.Length > 0 ? said : L("Offer sent."));
 		if (exit is { } leave) await Fm.Get("press", ("ptr", Field(leave, "Pointer")));
 		Console.WriteLine(L("The answer will come to the inbox in a few days."));

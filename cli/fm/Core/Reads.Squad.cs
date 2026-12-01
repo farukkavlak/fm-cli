@@ -21,7 +21,8 @@ internal static partial class Program
 		JsonElement? viewList = null;
 		await Until(async () => (viewList = await ViewList(SquadViews)) != null, seconds: 10);
 
-		var views = viewList?.GetProperty("Choices").EnumerateArray().Select(c => c.GetString() ?? "").ToList() ?? [];
+		var offered = viewList is { } found ? TableViews(found) ?? [] : [];
+		var views = offered.Select(v => v.Name).ToList();
 		if (views.Count == 0)
 		{
 			Console.Error.WriteLine(L("The squad table's view list was not found."));
@@ -44,7 +45,7 @@ internal static partial class Program
 		}
 
 		var before = Keys(await Fm.GetJson("squad"));
-		var selected = await Fm.Get("select", ("ptr", Field(viewList!.Value, "Pointer")), ("choice", view));
+		var selected = await Fm.Get("select", ("ptr", Field(viewList!.Value, "Pointer")), ("index", offered[views.IndexOf(view)].Row.ToString()));
 		if (selected.StartsWith("error", StringComparison.Ordinal)) return Report(selected);
 
 		// The rows refill a moment after the view changes; two readings alike, and unlike the
@@ -230,7 +231,8 @@ internal static partial class Program
 			return 1;
 		}
 
-		var viewNames = views.Value.GetProperty("Choices").EnumerateArray().Select(c => c.GetString() ?? "").ToList();
+		var offered = TableViews(views.Value) ?? [];
+		var viewNames = offered.Select(v => v.Name).ToList();
 		var filterNames = filters.Value.GetProperty("Choices").EnumerateArray().Select(c => c.GetString() ?? "").ToList();
 
 		if (args.Contains("--filters"))
@@ -377,7 +379,7 @@ internal static partial class Program
 				return 1;
 			}
 
-			var chosen = await Fm.Get("select", ("ptr", Field(views.Value, "Pointer")), ("choice", view));
+			var chosen = await Fm.Get("select", ("ptr", Field(views.Value, "Pointer")), ("index", offered[viewNames.IndexOf(view)].Row.ToString()));
 			if (chosen.StartsWith("error", StringComparison.Ordinal)) return Report(chosen);
 		}
 

@@ -84,7 +84,7 @@ internal static partial class Program
 		var changing = 0;
 		foreach (var (button, action) in buttons.Zip(actions))
 		{
-			if (Field(action, "IsExitButton") == "True") exit ??= button;
+			if (Field(action, "IsExitButton") == "True" && Field(action, "Event") is ExitNegotiations or WithdrawNegotiation) exit ??= button;
 			else if (Field(action, "Event") is not ("" or "0")) changing++;
 		}
 		return (exit, changing);

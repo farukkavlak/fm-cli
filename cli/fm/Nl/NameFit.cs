@@ -1,7 +1,7 @@
 namespace FmCli.Nl;
 
-/// <summary>A person or club of the save, held by the game's own id (UniqueId).</summary>
-internal sealed record SaveName(string Kind, string Id, string Name)
+/// <summary>A person or club of the save, held by the game's own id (UniqueId), and a club's nickname as the game has it.</summary>
+internal sealed record SaveName(string Kind, string Id, string Name, string Nick = "")
 {
 	public const string Player = "player";
 	public const string Club = "club";
@@ -124,6 +124,41 @@ internal static class NameFit
 			if (found.Count > 0) return (found[0].Run, found[0].Fits);
 		}
 		return null;
+	}
+
+	/// <summary>
+	/// The sentence with a club's nickname put as the club's name: "boğaların teklifi" is İstanbulspor's. The nicknames
+	/// are the game's; every word of one has to be said, an ending after the last. One that two clubs share, that is a
+	/// common word or a command's, or that fits someone's name, is left as it is.
+	/// </summary>
+	public static string ClubsNamed(string sentence, IEnumerable<SaveName> known)
+	{
+		var all = known.ToList();
+		var nicked = all.Where(k => k.Kind == SaveName.Club && k.Nick.Length > 0).Select(k => (Club: k, Words: Words(k.Nick))).Where(k => k.Words.Length > 0).ToList();
+		if (nicked.Count == 0) return sentence;
+		var tokens = sentence.Split(' ', StringSplitOptions.RemoveEmptyEntries).ToList();
+		for (var i = 0; i < tokens.Count; i++)
+		{
+			// a run of tokens whose words are the nickname's, in its order
+			List<(SaveName Club, int Tokens)> fits = [];
+			for (var n = 1; n <= 3 && i + n <= tokens.Count; n++)
+			{
+				var said = tokens.Skip(i).Take(n).SelectMany(Words).ToArray();
+				foreach (var (club, words) in nicked)
+					if (said.Length == words.Length && said.Zip(words).Take(said.Length - 1).All(p => Fit(p.First, p.Second) == Exact)
+						&& Fit(said[^1], words[^1]) >= Ended && (said.Length > 1 || Plain(said[0], words[0]))) fits.Add((club, n));
+			}
+			if (fits.Count == 0) continue;
+			var longest = fits.Max(f => f.Tokens);
+			if (fits.Where(f => f.Tokens == longest).DistinctBy(f => f.Club.Id).ToList() is not [var one]) continue;
+			tokens.RemoveRange(i, longest);
+			tokens.Insert(i, one.Club.Name);
+		}
+		return string.Join(' ', tokens);
+
+		// one word on its own names the club only when it is nothing else
+		bool Plain(string said, string word) => word.Length >= 5 && !Ctx.IsCommon(said) && !Ctx.IsCommon(word) && !Router.KnowsWord(said) && !Router.KnowsWord(word)
+			&& !all.Any(k => Words(k.Name).Any(x => Fit(said, x) >= Ended));
 	}
 
 	/// <summary>Names the model was taught with, put in for the save's people in turn.</summary>

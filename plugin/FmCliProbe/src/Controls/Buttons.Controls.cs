@@ -306,6 +306,34 @@ internal static partial class Buttons
 		return roles.Any(r => r != "null") ? ", \"Roles\": [" + string.Join(", ", roles) + "]" : "";
 	}
 
+	/// <summary>
+	/// The rows of a table's view list that act on the view (copy, rename, delete, import, export) rather than
+	/// choose one, as the table's own view collection tells them (TryGetViewAction); empty for any other list.
+	/// </summary>
+	private static string ViewActionsJson(SIDropdown dropdown, Il2CppSystem.Collections.Generic.List<SI.Core.TypedValue> choices, int count)
+	{
+		if (count == 0 || NameOf(dropdown) is not ("ViewDropdown" or "ViewAltDropdown")) return "";
+		foreach (var element in Elements())
+		{
+			StreamedTable table;
+			try { table = element.TryCast<StreamedTable>(); } catch { continue; }
+			try
+			{
+				if (table?.m_viewDropdown == null || table.m_viewDropdown.Pointer != dropdown.Pointer) continue;
+				var views = table.m_switchedViewCollection ?? table.m_streamedTableViewSettingsCollection;
+				if (views == null) continue;
+				var actions = new List<string>();
+				for (var i = 0; i < count && i < 60; i++)
+				{
+					if (Children(choices[i]) == null && ValueOf(choices[i]) is { } value && views.TryGetViewAction(value, out var action)) actions.Add(i.ToString());
+				}
+				return ", \"ViewActions\": [" + string.Join(", ", actions) + "]";
+			}
+			catch { }
+		}
+		return "";
+	}
+
 	internal static string DropdownJson(SIDropdown dropdown, bool deep)
 	{
 		var choices = dropdown.m_choices;
@@ -387,7 +415,7 @@ internal static partial class Buttons
 			+ "\"Choices\": [" + string.Join(", ", names.Select(n => $"\"{Report.Escape(n ?? "")}\"")) + "], "
 			+ "\"Shown\": [" + string.Join(", ", shownNames.Select(n => $"\"{Report.Escape(n ?? "")}\"")) + "], "
 			+ "\"Values\": [" + string.Join(", ", values) + "], "
-			+ "\"Ids\": [" + string.Join(", ", ids) + "]" + RolesJson(choices, count) + submenus + "}";
+			+ "\"Ids\": [" + string.Join(", ", ids) + "]" + RolesJson(choices, count) + ViewActionsJson(dropdown, choices, count) + submenus + "}";
 	}
 
 	/// <summary>

@@ -1,0 +1,77 @@
+# T219: ways out of talks found by the event they send: an agent's and a player's chat, contract talks signed and left;
+# a club's counter-offer held as a stop in the session.
+# Run: tools/fm-round.py dry tests/live/round102.toml, then run.
+
+[[test]]
+task = "T219"
+name = "a player's chat left by its way out; with none open there is nothing to leave"
+at = "unhappy"
+fresh = true
+repeat = 2
+steps = [
+  { run = "talk leave", rc = "fail" },
+  { read = "inbox", path = "?NewsItemIsPriority=True.?NewsHasResponded=False.0.NewsTitleString", keep = "msg", live = true },
+  { run = "reply {msg} 4", note = "talk to him about it" },
+  { read = "talk", path = "Answers.#", not = "0", live = true },
+  { run = "talk leave" },
+  { run = "talk leave", rc = "fail" },
+]
+
+[[test]]
+task = "T219"
+name = "a renewal's terms sent: the talks close by themselves or by their way out"
+at = "june"
+fresh = true
+repeat = 2
+steps = [
+  { read = "contracts", path = "0.Name", keep = "first", live = true },
+  { read = "contract {first}", path = "Terms.#", not = "0", live = true },
+  { run = "contract --next" },
+  { read = "contract", path = "Terms.#", not = "0", live = true },
+  { run = "contract --sign --yes" },
+  { run = "contract", rc = "fail", note = "the talks are closed" },
+]
+
+[[test]]
+task = "T219"
+name = "a youth contract signed, the talks closed"
+at = "intake"
+fresh = true
+repeat = 2
+steps = [
+  { read = "youth candidates", path = "0.Name", keep = "who", live = true },
+  { read = "contract {who}", path = "Terms.#", not = "0", live = true },
+  { run = "contract --next" },
+  { run = "contract --sign --yes" },
+  { run = "contract", rc = "fail", note = "the talks are closed" },
+]
+
+[[test]]
+task = "T219"
+name = "contract talks are a stop of their own until left"
+at = "season-lists"
+fresh = true
+repeat = 2
+steps = [
+  { term = [ "contract erdem gökçe", { key = "esc", at = "menu" }, { say = "who is injured", say_tr = "kimler sakat", at = "line", ran = "health" } ] },
+  { read = "next", path = "Stop.Kind", is = "contract", live = true },
+  { run = "contract --cancel --yes" },
+  { read = "next", path = "Stop.Kind", not = "contract", live = true },
+]
+
+[[test]]
+task = "T219"
+name = "their own terms are a stop in the session: seen, a question answered, nothing agreed"
+at = "offer-stop"
+fresh = true
+repeat = 2
+steps = [
+  { read = "offers", path = "?Club=Samsunspor.0.Player", keep = "b" },
+  { read = "offers", path = "?Club=Samsunspor.0.Status", keep = "was" },
+  { term = [
+    "offer \"{b!} samsunsporla\" 60K --yes",
+    { say = "1", at = "line", ran = "offers" },
+    { say = "who is injured", say_tr = "kimler sakat", at = "line", ran = "health" },
+  ], left = "any" },
+  { read = "offers", path = "?Club=Samsunspor.0.Status", same_as = "was" },
+]

@@ -64,6 +64,7 @@ internal static partial class Program
 	{
 		var count = stop.Answers.Count;
 		if (count == 0) return null;
+		sentence = NameFit.ClubsNamed(sentence, saveNames?.Names ?? []);
 		var words = new Text(sentence).Words;
 		if (words.Length == 0) return null;
 		// An answer typed as it is shown is that answer, as its number is.
@@ -94,7 +95,9 @@ internal static partial class Program
 		bool Place(string w) => int.TryParse(w, out _) || SaidPlace.Any(p => p.Cues.Any(c => Text.Matches(w, c, typo: false)));
 		bool Named(string w) => best > 0 && candidates.Any(i => Fit(w, stop.Answers[i].Label) > 0);
 		var rest = words.Where(w => !(places.Count == 1 && Place(w)) && !Named(w) && !(best > 0 && Little.Contains(w))).ToList();
-		var done = KindAsked(stop, rest.Count > 0 && rest.Count < words.Length ? string.Join(' ', rest) : rest.Count == 0 ? "" : sentence);
+		// As the user wrote them: the folded words ("bakalim") are read otherwise by the model.
+		string Written() => string.Join(' ', sentence.Split(' ', StringSplitOptions.RemoveEmptyEntries).Where(t => new Text(t).Words is { Length: > 0 } of && of.All(rest.Contains)));
+		var done = KindAsked(stop, rest.Count > 0 && rest.Count < words.Length ? Written() is { Length: > 0 } written ? written : string.Join(' ', rest) : rest.Count == 0 ? "" : sentence);
 		if (places.Count == 1) return new SaidAnswers([places[0] - 1], done, LastSure);
 
 		if (done.Count > 0)

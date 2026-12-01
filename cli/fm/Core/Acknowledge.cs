@@ -86,6 +86,15 @@ internal static partial class Program
 	/// </summary>
 	private static async Task<JsonElement?> SpeakToActionEvent(string sent) => await SpeakToActionWith("Event", sent);
 
+	/// <summary>What an answer to a transfer offer sends (InteropEventIDs.EventFmxTransferOfferResponse): accept, reject, negotiate, terms.</summary>
+	private const string OfferResponse = "32";
+
+	/// <summary>
+	/// The way out of an offer's talks, which answers nothing. The game's IsExitButton alone does not say so: accepting,
+	/// rejecting and negotiating an offer close the talks too and carry it (measured 1 Dec). The way out sends its own event.
+	/// </summary>
+	private static Task<JsonElement?> OfferWayOut() => SpeakToActionWith("Event", ExitNegotiations);
+
 	/// <summary>
 	/// The button standing for the speak-to action whose <paramref name="field"/> reads
 	/// <paramref name="value"/>, or null. Answers that send the same event are told apart by what

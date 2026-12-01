@@ -469,6 +469,17 @@ internal static partial class Program
 			.FirstOrDefault(d => d!.Value.TryGetProperty("Within", out var within)
 				&& within.EnumerateArray().Any(name => name.GetString() == panel));
 
+	/// <summary>
+	/// The views a table's list offers, each with its row; the list's rows that act on a view (copy, rename, delete,
+	/// import, export) are not views. Null when the table did not say which those are: nothing is offered then.
+	/// </summary>
+	private static List<(string Name, int Row)>? TableViews(JsonElement list)
+	{
+		if (!list.TryGetProperty("ViewActions", out var actions)) return null;
+		var acting = actions.EnumerateArray().Select(a => a.GetInt32()).ToHashSet();
+		return list.GetProperty("Choices").EnumerateArray().Select((c, i) => (c.GetString() ?? "", i)).Where(v => !acting.Contains(v.i)).ToList();
+	}
+
 	private static bool Carries(JsonElement rows, string field) =>
 		rows.EnumerateArray().Any(row => row.TryGetProperty(field, out _));
 

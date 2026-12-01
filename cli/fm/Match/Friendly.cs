@@ -119,6 +119,22 @@ internal static partial class Program
 		var typed = string.Join(" ", words);
 		var hits = int.TryParse(typed, out var no) && no >= 1 && no <= panel.Opponents.Count ? [panel.Opponents[no - 1]]
 			: panel.Opponents.Where(o => Fold(o.Team).Contains(Fold(typed), StringComparison.Ordinal)).ToList();
+		// "boluspor'la", "rizesporu": a name said in a sentence carries an ending, or is mistyped; held against the opponents the game offers.
+		if (hits.Count == 0)
+		{
+			var said = new Nl.Text(typed).Words;
+			var fits = panel.Opponents.Select(o => (Opponent: o, Fit: Nl.NameFit.Score(said, o.Team))).Where(f => f.Fit > 0).ToList();
+			hits = [.. fits.Where(f => f.Fit == fits.Max(x => x.Fit)).Select(f => f.Opponent)];
+		}
+		if (hits.Count > 1 && Ui.Interactive)
+		{
+			if (Ui.Ask(L($"Which club: '{typed}'?"), [.. hits.Select(h => h.Team)], cancel: L("None")) is not { } at)
+			{
+				await CloseFriendlyPanel();
+				return 0;
+			}
+			hits = [hits[at]];
+		}
 		if (hits.Count != 1)
 		{
 			await CloseFriendlyPanel();

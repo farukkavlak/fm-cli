@@ -350,8 +350,9 @@ internal static partial class Program
 					.ToList();
 				if (answers.Count > 0)
 				{
-					var actions = await PullEach(answers.Select(c => (Field(c, "Action"), "IsExitButton")).ToList());
-					exit = answers.Zip(actions).Where(p => Field(p.Second, "IsExitButton") == "True")
+					var actions = await PullEach(answers.Select(c => (Field(c, "Action"), "Event,IsExitButton")).ToList());
+					// An offer's answers (accept, reject, negotiate) close its talks and are marked as exits too: they are no way out.
+					exit = answers.Zip(actions).Where(p => Field(p.Second, "IsExitButton") == "True" && Field(p.Second, "Event") is not ("" or OfferResponse))
 						.Select(p => (JsonElement?)p.First).FirstOrDefault();
 				}
 			}

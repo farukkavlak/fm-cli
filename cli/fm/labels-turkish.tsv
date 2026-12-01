@@ -3641,3 +3641,6 @@ The squad numbers to send	Gönderilecek forma numaraları
 An offer for {0} is drawn up, not sent. To look at it: offer   ·   to send: offer "{1}" --yes   ·   to close: offer --close	{0} için teklif hazır, gönderilmedi. Bakmak: offer   ·   göndermek: offer "{1}" --yes   ·   kapatmak: offer --close
 shortlist does not take '{0}'. To add someone: shortlist add "<player>"	shortlist '{0}' almaz. Birini eklemek için: shortlist add "<oyuncu>"
 Contract talks with {0} were left for another page. To go on: contract "{1}"   ·   to leave: contract "{2}" --cancel	{0} ile sözleşme görüşmesi başka sayfaya geçilince yarım kaldı. Devam etmek: contract "{1}"   ·   bırakmak: contract "{2}" --cancel
+{0} → {1}: terms of their own, as on the card	{0} → {1}: kendi şartları, karttaki gibi
+{0} answered with terms of their own (above). Accepting takes these, though the list still shows the old fee.	{0} kendi şartlarıyla cevap verdi (yukarıda). Kabul edersen bunlar geçer; liste hâlâ eski ücreti gösterir.
+Which club: '{0}'?	Hangi kulüp: '{0}'?

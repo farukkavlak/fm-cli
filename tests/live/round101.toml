@@ -1,0 +1,73 @@
+# T219, T204, T206, T225: their counter-offer is never agreed by the tool, the view lists hold views only, a friendly's
+# opponent said with an ending, a club by the nickname the game gives it. Read back from the game, not from what is printed.
+
+[[test]]
+task = "T219"
+name = "terms sent back to a club: their own terms come, nothing is agreed, leaving the talks does not accept"
+at = "offer-stop"
+fresh = true
+repeat = 2
+steps = [
+  { read = "offers", path = "?Club=Samsunspor.0.Player", keep = "b" },
+  { read = "offers", path = "?Club=Samsunspor.0.Status", keep = "was" },
+  { read = "offers", path = "?Club=Samsunspor.0.Fee", keep = "fee" },
+  { run = "offer \"{b!} samsunsporla\" 60K --yes", within = 90 },
+  { read = "offers", path = "?Club=Samsunspor.0.Status", same_as = "was" },
+  { run = "talk leave", rc = "fail" },
+  { read = "offers", path = "?Club=Samsunspor.0.Status", same_as = "was" },
+  { run = "offers \"{b!} samsunspor\" accept --yes", within = 90 },
+  { read = "offers", path = "?Club=Samsunspor.0.Status", differs_from = "was" },
+  { read = "offers", path = "?Club=Samsunspor.0.Fee", differs_from = "fee" },
+]
+
+[[test]]
+task = "T219"
+name = "our own bid sent and its talks left"
+at = "offer-stop"
+fresh = true
+repeat = 2
+steps = [
+  { run = "offer Zedadka 150K --yes", within = 120 },
+  { read = "offers", path = "?Club=Grenoble.#", is = 1 },
+  { read = "offers", path = "?Club=Grenoble.0.Incoming", is = false, live = true },
+  { run = "talk leave", rc = "fail" },
+]
+
+[[test]]
+task = "T219"
+name = "a table's view list holds its views, not what acts on them"
+at = "offer-stop"
+repeat = 2
+steps = [
+  { read = "squad --views", path = "#", is = 16 },
+  { read = "squad --views", path = "3", keep = "v" },
+  { run = "squad --view \"{v!}\"", within = 60 },
+  { run = "squad --view \"Rename Current View...\"", rc = "fail" },
+  { run = "players --view \"Delete Current View...\"", rc = "fail" },
+  { run = "players --view \"{v!}\"", within = 60 },
+  { read = "squad --views", path = "#", is = 16 },
+]
+
+[[test]]
+task = "T206"
+name = "a club by the game's nickname, an offer seen by a sentence"
+at = "offer-stop"
+fresh = true
+repeat = 2
+steps = [
+  { read = "offers", path = "?Club=Rizespor.0.Status", keep = "was" },
+  { term = [ "next", { say = "let me see the atmacalar one", say_tr = "atmacalarınkine bakalım", at = "line", ran = "offers 5" } ], left = "any" },
+  { term = [ "next", { say = "let me see rizespor's", say_tr = "rizesporunkine bakalım", at = "line", ran = "offers 5" } ], left = "any" },
+  { term = [ "next", { say = "let me see the zebralar one", say_tr = "zebralarınkine bakalım", at = "line", not_ran = "offers 5" } ], left = "any" },
+  { read = "offers", path = "?Club=Rizespor.0.Status", same_as = "was" },
+]
+
+[[test]]
+task = "T204"
+name = "a friendly's opponent said with an ending; an unknown one refused"
+at = "offer-stop"
+repeat = 2
+steps = [
+  { run = "friendly galatasarayla", rc = 1, within = 90 },
+  { run = "friendly zzzqx", rc = 64, within = 90 },
+]
