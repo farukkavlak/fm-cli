@@ -6,9 +6,41 @@ namespace FmCli;
 /// </summary>
 internal static partial class Program
 {
+	/// <summary>
+	/// A sentence with an amount at a deal's card: the term it is about, among those that hold an amount, by their names
+	/// alone, and the amount; asked about before it is set. Rows that do something else (sign, send, call off) are never
+	/// meant by it. No row: none of them, or not agreed to; null: no amount in it.
+	/// </summary>
+	internal static (int? Row, long Amount)? AmountSaid(IReadOnlyDictionary<int, string> amounts, string line)
+	{
+		var tokens = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+		if (tokens.Length < 2) return null;
+		var at = Array.FindIndex(tokens, t => t.Any(char.IsDigit));
+		if (at < 0 || tokens[at].Contains('%')) return null;
+		// "20 bin", "3 million": the unit after the number is part of it; a small number alone is no amount ("2 years")
+		var unit = at + 1 < tokens.Length && new Nl.Ctx(new Nl.Text($"{tokens[at]} {tokens[at + 1]}")).Money() is { } two
+			&& new Nl.Ctx(new Nl.Text(tokens[at])).Money() != two;
+		var spoken = new Nl.Ctx(new Nl.Text(unit ? $"{tokens[at]} {tokens[at + 1]}" : tokens[at])).Money()
+			?? (tokens[at].Length >= 3 && tokens[at].All(char.IsDigit) ? tokens[at] : null);
+		if (spoken == null || Money(spoken) is not { } amount) return null;
+
+		var rows = amounts.Keys.ToList();
+		var stop = new HeldStop(LinesKind, [], [.. rows.Select(r => (amounts[r], new[] { "row" }))]);
+		var rest = string.Join(' ', tokens.Where((_, i) => i != at && !(unit && i == at + 1)));
+		if (LinesSaid(stop, rest) is not { Places.Count: > 0 } said) return (null, amount);
+		var place = said.Places.Count == 1 ? said.Places[0]
+			: Ui.Ask(L("Which term?"), [.. said.Places.Select(p => amounts[rows[p]])], cancel: L("None")) is { } one ? said.Places[one] : -1;
+		if (place < 0 || !Confirm($"{amounts[rows[place]]} → {spoken}?")) return (null, amount);
+		return (rows[place], amount);
+	}
+
 	/// <summary>One term, at a terminal: its choice, its amount, its lock, or taking it out.</summary>
 	private static async Task<string?> EditTerm(string route, OfferScreen.Term row)
 	{
+		// Picked by a sentence with its amount: not asked again.
+		if (Ui.AmountPicked() is { } given && row.Amount != null)
+			return await OfferScreen.Type(Fm, row.Amount, given, s => s.Row(row)?.Amount, route);
+
 		// What each way is, by its place: the words are in the game's language.
 		var ways = new List<string>();
 		var kinds = new List<string>();

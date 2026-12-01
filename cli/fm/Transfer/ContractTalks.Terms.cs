@@ -43,6 +43,7 @@ internal static partial class Program
 			var promises = now.Stage == "Promises";
 			var items = new List<string>();
 			var actions = new List<Func<Task<string?>>>();
+			var amounts = new Dictionary<int, string>();
 
 			if (promises && await TalksStep(ConfirmTerms) != null)
 			{
@@ -79,6 +80,7 @@ internal static partial class Program
 			foreach (var row in now.Rows)
 			{
 				items.Add(OfferScreen.MenuLine(row) + (row.Detail.Length > 0 && now.Stage == "Terms" ? $"  ({OfferScreen.SayDetail(row.Detail)})" : ""));
+				if (row.Amount != null) amounts[items.Count - 1] = OfferScreen.Say(row.Label);
 				actions.Add(() => EditTerm("contract", row));
 			}
 			foreach (var option in now.Options.Where(o => o.Lock is { Choices.Count: > 1 }))
@@ -102,7 +104,7 @@ internal static partial class Program
 				actions.Add(CancelTalks);
 			}
 
-			if (Ui.Ask(promises ? L("Promises — choose what to change:") : L("Contract — choose what to change:"), items, cancel: L("Leave it for now (the negotiation stays open)")) is not { } picked)
+			if (Ui.Ask(promises ? L("Promises — choose what to change:") : L("Contract — choose what to change:"), items, cancel: L("Leave it for now (the negotiation stays open)"), amounts: amounts) is not { } picked)
 				return 0;
 
 			var before = await AgentSays();

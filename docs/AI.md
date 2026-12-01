@@ -114,7 +114,8 @@ Order (before T211–T213). New work is added in this file, by id.
   - [ ] Contract talks left for another page are known only from the tool's own opening (no record in the game found): not after
     the session is closed, not for talks opened in the game's window or for another club's player
   - [ ] Match result asked while the event queue is held (1x EN, cleared and asked again): not brought about
-  - [ ] Match day in Turkish: "maçı direkt sonuca geç" was asked first; read sure now (0.87, 1 Dec, no game), not tried live
+  - [ ] Match day's sentences: 28 more examples tried and taken out (36 fresh sentences 27 → 28, the rule asked for two more).
+    A word for a place in a sentence of its own ("ilk on biri göster", "son maçın sonucu neydi") is no answer now: 27 → 30; not tried live
   - [ ] The game froze once (busy loop, 11 h open, memory swapped out) some minutes after the queue was cleared; not seen again
     after a restart, where the queue did not stick, so neither cause is shown
   - [ ] The squad list sent by a sentence: "send the list", "listeyi gönder" are asked first and sent (round107, EN + TR 2/2, a no
@@ -123,7 +124,9 @@ Order (before T211–T213). New work is added in this file, by id.
     daha" and two more are still read as sending: only asked, never sent unasked
   - [ ] A start sometimes takes about 5 minutes more (30 Nov): the game stays at 540 MB before its main menu, the save is not
     the slow part. Not seen since the Mac was restarted; cause not known
-  - [ ] Cards (contract terms) take arrow keys only: a sentence leaves them
+  - [ ] A sentence with an amount at a contract's terms: the term among those with an amount, shown with it and set on a yes (round111,
+    TR + EN 2/2, a no sets nothing). Of 37 fresh sentences 24 find or ask the term (`tests/nl/lines/terms.tsv`), the rest are refused.
+    Not tried on a transfer offer's card; "raise it by 5K" is read as 5K; "2 yıl olsun" is taken for the second row
   - [ ] A free-text question takes another sentence as its answer: told apart for a length, a position and a player's name (round108,
     TR + EN 2/2: two words of a command, no name of the save, are the next line; 4 of 35 real names not in the save read as a command)
   - [ ] Word lists read the arguments (`Rules.cs`): measured 30 Nov, examples cannot replace them with today's data

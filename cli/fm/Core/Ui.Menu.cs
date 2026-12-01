@@ -12,9 +12,20 @@ internal static partial class Ui
 {
 	private const string Off = "\u001b[0m";
 
-	/// <summary>The row picked, or null: left, or another line typed.</summary>
-	private static int? Menu(string title, IReadOnlyList<string> choices, int current, string cancel, bool yesNo)
+	/// <summary>The amount said with the row last picked ("maaşı 20 bin yap"); taken once.</summary>
+	private static long? amountPicked;
+
+	internal static long? AmountPicked()
 	{
+		var amount = amountPicked;
+		amountPicked = null;
+		return amount;
+	}
+
+	/// <summary>The row picked, or null: left, or another line typed.</summary>
+	private static int? Menu(string title, IReadOnlyList<string> choices, int current, string cancel, bool yesNo, IReadOnlyDictionary<int, string>? amounts = null)
+	{
+		amountPicked = null;
 		var rows = choices.Select((c, i) => Plain(c) + (i == current ? L(" ← now") : "")).Append(L(cancel)).ToList();
 		var head = Plain(title).Split('\n');
 		var numbered = !yesNo;
@@ -105,7 +116,15 @@ internal static partial class Ui
 				Console.Write("\u001b[?25h");
 				foreach (var h in head) Console.WriteLine(h);
 				Console.WriteLine($"› {line}");
-				if (Program.MenuSaid(choices.Select(Plain).ToList(), L(cancel), line, yesNo) is { } answer)
+				if (amounts is { Count: > 0 } && Program.AmountSaid(amounts, line) is { } set)
+				{
+					if (set.Row is { } to)
+					{
+						amountPicked = set.Amount;
+						return to;
+					}
+				}
+				else if (Program.MenuSaid(choices.Select(Plain).ToList(), L(cancel), line, yesNo) is { } answer)
 				{
 					if (!answer.Taken) return null;
 					if (answer.Row is { } row) return row < choices.Count ? row : null;

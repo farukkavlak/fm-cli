@@ -1,0 +1,41 @@
+# A contract's terms with an amount, by their names alone, and what is said of them with the amount left out (T219). Written before
+# the code. "= names" then "sentence<TAB>name wanted" (0: none).
+= Wage | Loyalty Bonus | Agent Fee | Appearance Fee | Goal Bonus | Unused Substitute Fee | Wage After Reaching Club League Games
+make the wage	1
+bump his salary to	1
+pay him a week	1
+offer him a year	1
+loyalty bonus to	2
+add a loyalty payment of	2
+give the agent	3
+agent's cut should be	3
+raise the appearance fee to	4
+per game he gets	4
+pay for each appearance	4
+set the goal bonus at	5
+for every goal	5
+bonus per goal scored	5
+when he stays on the bench	6
+substitute fee	6
+wage once he plays enough league games	7
+what would you suggest	0
+is he worth	0
+= Maaş | Sadakat Primi | Temsilci Komisyonu | Maç Başına Ücret | Gol Primi | Maç Kadrosuna Alınma Primi | Belirli Bir Sayıda Lig Maçına Çıktıktan Sonraki Maaşı
+maaşı yap	1
+maaşı düşürelim	1
+yıllık verelim	1
+ücreti olsun	1
+sadakat primi olsun	2
+bağlılık primini çıkar	2
+temsilciye verelim	3
+menajer payı olsun	3
+maç başı yap	4
+her maç için verelim	4
+gol primini yükselt	5
+gol başına verelim	5
+attığı her gol için	5
+yedek kalırsa alsın	6
+kadroya girerse verelim	6
+lig maçlarına çıkınca maaşı olsun	7
+bu oyuncu eder mi	0
+sence kaç vermeliyiz	0
