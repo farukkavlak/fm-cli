@@ -2117,3 +2117,85 @@
 {"tr": "son durumdan farkı", "call": "fm_diff"}
 {"en": "anything different since i last looked", "call": "fm_diff"}
 {"en": "what's moved", "call": "fm_diff"}
+{"tr": "tosto yedeklere geçsin", "call": "fm_tactic_bench"}
+{"tr": "marin'i yedeklere al", "call": "fm_tactic_bench"}
+{"tr": "colombo'yu yedek soyundur", "call": "fm_tactic_bench"}
+{"tr": "bandini yedek soyunsun", "call": "fm_tactic_bench"}
+{"tr": "esposito maçı kulübede başlasın", "call": "fm_tactic_bench"}
+{"tr": "gyasi kulübeye çekilsin", "call": "fm_tactic_bench"}
+{"tr": "maleh ilk on birden çıksın", "call": "fm_tactic_bench"}
+{"tr": "conti ilk on birde başlamasın", "call": "fm_tactic_bench"}
+{"tr": "fazzini kadroda kalsın ama on birde olmasın", "call": "fm_tactic_bench"}
+{"tr": "moretti'yi on birden al, yedek yaz", "call": "fm_tactic_bench"}
+{"tr": "lombardi yedekler arasında dursun", "call": "fm_tactic_bench"}
+{"tr": "fontana ilk 11'e girmesin", "call": "fm_tactic_bench"}
+{"tr": "tosto bugün yedek olsun", "call": "fm_tactic_bench"}
+{"tr": "marin yedek bekle", "call": "fm_tactic_bench"}
+{"tr": "colombo yedek kulübesine otursun", "call": "fm_tactic_bench"}
+{"tr": "bandini yedek kalsın bu hafta", "call": "fm_tactic_bench"}
+{"tr": "esposito'yu yedek bırak", "call": "fm_tactic_bench"}
+{"tr": "gyasi maçın başında oynamasın, kenarda dursun", "call": "fm_tactic_bench"}
+{"tr": "maleh yedeğe yazılsın", "call": "fm_tactic_bench"}
+{"tr": "conti'yi kulübeye yolla", "call": "fm_tactic_bench"}
+{"en": "bench tosto", "call": "fm_tactic_bench"}
+{"en": "bench marin for the next match", "call": "fm_tactic_bench"}
+{"en": "colombo on the bench", "call": "fm_tactic_bench"}
+{"en": "bandini to the bench please", "call": "fm_tactic_bench"}
+{"en": "put esposito on the bench", "call": "fm_tactic_bench"}
+{"en": "send gyasi to the bench", "call": "fm_tactic_bench"}
+{"en": "keep maleh on the bench", "call": "fm_tactic_bench"}
+{"en": "conti should be on the bench", "call": "fm_tactic_bench"}
+{"en": "fazzini starts as a sub", "call": "fm_tactic_bench"}
+{"en": "moretti is a substitute today", "call": "fm_tactic_bench"}
+{"en": "name lombardi as a substitute", "call": "fm_tactic_bench"}
+{"en": "i don't want fontana in the starting eleven", "call": "fm_tactic_bench"}
+{"en": "tosto is not starting", "call": "fm_tactic_bench"}
+{"en": "marin shouldn't start", "call": "fm_tactic_bench"}
+{"en": "leave colombo on the bench", "call": "fm_tactic_bench"}
+{"en": "move bandini out of the eleven to the bench", "call": "fm_tactic_bench"}
+{"en": "esposito out of the lineup, on the bench", "call": "fm_tactic_bench"}
+{"en": "make gyasi a sub for this match", "call": "fm_tactic_bench"}
+{"tr": "tosto biraz ağırdan alsın", "call": "fm_tweak", "args": {"tweak": "EaseOff", "player": "tosto"}}
+{"tr": "marin kendini fazla yormasın", "call": "fm_tweak", "args": {"tweak": "EaseOff", "player": "marin"}}
+{"tr": "colombo temposunu düşürsün", "call": "fm_tweak", "args": {"tweak": "EaseOff", "player": "colombo"}}
+{"tr": "bandini rahat oynasın", "call": "fm_tweak", "args": {"tweak": "EaseOff", "player": "bandini"}}
+{"tr": "esposito'ya söyle kendini zorlamasın", "call": "fm_tweak", "args": {"tweak": "EaseOff", "player": "esposito"}}
+{"tr": "gyasi enerjisini korusun", "call": "fm_tweak", "args": {"tweak": "EaseOff", "player": "gyasi"}}
+{"en": "ease off tosto", "call": "fm_tweak", "args": {"tweak": "EaseOff", "player": "tosto"}}
+{"en": "tell marin to ease off", "call": "fm_tweak", "args": {"tweak": "EaseOff", "player": "marin"}}
+{"en": "colombo should ease off", "call": "fm_tweak", "args": {"tweak": "EaseOff", "player": "colombo"}}
+{"en": "bandini can take it easy", "call": "fm_tweak", "args": {"tweak": "EaseOff", "player": "bandini"}}
+{"en": "get esposito to take it easy for a while", "call": "fm_tweak", "args": {"tweak": "EaseOff", "player": "esposito"}}
+{"en": "gyasi, ease off a bit", "call": "fm_tweak", "args": {"tweak": "EaseOff", "player": "gyasi"}}
+{"tr": "tosto kendini yormayı bıraksın, normale dönsün", "call": "fm_tweak", "args": {"tweak": "EaseOff", "player": "tosto", "off": true}}
+{"tr": "marin artık ağırdan almasın", "call": "fm_tweak", "args": {"tweak": "EaseOff", "player": "marin", "off": true}}
+{"tr": "colombo için ağırdan almayı kapat", "call": "fm_tweak", "args": {"tweak": "EaseOff", "player": "colombo", "off": true}}
+{"en": "stop tosto easing off", "call": "fm_tweak", "args": {"tweak": "EaseOff", "player": "tosto", "off": true}}
+{"en": "turn off ease off for marin", "call": "fm_tweak", "args": {"tweak": "EaseOff", "player": "marin", "off": true}}
+{"en": "colombo no longer needs to ease off", "call": "fm_tweak", "args": {"tweak": "EaseOff", "player": "colombo", "off": true}}
+{"tr": "tosto işi basit tutsun", "call": "fm_tweak", "args": {"tweak": "KeepItSimple", "player": "tosto"}}
+{"tr": "marin'e söyle basit oynasın", "call": "fm_tweak", "args": {"tweak": "KeepItSimple", "player": "marin"}}
+{"tr": "colombo riske girmesin, sade oynasın", "call": "fm_tweak", "args": {"tweak": "KeepItSimple", "player": "colombo"}}
+{"en": "tosto should keep it simple", "call": "fm_tweak", "args": {"tweak": "KeepItSimple", "player": "tosto"}}
+{"en": "get marin to keep it simple", "call": "fm_tweak", "args": {"tweak": "KeepItSimple", "player": "marin"}}
+{"en": "colombo, keep it simple", "call": "fm_tweak", "args": {"tweak": "KeepItSimple", "player": "colombo"}}
+{"tr": "bandini özgürce oynasın", "call": "fm_tweak", "args": {"tweak": "ExpressYourself", "player": "bandini"}}
+{"tr": "esposito yeteneğini göstersin", "call": "fm_tweak", "args": {"tweak": "ExpressYourself", "player": "esposito"}}
+{"tr": "gyasi bildiği gibi oynasın", "call": "fm_tweak", "args": {"tweak": "ExpressYourself", "player": "gyasi"}}
+{"en": "let bandini express himself", "call": "fm_tweak", "args": {"tweak": "ExpressYourself", "player": "bandini"}}
+{"en": "esposito should express himself", "call": "fm_tweak", "args": {"tweak": "ExpressYourself", "player": "esposito"}}
+{"en": "gyasi, express yourself", "call": "fm_tweak", "args": {"tweak": "ExpressYourself", "player": "gyasi"}}
+{"tr": "maleh rakibinin üstüne gitsin", "call": "fm_tweak", "args": {"tweak": "EngageYourOpponent", "player": "maleh"}}
+{"tr": "conti karşısındakine yüklensin", "call": "fm_tweak", "args": {"tweak": "EngageYourOpponent", "player": "conti"}}
+{"en": "maleh, engage your opponent", "call": "fm_tweak", "args": {"tweak": "EngageYourOpponent", "player": "maleh"}}
+{"en": "conti should engage his opponent", "call": "fm_tweak", "args": {"tweak": "EngageYourOpponent", "player": "conti"}}
+{"en": "tell fazzini to engage his opponent", "call": "fm_tweak", "args": {"tweak": "EngageYourOpponent", "player": "fazzini"}}
+{"en": "sub tosto for marin", "call": "fm_sub"}
+{"en": "bring colombo off and put bandini on", "call": "fm_sub"}
+{"en": "take esposito off and send gyasi on", "call": "fm_sub"}
+{"en": "sub maleh off", "call": "fm_sub"}
+{"en": "conti comes off, fazzini comes on", "call": "fm_sub"}
+{"tr": "tosto çıksın marin girsin", "call": "fm_sub"}
+{"tr": "colombo oyundan çıksın yerine bandini", "call": "fm_sub"}
+{"tr": "esposito'yu değiştir gyasi'yi al", "call": "fm_sub"}
+{"tr": "maleh 70'te girsin", "call": "fm_sub"}

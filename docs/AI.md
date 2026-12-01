@@ -95,10 +95,12 @@ Order (before T211–T213). New work is added in this file, by id.
 - [ ] T216 Transfers by talking: find ("sol bek ara, 23 yaş altı, 2 milyona kadar"), shortlist, bid, haggle, sell
   - [ ] The model reads English "negotiate with X over Y" near `contract` (a real double meaning): the list shows both
 - [ ] T217 The week by talking: training, intensity, the tactic and roles, who plays
-  - [ ] `fm_tactic_bench` is in the list but not sure (1 Dec, no game): "bench rinaldi" 0.61, "rinaldi yedek kalsın" is
-    `tactic player` 0.66; "rinaldi yedeğe geçsin" is `sub` 0.93 with nobody in it
+  - [ ] 82 more examples for bench, a player's tweak and subs (1 Dec, no game): 31 new sentences 16 → 22 right, the
+    whole exam the same (±0.1). Still wrong: "ferrari maça yedek başlasın", "greco ilk on birde olmasın" (`tactic player`,
+    not sure, so asked); not tried live
 - [ ] T218 Match day by talking: the XI and tactic asked, the match played, shouts, subs and tweaks in it, half time and the end told
-  - [ ] A tweak sentence's share is often under sure (a list, or a yes/no with one choice): "ease off koşar" 0.47 (1 Dec, no game)
+  - [ ] "ease off romano" reads as `sub` (0.73, asked); "take ferrari off and bring greco on" splits into `player` + `sub`
+    while sure (1.00): the one sure and wrong of the 31 (1 Dec, no game)
   - [ ] A player's own tweaks by a sentence (`PlayerTweakIds`, the game's ids; `/tweaks?names=1` names them in the game's language).
     round97, 29 Nov, `FM_AI_OFF=1`: TR 3/3, but reps 2–3 ran what rep 1's Enter had taught, and the read counts a waiting change
     as on (rep 3's was still waiting after 60 s, cause not known). EN failed: "tell koşar to ease off" set it, "turn off ease off
