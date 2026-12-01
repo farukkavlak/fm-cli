@@ -618,6 +618,12 @@ internal static partial class Program
 				.Cast<JsonElement?>()
 				.FirstOrDefault(c => !Field(c!.Value, "Events").Contains("ClosePanel", StringComparison.Ordinal));
 
+			// The talk's lines were read before these buttons: drawn in between, the stop has both and its Continue would pass
+			// the talk by unasked. A line among the same buttons sends it round again, to be asked.
+			if (button != null && !passTalks && spoke != flow && controls.EnumerateArray().Any(c => Field(c, "Name") == "StandardButton"
+				    && Field(c, "Events").Contains("SpeakToAction", StringComparison.Ordinal) && Field(c, "Enabled") == "True" && Field(c, "Label").Length > 0))
+				continue;
+
 			// With the ball in play the clock moves. One that has stood still this long, with no
 			// Continue to press, means the game has stopped for a decision of its own accord —
 			// an injury opens the tactics screen and waits for a substitution.

@@ -88,6 +88,9 @@ Order (before T211–T213). New work is added in this file, by id.
 - [ ] T221 The game's own lines by words: a message's answers, talk and press lines picked by a sentence held against
   the lines as shown; sent by index or id
   - [ ] Team talks and the tunnel interview in `match` (a terminal), by number or words: coded, not tried live (Faruk)
+  - [ ] A line by words in a talk is not shown live (asked, not said); the talk said by its number is (round104, EN + TR)
+  - [ ] The dressing-room talk once passed by unasked (EN, 1 Dec): the lines and the buttons were two reads, the screen drawn in
+    between. Brought about by a forced empty read, EN + TR: before, passed; now, asked. The one seen was not watched itself
 - [ ] T223 Readable output: find the outputs that read better as a table or with dividers, then do them in one round
   - [ ] `health` injured and tired tables not seen live (no injured or tired player in the scenario)
   - Left as they are: label/value blocks (`board`, `club`, `finances`, `supporters`, `facilities`) read fine;
