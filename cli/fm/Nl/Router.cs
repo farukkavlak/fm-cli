@@ -13,7 +13,11 @@ namespace FmCli.Nl;
 /// </summary>
 internal static partial class Router
 {
-	public sealed record Call(string Tool, JsonObject Args, List<string> Ask, double Score);
+	public sealed record Call(string Tool, JsonObject Args, List<string> Ask, double Score)
+	{
+		/// <summary>An argument asked for that is one of a few values near alike: those values.</summary>
+		public Dictionary<string, List<string>> Near { get; init; } = [];
+	}
 
 	public sealed record Result(List<Call> Calls, List<(string Tool, double Score)> Others);
 
@@ -148,7 +152,7 @@ internal static partial class Router
 			ctx.Ask(need);
 		foreach (var (_, when, unless, need) in Needs.Where(n => n.Tool == tool))
 			if (ctx.Args.ContainsKey(when) && (unless is null || !ctx.Args.ContainsKey(unless))) ctx.Ask(need);
-		return new Call(tool, ctx.Args, ctx.Asks, score);
+		return new Call(tool, ctx.Args, ctx.Asks, score) { Near = ctx.Near };
 	}
 
 	/// <summary>
@@ -277,7 +281,8 @@ internal static partial class Router
 			model = Path.GetFullPath(model.Replace("~", Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)));
 			// kept to the end: the readers below ask the model too
 			var embedder = new Embedder(model);
-			ListKinds.Current = new ListKinds(embedder, model);
+			ListKinds.Current = new ArgKinds(embedder, "list-answers.tsv", model);
+			TweakKinds.Current = new ArgKinds(embedder, "tweak-answers.tsv", model);
 			var near = new Neighbours(embedder, Neighbours.Examples(Opt("--cases") ?? "tests/nl", withHeld: false), model);
 			// tools/nl-learn.py: sentences taught as if the user had picked them
 			if (Opt("--learned-weight") is { } lw) Neighbours.LearnedWeight = float.Parse(lw, System.Globalization.CultureInfo.InvariantCulture);

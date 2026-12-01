@@ -1,0 +1,55 @@
+# The tweak a sentence in a match asks (the game's id), "-" for none named. Written before the examples (T218).
+EaseOff	koşar biraz ağırdan alsın
+EaseOff	koşar kendini yormasın
+EaseOff	ferrari yavaşlasın biraz
+EaseOff	tell koşar to take it easy
+EaseOff	rossi should slow down a bit
+KeepItSimple	bekir işi karıştırmasın, sade oynasın
+KeepItSimple	conti kısa ve güvenli oynasın
+KeepItSimple	tell bekir no fancy stuff
+MakeSomethingHappen	koşar bir hamle yapsın artık
+MakeSomethingHappen	ferrari bize bir pozisyon yaratsın
+MakeSomethingHappen	get rossi to create something
+ExpressYourself	conti içinden geldiği gibi oynasın
+ExpressYourself	koşar serbest takılsın sahada
+ExpressYourself	let rossi play his own game freely
+StickToThePlan	bekir taktiğin dışına çıkmasın
+StickToThePlan	conti verilen göreve uysun
+StickToThePlan	tell bekir to follow the instructions
+EngageYourOpponent	koşar adamına yapışsın
+EngageYourOpponent	bekir rakibine bastırsın
+EngageYourOpponent	tell rossi to get tight on his man
+TakeABreather	biraz dinlenelim topla
+TakeABreather	let's slow it down and rest
+LockItDown	skoru koruyalım, kapanalım iyice
+LockItDown	let's shut the game down
+ThrowTheKitchenSink	her şeyimizle yüklenelim
+ThrowTheKitchenSink	go all out, we need a goal
+GkUpForSetPieces	kornerde kalecimiz de gelsin
+GkUpForSetPieces	send our goalkeeper forward for corners
+GoLong	topu ileri şişirelim
+GoLong	hit it long to the striker
+PlayOutTheBack	savunmadan pasla çıkalım
+PlayOutTheBack	build from defence with short passes
+PlayWithMoreUrgency	daha hızlı ve istekli oynayın
+PlayWithMoreUrgency	play quicker, hurry up
+PlayWithMorePatience	acele etmeyin, sabırlı olalım biraz
+PlayWithMorePatience	don't rush it
+GetPhysical	ikili mücadelelerde sert olun
+GetPhysical	be stronger in the duels
+ExploitTheWidth	kanatları daha çok kullanalım
+ExploitTheWidth	spread the play wide
+GoNarrower	ortadan oynayalım, açılmayın
+GoNarrower	keep it compact through the middle
+Disrupt	rakibin ritmini kıralım
+Disrupt	break up their rhythm
+PressAggressively	önde daha agresif basalım
+PressAggressively	close them down hard
+PressLessAggressively	bu kadar önde basmayalım
+PressLessAggressively	ease the pressing
+SwapWings	sağ ve sol kanat yer değiştirsin
+SwapWings	have the wingers change sides
+-	hangi ince ayarlar var
+-	koşarın ince ayarlarını göster
+-	which tweaks are on
+-	what tweaks can i give rossi

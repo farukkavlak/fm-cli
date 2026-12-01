@@ -29,6 +29,7 @@
     <EmbeddedResource Include="Nl/common-words.txt" LogicalName="common-words.txt" />
     <EmbeddedResource Include="Nl/stop-answers.tsv" LogicalName="stop-answers.tsv" />
     <EmbeddedResource Include="Nl/list-answers.tsv" LogicalName="list-answers.tsv" />
+    <EmbeddedResource Include="Nl/tweak-answers.tsv" LogicalName="tweak-answers.tsv" />
     <!-- the router's example sentences: the nearest ones vote for the tool -->
     <EmbeddedResource Include="../../tests/nl/*.jsonl" LogicalName="nl/%(Filename)%(Extension)" />
     <EmbeddedResource Include="../../tests/nl/train/*.jsonl" LogicalName="nl/train/%(Filename)%(Extension)" />

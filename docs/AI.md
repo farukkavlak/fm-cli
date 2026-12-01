@@ -101,8 +101,9 @@ Order (before T211–T213). New work is added in this file, by id.
   - [ ] `fm_tactic_bench` is not sure ("ferrari maça yedek başlasın" is `tactic player`). 82 + 12 examples tried and taken out:
     the fresh exam went 53 → 54 right of 71, sure and wrong 8 → 8 (82) and 9 (94); the rule asked for 3 more right
 - [ ] T218 Match day by talking: the XI and tactic asked, the match played, shouts, subs and tweaks in it, half time and the end told
-  - [ ] "koşar biraz ağırdan alsın" in a match: the tool is offered, its tweak and player are not read (an empty `tweak` ran,
-    it only lists); more examples do not fix it, the argument reader does (round104, TR)
+  - [ ] A tweak in words the list does not know is read by examples, or asked between the three nearest (round109, TR + EN 2/2, read
+    back on; left, nothing changes). Of 54 fresh sentences 34 still go to another tool first (the tool's pick, not the argument):
+    right or asked 3 → 19, none wrong
   - [ ] A player's own tweaks by a sentence (`PlayerTweakIds`, the game's ids; `/tweaks?names=1` names them in the game's language).
     round97, 29 Nov, `FM_AI_OFF=1`: TR 3/3, but reps 2–3 ran what rep 1's Enter had taught, and the read counts a waiting change
     as on (rep 3's was still waiting after 60 s, cause not known). EN failed: "tell koşar to ease off" set it, "turn off ease off

@@ -309,7 +309,24 @@ internal static partial class Router
 				{
 					if (c.Name() is string who) c.Set("player", who); else c.Ask("player");
 				}
-				if (c.Has("sifirla", "reset")) c.Set("reset", c.Has("bireysel", "individual") ? "individual" : c.Has("hepsi", "all") ? "all" : "team");
+				// Said in words the list does not know: by the model, taken or asked. Off only by its own plain word.
+				if (tweak == null && !c.Has("ince ayar*", "tweak*", "sifirla", "reset"))
+				{
+					var (read, near, man) = TweakKinds.Read(c);
+					if (read != null || near.Count > 0)
+					{
+						c.Set("player", man);
+						if (read != null) c.Set("tweak", read);
+						else
+						{
+							c.Ask("tweak");
+							c.Near["tweak"] = near;
+						}
+						if (c.W.Any(w => w is "kapat" or "kaldir") || c.Find("turn off") >= 0 || c.Find("take off") >= 0) c.Set("off", true);
+					}
+				}
+				// spelled out: "rest" is one letter off "reset", and a reset changes the match
+				if (c.W.Any(w => w.StartsWith("sifirla", StringComparison.Ordinal) || w.StartsWith("reset", StringComparison.Ordinal))) c.Set("reset", c.Has("bireysel", "individual") ? "individual" : c.Has("hepsi", "all") ? "all" : "team");
 				// Not inside the tweak's own words: "kanatları" is one letter off "kapat".
 				bool Outside(string cue)
 				{

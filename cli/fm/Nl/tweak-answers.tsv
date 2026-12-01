@@ -1,0 +1,112 @@
+# The tweak a sentence in a match asks, by example: the game's id (FM.UI.TacticalTweak), "-" for none named. Read by the model
+# (Nl/TweakKinds.cs) where the word list reads none. Test: tests/nl/fresh/2026-12-02-tweak.tsv, never a copy of a line here.
+EaseOff	temkinli oynasın
+EaseOff	ağırdan alsın
+EaseOff	kendini zorlamasın
+EaseOff	temposunu düşürsün
+EaseOff	geri çekilsin biraz
+EaseOff	ease off
+EaseOff	he should take it slower
+EaseOff	go easy, save yourself
+KeepItSimple	basit oynasın
+KeepItSimple	basit tutsun
+KeepItSimple	süslü hareket yapmasın
+KeepItSimple	risk almadan pas versin
+KeepItSimple	keep it simple
+KeepItSimple	play simple passes
+KeepItSimple	no tricks, play safe
+MakeSomethingHappen	bir şeyler yapsın
+MakeSomethingHappen	bir şeyler üretsin
+MakeSomethingHappen	fark yaratsın
+MakeSomethingHappen	maçın kaderini değiştirsin
+MakeSomethingHappen	make something happen
+MakeSomethingHappen	he must produce a moment
+MakeSomethingHappen	be the difference
+ExpressYourself	kendini göstersin
+ExpressYourself	özgür oynasın
+ExpressYourself	yeteneğini konuştursun
+ExpressYourself	express himself
+ExpressYourself	play with freedom
+ExpressYourself	do what he likes on the ball
+StickToThePlan	plana sadık kalsın
+StickToThePlan	plana bağlı kalsın
+StickToThePlan	görevinden şaşmasın
+StickToThePlan	stick to the plan
+StickToThePlan	do as he was told
+StickToThePlan	keep to his role
+EngageYourOpponent	rakibiyle temasa geçsin
+EngageYourOpponent	rakibinin üstüne gitsin
+EngageYourOpponent	adamını bırakmasın
+EngageYourOpponent	karşısındakine yüklensin
+EngageYourOpponent	engage your opponent
+EngageYourOpponent	go at his man
+EngageYourOpponent	stay close to his marker
+TakeABreather	soluklanalım
+TakeABreather	nefes alalım
+TakeABreather	topu tutup toparlanalım
+TakeABreather	take a breather
+TakeABreather	catch our breath
+LockItDown	kepenkleri indir
+LockItDown	skoru tutalım, arkayı kapatalım
+LockItDown	gol yemeyelim, kapanın
+LockItDown	lock it down
+LockItDown	shut up shop
+LockItDown	hold on to the lead
+ThrowTheKitchenSink	tüm kozları oyna
+ThrowTheKitchenSink	ne varsa saldıralım
+ThrowTheKitchenSink	throw the kitchen sink
+ThrowTheKitchenSink	throw everyone forward
+GkUpForSetPieces	kaleci duran toplarda ileri çıksın
+GkUpForSetPieces	kaleci kornere gitsin
+GkUpForSetPieces	goalkeeper up for set pieces
+GkUpForSetPieces	keeper goes up for the corner
+GoLong	uzun oynayalım
+GoLong	uzun toplarla oynayın
+GoLong	go long
+GoLong	play long balls
+PlayOutTheBack	geriden oyun kuralım
+PlayOutTheBack	kaleciden pasla başlayalım
+PlayOutTheBack	play out from the back
+PlayOutTheBack	start it short from the keeper
+PlayWithMoreUrgency	acil oynayın
+PlayWithMoreUrgency	vakit azaldı, tempoyu artırın
+PlayWithMoreUrgency	play with more urgency
+PlayWithMoreUrgency	get the ball forward faster
+PlayWithMorePatience	sabırlı oynayalım
+PlayWithMorePatience	topu dolaştırın, aceleye gerek yok
+PlayWithMorePatience	play with more patience
+PlayWithMorePatience	take your time on the ball
+GetPhysical	fiziksel oynayın
+GetPhysical	sert girin, yumuşak kalmayın
+GetPhysical	get physical
+GetPhysical	get stuck in, win the battles
+ExploitTheWidth	genişliği kullanalım
+ExploitTheWidth	kenarlardan gidelim
+ExploitTheWidth	exploit the width
+ExploitTheWidth	use the flanks
+GoNarrower	dar oynayalım
+GoNarrower	merkezde toplanalım
+GoNarrower	go narrower
+GoNarrower	play through the centre
+Disrupt	rakibin oyununu bozalım
+Disrupt	oyunu keselim, durduralım onları
+Disrupt	disrupt them
+Disrupt	stop their flow
+PressAggressively	agresif pres yapalım
+PressAggressively	üstlerine çıkalım, baskıyı artıralım
+PressAggressively	press aggressively
+PressAggressively	press them high and hard
+PressLessAggressively	presi azaltalım
+PressLessAggressively	daha az pres yapalım
+PressLessAggressively	press less aggressively
+PressLessAggressively	drop the press
+SwapWings	kanatları değiştir
+SwapWings	kanatlar yer değişsin
+SwapWings	swap the wings
+SwapWings	switch the wide men over
+-	ince ayarlar neler
+-	ince ayarlarını göster oyuncunun
+-	hangi ince ayar açık
+-	show the tweaks
+-	list his tweaks
+-	what tweaks do we have

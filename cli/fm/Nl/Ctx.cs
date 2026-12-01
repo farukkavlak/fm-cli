@@ -32,6 +32,8 @@ internal sealed partial class Ctx(Text text, string? tool = null)
 	public string[] W => T.Words;
 	public readonly JsonObject Args = [];
 	public readonly List<string> Asks = [];
+	/// <summary>An argument asked for that is one of a few values: those (Call.Near).</summary>
+	public readonly Dictionary<string, List<string>> Near = [];
 
 	public void Set(string key, JsonNode? value)
 	{

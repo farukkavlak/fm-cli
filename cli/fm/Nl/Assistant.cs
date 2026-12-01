@@ -208,7 +208,8 @@ internal static partial class Program
 			Console.WriteLine(L("Getting the language model ready (only the first time, about half a minute)…"));
 		embedder = new Embedder(dir);
 		near = new Neighbours(embedder, examples, dir);
-		ListKinds.Current = new ListKinds(embedder, dir);
+		ListKinds.Current = new ArgKinds(embedder, "list-answers.tsv", dir);
+		TweakKinds.Current = new ArgKinds(embedder, "tweak-answers.tsv", dir);
 		learnedFrom = null;
 		return Taught(near, dir);
 	}
@@ -335,6 +336,7 @@ internal static partial class Program
 	/// </summary>
 	internal static readonly Dictionary<string, string> Questions = new()
 	{
+		["fm_tweak.tweak"] = "Which tactical tweak?",
 		["fm_match.mode"] = "How do you want to play the match?",
 		["fm_approach.move"] = "What kind of move?",
 		["fm_scout_focus.action"] = "What to do with the recruitment focus?",
@@ -468,10 +470,10 @@ internal static partial class Program
 				if (NextLine != null) return false;
 				continue;
 			}
-			var choices = schema?["enum"] is JsonArray e ? e.Select(c => c!.GetValue<string>()).ToList() : [];
+			var choices = call.Near.TryGetValue(name, out var few) ? few : schema?["enum"] is JsonArray e ? e.Select(c => c!.GetValue<string>()).ToList() : [];
 			if (choices.Count > 0)
 			{
-				var shown = choices.Select(c => ChoiceText(call.Tool, name, c)).ToList();
+				var shown = choices.Select(c => call.Tool == "fm_tweak" && name == "tweak" ? TweakWord(c) : ChoiceText(call.Tool, name, c)).ToList();
 				// the menu takes its number, its words or the arrows; a sentence that is none of them is the next line
 				if (Ui.Interactive)
 				{
