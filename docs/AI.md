@@ -148,8 +148,8 @@ Order (before T211–T213). New work is added in this file, by id.
 - [ ] T227 Release: notes since v0.9.5, a clean install test (curl + brew), the NL model released again if it changed
   (it did not: two retrains were worse on final, `mpnet-l-q` stays)
 - [ ] T229 A fresh exam before any next examples or retrain (`tests/nl/fresh`; that of 1 Dec has been used: 71 sentences)
-  - [ ] Sure and wrong, left after the split rule (round106, EN + TR): "kaptan kim olsun sence" gives `captains` the name "senc"
-    (nobody's in that save); `captains` answers the game's own "are you sure" itself. Only reads: "kadroda kimler var bi bakayım"
+  - [ ] Sure and wrong, left after the split rule (round106, EN + TR): "kaptan kim olsun sence" asks who (round110, TR + EN 2/2;
+    "bence kaptan bekir olsun" is Bekir). To decide (Faruk): `captains` answers the game's own "are you sure" itself. Only reads: "kadroda kimler var bi bakayım"
     is `doctor`, "sence messi mi ronaldo mu" `compare`
   - [ ] The split rule was chosen on 13-multi (25 wrong splits that change the game: 4 run unasked, 5 of 76 right ones asked;
     in a match 8 of 76): count it again on sentences it has not seen

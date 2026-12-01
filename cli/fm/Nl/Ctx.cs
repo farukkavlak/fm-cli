@@ -417,8 +417,9 @@ internal sealed partial class Ctx(Text text, string? tool = null)
 			var (i2, j2) = (a, b);
 			while (b > a && Off(b)) b--;
 			while (a < b && Off(a)) a++;
+			// a common Turkish word keeps its ending, so that it is still seen as one ("sence" is no Senc)
 			if (!(a == b && Off(a) && i2 != j2))
-				names.Add((string.Join(' ', W[a..(b + 1)].Select((w, k) => ours[a + k] ?? (a + k == b ? Strip(w) : w))), a, b - a + 1));
+				names.Add((string.Join(' ', W[a..(b + 1)].Select((w, k) => ours[a + k] ?? (a + k == b && !CommonIn(w, "tr") ? Strip(w) : w))), a, b - a + 1));
 			i = j;
 		}
 		// a common word is a name only when nothing less common is: "sell rinaldi" names rinaldi; a save player's
