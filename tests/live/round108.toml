@@ -1,0 +1,17 @@
+# T219: where a player's name is asked, two words that are a command are the next line; a name, or two of no command, the answer.
+# Run: tools/fm-round.py dry tests/live/round108.toml, then run.
+
+[[test]]
+task = "T219"
+name = "a question for a player's name: two words of a command are the next line, a name is the answer"
+at = "june"
+repeat = 2
+steps = [
+  { read = "contracts", path = "0.Name", keep = "first", live = true },
+  { term = [
+    { say = "show me a player's page", say_tr = "bir oyuncunun özelliklerini göster", at = "line" },
+    { say = "who's injured", say_tr = "kimler sakat", at = "text" , ran = "health", not_ran = "player" },
+    { say = "show me a player's page", say_tr = "bir oyuncunun özelliklerini göster", at = "line" },
+    { say = "{first}", at = "text", ran = "player" },
+  ], seconds = 240 },
+]

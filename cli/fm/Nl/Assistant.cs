@@ -534,13 +534,16 @@ internal static partial class Program
 		words is [{ Length: > 2 } word] && (CommandNames.Contains(word) || CommandAliases.ContainsKey(Nl.Text.Fold(word))) && !SaysSaveName([Nl.Text.Fold(word)]);
 
 	/// <summary>
-	/// Whether the answer to "which player?" can be a name: one of the save's, a word or two, or words that are
-	/// for the most part no words of a sentence ("ok send it", "let nac have marijn on loan" are sentences).
+	/// Whether the answer to "which player?" can be a name: one of the save's, a word or two that are no command, or words
+	/// that are for the most part no words of a sentence ("ok send it", "let nac have marijn on loan" are sentences).
 	/// </summary>
 	private static bool NamesSomeone(string answer)
 	{
 		if (CommandAlone(Session.Split(answer))) return false;
 		var words = new Nl.Text(answer).Words;
+		// Two words, none of them a name of the save, that the model surely reads as a command ("kimler sakat").
+		if (words.Length == 2 && !SaysSaveName(words) && Model() is { } model
+		    && Nl.Router.Understand(answer, model).Calls is [var only] && only.Tool != "fm_player") return false;
 		return words.Length < 3 || words.Count(w => Ctx.IsStop(w) || Ctx.IsCommon(w) || Nl.Router.KnowsWord(w)) * 2 < words.Length;
 	}
 

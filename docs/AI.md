@@ -123,7 +123,8 @@ Order (before T211–T213). New work is added in this file, by id.
   - [ ] A start sometimes takes about 5 minutes more (30 Nov): the game stays at 540 MB before its main menu, the save is not
     the slow part. Not seen since the Mac was restarted; cause not known
   - [ ] Cards (contract terms) take arrow keys only: a sentence leaves them
-  - [ ] A free-text question takes another sentence as its answer; told apart for a length, a position and a player's name (not seen live)
+  - [ ] A free-text question takes another sentence as its answer: told apart for a length, a position and a player's name (round108,
+    TR + EN 2/2: two words of a command, no name of the save, are the next line; 4 of 35 real names not in the save read as a command)
   - [ ] Word lists read the arguments (`Rules.cs`): measured 30 Nov, examples cannot replace them with today's data
     (right tool given, 252 held: lists 95%, nearest examples 72%, a plain classifier 76%). Next: many more examples per
     argument value, tool and argument learned together, a list deleted only where the model beats it
