@@ -133,7 +133,8 @@ Order (before T211–T213). New work is added in this file, by id.
     (right tool given, 252 held: lists 95%, nearest examples 72%, a plain classifier 76%). Next: many more examples per
     argument value, tool and argument learned together, a list deleted only where the model beats it
   - [ ] Once at match day the player search said "no such player" (3 later tries fine)
-  - [ ] A reply sent just after another reply once said "no message has '<subject>'" (EN, 1 Dec); the next try found it
+  - [ ] A reply sent just after another reply once said "no message has '<subject>'" (EN, 1 Dec); the next try found it; 40 messages opened one after
+    another did not bring it about (2 Dec, opened only, none answered)
 
 ## Open
 
