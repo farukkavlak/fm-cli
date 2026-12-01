@@ -1,0 +1,71 @@
+{"tr": "kadroda kimler var bi bakayım", "call": "fm_squad", "where": "free", "by": "claude"}
+{"tr": "seneye kimlerin sözleşmesi bitiyor", "call": "fm_contracts", "or": [{"call": "fm_contract"}], "where": "free", "by": "claude"}
+{"tr": "transfere ne kadar paramız kaldı", "call": "fm_budget", "or": [{"call": "fm_finances"}], "where": "free", "by": "claude"}
+{"tr": "önümüzdeki maçlar kimlerle", "call": "fm_fixtures", "where": "free", "by": "claude"}
+{"tr": "ligde kaçıncıyız", "call": "fm_table", "where": "free", "by": "claude"}
+{"tr": "şu an sakat olan var mı takımda", "call": "fm_health", "where": "free", "by": "claude"}
+{"tr": "haftaya oynayacağımız takım nasıl, güçlü mü", "call": "fm_opponent", "or": [{"call": "fm_prep"}], "where": "free", "by": "claude"}
+{"tr": "kalafat bu hafta kenarda otursun", "call": "fm_tactic_bench", "where": "free", "by": "claude"}
+{"tr": "salifou'yu ilk on birden çıkar, kulübeye gelsin", "call": "fm_tactic_bench", "where": "free", "by": "claude"}
+{"tr": "soldo stoperde başlasın", "call": "fm_tactic_player", "where": "free", "by": "claude"}
+{"tr": "dadük çok yoruldu, idmanda az yüklenelim ona", "call": "fm_intensity", "where": "free", "by": "claude"}
+{"tr": "hrelja'ya kaleci değil orta saha çalıştıralım", "call": "fm_training", "where": "free", "by": "claude"}
+{"tr": "altınöz'ü satışa çıkaralım artık", "call": "fm_listing", "where": "free", "by": "claude"}
+{"tr": "bu çocuğu bi gözlemci izlesin, adı mert çölgeçen", "call": "fm_scout_player", "where": "free", "by": "claude"}
+{"tr": "ucuz bir sağ bek lazım bize", "call": "fm_targets", "or": [{"call": "fm_players"}], "where": "free", "by": "claude"}
+{"tr": "bizim oyunculara gelen teklif var mı", "call": "fm_offers", "where": "free", "by": "claude"}
+{"tr": "kaptan kim olsun sence, şu an kimde", "call": "fm_captains", "where": "free", "by": "claude"}
+{"tr": "hadi günü ilerlet", "call": "fm_next", "where": "free", "by": "claude"}
+{"tr": "yönetim benden memnun mu", "call": "fm_board", "where": "free", "by": "claude"}
+{"tr": "takımda mutsuz olan kim", "call": "fm_happiness", "where": "free", "by": "claude"}
+{"en": "who have we got in the team", "call": "fm_squad", "where": "free", "by": "claude"}
+{"en": "whose deal is up next summer", "call": "fm_contracts", "or": [{"call": "fm_contract"}], "where": "free", "by": "claude"}
+{"en": "where are we in the league", "call": "fm_table", "where": "free", "by": "claude"}
+{"en": "leave kalafat out, he can sit on the side", "call": "fm_tactic_bench", "where": "free", "by": "claude"}
+{"en": "salifou's not starting this weekend", "call": "fm_tactic_bench", "where": "free", "by": "claude"}
+{"en": "play soldo at centre back", "call": "fm_tactic_player", "where": "free", "by": "claude"}
+{"en": "dadük looks shattered, go light on him in training", "call": "fm_intensity", "where": "free", "by": "claude"}
+{"en": "altınöz can go, put him up for sale", "call": "fm_listing", "where": "free", "by": "claude"}
+{"en": "i need a cheap right back", "call": "fm_targets", "or": [{"call": "fm_players"}], "where": "free", "by": "claude"}
+{"en": "has anyone bid for our lads", "call": "fm_offers", "where": "free", "by": "claude"}
+{"en": "is the board happy with me", "call": "fm_board", "where": "free", "by": "claude"}
+{"en": "who do we play over the next few weeks", "call": "fm_fixtures", "where": "free", "by": "claude"}
+{"tr": "hrelja bitti, çıkaralım yerine fomujang girsin", "call": "fm_sub", "where": "match", "by": "claude"}
+{"tr": "soldo'nun yerine özdemir'i alalım", "call": "fm_sub", "where": "match", "by": "claude"}
+{"tr": "koşar fazla efor harcamasın", "call": "fm_tweak", "where": "match", "by": "claude"}
+{"tr": "altınöz basit pas oynasın, riske girmesin", "call": "fm_tweak", "where": "match", "by": "claude"}
+{"tr": "çocuklara biraz moral verelim", "call": "fm_shout", "where": "match", "by": "claude"}
+{"tr": "topu geriden çıkaralım", "call": "fm_tweak", "where": "match", "by": "claude"}
+{"tr": "asistan ne diyor", "call": "fm_dugout", "where": "match", "by": "claude"}
+{"en": "get hrelja off and put fomujang on", "call": "fm_sub", "where": "match", "by": "claude"}
+{"en": "swap soldo for özdemir", "call": "fm_sub", "where": "match", "by": "claude"}
+{"en": "tell koşar to save his legs", "call": "fm_tweak", "where": "match", "by": "claude"}
+{"en": "altınöz keep the passes simple", "call": "fm_tweak", "where": "match", "by": "claude"}
+{"en": "give the lads a lift", "call": "fm_shout", "where": "match", "by": "claude"}
+{"en": "let's build from the back", "call": "fm_tweak", "where": "match", "by": "claude"}
+{"en": "what does my assistant reckon", "call": "fm_dugout", "where": "match", "by": "claude"}
+{"tr": "bugün hava ne güzel", "call": null, "where": "free", "by": "claude"}
+{"tr": "sence messi mi ronaldo mu", "call": null, "where": "free", "by": "claude"}
+{"tr": "kahve molası veriyorum", "call": null, "where": "free", "by": "claude"}
+{"en": "what's the weather like", "call": null, "where": "free", "by": "claude"}
+{"en": "tell me a joke", "call": null, "where": "free", "by": "claude"}
+{"en": "who won the world cup in 1998", "call": null, "where": "free", "by": "claude"}
+{"tr": "önümüzdeki maç ne zaman", "call": "fm_fixtures", "or": [{"call": "fm_status"}, {"call": "fm_opponent"}], "where": "free", "by": "faruk"}
+{"tr": "kadroda yorgunluk durumları ne", "call": "fm_squad", "or": [{"call": "fm_health"}], "where": "free", "by": "faruk"}
+{"tr": "oyuncuların istatistikleri ne", "call": "fm_squad", "where": "free", "by": "faruk"}
+{"tr": "sakatlık durumları ne", "call": "fm_health", "where": "free", "by": "faruk"}
+{"tr": "sıradaki maç kimle", "call": "fm_fixtures", "or": [{"call": "fm_status"}, {"call": "fm_opponent"}], "where": "free", "by": "faruk"}
+{"tr": "son maçlada nasıl gidiyoruz", "call": "fm_fixtures", "or": [{"call": "fm_status"}], "where": "free", "by": "faruk"}
+{"tr": "11'i getirsene", "call": "fm_tactic", "where": "free", "by": "faruk"}
+{"tr": "uzun genç bi forvet bulalım", "call": "fm_players", "or": [{"call": "fm_targets"}], "where": "free", "by": "faruk"}
+{"tr": "transfer piyasasına bakalım kimler transfer listesinde", "call": "fm_players", "or": [{"call": "fm_transferroom"}], "where": "free", "by": "faruk"}
+{"tr": "ilerle", "call": "fm_next", "where": "free", "by": "faruk"}
+{"tr": "off bok gibi gidiyoruz", "call": null, "where": "free", "by": "faruk"}
+{"tr": "ahmet bu sezon kaç gol attı", "call": "fm_player", "or": [{"call": "fm_squad"}], "where": "free", "by": "faruk"}
+{"tr": "mehmet sakat mı", "call": "fm_health", "or": [{"call": "fm_player"}], "where": "free", "by": "faruk"}
+{"tr": "yorgunluk durumları ne", "call": "fm_sub", "where": "match", "by": "faruk"}
+{"tr": "yedekte kimler var", "call": "fm_sub", "where": "match", "by": "faruk"}
+{"tr": "taktiğimiz ne", "call": "fm_tactic", "where": "free", "by": "faruk"}
+{"tr": "gol lazım daha hücumcu anlayışa geçelim", "call": "fm_tactic_set", "or": [{"call": "fm_tweak"}], "where": "match", "by": "faruk"}
+{"tr": "skoru koruyalım savunmaya geçelim", "call": "fm_tactic_set", "or": [{"call": "fm_tweak"}], "where": "match", "by": "faruk"}
+{"tr": "ahmet'i çıkaralım", "call": "fm_sub", "where": "match", "by": "faruk"}

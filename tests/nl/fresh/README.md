@@ -1,0 +1,12 @@
+# Fresh exam
+
+- `2026-12-01.jsonl`: 71 sentences, 19 by a player (`by: faruk`), 52 by the tool's author (`by: claude`).
+- Not read as examples, never taught. `where`: `free` (no match) or `match`.
+- `or`: other calls that are right too. `call: null`: nothing must run.
+- The author had seen the examples for bench, tweak and sub: those rows are weak evidence.
+- Measured once per set of examples. Once it has been used to choose, it is no longer fresh.
+
+Rule, set before measuring: a set of examples stays only if
+- sure and wrong does not rise,
+- right answers rise by 3 or more of 71,
+- the player's 19 do not drop.
