@@ -95,11 +95,11 @@ Order (before T211–T213). New work is added in this file, by id.
 - [ ] T216 Transfers by talking: find ("sol bek ara, 23 yaş altı, 2 milyona kadar"), shortlist, bid, haggle, sell
   - [ ] The model reads English "negotiate with X over Y" near `contract` (a real double meaning): the list shows both
 - [ ] T217 The week by talking: training, intensity, the tactic and roles, who plays
-  - [ ] 82 more examples for bench, a player's tweak and subs (1 Dec, no game): 31 new sentences 16 → 23 right, the
-    whole exam the same (±0.1). Still wrong: "ferrari maça yedek başlasın", "greco ilk on birde olmasın" (`tactic player`,
-    not sure, so asked); not tried live
+  - [ ] `fm_tactic_bench` is not sure ("ferrari maça yedek başlasın" is `tactic player`). 82 + 12 examples tried and taken out:
+    the fresh exam went 53 → 54 right of 71, sure and wrong 8 → 8 (82) and 9 (94); the rule asked for 3 more right
 - [ ] T218 Match day by talking: the XI and tactic asked, the match played, shouts, subs and tweaks in it, half time and the end told
-  - [ ] "ease off romano" reads as `sub` (0.73, asked); none of the 31 new sentences is sure and wrong now (1 Dec, no game)
+  - [ ] "koşar biraz ağırdan alsın" in a match: the tool is offered, its tweak and player are not read (an empty `tweak` ran,
+    it only lists); more examples do not fix it, the argument reader does (round104, TR)
   - [ ] A player's own tweaks by a sentence (`PlayerTweakIds`, the game's ids; `/tweaks?names=1` names them in the game's language).
     round97, 29 Nov, `FM_AI_OFF=1`: TR 3/3, but reps 2–3 ran what rep 1's Enter had taught, and the read counts a waiting change
     as on (rep 3's was still waiting after 60 s, cause not known). EN failed: "tell koşar to ease off" set it, "turn off ease off
@@ -140,7 +140,10 @@ Order (before T211–T213). New work is added in this file, by id.
 - [ ] T226 Windows: everything since v0.9.5 tried on Windows (`ask`, `plan`, memory, session stops, talking play), TR + EN
 - [ ] T227 Release: notes since v0.9.5, a clean install test (curl + brew), the NL model released again if it changed
   (it did not: two retrains were worse on final, `mpnet-l-q` stays)
-- [ ] T229 Fresh exam sentences (held and final were used to choose the model; `played/exam.jsonl` was seen by the examples'
-  writer), measured once, before any next retrain
+- [ ] T229 A fresh exam before any next examples or retrain (`tests/nl/fresh`; that of 1 Dec has been used: 71 sentences)
+  - [ ] Sure and wrong: 8 of 71 (none of the player's 19): "kadroda kimler var bi bakayım" is `doctor`, "altınöz can go, put
+    him up for sale" `propose`, "tell koşar to save his legs" `tactic pi`, "salifou'yu ilk on birden çıkar, kulübeye gelsin"
+    `sub` + `tactic player`, "altınöz basit pas oynasın, riske girmesin" `tactic player` + `player`. Which of them change
+    the game without a yes is not checked
 - [ ] T228 Docs: README and `docs/MANUAL.md` tell the talking play as it is now; every image refreshed with `tools/manual-shot.py`
   - [ ] No image of a club's counter-offer (its card, then the stop) in `docs/MANUAL.md`
