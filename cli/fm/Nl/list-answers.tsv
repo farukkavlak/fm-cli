@@ -1,0 +1,174 @@
+# What a sentence about the squad list or the squad numbers asks done with it, by example: send, auto (left to the
+# assistant), auto+send, or "-" (looked at, asked about, not to be sent). Read by the model (Nl/ListKinds.cs), no word lists.
+# Test: tests/nl/fresh/2026-12-01-register.tsv, never a copy of a line here.
+send	listeyi gönder
+send	listeyi yolla gitsin
+send	kadroyu bildir lige
+send	lisansları gönderebiliriz
+send	onayla listeyi, gitsin
+send	kaydı tamamla ve bildir
+send	liste hazır, iletelim
+send	tescili bitir gönder
+send	avrupa kadrosunu yolla
+send	kadroyu teslim edelim
+send	send the list
+send	submit it
+send	hand the list over
+send	file the registration
+send	send in the squad for the league
+send	the list is good to go, submit
+send	get the european squad list sent
+send	numaraları gönder
+send	numaraları kaydet bildir
+send	numaralar tamam yolla
+send	send the numbers in
+send	submit the numbers
+send	lock the numbers in
+auto	yardımcı doldursun listeyi
+auto	listeyi asistan yapsın
+auto	kaydı yardımcım halletsin
+auto	otomatik seç kadroyu
+auto	lisansı hoca belirlesin
+auto	kim yazılacak sen karar ver
+auto	assistant can choose the list
+auto	auto fill the registration
+auto	leave the registration to my staff
+auto	pick the registered players for me
+auto	numaraları yardımcı versin
+auto	numaraları otomatik dağıt
+auto	give the numbers out automatically
+auto	leave the numbers to the assistant
+auto+send	yardımcı seçsin ve gönder
+auto+send	listeyi otomatik doldur yolla
+auto+send	asistan yapsın göndersin
+auto+send	auto register and submit it
+auto+send	have the assistant choose it and submit
+auto+send	fill the list automatically then send it
+-	listeyi göster
+-	lisans kuralları ne
+-	kimler kayıtlı
+-	kaç yerli oyuncu lazım
+-	kayıt ekranını aç
+-	listeyi gönderme
+-	sakın yollama listeyi
+-	henüz bildirme
+-	göndermeden bakayım listeye
+-	yollamadan önce göster
+-	liste gitti mi
+-	liste yollandı mı
+-	bildirim son gün ne zaman
+-	listeyi ne zaman göndermemiz lazım
+-	show me the registration
+-	who is registered
+-	what are the rules for the list
+-	how many foreigners can we register
+-	do not submit it
+-	don't hand it in
+-	hold off on sending the list
+-	let me see it before it is sent
+-	did we submit the list
+-	was the list sent already
+-	what is the deadline for the list
+-	boş numaralar hangileri
+-	kim kaç numara giyiyor
+-	numaraları gönderme
+-	numaralar yollandı mı
+-	who wears number ten
+-	are the numbers submitted
+-	do not submit the numbers
+-	ona bir numara ver
+-	yeni gelene numara seçelim
+-	forma numarasını değiştir oyuncunun
+-	give him a number
+-	pick a shirt number for the new lad
+-	change his number
+-	kadro kaydı
+-	lig kadro listesi
+send	kadroyu lige bildir
+send	kadro listesini gönder
+-	listeye marini ekle
+-	rinaldi ve tostoyu listeden çıkar
+-	yerli kuralına uyuyo muyuz
+-	kadro kayıt kuralları
+-	avrupa kadrosuna gyasiyi koy
+-	squad registration
+-	register marin
+-	unregister rinaldi and tosto
+send	submit the squad list
+-	do we meet the homegrown rules
+-	forma numaraları
+-	kim kaç numara giyiyo
+-	rinaldi 9 numarayı giysin
+auto	numaraları yardımcı dağıtsın
+send	numaraları kaydet
+-	yeni transfer kaç numara istedi
+-	squad numbers
+-	give rinaldi the number 9
+-	which numbers are free
+-	espositoya forma numarası ver
+-	give esposito a squad number
+-	lombardiye 5 numarayı ver
+-	moretti 11 numara giysin
+-	give lombardi number 5
+-	moretti wears 11
+-	kadro kayıt kurallarını göster
+auto	kayıt listesini otomatik doldur
+send	ligde oynayacak listeyi gönder
+-	show squad registration rules
+auto	fill the registration list automatically
+send	send the league squad list
+-	lig kadrosuna ekle
+-	avrupa kadrosuna marini yaz
+send	kadro listesi tamam gönder
+-	kayıtlı oyuncular
+auto	lisansı yardımcı halletsin
+-	maleh i lisans listesinden sil
+-	tescilli oyuncularımız
+send	kadro bildirimini yap
+-	lig listesine conti yi yazdır
+-	kayıtsız oyuncu var mı
+auto+send	kadroyu asistan seçsin kaydetsin
+-	listeye gyasi de girsin
+-	register marin for the league
+-	add conti to the registered squad
+-	take maleh off the registration
+auto	let the assistant pick the registered squad
+-	european squad list
+auto	fill the list automatically
+-	unregistered players
+send	send in the registration
+auto	auto register the squad
+-	deregister bandini
+-	add gyasi to the list too
+-	numarasını değiştir
+-	10 numara kimde
+auto	formaları dağıt
+-	tosto ya 7 numara
+-	boşta hangi numara var
+-	give tosto the number 7 shirt
+-	who has 10
+-	free shirt numbers
+auto	let the assistant assign numbers
+-	change his shirt number
+-	gyasi yi yazalım listeye lig için
+send	kadroyu federasyona bildir
+-	yabancı sınırına takılıyor muyuz listede
+-	bir isim daha ekle lig kadrosuna
+-	kimler listede değil
+-	get gyasi on the league list
+-	do we meet the squad rules
+-	who's left off the registered list
+-	list for the league, leave bandini off
+-	forma numaralarını göster
+-	contiye 7 numara ver
+-	boşta hangi numaralar var
+-	costa 4 numara olsun
+-	give conti number 7
+-	which shirt numbers are free
+-	costa wears 4
+send	kadroyu kaydet lige
+auto	kadro kaydını otomatik yap
+-	lig kayıt listesi
+send	avrupa kadrosunu bildir
+auto	auto register players
+send	submit the european squad

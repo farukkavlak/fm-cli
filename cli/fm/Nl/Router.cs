@@ -275,7 +275,9 @@ internal static partial class Router
 		if (Opt("--model") is { } model)
 		{
 			model = Path.GetFullPath(model.Replace("~", Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)));
-			using var embedder = new Embedder(model);
+			// kept to the end: the readers below ask the model too
+			var embedder = new Embedder(model);
+			ListKinds.Current = new ListKinds(embedder, model);
 			var near = new Neighbours(embedder, Neighbours.Examples(Opt("--cases") ?? "tests/nl", withHeld: false), model);
 			// tools/nl-learn.py: sentences taught as if the user had picked them
 			if (Opt("--learned-weight") is { } lw) Neighbours.LearnedWeight = float.Parse(lw, System.Globalization.CultureInfo.InvariantCulture);

@@ -858,15 +858,20 @@ internal static partial class Router
 		R("fm_register", "kadro kaydi=5; kadro listesi=4; lige bildir=5; kadro listesini gonder=5; listeden cikar=3; kayit kural=5; avrupa kadrosu=5; kadro belirlenecek=5; " +
 			"registration=5; unregister=5; register=4; submit=4; homegrown=5", c =>
 			{
-				if (c.Has("hallet", "otomatik", "auto")) c.Set("auto", true);
-				if (c.Has("bildir", "gonder", "submit", "hallet")) c.Set("send", true);
 				var names = c.NameWords();
 				if (names.Count > 0 && c.Has("cikar", "unregister", "remove")) c.Set("remove", Arr(names));
 				else if (names.Count > 0 && c.Has("koy", "ekle", "add")) c.Set("add", Arr(names));
+				if (c.Has("hallet", "otomatik", "auto")) c.Set("auto", true);
+				// said to be sent, unless the model reads that it is not asked ("gönderme", "gönderildi mi")
+				var sent = c.Has("bildir", "gonder", "submit", "hallet");
+				var named = c.Args.ContainsKey("add") || c.Args.ContainsKey("remove");
+				if (ListKinds.Read(c) ? sent : sent && (named || ListKinds.Current == null)) c.Set("send", true);
 			}),
 		R("fm_numbers", "numarayi giysin=5; numara ver=4; giyiyo=4; numaralari=4; kac numara=4; squad numbers=5; the number=4; numbers are free=5; numara istedi=4", c =>
 			{
+				// a number said is a player's; else what is asked done with them all, and a guessed name is not looked for
 				if (c.Has("yardimci", "auto")) { c.Set("auto", true); return; }
+				if (c.Num() == null && ListKinds.Read(c, sendsItself: true)) return;
 				if (c.Name() is string p) c.Set("player", p);
 				if (c.Num() is int n && c.Args.ContainsKey("player")) c.Set("number", n);
 			}),

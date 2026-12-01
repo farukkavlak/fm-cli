@@ -116,8 +116,10 @@ Order (before T211–T213). New work is added in this file, by id.
   - [ ] Match day in Turkish: "maçı direkt sonuca geç" was asked first; read sure now (0.87, 1 Dec, no game), not tried live
   - [ ] The game froze once (busy loop, 11 h open, memory swapped out) some minutes after the queue was cleared; not seen again
     after a restart, where the queue did not stick, so neither cause is shown
-  - [ ] At the squad list stop "listeyi gönder", "send the list" go to the router (nothing wrong runs): the first is read as
-    sending (0.94, 1 Dec, no game), the second only shows the list
+  - [ ] The squad list sent by a sentence: "send the list", "listeyi gönder" are asked first and sent (round107, EN + TR 2/2, a no
+    sends nothing; the game's wait for it read as over). The list reader is now examples beside the word list (41 sentences: 16 → 29
+    right, the code changed while looking at them: a fresh count is needed). "don't send the squad list yet", "kadro listesini gönderme
+    daha" and two more are still read as sending: only asked, never sent unasked
   - [ ] A start sometimes takes about 5 minutes more (30 Nov): the game stays at 540 MB before its main menu, the save is not
     the slow part. Not seen since the Mac was restarted; cause not known
   - [ ] Cards (contract terms) take arrow keys only: a sentence leaves them

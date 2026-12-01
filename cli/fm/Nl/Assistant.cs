@@ -208,6 +208,7 @@ internal static partial class Program
 			Console.WriteLine(L("Getting the language model ready (only the first time, about half a minute)…"));
 		embedder = new Embedder(dir);
 		near = new Neighbours(embedder, examples, dir);
+		ListKinds.Current = new ListKinds(embedder, dir);
 		learnedFrom = null;
 		return Taught(near, dir);
 	}

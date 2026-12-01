@@ -1,0 +1,43 @@
+# Squad list and squad numbers by a sentence: the tool, and whether it is sent, left to the assistant, both, or only looked at.
+# Written before any change to how it is read (T219, "send the list"). Tool TAB wanted (send, auto, auto+send, -) TAB sentence.
+fm_register	send	send the squad list
+fm_register	send	send off the registration list
+fm_register	send	submit our squad list now
+fm_register	send	hand in the squad registration
+fm_register	send	ok the squad list is fine, send it
+fm_register	send	turn in the league squad list
+fm_register	send	kadro listesini yolla
+fm_register	send	lisans listesini federasyona ilet
+fm_register	send	kadro listesi tamam, yollayabilirsin
+fm_register	send	lig listesini teslim et
+fm_register	send	kadro listesini bu haliyle gönder
+fm_register	send	kadro listesini gonderelim artik
+fm_register	auto	let the assistant fill in the squad list
+fm_register	auto	have my assistant sort the registration
+fm_register	auto	kadro listesini yardımcı hazırlasın
+fm_register	auto	lisans listesini hocaya bırak
+fm_register	auto	otomatik doldur kadro listesini
+fm_register	auto+send	let the assistant pick the squad list and send it
+fm_register	auto+send	yardımcı kadro listesini seçip göndersin
+fm_register	-	show the squad list for the league
+fm_register	-	don't send the squad list yet
+fm_register	-	has the squad list been sent
+fm_register	-	when do we have to send the squad list
+fm_register	-	open the registration
+fm_register	-	who is left off the league squad list
+fm_register	-	kadro listesini gönderme daha
+fm_register	-	kadro listesi gönderildi mi
+fm_register	-	kadro listesini göndermeden önce bir göreyim
+fm_register	-	kadro listesini ne zamana kadar göndereceğiz
+fm_register	-	lisans listesine bir bakayım
+fm_register	-	listede kaç yabancı var lige bildirilen
+fm_numbers	send	send the squad numbers
+fm_numbers	send	submit the shirt numbers
+fm_numbers	send	forma numaralarını gönder
+fm_numbers	send	forma numaralarını yolla gitsin
+fm_numbers	auto	let the assistant hand out the shirt numbers
+fm_numbers	auto	forma numaralarını yardımcı dağıtsın
+fm_numbers	-	which shirt numbers are free
+fm_numbers	-	don't send the squad numbers yet
+fm_numbers	-	forma numaralarını gönderme henüz
+fm_numbers	-	forma numaraları gönderildi mi
