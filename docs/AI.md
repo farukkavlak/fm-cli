@@ -126,7 +126,7 @@ Order (before T211–T213). New work is added in this file, by id.
     the slow part. Not seen since the Mac was restarted; cause not known
   - [ ] A sentence with an amount at a contract's terms: the term among those with an amount, shown with it and set on a yes (round111,
     TR + EN 2/2, a no sets nothing). Of 37 fresh sentences 24 find or ask the term (`tests/nl/lines/terms.tsv`), the rest are refused.
-    Not tried on a transfer offer's card; "raise it by 5K" is read as 5K; "2 yıl olsun" is taken for the second row
+    A transfer offer's card the same (round113, TR + EN 2/2). "raise it by 5K" is read as 5K; "2 yıl olsun" is taken for the second row
   - [ ] A free-text question takes another sentence as its answer: told apart for a length, a position and a player's name (round108,
     TR + EN 2/2: two words of a command, no name of the save, are the next line; 4 of 35 real names not in the save read as a command)
   - [ ] Word lists read the arguments (`Rules.cs`): measured 30 Nov, examples cannot replace them with today's data
