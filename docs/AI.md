@@ -92,14 +92,6 @@ Order (before T211–T213). New work is added in this file, by id.
   - [ ] `health` injured and tired tables not seen live (no injured or tired player in the scenario)
   - Left as they are: label/value blocks (`board`, `club`, `finances`, `supporters`, `facilities`) read fine;
     at 80 columns a long game sentence wraps without its indent
-- [ ] T224 Just after a load the session opens on "a message waits" (the offers' messages); the offer stop comes
-  only after `next` (scn-offer-stop, TR, 26 Nov)
-  - Why: after a load the game says CanContinue with Respond 0; Respond 3 (an offer) comes only after one Continue.
-    `next` presses once to ask; `status` is a read and must not press (not held, the press moves the day)
-  - No identity found yet that marks a message as an offer's without the press: the bound row has only
-    title, flags, time, id, TagsList (empty in the tree); `NewsItemAction`/`NewsActionData` are not pullable from it
-  - [ ] Look further: the tags' values, the offer's own record against the message id; else leave it (the
-    messages open the offers, and `next` turns them into the offer stop)
 - [ ] T216 Transfers by talking: find ("sol bek ara, 23 yaş altı, 2 milyona kadar"), shortlist, bid, haggle, sell
   - [ ] The model reads English "negotiate with X over Y" near `contract` (a real double meaning): the list shows both
 - [ ] T217 The week by talking: training, intensity, the tactic and roles, who plays
@@ -130,6 +122,7 @@ Order (before T211–T213). New work is added in this file, by id.
     (right tool given, 252 held: lists 95%, nearest examples 72%, a plain classifier 76%). Next: many more examples per
     argument value, tool and argument learned together, a list deleted only where the model beats it
   - [ ] Once at match day the player search said "no such player" (3 later tries fine)
+  - [ ] A reply sent just after another reply once said "no message has '<subject>'" (EN, 1 Dec); the next try found it
 
 ## Open
 

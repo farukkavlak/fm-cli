@@ -314,6 +314,43 @@ internal static partial class Program
 		Field(state, "Respond") == "0" && !inbox.Any(Blocking)
 		&& (await TalkOptions()).Count == 0 && await VisionControls() == null;
 
+	/// <summary>The game's kinds (`NewsItemId`) of a message about offers made to us: 81 one offer, 114 several for one player
+	/// (EN + TR, 26 June 2028). A bid of ours accepted is 82.</summary>
+	private static readonly string[] OfferKinds = ["81", "114"];
+
+	/// <summary>
+	/// Every message holding the game is one about offers made to us, by the kind its own record gives (the list's rows
+	/// do not carry it; the record each row points at does).
+	/// </summary>
+	private static async Task<bool> OnlyOfferMessages()
+	{
+		await Bound("inbox", "PortalScreen");
+		var holding = (await Fm.GetJson("inbox", ("paths", "1"))).EnumerateArray().Where(Blocking).Select(m => m.Clone()).ToList();
+		if (holding.Count == 0) return false;
+		foreach (var message in holding)
+		{
+			var kind = Field(message, "Path") is { Length: > 0 } at ? await MessageKind(at) : "";
+			if (Array.IndexOf(OfferKinds, kind) < 0) return false;
+		}
+		return true;
+	}
+
+	/// <summary>A message's kind from the record its row points at; "" when it does not answer.</summary>
+	private static async Task<string> MessageKind(string at)
+	{
+		var node = $"fmcli.kind{DateTime.UtcNow.Ticks % 100000}";
+		var kind = "";
+		try
+		{
+			await Fm.Get("pathset", ("to", node), ("from", at));
+			// A reference read at a new node answers on the next read.
+			await Until(async () => (kind = Field(await Fm.Pull(node, "NewsItemId"), "NewsItemId")).Length > 0, seconds: 2, every: 0.2);
+		}
+		catch (FmError) { }
+		finally { await ReleaseNode(node); }
+		return kind;
+	}
+
 	/// <summary>
 	/// Presses Continue on a message stop: the state after, or null when the game never settled,
 	/// and the title of the message it opened ("" when no new one is up).
@@ -544,7 +581,9 @@ internal static partial class Program
 				// The game's number for it (3) stands for a bid of ours being accepted as well ("<club> accept bids for
 				// <player>", 26 July 2038); the incoming offer is told by the offer list itself: one for a player of ours
 				// that can still be accepted.
-				if (Field(state, "Respond") == "3")
+				// Right after a load the number is still 0, until a press; the messages and the offers say it then.
+				var early = Field(state, "State") == "CanContinue" && Field(state, "Respond") == "0" && await OnlyOfferMessages();
+				if (Field(state, "Respond") == "3" || early)
 				{
 					List<WaitingOffer> waiting = [];
 					try { waiting = await WaitingOffers(); }
@@ -558,8 +597,8 @@ internal static partial class Program
 						Halt("offer", null, answers);
 						StopNow!.Table = ([L("CLUB"), L("PLAYER"), L("FEE"), L("TERMS")], chosen.Select(x => (string[])[x.o.Club, x.o.Player, x.o.Fee, x.o.Terms]).ToList());
 					}
-					else Halt("bid");
-					output.WriteLine(waiting.Any(o => o.Incoming && o.CanAccept)
+					else if (!early) Halt("bid");
+					if (answers.Length > 0 || !early) output.WriteLine(waiting.Any(o => o.Incoming && o.CanAccept)
 						? L("Transfer offer waiting: offers   ·   reject: offers <#> reject --yes   (stall does not close this step)")
 						: L("A bid of ours was accepted: its message waits for what to do next (contract talks, hand over, walk away)."));
 				}
