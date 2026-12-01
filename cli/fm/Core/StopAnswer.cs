@@ -81,6 +81,8 @@ internal static partial class Program
 			.Concat(past ? [] : SaidPlace.Where(p => p.Cues.Any(Says)).Select(p => p.Place == -1 ? count : p.Place))
 			.Where(p => p >= 1 && p <= count).Distinct().ToList();
 		if (places.Count > 1) return null;
+		// A word for a place in a sentence that is surely a command of its own ("ilk on biri göster", "son maçın sonucu neydi").
+		if (places.Count == 1 && !words.Any(w => w.All(char.IsDigit)) && words.Length > 2 && SurelyElse(stop, sentence)) return null;
 
 		// The answer's own words, for the answers about something.
 		var own = words.Where(w => w.Length >= 3 && !Little.Contains(w) && !w.All(char.IsDigit)).ToList();

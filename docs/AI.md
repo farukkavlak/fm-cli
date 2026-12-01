@@ -115,7 +115,7 @@ Order (before T211–T213). New work is added in this file, by id.
     the session is closed, not for talks opened in the game's window or for another club's player
   - [ ] Match result asked while the event queue is held (1x EN, cleared and asked again): not brought about
   - [ ] Match day's sentences: 28 more examples tried and taken out (36 fresh sentences 27 → 28, the rule asked for two more).
-    A word for a place in a sentence of its own ("ilk on biri göster", "son maçın sonucu neydi") is no answer now: 27 → 30; not tried live
+    A word for a place in a sentence of its own ("ilk on biri göster", "son maçın sonucu neydi") is no answer now: 27 → 30 (round112, EN + TR 2/2)
   - [ ] The game froze once (busy loop, 11 h open, memory swapped out) some minutes after the queue was cleared; not seen again
     after a restart, where the queue did not stick, so neither cause is shown
   - [ ] The squad list sent by a sentence: "send the list", "listeyi gönder" are asked first and sent (round107, EN + TR 2/2, a no
