@@ -53,4 +53,19 @@ public class NlAskTests
 	[Fact]
 	public void AQuotedSentenceIsOneArgument() =>
 		Assert.True(Program.IsSentence(["maç ne zaman"]));
+
+	// "take ferrari off and bring greco on" was split into a player look and half a sub: "ferrari" is a common word,
+	// dropped as a name beside "greco" (1 Dec 2026). A save player's surname stays a name.
+	[Fact]
+	public void ASavePlayersSurnameThatIsACommonWordStaysAName()
+	{
+		var before = Nl.Ctx.FullNames;
+		try
+		{
+			Nl.Ctx.FullNames = [["davide", "ferrari"], ["enzo", "greco"]];
+			var names = new Nl.Ctx(new Nl.Text("take ferrari off and bring greco on")).Names().Select(n => n.Name).ToList();
+			Assert.Equal(["ferrari", "greco"], names);
+		}
+		finally { Nl.Ctx.FullNames = before; }
+	}
 }

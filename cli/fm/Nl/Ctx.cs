@@ -419,9 +419,11 @@ internal sealed partial class Ctx(Text text, string? tool = null)
 				names.Add((string.Join(' ', W[a..(b + 1)].Select((w, k) => ours[a + k] ?? (a + k == b ? Strip(w) : w))), a, b - a + 1));
 			i = j;
 		}
-		// a common word is a name only when nothing less common is: "sell rinaldi" names rinaldi
+		// a common word is a name only when nothing less common is: "sell rinaldi" names rinaldi; a save player's
+		// surname stays one ("take ferrari off and bring greco on")
 		if (names.Any(n => !n.Name.Split(' ').All(IsCommon)))
-			names = [.. names.Where(n => !n.Name.Split(' ').All(IsCommon) || runs.Any(f => string.Join(' ', f) == n.Name))];
+			names = [.. names.Where(n => !n.Name.Split(' ').All(IsCommon) || runs.Any(f => string.Join(' ', f) == n.Name)
+				|| FullNames.Any(f => f.Length >= 2 && f[^1] == n.Name))];
 		names = [.. names.OrderBy(n => n.At)];
 		return names;
 	}
