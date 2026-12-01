@@ -115,6 +115,14 @@ internal static partial class Program
 			chosen = true;
 		}
 
+		// A sentence cut in two that is not surely those two: shown whole and asked about before the first of them runs.
+		if (understood.Doubt != null && !chosen)
+		{
+			Console.WriteLine(L("Did you mean this?"));
+			foreach (var part in calls) Console.WriteLine($"  {(Typed(part) is { } said ? Shown(said) : part.Tool)}");
+			if (!Confirm(L("Run it?"))) return NothingRun;
+		}
+
 		var code = 0;
 		var done = new List<string>();
 		for (var i = 0; i < calls.Count; i++)
@@ -208,7 +216,7 @@ internal static partial class Program
 	/// The tools that do something while a match is on: no page opens then, and every other command is refused
 	/// (measured command by command in a match, 30 Nov 2026).
 	/// </summary>
-	private static readonly HashSet<string> TakenInMatch =
+	internal static readonly HashSet<string> TakenInMatch =
 	[
 		"fm_status", "fm_match", "fm_sub", "fm_shout", "fm_tweak", "fm_dugout", "fm_pause", "fm_talk", "fm_dialog",
 		"fm_tactic", "fm_tactic_set", "fm_tactic_role", "fm_tactic_instructions", "fm_tactic_pi", "fm_tactic_personal", "fm_tactic_file",

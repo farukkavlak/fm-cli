@@ -14,7 +14,7 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
 ## Today
 
 - Router: a fine-tuned multilingual embedding model (ONNX, 280 MB, ~5 ms), kNN vote, rules (`cli/fm/Nl/`, tests `tests/nl/`).
-  - ≥80% sure: run it (ask first if it changes the game). 50–80%: offer 3. Below: offer 5.
+  - ≥80% sure: run it (asked first if it cannot be taken back). A sentence cut in two, with a part not sure and something that changes the game: shown and asked first. 50–80%: offer 3. Below: offer 5.
   - Model installed by `fm doctor --install`. Local LLMs measured on this Mac (29 Oct): all failed, not used.
 - Names held by the game's ids: our players, our club, the season's opponents, the shortlist, offers (`Nl/Assistant.Names.cs`).
 - Fuzzy names: Turkish endings, typos, a club before the name; asks when two fit (`Nl/NameFit.cs`).
@@ -141,9 +141,10 @@ Order (before T211–T213). New work is added in this file, by id.
 - [ ] T227 Release: notes since v0.9.5, a clean install test (curl + brew), the NL model released again if it changed
   (it did not: two retrains were worse on final, `mpnet-l-q` stays)
 - [ ] T229 A fresh exam before any next examples or retrain (`tests/nl/fresh`; that of 1 Dec has been used: 71 sentences)
-  - [ ] Sure and wrong: 8 of 71 (none of the player's 19): "kadroda kimler var bi bakayım" is `doctor`, "altınöz can go, put
-    him up for sale" `propose`, "tell koşar to save his legs" `tactic pi`, "salifou'yu ilk on birden çıkar, kulübeye gelsin"
-    `sub` + `tactic player`, "altınöz basit pas oynasın, riske girmesin" `tactic player` + `player`. Which of them change
-    the game without a yes is not checked
+  - [ ] Sure and wrong, left after the split rule (round106, EN + TR): "kaptan kim olsun sence" gives `captains` the name "senc"
+    (nobody's in that save); `captains` answers the game's own "are you sure" itself. Only reads: "kadroda kimler var bi bakayım"
+    is `doctor`, "sence messi mi ronaldo mu" `compare`
+  - [ ] The split rule was chosen on 13-multi (25 wrong splits that change the game: 4 run unasked, 5 of 76 right ones asked;
+    in a match 8 of 76): count it again on sentences it has not seen
 - [ ] T228 Docs: README and `docs/MANUAL.md` tell the talking play as it is now; every image refreshed with `tools/manual-shot.py`
   - [ ] No image of a club's counter-offer (its card, then the stop) in `docs/MANUAL.md`

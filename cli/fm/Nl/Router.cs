@@ -111,6 +111,28 @@ internal static partial class Router
 	}
 
 	/// <summary>
+	/// Why a split sentence is asked about before it runs, or null. Asked only where something in it changes the game: beside a
+	/// call the game refuses now ("shut"), or with a part that is not surely its call ("share"): the split is weighed against
+	/// the whole sentence, not against the share a single ask needs. Measured on 13-multi (1 Dec 2026): of 25 wrong splits that
+	/// would change the game 5 still run unasked, of 76 right ones 5 are asked.
+	/// </summary>
+	private static string? SplitDoubt(string text, Result r, Neighbours near, Func<Call, bool>? shut)
+	{
+		bool Changes(Call c) => Mcp.EffectOf(c.Tool, c.Args) != Mcp.Effect.Read;
+		// what the game refuses changes nothing: only what would run beside it matters
+		if (r.Calls.Any(c => shut?.Invoke(c) == true) && r.Calls.Any(c => Changes(c) && shut?.Invoke(c) != true)) return "shut";
+		if (!r.Calls.Any(c => Changes(c) && shut?.Invoke(c) != true)) return null;
+		var parts = Parts(text);
+		if (parts.Count != r.Calls.Count) return "share";
+		foreach (var (part, call) in parts.Zip(r.Calls))
+		{
+			var first = near.Rank(part.Text, null, 15)[0];
+			if (first.Weight < Sure || first.Call != JsonSerializer.Serialize(call.Tool)) return "share";
+		}
+		return null;
+	}
+
+	/// <summary>
 	/// The asks of a sentence, each in its own words, for one candidate list per ask: the parts
 	/// of the rule split when it holds, else the whole sentence. Splitting at every cut, or where
 	/// the nearest examples vote for several asks, did no better (tests/nl/README.md).
@@ -135,7 +157,7 @@ internal static partial class Router
 	/// pick is told apart from when it is learned).
 	/// </summary>
 	/// <paramref name="Pick"/> is the tool the nearest examples picked (null for none).
-	public sealed record Understood(List<Call> Calls, List<(Call Call, float Weight)> Options, List<string> Tools, string? Pick = null, bool FromCloud = false);
+	public sealed record Understood(List<Call> Calls, List<(Call Call, float Weight)> Options, List<string> Tools, string? Pick = null, bool FromCloud = false, string? Doubt = null);
 
 	/// <summary>The weight an option the cloud model proposed is shown with: it has no share of the vote.</summary>
 	public const float FromCloudWeight = -1;
@@ -193,10 +215,10 @@ internal static partial class Router
 		// the shares stay as voted: a call left alone is no surer for it
 		rank = [.. rank.Where(v => !Shut(v.Call))];
 		var tools = rank.Where(v => v.Call.StartsWith('"')).Select(v => (Tool: JsonNode.Parse(v.Call)!.GetValue<string>(), v.Weight)).ToList();
-		if (SplitHolds(text, r, tools, near)) return new Understood(r.Calls, [], []);
+		if (SplitHolds(text, r, tools, near)) return new Understood(r.Calls, [], [], Doubt: SplitDoubt(text, r, near, shut));
 		var pick = near.Pick(seen, vector);
 		if (Shut(pick)) pick = rank.Count > 0 ? rank[0].Call : "null";
-		if (pick.StartsWith('[')) return new Understood(r.Calls, [], []);
+		if (pick.StartsWith('[')) return new Understood(r.Calls, [], [], Doubt: r.Calls.Count > 1 ? SplitDoubt(text, r, near, shut) : null);
 		List<string> voted = [.. tools.Select(t => t.Tool).Take(5)];
 		if (pick == "null")
 			return new Understood([], [.. tools.Where(t => t.Weight >= Maybe).Take(3).Select(t => (Fill(t.Tool, new Text(text), 0), t.Weight))], voted);
@@ -248,6 +270,7 @@ internal static partial class Router
 		// --names "A B|C D": the save's players, as the session gives them (Ctx.FullNames)
 		if (Opt("--names") is { } full) Ctx.FullNames = [.. full.Split('|').Select(n => new Text(n).Words.ToArray()).Where(w => w.Length >= 1)];
 		var clouds = new Understood?[texts.Count];
+		var inMatch = new JsonObject?[texts.Count];
 		var cloudSeconds = new double?[texts.Count];
 		if (Opt("--model") is { } model)
 		{
@@ -276,6 +299,23 @@ internal static partial class Router
 					askTexts[i] = asks;
 				}
 			}
+			// --in-match / --no-match: what the session understands with a match on or with none (the tools the game refuses then
+			// shut), as "in_match"
+			if (args.Contains("--in-match") || args.Contains("--no-match"))
+				for (var i = 0; i < texts.Count; i++)
+				{
+					List<SaveName> known = [.. (Opt("--names") ?? "").Split('|', StringSplitOptions.RemoveEmptyEntries).Select((n, k) => new SaveName(SaveName.Player, $"{k}", n))];
+					var u = Understand(texts[i].Text, near, NameFit.StandIn(texts[i].Text, known), args.Contains("--in-match")
+						? call => !Program.TakenInMatch.Contains(call.Tool)
+						: call => call.Tool is "fm_shout" or "fm_tweak" or "fm_dugout" or "fm_pause" || call.Tool == "fm_sub" && !(call.Args.ContainsKey("on") && call.Args.ContainsKey("off")));
+					inMatch[i] = new JsonObject
+					{
+						["calls"] = new JsonArray([.. u.Calls.Select(c => (JsonNode)c.Tool)]),
+						["doubt"] = u.Doubt,
+						["effects"] = new JsonArray([.. u.Calls.Select(c => (JsonNode)$"{c.Tool} {Mcp.EffectOf(c.Tool, c.Args)} {c.Args.ToJsonString()}")]),
+						["options"] = new JsonArray([.. u.Options.Select(x => (JsonNode)$"{x.Call.Tool} {x.Weight:0.00}")]),
+					};
+				}
 			// --cloud: smart mode, the cloud model (FM_AI_URL, FM_AI_KEY, FM_AI_MODEL) asked where the router is not sure
 			if (args.Contains("--cloud") && Cloud.Current() is { } settings)
 			{
@@ -327,6 +367,7 @@ internal static partial class Router
 				o["votes"] = new JsonArray([.. rank.Take(5).Select(v => (JsonNode)new JsonObject { ["call"] = JsonNode.Parse(v.Call), ["weight"] = Math.Round(v.Weight, 3) })]);
 			if (perAsk[i] is { } pa)
 				o["asks"] = new JsonArray([.. pa.Select(a => (JsonNode)new JsonArray([.. a.Select(t => (JsonNode)t)]))]);
+			if (inMatch[i] is { } im) o["in_match"] = im;
 			if (shares[i] is { } sh)
 				o["share"] = Math.Round(sh, 3);
 			if (cloudSeconds[i] is { } cs)
