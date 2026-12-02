@@ -1,0 +1,22 @@
+# T219: at the squad list's message, "let the assistant pick it and send it" asks the send and runs auto and send together.
+# EN "pick the squad" is the eleven too: the tool is offered, the squad list first, and picking that line is the yes.
+# Run: tools/fm-round.py dry tests/live/round117.toml, then run.
+
+[[test]]
+task = "T219"
+name = "the squad list: 'assistant picks it and sends it' is asked, then auto and send run together"
+at = "season-lists"
+fresh = true
+repeat = 2
+steps = [
+  { read = "next", path = "Stop.Kind", is = "message", live = true, note = "after a load the game says what holds it only after one press" },
+  { read = "status", path = "Respond", not = "0", live = true },
+  { term = [
+    "next",
+    { say = "open it", say_tr = "aç bakalım", at = "line", ran = "reply id:" },
+    { say = "let my assistant pick the squad and send the list", say_tr = "yardımcı kadroyu seçsin ve listeyi göndersin", at = "line" },
+    { say = "1", at = "list", only = "en", ran = "register --auto --send" },
+    { say = "e", at = "yesno", only = "tr", ran = "register --auto --send" },
+  ], left = "any", seconds = 300 },
+  { until = "status", path = "Respond", is = "0", seconds = 30, live = true },
+]

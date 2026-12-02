@@ -172,3 +172,19 @@ auto	kadro kaydını otomatik yap
 send	avrupa kadrosunu bildir
 auto	auto register players
 send	submit the european squad
+auto+send	let the assistant choose the players and send the list
+auto+send	let my staff pick the squad and submit it
+auto+send	have the assistant fill in the registration and send it off
+auto+send	assistant chooses, then send it in
+auto+send	auto pick the list and send it
+auto+send	let the assistant assign the numbers and send them
+auto+send	yardımcım kadroyu seçsin ve yollasın
+auto+send	asistan listeyi belirlesin sonra gönder
+auto+send	listeyi yardımcı doldurup bildirsin
+auto	let the assistant pick the list, i'll send it myself
+auto	the assistant can fill it in, i will submit it later
+auto	let my staff choose the squad for now
+auto	listeyi asistan doldursun, ben sonra gönderirim
+auto	kadroyu yardımcı belirlesin şimdilik
+-	has the list been sent by the assistant
+-	yardımcı listeyi yolladı mı

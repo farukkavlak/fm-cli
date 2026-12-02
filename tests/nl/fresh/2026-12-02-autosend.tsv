@@ -1,0 +1,18 @@
+# Squad list left to the assistant and sent, or left to the assistant and not sent. Written before the examples for it (T219).
+# Tool TAB wanted (send, auto, auto+send, -) TAB sentence.
+fm_register	auto+send	have the assistant sort the squad list and send it in
+fm_register	auto+send	staff can pick the registration, then submit it
+fm_register	auto+send	let my assistant choose who is registered and send the list
+fm_register	auto+send	auto pick the squad and send it off
+fm_register	auto+send	assistant fills it and sends it
+fm_register	auto+send	yardımcı listeyi belirlesin, sonra yollasın
+fm_register	auto+send	kadro listesini asistanım doldursun ve göndersin
+fm_register	auto+send	otomatik seçsin, sonra lige bildirsin
+fm_register	auto	let the assistant fill the squad list, i'll send it myself
+fm_register	auto	assistant picks the registration, i will submit it later
+fm_register	auto	let my staff pick the list for now
+fm_register	auto	kadroyu yardımcı seçsin, göndermeyi ben yaparım
+fm_register	auto	listeyi asistan doldursun şimdilik
+fm_register	auto	lisans kaydını yardımcım ayarlasın
+fm_register	-	did the assistant send the squad list
+fm_register	-	asistan listeyi gönderdi mi

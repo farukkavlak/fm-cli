@@ -4,7 +4,8 @@ namespace FmCli.Nl;
 /// Whether a sentence about the squad list or the squad numbers (fm_register, fm_numbers) asks it sent, left to the
 /// assistant, both or neither: the kind of its nearest example (list-answers.tsv), "neither" favoured a little. It reads
 /// what the word list does not know ("send the list", "yolla") and holds back what the list reads as sending ("gönderildi
-/// mi"). A send is asked about first in any case. Fresh sentences (tests/nl/fresh, 41): list alone 16 right, both 29.
+/// mi"). A send is asked about first in any case. Fresh sentences (tests/nl/fresh, 41): list alone 16 right, both 29;
+/// left to the assistant and sent or not (16): 3 before its examples, 8 after.
 /// </summary>
 internal static class ListKinds
 {

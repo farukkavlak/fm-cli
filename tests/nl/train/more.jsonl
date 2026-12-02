@@ -2117,3 +2117,11 @@
 {"tr": "son durumdan farkı", "call": "fm_diff"}
 {"en": "anything different since i last looked", "call": "fm_diff"}
 {"en": "what's moved", "call": "fm_diff"}
+{"en": "let the assistant choose the players and send the list", "call": "fm_register"}
+{"en": "have the assistant fill in the registration and send it off", "call": "fm_register"}
+{"en": "auto pick the list and send it", "call": "fm_register"}
+{"en": "let my staff choose the squad list for now", "call": "fm_register"}
+{"tr": "yardımcım kadroyu seçsin ve yollasın", "call": "fm_register"}
+{"tr": "listeyi yardımcı doldurup bildirsin", "call": "fm_register"}
+{"tr": "kadroyu yardımcı belirlesin şimdilik", "call": "fm_register"}
+{"tr": "yardımcı listeyi yolladı mı", "call": "fm_register"}
