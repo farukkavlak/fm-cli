@@ -130,7 +130,9 @@ internal static partial class Router
 		("take your man on", "Dribbling Frequency=Dribble More"), ("take them on", "Dribbling Frequency=Dribble More"), ("take players on", "Dribbling Frequency=Dribble More"),
 		("take people on", "Dribbling Frequency=Dribble More"), ("beat his man", "Dribbling Frequency=Dribble More"), ("beat your man", "Dribbling Frequency=Dribble More"),
 		("bire bir*", "Dribbling Frequency=Dribble More"), ("birebir*", "Dribbling Frequency=Dribble More"), ("calimla*", "Dribbling Frequency=Dribble More"),
-		("adamini gec*", "Dribbling Frequency=Dribble More"));
+		("adamini gec*", "Dribbling Frequency=Dribble More"), ("take the full back on", "Dribbling Frequency=Dribble More"),
+		("take the fullback on", "Dribbling Frequency=Dribble More"), ("take the defender on", "Dribbling Frequency=Dribble More"),
+		("take his marker on", "Dribbling Frequency=Dribble More"), ("take your marker on", "Dribbling Frequency=Dribble More"));
 
 	private static readonly (string Up, string Down)[] Directions =
 	[

@@ -358,6 +358,9 @@ internal sealed partial class Ctx(Text text, string? tool = null)
 	/// <summary>The words of the save's clubs, folded: one of them as typed has no case ending to lose ("Leonesa").</summary>
 	public static HashSet<string> ClubWords { get; set; } = [];
 
+	/// <summary>A folded word is a word of a save player's name (<see cref="OursIn"/>).</summary>
+	public static bool Ours(string w) => OursIn(w) != null;
+
 	/// <summary>
 	/// The word of a save player's name a typed word is, alone or with a case ending ("kosar", "kosari" → "kosar").
 	/// Null for a word that is a common word or a command's own word as it stands ("usta", "sat"): those need the full name.

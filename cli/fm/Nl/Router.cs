@@ -83,11 +83,27 @@ internal static partial class Router
 		var routed = parts.Select(p => (p.Text, p.Strong, Best: Score(new Text(p.Text)).FirstOrDefault())).ToList();
 		// a part that names no tool belongs with the one before it ("rinaldi ve tosto dinlensin" stays whole)
 		if (routed.Any(r => r.Best.Tool is null or NoTool || r.Best.Score < Enough)) return null;
+		// one of our players named alone before or after a comma is the one spoken to ("conti, take the full back on"),
+		// not a look at his page
+		if (Spoken(sentence, parts[0].Text, first: true) || Spoken(sentence, parts[^1].Text, first: false)) return null;
 		var tools = routed.Select(r => r.Best.Tool).ToList();
 		var anyStrong = routed.Any(r => r.Strong);
 		if (!anyStrong && tools.Distinct().Count() < tools.Count) return null;
 		if (routed.Sum(r => r.Best.Score) + 0.01 < wholeScore) return null;
 		return [.. routed.Select(r => Fill(r.Best.Tool, new Text(r.Text), r.Best.Score))];
+	}
+
+	/// <summary>
+	/// The first (or last) part is a save player's name alone, cut from the rest by a comma: the man spoken to.
+	/// "rinaldi ve tosto dinlensin" is no such cut, nor a word that is no player of the save.
+	/// </summary>
+	private static bool Spoken(string sentence, string part, bool first)
+	{
+		var tokens = sentence.Replace(",", " , ").Split(' ', StringSplitOptions.RemoveEmptyEntries);
+		var n = part.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length;
+		if (n >= tokens.Length || tokens[first ? n : tokens.Length - n - 1] != ",") return false;
+		var words = new Text(part).Words;
+		return words.Length is >= 1 and <= 3 && words.All(Ctx.Ours);
 	}
 
 	/// <summary>
@@ -228,7 +244,9 @@ internal static partial class Router
 		seen ??= text;
 		var vector = near.Embed([seen])[0];
 		var rank = near.Rank(seen, vector, 15);
-		bool Shut(string call) => shut != null && call.StartsWith('"') && shut(Fill(JsonNode.Parse(call)!.GetValue<string>(), new Text(text), 0));
+		// a vote for several calls runs the rules' own calls: shut when one of them is
+		bool Shut(string call) => shut != null && (call.StartsWith('"') ? shut(Fill(JsonNode.Parse(call)!.GetValue<string>(), new Text(text), 0))
+			: call.StartsWith('[') && r.Calls.Any(shut));
 		// the shares stay as voted: a call left alone is no surer for it
 		rank = [.. rank.Where(v => !Shut(v.Call))];
 		var tools = rank.Where(v => v.Call.StartsWith('"')).Select(v => (Tool: JsonNode.Parse(v.Call)!.GetValue<string>(), v.Weight)).ToList();
