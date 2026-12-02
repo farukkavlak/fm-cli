@@ -1,0 +1,22 @@
+# T219: at the squad list's message, a sentence that says not to send it sends nothing and asks nothing; then a send.
+# Run: tools/fm-round.py dry tests/live/round116.toml, then run.
+
+[[test]]
+task = "T219"
+name = "the squad list: 'don't send it yet' asks nothing and sends nothing; a send after it is asked and sent"
+at = "season-lists"
+fresh = true
+repeat = 2
+# After the "not yet" the list is shown and its answers are the menu: no yes or no was asked.
+steps = [
+  { read = "next", path = "Stop.Kind", is = "message", live = true, note = "after a load the game says what holds it only after one press" },
+  { read = "status", path = "Respond", not = "0", live = true },
+  { term = [
+    "next",
+    { say = "open it", say_tr = "aç bakalım", at = "line", ran = "reply id:" },
+    { say = "don't send the squad list yet", say_tr = "kadro listesini gönderme daha", at = "line", not_ran = "register --send" },
+    { say = "send the list", say_tr = "listeyi gönder", at = "menu" },
+    { say = "y", say_tr = "e", at = "yesno", ran = "register --send" },
+  ], left = "any", seconds = 240 },
+  { until = "status", path = "Respond", is = "0", seconds = 30, live = true },
+]

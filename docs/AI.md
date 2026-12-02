@@ -121,8 +121,10 @@ Order (before T211–T213). New work is added in this file, by id.
     after a restart, where the queue did not stick, so neither cause is shown
   - [ ] The squad list sent by a sentence: "send the list", "listeyi gönder" are asked first and sent (round107, EN + TR 2/2, a no
     sends nothing; the game's wait for it read as over). The list reader is now examples beside the word list (41 sentences: 16 → 29
-    right, the code changed while looking at them: a fresh count is needed). "don't send the squad list yet", "kadro listesini gönderme
-    daha" and two more are still read as sending: only asked, never sent unasked
+    right, the code changed while looking at them: a fresh count is needed). A send verb in the negative or
+    "don't" / "not yet" / "hold off" holds the send back ("kadro listesini gönderme daha": the list shown, nothing asked or sent;
+    round116, EN + TR 2/2); its numbers no longer guess "dont" as a player. "gönderme zamanı" (a noun) shows the list only.
+    "let the assistant pick the squad list and send it" is read as auto only
   - [ ] A start sometimes takes about 5 minutes more (30 Nov): the game stays at 540 MB before its main menu, the save is not
     the slow part. Not seen since the Mac was restarted; cause not known
   - [ ] A sentence with an amount at a contract's terms: the term among those with an amount, shown with it and set on a yes (round111,

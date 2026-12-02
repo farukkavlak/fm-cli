@@ -875,8 +875,8 @@ internal static partial class Router
 				if (names.Count > 0 && c.Has("cikar", "unregister", "remove")) c.Set("remove", Arr(names));
 				else if (names.Count > 0 && c.Has("koy", "ekle", "add")) c.Set("add", Arr(names));
 				if (c.Has("hallet", "otomatik", "auto")) c.Set("auto", true);
-				// said to be sent, unless the model reads that it is not asked ("gönderme", "gönderildi mi")
-				var sent = c.Has("bildir", "gonder", "submit", "hallet");
+				// said to be sent, unless it is said not to be ("gönderme", "don't send") or the model reads it as not asked ("gönderildi mi")
+				var sent = c.Has("bildir", "gonder", "submit", "hallet") && !ListKinds.Denied(c);
 				var named = c.Args.ContainsKey("add") || c.Args.ContainsKey("remove");
 				if (ListKinds.Read(c) ? sent : sent && (named || ListKinds.Current == null)) c.Set("send", true);
 			}),
