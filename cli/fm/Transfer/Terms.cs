@@ -6,12 +6,74 @@ namespace FmCli;
 /// </summary>
 internal static partial class Program
 {
+	/// <summary>What a sentence at a deal's card gave with the row it picked (<see cref="CardSaid"/>): an amount or a choice; taken once.</summary>
+	private static (long? Amount, string? Choice) cardGiven;
+
+	/// <summary>
+	/// A sentence at a deal's card, about its terms (by their place in the menu): one of a term's choices by the start of
+	/// the game's own words for it ("2 yıl olsun" → "2 yıl (Haz 2028 - Haz 2030)"), else an amount (<see cref="AmountSaid"/>).
+	/// Each is shown and set on a yes; the row picked then sets it without asking again.
+	/// </summary>
+	internal static Ui.RowSaid CardSaid(IReadOnlyDictionary<int, OfferScreen.Term> terms) => (string line, out int? row) =>
+	{
+		cardGiven = default;
+		row = null;
+		if (ChoiceSaid(terms, line) is { } chosen)
+		{
+			if (!Confirm($"{OfferScreen.Say(terms[chosen.Row].Label)} → {chosen.Choice}?")) return true;
+			cardGiven = (null, chosen.Choice);
+			row = chosen.Row;
+			return true;
+		}
+		var amounts = terms.Where(t => t.Value.Amount != null).ToDictionary(t => t.Key, t => (OfferScreen.Say(t.Value.Label), t.Value.Amount.Value));
+		if (amounts.Count == 0 || AmountSaid(amounts, line) is not { } set) return false;
+		if (set.Row is { } at)
+		{
+			cardGiven = (set.Amount, null);
+			row = at;
+		}
+		return true;
+	};
+
+	/// <summary>
+	/// The term and the choice of it whose words a sentence holds from their start, two words at least, the most of them
+	/// winning; several alike are asked between. A figure is the same figure, a word the same at its start ("year" of
+	/// "years", "yıllık" of "yıl").
+	/// </summary>
+	private static (int Row, string Choice)? ChoiceSaid(IReadOnlyDictionary<int, OfferScreen.Term> terms, string line)
+	{
+		var words = Nl.Text.Fold(line).Split(' ', StringSplitOptions.RemoveEmptyEntries);
+		static bool Fits(string said, string shown) => said.Any(char.IsDigit) || shown.Any(char.IsDigit) ? said == shown
+			: Math.Min(said.Length, shown.Length) >= 3 && (said.StartsWith(shown, StringComparison.Ordinal) || shown.StartsWith(said, StringComparison.Ordinal));
+		int Held(string choice)
+		{
+			var shown = Nl.Text.Fold(choice).Split(' ', StringSplitOptions.RemoveEmptyEntries);
+			var best = 0;
+			for (var i = 0; i < words.Length; i++)
+			{
+				var k = 0;
+				while (k < shown.Length && i + k < words.Length && Fits(words[i + k], shown[k])) k++;
+				best = Math.Max(best, k);
+			}
+			return best >= 2 ? best : 0;
+		}
+		var found = terms.Where(t => t.Value.Choice is { Choices.Count: > 1 })
+			.SelectMany(t => t.Value.Choice.Choices.Where(c => !c.EndsWith(" ›", StringComparison.Ordinal)).Select(c => (Row: t.Key, Choice: c, Held: Held(c))))
+			.Where(f => f.Held > 0).ToList();
+		if (found.Count == 0) return null;
+		var most = found.Where(f => f.Held == found.Max(g => g.Held)).ToList();
+		if (most.Count == 1) return (most[0].Row, most[0].Choice);
+		return Ui.Ask(L("Which term?"), [.. most.Select(f => $"{OfferScreen.Say(terms[f.Row].Label)} → {f.Choice}")], cancel: L("None")) is { } one
+			? (most[one].Row, most[one].Choice) : null;
+	}
+
 	/// <summary>
 	/// A sentence with an amount at a deal's card: the term it is about, among those that hold an amount, by their names
-	/// alone, and the amount; asked about before it is set. Rows that do something else (sign, send, call off) are never
-	/// meant by it. No row: none of them, or not agreed to; null: no amount in it.
+	/// alone, and what it becomes: the amount, or the amount added or taken off (<see cref="Nl.AmountKinds"/>), all three
+	/// shown to pick from. Rows that do something else (sign, send, call off) are never meant by it. No row: none of
+	/// them, or not agreed to; null: no amount in it.
 	/// </summary>
-	internal static (int? Row, long Amount)? AmountSaid(IReadOnlyDictionary<int, string> amounts, string line)
+	internal static (int? Row, long Amount)? AmountSaid(IReadOnlyDictionary<int, (string Name, string Now)> amounts, string line)
 	{
 		var tokens = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
 		if (tokens.Length < 2) return null;
@@ -25,21 +87,72 @@ internal static partial class Program
 		if (spoken == null || Money(spoken) is not { } amount) return null;
 
 		var rows = amounts.Keys.ToList();
-		var stop = new HeldStop(LinesKind, [], [.. rows.Select(r => (amounts[r], new[] { "row" }))]);
 		var rest = string.Join(' ', tokens.Where((_, i) => i != at && !(unit && i == at + 1)));
-		if (LinesSaid(stop, rest) is not { Places.Count: > 0 } said) return (null, amount);
-		var place = said.Places.Count == 1 ? said.Places[0]
-			: Ui.Ask(L("Which term?"), [.. said.Places.Select(p => amounts[rows[p]])], cancel: L("None")) is { } one ? said.Places[one] : -1;
-		if (place < 0 || !Confirm($"{amounts[rows[place]]} → {spoken}?")) return (null, amount);
-		return (rows[place], amount);
+		var places = TermSaid([.. rows.Select(r => amounts[r].Name)], rest);
+		if (places.Count == 0) return (null, amount);
+		var place = places.Count == 1 ? places[0]
+			: Ui.Ask(L("Which term?"), [.. places.Select(p => amounts[rows[p]].Name)], cancel: L("None")) is { } one ? places[one] : -1;
+		if (place < 0) return (null, amount);
+		var (name, now) = amounts[rows[place]];
+		if (Money(MoneyFormat.Find(now) ?? now) is not { } was)
+			return Confirm($"{name} → {spoken}?") ? (rows[place], amount) : (null, amount);
+
+		// "5K artır": what is there and 5K, or 5K, or what is there less 5K; the nearest way first, none below nothing
+		var ways = Nl.AmountKinds.Ways(line)
+			.Select(w => (Way: w, To: w switch { "up" => was + amount, "down" => was - amount, _ => amount }))
+			.Where(w => w.To >= 0 && w.To != was).DistinctBy(w => w.To).ToList();
+		if (ways.Count == 0) return (null, amount);
+		string Shown((string Way, long To) w) => MoneyFormat.Short(w.To) + w.Way switch
+		{
+			"up" => $"  (+{MoneyFormat.Short(amount)})",
+			"down" => $"  (−{MoneyFormat.Short(amount)})",
+			_ => "",
+		};
+		return Ui.Ask($"{name}: {now} →", [.. ways.Select(Shown)], cancel: L("None")) is { } picked
+			? (rows[place], ways[picked].To) : (null, amount);
+	}
+
+	/// <summary>
+	/// The terms a sentence (its amount left out) is about, by their names (the game's): the nearest by the model, and the
+	/// one it names by a word no other name has (<see cref="NamedAlone"/>). Where they differ both are asked between.
+	/// </summary>
+	/// <summary>`fm __terms --model-only`: the model's places alone, to set beside.</summary>
+	private static bool termsByModelOnly;
+
+	internal static List<int> TermSaid(IReadOnlyList<string> names, string rest)
+	{
+		var stop = new HeldStop(LinesKind, [], [.. names.Select(n => (n, new[] { "row" }))]);
+		List<int> places = LinesSaid(stop, rest) is { Places.Count: > 0 } said ? [.. said.Places] : [];
+		if (termsByModelOnly) return places;
+		var alone = NamedAlone(names, rest);
+		if (alone < 0) return places;
+		return places.Count == 0 || places.Contains(alone) ? [alone] : [alone, .. places];
+	}
+
+	/// <summary>
+	/// The one name a sentence says by a word of it no other name has ("gol" of "Gol Primi", not "primi" that "Sadakat
+	/// Primi" has too), or -1: none, or words of several. A word typed holds the name's whole ("goals", "temsilciye"; "game" is not "games").
+	/// </summary>
+	internal static int NamedAlone(IReadOnlyList<string> names, string line)
+	{
+		var words = names.Select(n => new Nl.Text(n).Words.Where(w => w.Length >= 3).ToHashSet()).ToList();
+		var said = new Nl.Text(line).Words;
+		static bool Fits(string typed, string word) => typed.StartsWith(word, StringComparison.Ordinal);
+		var hit = Enumerable.Range(0, names.Count)
+			.Where(i => words[i].Any(w => !words.Where((_, j) => j != i).Any(o => o.Contains(w)) && said.Any(t => Fits(t, w)))).ToList();
+		return hit is [var one] ? one : -1;
 	}
 
 	/// <summary>One term, at a terminal: its choice, its amount, its lock, or taking it out.</summary>
 	private static async Task<string?> EditTerm(string route, OfferScreen.Term row)
 	{
-		// Picked by a sentence with its amount: not asked again.
-		if (Ui.AmountPicked() is { } given && row.Amount != null)
-			return await OfferScreen.Type(Fm, row.Amount, given, s => s.Row(row)?.Amount, route);
+		// Picked by a sentence with its amount or choice: not asked again.
+		var given = cardGiven;
+		cardGiven = default;
+		if (given.Amount is { } said && row.Amount != null)
+			return await OfferScreen.Type(Fm, row.Amount, said, s => s.Row(row)?.Amount, route);
+		if (given.Choice is { } choice && row.Choice != null)
+			return choice == row.Choice.Value ? null : await OfferScreen.Choose(Fm, row.Choice, choice, s => s.Row(row)?.Choice, route);
 
 		// What each way is, by its place: the words are in the game's language.
 		var ways = new List<string>();

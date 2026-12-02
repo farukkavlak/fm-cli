@@ -1,4 +1,5 @@
 # T219: at a contract's terms a sentence with an amount is asked about and set; a no sets nothing; "wage 30K" never calls the talks off.
+# The ways are shown nearest first (fm __amounts): "2" is the amount itself for these sentences.
 # Run: tools/fm-round.py dry tests/live/round111.toml, then run.
 
 [[test]]
@@ -18,13 +19,13 @@ steps = [
   { term = [
     "contract",
     { say = "for every goal 500", say_tr = "attığı her gol için 500", at = "menu" },
-    { say = "n", say_tr = "h", at = "yesno" },
+    { say = "none", say_tr = "hiçbiri", at = "menu" },
   ], left = "any", seconds = 120 },
   { read = "contract", path = "Terms.5.Value", same_as = "bonus", live = true },
   { term = [
     "contract",
     { say = "for every goal 500", say_tr = "attığı her gol için 500", at = "menu" },
-    { say = "y", say_tr = "e", at = "yesno" },
+    { say = "2", at = "menu" },
   ], left = "any", seconds = 120 },
   { read = "contract", path = "Terms.5.Value", differs_from = "bonus", live = true },
   { read = "contract", path = "Terms.0.Value", same_as = "wage", live = true },

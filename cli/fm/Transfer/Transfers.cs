@@ -394,7 +394,7 @@ internal static partial class Program
 
 				var items = new List<string>();
 				var actions = new List<Func<Task<string>>?>();
-				var amounts = new Dictionary<int, string>();
+				var rowsAt = new Dictionary<int, OfferScreen.Term>();
 				items.Add(L("Send the offer")); actions.Add(null);
 				foreach (var option in now.Options.Where(o => o.Choice.Choices.Count > 1))
 				{
@@ -404,7 +404,7 @@ internal static partial class Program
 				foreach (var row in now.Rows)
 				{
 					items.Add(OfferScreen.MenuLine(row));
-					if (row.Amount != null) amounts[items.Count - 1] = OfferScreen.Say(row.Label);
+					rowsAt[items.Count - 1] = row;
 					actions.Add(() => EditTerm("offer", row));
 				}
 				foreach (var add in now.Adds.Where(a => a.Choice.Open.Count > 0))
@@ -413,7 +413,7 @@ internal static partial class Program
 					actions.Add(() => AddTerm("offer", add));
 				}
 
-				if (Ui.Ask(L("Offer — choose what to change:"), items, cancel: L("Do not send, leave the screen open"), amounts: amounts) is not { } picked) return false;
+				if (Ui.Ask(L("Offer — choose what to change:"), items, cancel: L("Do not send, leave the screen open"), rowSaid: CardSaid(rowsAt)) is not { } picked) return false;
 				if (actions[picked] == null)
 				{
 					if (Ui.Ask(L($"An offer of {now.BudgetCost} will go for {now.Player}. It cannot be taken back."), [L("Send")], cancel: L("Go back")) == null) continue;

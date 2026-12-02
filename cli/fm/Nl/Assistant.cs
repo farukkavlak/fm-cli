@@ -210,6 +210,7 @@ internal static partial class Program
 		near = new Neighbours(embedder, examples, dir);
 		ListKinds.Current = new ArgKinds(embedder, "list-answers.tsv", dir);
 		TweakKinds.Current = new ArgKinds(embedder, "tweak-answers.tsv", dir);
+		AmountKinds.Current = new ArgKinds(embedder, "amount-answers.tsv", dir, AmountKinds.Masked);
 		learnedFrom = null;
 		return Taught(near, dir);
 	}

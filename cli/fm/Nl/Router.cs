@@ -283,6 +283,7 @@ internal static partial class Router
 			var embedder = new Embedder(model);
 			ListKinds.Current = new ArgKinds(embedder, "list-answers.tsv", model);
 			TweakKinds.Current = new ArgKinds(embedder, "tweak-answers.tsv", model);
+			AmountKinds.Current = new ArgKinds(embedder, "amount-answers.tsv", model, AmountKinds.Masked);
 			var near = new Neighbours(embedder, Neighbours.Examples(Opt("--cases") ?? "tests/nl", withHeld: false), model);
 			// tools/nl-learn.py: sentences taught as if the user had picked them
 			if (Opt("--learned-weight") is { } lw) Neighbours.LearnedWeight = float.Parse(lw, System.Globalization.CultureInfo.InvariantCulture);

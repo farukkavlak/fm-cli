@@ -144,4 +144,44 @@ internal static partial class Program
 		Console.WriteLine($"{right}/{cases} right ({100.0 * right / Math.Max(cases, 1):0.0}%; {yes} of them on a yes), asked between (right among them) {asked}, wrong {wrong} ({wrongSure} without asking), missed {missed}, answered where none was meant {given} ({givenSure} without asking)");
 		return 0;
 	}
+
+	/// <summary>`fm __terms FILE [--model-only]`: scores tests/nl/lines/terms.tsv by <see cref="TermSaid"/>: one place right, asked between, wrong.</summary>
+	private static int TermsBench(string[] args)
+	{
+		termsByModelOnly = args.Contains("--model-only");
+		if (Model() is null) { Console.Error.WriteLine("no model"); return 1; }
+		List<string> names = [];
+		var (cases, right, asked, wrong, given) = (0, 0, 0, 0, 0);
+		foreach (var line in File.ReadAllLines(args[1]).Where(l => l.Length > 0 && !l.StartsWith('#')))
+		{
+			if (line.StartsWith("= ", StringComparison.Ordinal)) { names = [.. line[2..].Split(" | ").Select(n => n.Trim())]; continue; }
+			if (line.Split('\t') is not [var sentence, var want]) continue;
+			cases++;
+			var wanted = int.Parse(want, System.Globalization.CultureInfo.InvariantCulture) - 1;
+			var places = TermSaid(names, sentence);
+			var verdict = wanted < 0 ? (places.Count == 0 ? "ok" : "GIVEN") : places.Count == 0 ? "missed" : places is [var p] ? (p == wanted ? "ok" : "WRONG") : places.Contains(wanted) ? "asked" : "WRONG(asked)";
+			if (verdict == "ok") right++; else if (verdict == "asked") asked++; else if (verdict == "GIVEN") given++; else if (verdict != "missed") wrong++;
+			if (verdict != "ok") Console.WriteLine($"  {verdict,-12} {sentence,-44} want {want} got {string.Join(",", places.Select(p => p + 1))}");
+		}
+		Console.WriteLine($"{right}/{cases} right, asked {asked}, wrong {wrong}, given where none meant {given}");
+		return 0;
+	}
+
+	/// <summary>`fm __amounts FILE`: scores "sentence TAB to|up|down" (tests/nl/fresh/*-amount.tsv): is the way meant shown first (<see cref="Nl.AmountKinds"/>).</summary>
+	private static int AmountsBench(string[] args)
+	{
+		if (Model() is null) { Console.Error.WriteLine("no model"); return 1; }
+		var (cases, first, second) = (0, 0, 0);
+		foreach (var line in File.ReadAllLines(args[1]).Where(l => l.Length > 0 && !l.StartsWith('#')))
+		{
+			if (line.Split('\t') is not [var sentence, var want]) continue;
+			cases++;
+			var at = Nl.AmountKinds.Ways(sentence).IndexOf(want);
+			if (at == 0) first++; else if (at == 1) second++;
+			if (at > 0 || Environment.GetEnvironmentVariable("FM_BENCH_ALL") == "1")
+				Console.WriteLine($"  {at + 1,-3} {sentence,-44} want {want}  {string.Join(" ", Nl.AmountKinds.Current!.Rank(sentence).Select(r => $"{r.Kind}:{r.Near:0.00}"))}");
+		}
+		Console.WriteLine($"{first}/{cases} meant first, {second} second, {cases - first - second} third");
+		return 0;
+	}
 }

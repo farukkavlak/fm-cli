@@ -1,4 +1,5 @@
 # T219: at a transfer offer's card a sentence with an amount is asked about and set; nothing is sent.
+# The ways are shown nearest first (fm __amounts): the amount itself is "1" in English, "2" in Turkish for these sentences.
 # Run: tools/fm-round.py dry tests/live/round113.toml, then run.
 
 [[test]]
@@ -12,13 +13,13 @@ steps = [
   { term = [
     "offer \"Emirhan İlkhan\"",
     { say = "make the fee 3 million", say_tr = "bonservisi 3 milyon yap", at = "menu" },
-    { say = "n", say_tr = "h", at = "yesno" },
+    { say = "none", say_tr = "hiçbiri", at = "menu" },
   ], left = "any", seconds = 120 },
   { read = "offer", path = "Terms.0.Value", same_as = "fee", live = true },
   { term = [
     "offer \"Emirhan İlkhan\"",
     { say = "make the fee 3 million", say_tr = "bonservisi 3 milyon yap", at = "menu" },
-    { say = "y", say_tr = "e", at = "yesno" },
+    { say = "1", say_tr = "2", at = "menu" },
   ], left = "any", seconds = 120 },
   { read = "offer", path = "Terms.0.Value", differs_from = "fee", live = true },
   { run = "offer --close" },

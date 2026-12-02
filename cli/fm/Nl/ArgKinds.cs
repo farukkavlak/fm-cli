@@ -1,9 +1,11 @@
 namespace FmCli.Nl;
 
 /// <summary>What a sentence says of one argument, by how near it comes to example sentences (a kind, a tab, a sentence a line).</summary>
-internal sealed class ArgKinds(Embedder embedder, string resource, string cacheDir)
+/// <param name="shape">what is read of a sentence, the examples' and the one asked alike ("40 bine" → "5 bine")</param>
+internal sealed class ArgKinds(Embedder embedder, string resource, string cacheDir, Func<string, string>? shape = null)
 {
-	private readonly Neighbours _kinds = new(embedder, Examples(resource), cacheDir);
+	private readonly Func<string, string> _shape = shape ?? (s => s);
+	private readonly Neighbours _kinds = new(embedder, [.. Examples(resource).Select(e => ((shape ?? (s => s))(e.Text), e.Call))], cacheDir);
 
 	private static List<(string Text, string Call)> Examples(string resource)
 	{
@@ -19,7 +21,7 @@ internal sealed class ArgKinds(Embedder embedder, string resource, string cacheD
 	/// <summary>The kinds kept, the nearest first, each by its nearest example.</summary>
 	public List<(string Kind, float Near)> Rank(string sentence, Func<string, bool>? keep = null)
 	{
-		var q = _kinds.Embed([sentence])[0];
+		var q = _kinds.Embed([_shape(sentence)])[0];
 		return [.. _kinds.Nearest(q, int.MaxValue, keep).GroupBy(n => n.Call).Select(g => (g.Key, g.Max(n => n.Sim))).OrderByDescending(g => g.Item2)];
 	}
 }

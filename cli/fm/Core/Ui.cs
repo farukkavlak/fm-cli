@@ -61,14 +61,14 @@ internal static partial class Ui
 	/// <summary>How many questions have been put at the terminal: an answer that took one is not kept to be shown again.</summary>
 	public static int Asked { get; private set; }
 
-	/// <param name="amounts">the rows that hold an amount, by their names: a sentence with one is about these alone (<see cref="AmountPicked"/>)</param>
-	public static int? Ask(string title, IReadOnlyList<string> choices, int current = -1, string? cancel = null, IReadOnlyDictionary<int, string>? amounts = null)
+	/// <param name="rowSaid">the menu's own reader of a sentence, before the rows' words (<see cref="RowSaid"/>)</param>
+	public static int? Ask(string title, IReadOnlyList<string> choices, int current = -1, string? cancel = null, RowSaid? rowSaid = null)
 	{
 		if (!Interactive || choices.Count == 0) return null;
 		Asked++;
 		cancel ??= L("Cancel");
 
-		return Menu(title, choices, current, cancel, yesNo: false, amounts);
+		return Menu(title, choices, current, cancel, yesNo: false, rowSaid);
 	}
 
 	/// <summary>

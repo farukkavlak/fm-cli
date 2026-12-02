@@ -1,0 +1,50 @@
+# A sentence with an amount at a deal's card, by example: "to" the term becomes the amount, "up" it is added, "down" it is
+# taken off. Read by the model (Nl/AmountKinds.cs). Test: tests/nl/fresh/2026-12-02-amount.tsv, never a copy of a line here.
+to	maaşı 10 bin olarak ayarla
+to	ücreti 50 bin yapalım
+to	prim 1 bin olsun
+to	komisyon 200 bin
+to	maaşı 35 bine yükselt
+to	ücreti 8 bine indir
+to	60 bin verelim
+to	haftalığı 25 bine çek
+to	sabitle 15 bin
+to	set it to 10K
+to	the wage is 50K
+to	pay him 35K
+to	go up to 60K
+to	bring it down to 8K
+to	agent gets 200K
+to	make it 1K
+to	offer him 25K per week
+to	fix it at 15K
+up	10 bin artsın
+up	maaşı 1 bin yükselt
+up	üstüne 5 bin ekle
+up	bir 2 bin daha
+up	ücrete 500 ekle
+up	biraz daha, 3 bin fazlası
+up	komisyonu 20 bin artır
+up	zam yap 4 bin
+up	increase it by 10K
+up	raise the wage by 1K
+up	add another 5K
+up	2K extra
+up	500 more on top
+up	3K more a week
+up	bump it up 20K
+up	go 4K higher
+down	10 bin azalsın
+down	maaşı 1 bin düşür
+down	ücretten 500 çıkar
+down	2 bin aşağı
+down	komisyondan 20 bin indir
+down	4 bin daha az
+down	decrease it by 10K
+down	lower the wage by 1K
+down	take off 5K
+down	2K lower
+down	500 less on that
+down	shave 3K off
+down	20K cheaper
+down	trim it by 4K

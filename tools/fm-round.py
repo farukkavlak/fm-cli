@@ -32,7 +32,7 @@ A test list (tests/live/*.toml):
 
 Steps:
   run = "<command>"        rc = 0 (default), a number, "fail" (any non-zero) or "any"; within = seconds it must answer in
-  read = "<command>"       run with --json; path = "A.B.0.C", "#" is a list's length, "?Field" keeps a list's entries with it set, "?Field=v" with that value, "?Field>n" above n, "A+B" both joined. Then is / not / same_as /
+  read = "<command>"       run with --json; path = "A.B.0.C", "#" is a list's length, "?Field" keeps a list's entries with it set, "?Field=v" with that value, "?Field>n" above n, "A+B" both joined. Then is (is_<lang> in that language) / not / same_as /
                            differs_from / present = true, and keep = "<name>" remembers the value
   until = "<command>"      a read asked again until it holds; seconds = the upper bound (default 300), every = the pace of asking (default 1)
                            doing = "<command>" runs between the readings instead of waiting (`talk 1` until the talk is over)
@@ -53,6 +53,7 @@ Steps:
                            say when it reads a line and what it ran; nothing printed is compared. An entry is a line, or
                            { say = "<line>", say_<lang> = "…", key = "up|down|enter|esc" (in place of say: keys, in order),
                              at = "line"     what it must be reading when this is typed (line, menu, yes, yesno, list, which, text, live)
+                             only = "<lang>" typed in that language alone (a question only it is asked)
                              ran = "squad"   a command run after it, until it reads again, starts with this; "" = none was run
                              not_ran = "…"   none that starts with it }
                            `ran` on a line answered by a question is checked at the next reading: put it on the last entry.
@@ -251,6 +252,8 @@ def term(entries, kept, timeout, left=None):
         ran, at = wait_read(timeout)
         for entry in entries:
             entry = {"say": entry} if isinstance(entry, str) else dict(entry)
+            if "only" in entry and entry["only"] != LANG_NOW:
+                continue
             if "raw" in entry:
                 end = time.time() + entry.get("seconds", timeout)
                 os.write(fd, entry["raw"].encode())
@@ -769,7 +772,7 @@ def load_list(path):
 
 
 STEP_KINDS = ("run", "read", "until", "start", "finish", "stop", "session", "term")
-READ_KEYS = {"read", "until", "path", "keep", "is", "not", "same_as", "differs_from", "present", "absent", "seconds", "every", "live", "note", "doing", "again", "moment", "steer"}
+READ_KEYS = {"read", "until", "path", "keep", "is", *(f"is_{lang}" for lang in LANGUAGES), "not", "same_as", "differs_from", "present", "absent", "seconds", "every", "live", "note", "doing", "again", "moment", "steer"}
 
 
 def problems_in(tests):
@@ -820,7 +823,7 @@ def problems_in(tests):
                 if set(step) - {"term", "seconds", "left", "note"}:
                     found.append(f"{where} step {number}: unknown {sorted(set(step) - {'term', 'seconds', 'left', 'note'})}")
                 for entry in step["term"]:
-                    if isinstance(entry, dict) and (set(entry) - {"say", "key", "raw", "at", "ran", "not_ran", "plays", "seconds"} - {f"say_{lang}" for lang in LANGUAGES}
+                    if isinstance(entry, dict) and (set(entry) - {"say", "key", "raw", "at", "ran", "not_ran", "plays", "seconds", "only"} - {f"say_{lang}" for lang in LANGUAGES}
                                                     or len({"say", "key", "raw"} & set(entry)) != 1):
                         found.append(f"{where} step {number}: entry {entry}")
             if kind == "start":
@@ -893,8 +896,9 @@ def dry(args):
 
 
 def holds(step, value, kept):
-    if "is" in step and str(value) != str(step["is"]):
-        return f"is {value!r}, wanted {step['is']!r}"
+    wanted = step.get(f"is_{LANG_NOW}", step.get("is"))
+    if wanted is not None and str(value) != str(wanted):
+        return f"is {value!r}, wanted {wanted!r}"
     if "not" in step and str(value) == str(step["not"]):
         return f"is {value!r}, wanted anything else"
     if "same_as" in step and value != kept[step["same_as"]]:

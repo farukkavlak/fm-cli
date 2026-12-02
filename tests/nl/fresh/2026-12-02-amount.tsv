@@ -1,0 +1,47 @@
+# A sentence with an amount at a deal's card: the amount is what the term becomes (to), or what is added (up) or taken
+# off (down). Written before the examples (cli/fm/Nl/amount-answers.tsv); never copied into them.
+make the wage 25K	to
+wage 30K	to
+set his salary at 18K a week	to
+bump the wage to 40K	to
+raise it to 22K	to
+lower the agent fee to 100K	to
+goal bonus should be 2K	to
+offer 15K a week	to
+let's go with 12K	to
+raise it by 5K	up
+add 5K to his wage	up
+give him another 3K a week	up
+put 10K more on the agent fee	up
+up the goal bonus by 500	up
+increase the wage by 2K	up
+1K more per goal	up
+sweeten it with an extra 5K	up
+cut it by 5K	down
+take 2K off the wage	down
+knock 10K off the agent fee	down
+reduce the wage by 3K	down
+5K less	down
+drop the appearance fee by 200	down
+maaşı 25 bin yap	to
+maaş 30 bin olsun	to
+haftalık 18 bin verelim	to
+maaşı 40 bine çıkar	to
+temsilci payını 100 bine düşür	to
+gol primi 2 bin olsun	to
+20 bin teklif et	to
+12 binde anlaşalım	to
+5K artır	up
+maaşı 5 bin artır	up
+3 bin daha ver	up
+temsilciye 10 bin daha ekle	up
+gol primini 500 yükselt	up
+maaşa 2 bin zam yap	up
+her gol için 1 bin fazla	up
+5 bin üstüne koy	up
+5K azalt	down
+maaştan 2 bin düş	down
+temsilci payından 10 bin kes	down
+maaşı 3 bin indir	down
+5 bin eksik olsun	down
+maç başı ücretten 200 kırp	down
