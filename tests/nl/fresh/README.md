@@ -1,6 +1,7 @@
 # Fresh exam
 
 - `2026-12-01.jsonl`: 71 sentences, 19 by a player (`by: faruk`), 52 by the tool's author (`by: claude`).
+- `2026-12-02-inmatch.tsv`: 64 sentences in a match (46 tweaks), by the tool's author, written before the tweak examples voted.
 - Not read as examples, never taught. `where`: `free` (no match) or `match`.
 - `or`: other calls that are right too. `call: null`: nothing must run.
 - The author had seen the examples for bench, tweak and sub: those rows are weak evidence.

@@ -186,6 +186,21 @@ internal sealed class Neighbours
 		var train = Path.Combine(dir, "train");
 		if (Directory.Exists(train))
 			foreach (var f in Directory.GetFiles(train, "*.jsonl").Order(StringComparer.Ordinal)) Read(f, false);
+		rows.AddRange(Tweaks());
+		return rows;
+	}
+
+	/// <summary>
+	/// The tweak readers' examples (tweak-answers.tsv) as sentences for fm_tweak: few of the test set's say a tweak in other
+	/// words, and in a match "koşar biraz ağırdan alsın" went to a substitution first.
+	/// </summary>
+	private static IEnumerable<(string Text, string Call)> Tweaks()
+	{
+		using var reader = new StreamReader(typeof(Neighbours).Assembly.GetManifestResourceStream("tweak-answers.tsv")!);
+		var rows = new List<(string, string)>();
+		while (reader.ReadLine() is { } line)
+			if (line.Length > 0 && !line.StartsWith('#') && line.Split('\t') is [_, var text])
+				rows.Add((text, "\"fm_tweak\""));
 		return rows;
 	}
 
@@ -206,6 +221,7 @@ internal sealed class Neighbours
 				rows.Add(((c["tr"] ?? c["en"])!.GetValue<string>(), Canonical(c["call"])));
 			}
 		}
+		rows.AddRange(Tweaks());
 		return rows;
 	}
 

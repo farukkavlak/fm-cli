@@ -1,0 +1,66 @@
+# The tool a sentence in a match asks first, written before any change to it (T218). Players: Bekir Koşar, Marco Rossi,
+# Luca Conti, Paolo Ferrari. Second column: the tweak's game id for fm_tweak, else "-".
+fm_tweak	EaseOff	ferrari sakin olsun, kart görmesin
+fm_tweak	EaseOff	conti calm down a little
+fm_tweak	EaseOff	rossi gaza basmasın bu kadar
+fm_tweak	KeepItSimple	koşar topu basit dağıtsın
+fm_tweak	KeepItSimple	rossi just play the easy pass
+fm_tweak	KeepItSimple	conti çalım atmaya kalkmasın
+fm_tweak	MakeSomethingHappen	rossi fark yaratsın
+fm_tweak	MakeSomethingHappen	bekir needs to make something happen up there
+fm_tweak	MakeSomethingHappen	ferrari bir şeyler denesin önde
+fm_tweak	ExpressYourself	conti yeteneğini konuştursun
+fm_tweak	ExpressYourself	let ferrari off the leash
+fm_tweak	StickToThePlan	koşar kafasına göre oynamasın
+fm_tweak	StickToThePlan	rossi do your job, nothing else
+fm_tweak	EngageYourOpponent	ferrari karşısındakini rahat bırakmasın
+fm_tweak	EngageYourOpponent	conti stay on your man
+fm_tweak	TakeABreather	biraz nefeslenelim
+fm_tweak	TakeABreather	calm it down lads, keep the ball
+fm_tweak	LockItDown	kapıyı kapatalım artık
+fm_tweak	LockItDown	park the bus
+fm_tweak	ThrowTheKitchenSink	ne var ne yok hücuma
+fm_tweak	ThrowTheKitchenSink	everyone forward
+fm_tweak	GkUpForSetPieces	kaleci duran topta yukarı çıksın
+fm_tweak	GoLong	uzun toplarla oynayalım
+fm_tweak	GoLong	bypass the midfield
+fm_tweak	PlayOutTheBack	geriden kısa kısa çıkalım
+fm_tweak	PlayOutTheBack	stop hoofing it, play it out
+fm_tweak	PlayWithMoreUrgency	tempoyu artıralım
+fm_tweak	PlayWithMoreUrgency	pick up the pace
+fm_tweak	PlayWithMorePatience	topu dolaştıralım, sabır
+fm_tweak	PlayWithMorePatience	be patient with the ball
+fm_tweak	GetPhysical	daha sert girelim
+fm_tweak	GetPhysical	get stuck in
+fm_tweak	ExploitTheWidth	oyunu kenarlara yayalım
+fm_tweak	ExploitTheWidth	use the flanks more
+fm_tweak	GoNarrower	içeriden oynayalım
+fm_tweak	GoNarrower	play through the centre
+fm_tweak	Disrupt	oyunu bölelim, rahat oynatmayalım
+fm_tweak	Disrupt	stop them playing
+fm_tweak	PressAggressively	yukarıdan basalım
+fm_tweak	PressAggressively	press them high
+fm_tweak	PressLessAggressively	pres yapmayalım, geride bekleyelim
+fm_tweak	PressLessAggressively	stop pressing so much
+fm_tweak	SwapWings	kanatçıların yerini değiştir
+fm_tweak	SwapWings	switch the wingers
+fm_tweak	-	ince ayarları kapat
+fm_tweak	-	clear all tweaks
+fm_sub	-	koşarı çıkar ferrariyi al
+fm_sub	-	bring rossi on for conti
+fm_sub	-	değişiklik yapalım
+fm_sub	-	make a substitution
+fm_shout	-	adamlara bağır, daha çok çalışsınlar
+fm_shout	-	encourage the team
+fm_shout	-	takımı tebrik et
+fm_shout	-	tell them to concentrate
+fm_tactic_set	-	mentaliteyi hücuma al
+fm_tactic_set	-	switch to a defensive mentality
+fm_pause	-	maçı durdur
+fm_pause	-	pause it
+fm_match	-	skor kaç
+fm_match	-	what's the score
+fm_dugout	-	yardımcı ne diyor
+fm_dugout	-	what does my assistant think
+fm_tactic	-	taktiği göster
+fm_tactic	-	show me the formation

@@ -1,0 +1,29 @@
+# T218: a team tweak in words the list does not know goes to the tweaks, and is asked between the nearest, never set unasked.
+# EN: the tweaks are first of a few commands (75%), not sure enough to go straight; TR goes straight.
+# Run: tools/fm-round.py dry tests/live/round115.toml, then run.
+
+[[test]]
+task = "T218"
+name = "a team tweak in other words: asked between the nearest; left, nothing changes; the one picked is on"
+at = "kickoff"
+fresh = true
+repeat = 2
+steps = [
+  { start = "match --no-talk" },
+  { until = "status", path = "DuringMatch", is = "True", seconds = 600, every = 10, live = true },
+  { until = "tweak", path = "#", not = "0", seconds = 300, every = 10, live = true, note = "tweaks are offered once the match has kicked off" },
+  { stop = true },
+  { read = "tweak", path = "?Id=PlayWithMorePatience.0.WillBeOn", is = "False", live = true },
+  { term = [
+    { say = "be patient with the ball", say_tr = "topu dolaştıralım, sabır", at = "line" },
+    { say = "1", at = "list", only = "en" },
+    { key = "esc", at = "menu", not_ran = "tweak" },
+  ], left = "any", seconds = 120 },
+  { read = "tweak", path = "?Id=PlayWithMorePatience.0.WillBeOn", is = "False", live = true },
+  { term = [
+    { say = "be patient with the ball", say_tr = "topu dolaştıralım, sabır", at = "line" },
+    { say = "1", at = "list", only = "en" },
+    { say = "1", at = "menu", ran = "tweak PlayWithMorePatience" },
+  ], left = "any", seconds = 120 },
+  { until = "tweak", path = "?Id=PlayWithMorePatience.0.WillBeOn", is = "True", seconds = 60, every = 5, live = true },
+]
