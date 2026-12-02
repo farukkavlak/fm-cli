@@ -110,6 +110,10 @@ Order (before T211–T213). New work is added in this file, by id.
     run elsewhere 5 → 3; 286 noisy sentences with a name, TR 191 → 196 right, sure and wrong 7 → 8; main set the same.
     round118 TR + EN 2/2. Still first elsewhere: "koşar, take your foot off the gas" (a sub 52%, the tweak 34%), "park the bus"
     (a sub, the tweak now second)
+  - [x] "koşar take on your man" said of a man playing is no sub: a sub bringing on one of our eleven (by the match tactic's
+    ids) is shut, the rest asked; "take him on", "bire bir", "çalımla" fill Dribble More. Fresh exam `2026-12-02-dribble.tsv`
+    (16): run unasked and wrong 5 → 1, right tool offered first 6 → 12; style exam wrong 5 → 4; main set the same.
+    round121 TR + EN 2/2, a man on the bench still a sub. Left: "conti, take the full back on" reads his page unasked
   - [ ] A player's own tweaks by a sentence (`PlayerTweakIds`, the game's ids; `/tweaks?names=1` names them in the game's language).
     round97, 29 Nov, `FM_AI_OFF=1`: TR 3/3, but reps 2–3 ran what rep 1's Enter had taught, and the read counts a waiting change
     as on (rep 3's was still waiting after 60 s, cause not known). EN failed: "tell koşar to ease off" set it, "turn off ease off

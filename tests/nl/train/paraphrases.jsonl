@@ -1084,3 +1084,24 @@
 {"tr": "tosto için hangi ince ayarlar var", "call": "fm_tweak", "args": {"player": "tosto"}}
 {"en": "show moretti's tweaks", "call": "fm_tweak", "args": {"player": "moretti"}}
 {"en": "what tweaks are there for tosto", "call": "fm_tweak", "args": {"player": "tosto"}}
+{"en": "rinaldi take on your full back", "call": "fm_tactic_pi", "args": {"position": "rinaldi", "name": "Dribbling Frequency", "value": "Dribble More"}}
+{"en": "tosto, take your man on", "call": "fm_tactic_pi", "args": {"position": "tosto", "name": "Dribbling Frequency", "value": "Dribble More"}}
+{"en": "tell rinaldi to beat his marker", "call": "fm_tactic_pi", "args": {"position": "rinaldi", "name": "Dribbling Frequency", "value": "Dribble More"}}
+{"en": "tosto go past the defender with the ball", "call": "fm_tactic_pi", "args": {"position": "tosto", "name": "Dribbling Frequency", "value": "Dribble More"}}
+{"en": "rinaldi attack his full back one v one", "call": "fm_tactic_pi", "args": {"position": "rinaldi", "name": "Dribbling Frequency", "value": "Dribble More"}}
+{"en": "tosto should take defenders on", "call": "fm_tactic_pi", "args": {"position": "tosto", "name": "Dribbling Frequency", "value": "Dribble More"}}
+{"tr": "rinaldi adamını çalımla geçsin", "call": "fm_tactic_pi", "args": {"position": "rinaldi", "name": "Dribbling Frequency", "value": "Dribble More"}}
+{"tr": "tosto bire birde adamına gitsin", "call": "fm_tactic_pi", "args": {"position": "tosto", "name": "Dribbling Frequency", "value": "Dribble More"}}
+{"tr": "rinaldi bekini geçmeye baksın", "call": "fm_tactic_pi", "args": {"position": "rinaldi", "name": "Dribbling Frequency", "value": "Dribble More"}}
+{"tr": "tosto topla rakibine yürüsün", "call": "fm_tactic_pi", "args": {"position": "tosto", "name": "Dribbling Frequency", "value": "Dribble More"}}
+{"tr": "rinaldi çalıma girsin", "call": "fm_tactic_pi", "args": {"position": "rinaldi", "name": "Dribbling Frequency", "value": "Dribble More"}}
+{"tr": "tosto defansın üstüne top sürsün", "call": "fm_tactic_pi", "args": {"position": "tosto", "name": "Dribbling Frequency", "value": "Dribble More"}}
+{"en": "rinaldi, take him on", "call": "fm_tactic_pi", "args": {"position": "rinaldi", "name": "Dribbling Frequency", "value": "Dribble More"}}
+{"en": "moretti take your defender on", "call": "fm_tactic_pi", "args": {"position": "moretti", "name": "Dribbling Frequency", "value": "Dribble More"}}
+{"en": "tosto take the left back on", "call": "fm_tactic_pi", "args": {"position": "tosto", "name": "Dribbling Frequency", "value": "Dribble More"}}
+{"en": "moretti take them on", "call": "fm_tactic_pi", "args": {"position": "moretti", "name": "Dribbling Frequency", "value": "Dribble More"}}
+{"en": "rinaldi take people on", "call": "fm_tactic_pi", "args": {"position": "rinaldi", "name": "Dribbling Frequency", "value": "Dribble More"}}
+{"tr": "moretti birebir gitsin", "call": "fm_tactic_pi", "args": {"position": "moretti", "name": "Dribbling Frequency", "value": "Dribble More"}}
+{"tr": "rinaldi düelloya girsin", "call": "fm_tactic_pi", "args": {"position": "rinaldi", "name": "Dribbling Frequency", "value": "Dribble More"}}
+{"tr": "tosto adamı geçsin", "call": "fm_tactic_pi", "args": {"position": "tosto", "name": "Dribbling Frequency", "value": "Dribble More"}}
+{"tr": "moretti çalımla geçsin rakibi", "call": "fm_tactic_pi", "args": {"position": "moretti", "name": "Dribbling Frequency", "value": "Dribble More"}}

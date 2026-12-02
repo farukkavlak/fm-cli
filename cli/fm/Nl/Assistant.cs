@@ -238,14 +238,27 @@ internal static partial class Program
 		try
 		{
 			inMatch = Field(await Fm.GetJson("state"), "DuringMatch") == "True";
-			if (inMatch) return call => !TakenInMatch.Contains(call.Tool)
-				// the result at once is only given before the team sheet is in
-				|| call.Tool == "fm_match" && call.Args["mode"] is JsonValue mode && mode.ToString() == "instant";
+			if (inMatch)
+			{
+				var ours = await SaveNames();
+				var playing = await Playing();
+				return call => !TakenInMatch.Contains(call.Tool)
+					// the result at once is only given before the team sheet is in
+					|| call.Tool == "fm_match" && call.Args["mode"] is JsonValue mode && mode.ToString() == "instant"
+					|| Nl.Router.BringsOnPlaying(call, ours, playing);
+			}
 		}
 		catch (Exception e) when (e is FmError or FmUnavailable or FmBusy or HttpRequestException or TaskCanceledException) { return null; }
 		var noMatch = newsBefore?.MatchDays is > 0;
 		return call => call.Tool is "fm_shout" or "fm_tweak" or "fm_dugout" or "fm_pause" || noMatch && call.Tool == "fm_match"
 			|| call.Tool == "fm_sub" && !(call.Args.ContainsKey("on") && call.Args.ContainsKey("off"));
+	}
+
+	/// <summary>The ids of our eleven playing now, by the match's own tactic; none when it cannot be read (a stop, a talk).</summary>
+	private static async Task<HashSet<string>> Playing()
+	{
+		try { return [.. (await MatchPositions()).Keys]; }
+		catch (Exception e) when (e is FmError or FmBusy or System.Text.Json.JsonException) { return []; }
 	}
 
 	/// <summary>A match was on when the last sentence was read (<see cref="ShutNow"/>).</summary>

@@ -1,0 +1,45 @@
+# "koşar take on your man" said of a man on the pitch is no substitution: asked, left nothing changes, the
+# instruction picked is on. A man on the bench said to come on is still a substitution (who comes off is asked).
+# Run: tools/fm-round.py dry tests/live/round121.toml, then run.
+
+[[test]]
+task = "T218"
+name = "take on your man, of a man playing: no sub; asked; left, nothing changes; Dribble More picked is on"
+at = "kickoff"
+fresh = true
+repeat = 2
+steps = [
+  { start = "match --no-talk" },
+  { until = "status", path = "DuringMatch", is = "True", seconds = 600, every = 10, live = true },
+  { until = "tweak", path = "#", not = "0", seconds = 300, every = 10, live = true, note = "the match has kicked off" },
+  { stop = true },
+  { read = "tactic pi Koşar", path = "Instructions.?Label=Dribbling Frequency.0.Value", is = "Standard", live = true },
+  { term = [
+    { say = "koşar take on your man", say_tr = "koşar bire bire girsin", at = "line", ran = "" },
+    { say = "n", at = "yesno", ran = "" },
+  ], left = "any", seconds = 120 },
+  { read = "tactic pi Koşar", path = "Instructions.?Label=Dribbling Frequency.0.Value", is = "Standard", live = true },
+  { term = [
+    { say = "koşar take on your man", say_tr = "koşar bire bire girsin", at = "line" },
+    { say = "y", at = "yesno", ran = "tactic pi" },
+  ], left = "any", seconds = 120 },
+  { until = "tactic pi Koşar", path = "Instructions.?Label=Dribbling Frequency.0.Value", is = "Dribble More", seconds = 60, every = 5, live = true },
+]
+
+[[test]]
+task = "T218"
+name = "a man on the bench said to come on is still a substitution (who goes off asked)"
+at = "kickoff"
+fresh = true
+repeat = 2
+steps = [
+  { start = "match --no-talk" },
+  { until = "status", path = "DuringMatch", is = "True", seconds = 600, every = 10, live = true },
+  { until = "tweak", path = "#", not = "0", seconds = 300, every = 10, live = true, note = "the match has kicked off" },
+  { stop = true },
+  { read = "sub", path = "Bench.0", keep = "b", live = true },
+  { term = [
+    { say = "bring {b} on", say_tr = "{b} oyuna girsin", at = "line", ran = "" },
+    { key = "enter", at = "text", not_ran = "tactic" },
+  ], left = "any", seconds = 120 },
+]

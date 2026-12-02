@@ -125,7 +125,12 @@ internal static partial class Router
 		("pres*", "Trigger Press=More Often"), ("markaj", "Marking Target="), ("adam adama", "Marking Target="),
 		("get forward", "Forward Runs=Make More Runs"), ("forward runs", "Forward Runs=Make More Runs"), ("overlap*", "Forward Runs=Make More Runs"), ("stay back", "Forward Runs=Make Fewer Runs"),
 		("run with the ball", "Dribbling Frequency=Dribble More"), ("risky passes", "Passing Risk=Take More Risks"), ("take risks", "Passing Risk=Take More Risks"), ("safer passes", "Passing Risk=Take Fewer Risks"),
-		("mark their", "Marking Target="));
+		("mark their", "Marking Target="),
+		("take on", "Dribbling Frequency=Dribble More"), ("take him on", "Dribbling Frequency=Dribble More"), ("take his man on", "Dribbling Frequency=Dribble More"),
+		("take your man on", "Dribbling Frequency=Dribble More"), ("take them on", "Dribbling Frequency=Dribble More"), ("take players on", "Dribbling Frequency=Dribble More"),
+		("take people on", "Dribbling Frequency=Dribble More"), ("beat his man", "Dribbling Frequency=Dribble More"), ("beat your man", "Dribbling Frequency=Dribble More"),
+		("bire bir*", "Dribbling Frequency=Dribble More"), ("birebir*", "Dribbling Frequency=Dribble More"), ("calimla*", "Dribbling Frequency=Dribble More"),
+		("adamini gec*", "Dribbling Frequency=Dribble More"));
 
 	private static readonly (string Up, string Down)[] Directions =
 	[

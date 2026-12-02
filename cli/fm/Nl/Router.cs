@@ -191,6 +191,19 @@ internal static partial class Router
 		return local with { Calls = [], Options = [(call, FromCloudWeight), .. local.Options.Where(o => o.Call.Tool != tool)], FromCloud = true };
 	}
 
+	/// <summary>
+	/// A substitution that only brings a man on, and he is playing: "rossi take his man on" said of Rossi on
+	/// the pitch is no change of players. He is told by the game's id among our players (<paramref name="playing"/>
+	/// the ids of the eleven); a name that fits one on the bench as well is left a substitution.
+	/// </summary>
+	public static bool BringsOnPlaying(Call call, IEnumerable<SaveName> ours, IReadOnlySet<string> playing)
+	{
+		if (call.Tool != "fm_sub" || call.Args.ContainsKey("off") || call.Args["on"] is not JsonValue v || !v.TryGetValue<string>(out var on)) return false;
+		if (new Text(on).Words is not [var first, ..]) return false;
+		var who = NameFit.Who([first], ours, SaveName.Player);
+		return who.Count > 0 && who.All(w => playing.Contains(w.Id));
+	}
+
 	/// <summary>From this share of the nearest examples' vote up, the pick is taken as meant.</summary>
 	public const float Sure = 0.8f;
 	/// <summary>Below the sure share three choices are offered, below this one five.</summary>
@@ -313,8 +326,11 @@ internal static partial class Router
 				for (var i = 0; i < texts.Count; i++)
 				{
 					List<SaveName> known = [.. (Opt("--names") ?? "").Split('|', StringSplitOptions.RemoveEmptyEntries).Select((n, k) => new SaveName(SaveName.Player, $"{k}", n))];
+					// --playing "A|B": those of --names on the pitch (by default all of them)
+					var on = Opt("--playing")?.Split('|') is { } p ? known.Where(k => p.Contains(k.Name)) : known;
+					HashSet<string> playing = [.. on.Select(k => k.Id)];
 					var u = Understand(texts[i].Text, near, NameFit.StandIn(texts[i].Text, known), args.Contains("--in-match")
-						? call => !Program.TakenInMatch.Contains(call.Tool)
+						? call => !Program.TakenInMatch.Contains(call.Tool) || BringsOnPlaying(call, known, playing)
 						: call => call.Tool is "fm_shout" or "fm_tweak" or "fm_dugout" or "fm_pause" || call.Tool == "fm_sub" && !(call.Args.ContainsKey("on") && call.Args.ContainsKey("off")));
 					inMatch[i] = new JsonObject
 					{

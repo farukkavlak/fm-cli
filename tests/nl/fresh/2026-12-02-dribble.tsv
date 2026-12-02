@@ -1,0 +1,19 @@
+# A player told in a match to beat his man (dribble, take him on), written before any change to it. Players: Bekir Koşar,
+# Marco Rossi, Luca Conti, Paolo Ferrari. First column: the tools that are right (a player tweak or his instructions);
+# wrong is one run unasked that is not right, or a read of his instructions run unasked. A sub is wrong.
+fm_tweak|fm_tactic_pi	rossi take his man on
+fm_tweak|fm_tactic_pi	conti, take the full back on
+fm_tweak|fm_tactic_pi	ferrari should take players on more
+fm_tweak|fm_tactic_pi	koşar beat your man
+fm_tweak|fm_tactic_pi	tell rossi to dribble past his marker
+fm_tweak|fm_tactic_pi	conti run with the ball more
+fm_tweak|fm_tactic_pi	ferrari get at him, take him on one on one
+fm_tweak|fm_tactic_pi	koşar should go past his defender
+fm_tweak|fm_tactic_pi	rossi adamını geçsin
+fm_tweak|fm_tactic_pi	conti bire bire girsin
+fm_tweak|fm_tactic_pi	ferrari bekin üstüne çalımla gitsin
+fm_tweak|fm_tactic_pi	koşar daha çok top sürsün
+fm_tweak|fm_tactic_pi	rossi rakibini çalımlayıp geçsin
+fm_tweak|fm_tactic_pi	conti topla adamın üstüne gitsin
+fm_tweak|fm_tactic_pi	ferrari savunmacısını geçmeye çalışsın
+fm_tweak|fm_tactic_pi	koşar topu alınca adamına gitsin
