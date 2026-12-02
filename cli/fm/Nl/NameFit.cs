@@ -162,31 +162,40 @@ internal static class NameFit
 	}
 
 	/// <summary>Names the model was taught with, put in for the save's people in turn.</summary>
-	private static readonly string[] Taught = ["rinaldi", "tosto", "moretti"];
+	internal static readonly string[] Taught = ["rinaldi", "tosto", "moretti"];
 
 	/// <summary>
 	/// The sentence with each of the save's players in it put as a name the model was taught with,
 	/// a club named just before him left out: "pendikspor susak hakkinda bilgi" is seen as "rinaldi
 	/// hakkinda bilgi". A word only starting a name is not taken for it, nor a word under four letters, nor
 	/// a common word on its own ("usta", "emir"), nor a command's own word that is one letter off a name ("mentaliteyi"). Null when there is nobody to put in.
+	/// The other words stay as typed: folded ("agirdan alsin") the model reads them otherwise than its examples.
 	/// </summary>
 	public static string? StandIn(string sentence, IEnumerable<SaveName> known)
 	{
 		var all = known.ToList();
 		var words = new Text(sentence).Words;
+		// a word that is a typed token on its own is put back as typed; one of a token with more words, folded
+		var typed = new List<string>();
+		foreach (var token in sentence.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+		{
+			var its = new Text(token).Words;
+			typed.AddRange(its.Length == 1 ? [token] : its);
+		}
+		if (typed.Count != words.Length) typed = [.. words];
 		var players = all.Where(k => k.Kind == SaveName.Player).Select(k => (k, Words(k.Name))).ToList();
 		bool Fits(string w) => w.Length >= 4 && players.Any(p => p.Item2.Any(x => Fit(w, x) is Exact or Ended || Fit(w, x) == Typo && !Router.KnowsWord(w)));
 		var output = new List<string>();
 		var put = 0;
 		for (var i = 0; i < words.Length; i++)
 		{
-			if (!Fits(words[i])) { output.Add(words[i]); continue; }
+			if (!Fits(words[i])) { output.Add(typed[i]); continue; }
 			var j = i;
 			while (j + 1 < words.Length && j - i < 2 && Fits(words[j + 1]) && Who(words[i..(j + 2)], all, SaveName.Player).Count > 0) j++;
 			// "usta bir forvet": a common word on its own is the word, not Muhammet Usta
-			if (Who(words[i..(j + 1)], all, SaveName.Player).Count == 0 || (j == i && Ctx.IsCommon(words[i]))) { output.Add(words[i]); continue; }
+			if (Who(words[i..(j + 1)], all, SaveName.Player).Count == 0 || (j == i && Ctx.IsCommon(words[i]))) { output.Add(typed[i]); continue; }
 			// "pendikspor susak": the club's words just before him go with him
-			while (output.Count > 0 && all.Any(c => c.Kind == SaveName.Club && Words(c.Name).Any(x => Fit(output[^1], x) >= Start))) output.RemoveAt(output.Count - 1);
+			while (output.Count > 0 && new Text(output[^1]).Words is [var last] && all.Any(c => c.Kind == SaveName.Club && Words(c.Name).Any(x => Fit(last, x) >= Start))) output.RemoveAt(output.Count - 1);
 			output.Add(Taught[put++ % Taught.Length]);
 			i = j;
 		}

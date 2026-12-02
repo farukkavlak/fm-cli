@@ -104,7 +104,12 @@ Order (before T211–T213). New work is added in this file, by id.
   - [ ] A tweak in words the list does not know is asked between the three nearest by examples, never set unasked (round109,
     round115). The tweak examples also vote for `fm_tweak`. Fresh in-match exam (`tests/nl/fresh/2026-12-02-inmatch.tsv`, 46 tweaks):
     the tweak tool first 21 → 25, another tool run or read 6 → 3; of its 18 other lines none changed. Main set top-1 88.7 → 88.5%,
-    none 96.0 → 95.6% (out of a match the tweak is shut). Still first elsewhere: "koşar biraz ağırdan alsın" (a sub), "park the bus"
+    none 96.0 → 95.6% (out of a match the tweak is shut). A player's tweak with his name: the save's name stood in for the model's
+    kept the other words folded ("agirdan alsin"); now as typed, and a player's own tweak examples also stand with a taught name.
+    In-match exam 24 → 26 tweak first, another tool run 3 → 4 ("koşar topu basit dağıtsın" runs `tactic pi`); tweak exam (54) 37 → 43,
+    run elsewhere 5 → 3; 286 noisy sentences with a name, TR 191 → 196 right, sure and wrong 7 → 8; main set the same.
+    round118 TR + EN 2/2. Still first elsewhere: "koşar, take your foot off the gas" (a sub 52%, the tweak 34%), "park the bus"
+    (a sub, the tweak now second)
   - [ ] A player's own tweaks by a sentence (`PlayerTweakIds`, the game's ids; `/tweaks?names=1` names them in the game's language).
     round97, 29 Nov, `FM_AI_OFF=1`: TR 3/3, but reps 2–3 ran what rep 1's Enter had taught, and the read counts a waiting change
     as on (rep 3's was still waiting after 60 s, cause not known). EN failed: "tell koşar to ease off" set it, "turn off ease off

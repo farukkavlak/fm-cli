@@ -12,7 +12,8 @@ internal static class TweakKinds
 	/// <summary>The one of the loaded model; null without a model, and then nothing is read.</summary>
 	public static ArgKinds? Current;
 
-	private static readonly HashSet<string> Own = ["KeepItSimple", "MakeSomethingHappen", "ExpressYourself", "StickToThePlan", "EngageYourOpponent", "EaseOff"];
+	/// <summary>The tweaks a player is given on his own (the rest are the team's).</summary>
+	internal static readonly HashSet<string> Own = ["KeepItSimple", "MakeSomethingHappen", "ExpressYourself", "StickToThePlan", "EngageYourOpponent", "EaseOff"];
 
 	/// <summary>How many are asked between.</summary>
 	private const int Shown = 3;

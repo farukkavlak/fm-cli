@@ -1,0 +1,31 @@
+# T218: a player's own tweak said with his name ("koşar biraz ağırdan alsın") goes to the tweaks, no longer to a substitution
+# first; asked (TR: the one choice, yes or no), the one picked is on; left, nothing changes.
+# Run: tools/fm-round.py dry tests/live/round118.toml, then run.
+
+[[test]]
+task = "T218"
+name = "a player's tweak with his name: the tweaks first, asked; left, nothing changes; the one picked is on"
+at = "kickoff"
+fresh = true
+repeat = 2
+steps = [
+  { start = "match --no-talk" },
+  { until = "status", path = "DuringMatch", is = "True", seconds = 600, every = 10, live = true },
+  { until = "tweak", path = "#", not = "0", seconds = 300, every = 10, live = true, note = "tweaks are offered once the match has kicked off" },
+  { stop = true },
+  { read = "tweak --player Koşar", path = "?Id=EaseOff.0.On", is = "False", live = true },
+  { term = [
+    { say = "koşar should slow down a bit", say_tr = "koşar biraz ağırdan alsın", at = "line" },
+    { say = "1", at = "list", only = "en" },
+    { say = "e", at = "yesno", only = "tr" },
+    { key = "esc", at = "menu", not_ran = "sub" },
+  ], left = "any", seconds = 120 },
+  { read = "tweak --player Koşar", path = "?Id=EaseOff.0.On", is = "False", live = true },
+  { term = [
+    { say = "koşar should slow down a bit", say_tr = "koşar biraz ağırdan alsın", at = "line" },
+    { say = "1", at = "list", only = "en" },
+    { say = "e", at = "yesno", only = "tr" },
+    { say = "1", at = "menu", ran = "tweak EaseOff" },
+  ], left = "any", seconds = 120 },
+  { until = "tweak --player Koşar", path = "?Id=EaseOff.0.On", is = "True", seconds = 60, every = 5, live = true },
+]

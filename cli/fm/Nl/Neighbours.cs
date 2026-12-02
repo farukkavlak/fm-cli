@@ -192,15 +192,20 @@ internal sealed class Neighbours
 
 	/// <summary>
 	/// The tweak readers' examples (tweak-answers.tsv) as sentences for fm_tweak: few of the test set's say a tweak in other
-	/// words, and in a match "koşar biraz ağırdan alsın" went to a substitution first.
+	/// words. A player's own tweak is also there with a taught name before it, as the model sees "koşar biraz ağırdan alsın"
+	/// (NameFit.StandIn): without it the sentences with a name (a substitution's) were nearer.
 	/// </summary>
 	private static IEnumerable<(string Text, string Call)> Tweaks()
 	{
 		using var reader = new StreamReader(typeof(Neighbours).Assembly.GetManifestResourceStream("tweak-answers.tsv")!);
 		var rows = new List<(string, string)>();
+		var put = 0;
 		while (reader.ReadLine() is { } line)
-			if (line.Length > 0 && !line.StartsWith('#') && line.Split('\t') is [_, var text])
+			if (line.Length > 0 && !line.StartsWith('#') && line.Split('\t') is [var kind, var text])
+			{
 				rows.Add((text, "\"fm_tweak\""));
+				if (TweakKinds.Own.Contains(kind)) rows.Add(($"{NameFit.Taught[put++ % NameFit.Taught.Length]} {text}", "\"fm_tweak\""));
+			}
 		return rows;
 	}
 
