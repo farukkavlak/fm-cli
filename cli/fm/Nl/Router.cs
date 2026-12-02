@@ -320,6 +320,7 @@ internal static partial class Router
 					{
 						["calls"] = new JsonArray([.. u.Calls.Select(c => (JsonNode)c.Tool)]),
 						["doubt"] = u.Doubt,
+						["asks"] = new JsonArray([.. u.Calls.SelectMany(c => c.Ask).Select(a => (JsonNode)a)]),
 						["effects"] = new JsonArray([.. u.Calls.Select(c => (JsonNode)$"{c.Tool} {Mcp.EffectOf(c.Tool, c.Args)} {c.Args.ToJsonString()}")]),
 						["options"] = new JsonArray([.. u.Options.Select(x => (JsonNode)$"{x.Call.Tool} {x.Weight:0.00}")]),
 						["near"] = new JsonArray([.. u.Calls.Concat(u.Options.Select(x => x.Call)).Take(1).SelectMany(c => c.Near.TryGetValue("tweak", out var n) ? n : []).Select(n => (JsonNode)n)]),
