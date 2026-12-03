@@ -10,6 +10,8 @@ internal static partial class Program
 	/// </summary>
 	private static int LearnedCommand(string[] args)
 	{
+		var said = Words(args).ToList();
+		if (said.Count > 0 && Nl.Text.Fold(said[0]) is "nick" or "lakap") return NickCommand(said.Skip(1).ToList());
 		var store = Learned.Load();
 		var rows = new List<(string Shown, Action Forget)>();
 		foreach (var s in store.Sentences)
@@ -55,6 +57,33 @@ internal static partial class Program
 		Console.WriteLine(L("Learned from your choices:"));
 		for (var i = 0; i < rows.Count; i++) Console.WriteLine($"  {i + 1,2}. {rows[i].Shown}");
 		Console.WriteLine(Dim(L("Forget one: learned delete <number> · all: learned delete all")));
+		return 0;
+	}
+
+	/// <summary>
+	/// `learned nick <name> <club>`: a name of the user's own for a club of the save ("cimbom" for Galatasaray), kept by the
+	/// club's id; a sentence that says it then means that club. The club is one of those the session knows (ours, the
+	/// fixtures', the offers').
+	/// </summary>
+	private static int NickCommand(List<string> words)
+	{
+		if (words.Count < 2)
+		{
+			Console.Error.WriteLine(L("Usage: learned nick <name> <club>  (e.g. learned nick cimbom Galatasaray)"));
+			return 64;
+		}
+		var nick = Nl.Text.Fold(words[0]);
+		var known = SaveNames().GetAwaiter().GetResult();
+		var clubs = NameFit.Who([.. new Nl.Text(string.Join(' ', words.Skip(1))).Words], known, SaveName.Club);
+		if (clubs.DistinctBy(c => c.Id).ToList() is not [var club])
+		{
+			Console.Error.WriteLine(clubs.Count == 0
+				? L($"No club of the save fits '{string.Join(' ', words.Skip(1))}' (the game has to be open; the clubs known are ours, the fixtures' and the offers').")
+				: L($"More than one club fits: {string.Join(", ", clubs.Select(c => c.Name).Distinct())}."));
+			return 1;
+		}
+		Learned.Picked(nick, SaveName.Club, club.Id, club.Name);
+		Console.WriteLine(L($"\"{nick}\" → {club.Name}"));
 		return 0;
 	}
 }

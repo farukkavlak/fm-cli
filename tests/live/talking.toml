@@ -970,6 +970,21 @@ steps = [
 ]
 
 [[test]]
+task = "T206"
+name = "a club by the user's own name for it (learned nick), an offer seen by a sentence; a club the save does not know refused"
+at = "offer-stop"
+fresh = true
+repeat = 2
+steps = [
+  { read = "offers", path = "?Club=Rizespor.0.Status", keep = "was" },
+  { term = [ "next", { say = "let me see the findikcilar one", say_tr = "fındıkçılarınkine bakalım", at = "line", not_ran = "offers 5" } ], left = "any" },
+  { run = "learned nick findikcilar Rizespor" },
+  { term = [ "next", { say = "let me see the findikcilar one", say_tr = "fındıkçılarınkine bakalım", at = "line", ran = "offers 5" } ], left = "any" },
+  { run = "learned nick zzqx Zzzqspor", rc = "fail" },
+  { read = "offers", path = "?Club=Rizespor.0.Status", same_as = "was" },
+]
+
+[[test]]
 task = "T204"
 name = "a friendly's opponent said with an ending; an unknown one refused"
 at = "offer-stop"
@@ -1396,4 +1411,27 @@ steps = [
     { say = "tell them to enjoy the match", say_tr = "maçın tadını çıkarsınlar", at = "text" },
   ], left = "any", seconds = 900 },
   { read = "status", path = "DuringMatch", is = "True", live = true },
+]
+
+[[test]]
+task = "T216"
+name = "transfers by talking: a search by position, age and value runs; a player found is shortlisted by a sentence, the length asked"
+at = "calm"
+fresh = true
+repeat = 2
+steps = [
+  { term = [
+    { say = "find me a left back under 23 up to 2 million", say_tr = "sol bek ara, 23 yaş altı, 2 milyona kadar", at = "line", ran = "players" },
+  ], left = "any", seconds = 180 },
+  { read = "players", path = "0.Name", keep = "target" },
+  { read = "shortlist", path = "?Name={target}.#", is = "0" },
+  { read = "shortlist --lists", path = "?Active=True.0.Name", keep = "list", note = "with more than one list the game's own question is which" },
+  { term = [
+    { say = "add {target} to the shortlist", say_tr = "{target} kısa listeye ekle", at = "line" },
+    { say = "1 year", say_tr = "1 yıl", at = "text" },
+    { say = "{list}", at = "menu", ran = "shortlist" },
+  ], left = "any", seconds = 120 },
+  { read = "shortlist", path = "?Name={target}.#", live = true, is = "1" },
+  { run = "shortlist remove {target}" },
+  { read = "shortlist", path = "?Name={target}.#", live = true, is = "0" },
 ]

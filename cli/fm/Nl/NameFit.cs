@@ -128,13 +128,17 @@ internal static class NameFit
 
 	/// <summary>
 	/// The sentence with a club's nickname put as the club's name: "boğaların teklifi" is İstanbulspor's. The nicknames
-	/// are the game's; every word of one has to be said, an ending after the last. One that two clubs share, that is a
+	/// are the game's and the user's own (`learned nick`); every word of one has to be said, an ending after the last. One that two clubs share, that is a
 	/// common word or a command's, or that fits someone's name, is left as it is.
 	/// </summary>
 	public static string ClubsNamed(string sentence, IEnumerable<SaveName> known)
 	{
 		var all = known.ToList();
 		var nicked = all.Where(k => k.Kind == SaveName.Club && k.Nick.Length > 0).Select(k => (Club: k, Words: Words(k.Nick))).Where(k => k.Words.Length > 0).ToList();
+		// the user's own names for a club the game has none for ("cimbom": `learned nick`), by the club's id
+		foreach (var n in Learned.Load().Names.Where(n => n.Kind == SaveName.Club))
+			if (all.FirstOrDefault(k => k.Kind == SaveName.Club && k.Id == n.Id) is { } club && Words(n.Typed) is { Length: > 0 } words)
+				nicked.Add((club, words));
 		if (nicked.Count == 0) return sentence;
 		var tokens = sentence.Split(' ', StringSplitOptions.RemoveEmptyEntries).ToList();
 		for (var i = 0; i < tokens.Count; i++)

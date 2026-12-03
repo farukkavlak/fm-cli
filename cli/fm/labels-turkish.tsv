@@ -3123,7 +3123,7 @@ Forgot: {0}	Unutuldu: {0}
 Nothing learned yet: a command or a value picked from the list offered for a sentence is learned.	Henüz öğrenilen bir şey yok: bir cümleye karşı sunulan listeden seçilen komut ya da değer öğrenilir.
 Learned from your choices:	Seçimlerinden öğrenilenler:
 Forget one: learned delete <number> · all: learned delete all	Birini unutmak için: learned delete <numara> · hepsi: learned delete all
-learned         what sentences taught: the commands you picked for them, the players you picked by name;  learned delete <number>|all	learned         cümlelerden öğrenilenler: onlar için seçtiğin komutlar, adıyla seçtiğin oyuncular;  learned delete <numara>|all
+learned         what sentences taught: the commands you picked for them, the players you picked by name;  learned delete <number>|all;  learned nick <name> <club>: your own name for a club	learned         cümlelerden öğrenilenler: onlar için seçtiğin komutlar, adıyla seçtiğin oyuncular;  learned delete <numara>|all;  learned nick <ad> <kulüp>: bir kulübe kendi verdiğin ad
 Not sure; asking {0}…	Emin değilim; {0} modeline soruluyor…
 ai	yz
 Smart mode off: sentences stay on this computer.	Akıllı mod kapalı: cümleler bu bilgisayarda kalır.
@@ -3648,3 +3648,6 @@ Contract talks with {0} were left for another page. To go on: contract "{1}"   �
 Which club: '{0}'?	Hangi kulüp: '{0}'?
 {0}: {1} is not open to this role{2}. Options: {3}	{0}: {1} bu role açık değil{2}. Seçenekler: {3}
 More…	Diğerleri…
+Usage: learned nick <name> <club>  (e.g. learned nick cimbom Galatasaray)	Kullanım: learned nick <ad> <kulüp>  (örnek: learned nick cimbom Galatasaray)
+No club of the save fits '{0}' (the game has to be open; the clubs known are ours, the fixtures' and the offers').	Kayıtta '{0}' ile eşleşen kulüp yok (oyun açık olmalı; bilinen kulüpler: bizimki, fikstürdekiler ve tekliflerdekiler).
+More than one club fits: {0}.	Birden çok kulüp eşleşiyor: {0}.

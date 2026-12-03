@@ -139,7 +139,7 @@ internal static partial class Program
 			  plan            something to do, done in steps: the assistant reads and proposes them, you say yes, each is read back;  --dry: only show · --yes: no question
 			  memory          notes kept for this save, given to ask and plan;  memory add <note> · fix <number> <note> · delete <number>|all
 			  remember        keep a note for this save: remember <note>  (--plan, --rule, --about: its kind)
-			  learned         what sentences taught: the commands you picked for them, the players you picked by name;  learned delete <number>|all
+			  learned         what sentences taught: the commands you picked for them, the players you picked by name;  learned delete <number>|all;  learned nick <name> <club>: your own name for a club
 			  settings panel [view full|key|score] [pitch on|off] [events 0-12] [colour on|off] [radar on|off|pixel|braille|colour|ascii|auto]   the live match panel
 			  happiness       the players' happiness, unhappiest first
 			    happiness <player>   why: morale, their place in the dressing room, what pleases them and what they complain about

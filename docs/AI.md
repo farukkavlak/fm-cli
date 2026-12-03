@@ -120,7 +120,9 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
     offers approach, offer, contract
   - [ ] "hızlı bir santrfor": the attribute is not read (no attribute words from the game yet)
   - [ ] "kiralık listesine koy": `listing` has no loan list; not read
-  - [ ] Live: not tried
+  - [x] Live: the 7 earlier T216 talking tests (listing, bids, haggling, prices) TR + EN 3/3 after the router changes
+  - [ ] Live, the new search + shortlist test: the search runs, the length is asked, then the game asks which shortlist;
+    typing the active list's name ("cli test") at that menu was not taken (TR + EN 0/1). Not looked into yet
 - [ ] T217 The week by talking: `tactic bench` not sure ("ferrari maça yedek başlasın" goes to `tactic player`)
   - [x] "yedek başlasın" is a bench cue, and the rules' pick goes first: bench, player, role offered (3 Dec, offline)
   - [x] Offline TR + EN: rest, lighter training, individual training, schedule, opponent, prep: right command
@@ -148,6 +150,9 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
     word or a save player's. T232 splits 6 → 1; recall@3 held 95.7 → 95.9%, final 91.8 → 92.2%; top-1 and shown unchanged
   - [ ] "artırın" (an imperative, not a common word) still reads as a name
 - [ ] T206 Club nicknames fans use that the game does not have ("cimbom")
+  - [x] `learned nick <name> <club>`: the user's own name for a club of the save, kept by the club's id; sentences take it
+    with an ending ("fındıkçılarınkine bakalım"). A club the save does not know is refused. Live TR + EN 2/2 (talking.toml)
+  - [ ] Clubs the session knows only: ours, the fixtures', the offers', the shortlist's; any other club is not found yet
 - [ ] T208 Anthropic's own API (no key to test with)
 - [ ] T209 A plan sometimes has a step for what already holds (shown as "already so")
 - [ ] T211 Transfer and tactic advice from real match data

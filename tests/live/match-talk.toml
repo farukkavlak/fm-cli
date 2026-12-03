@@ -335,3 +335,23 @@ steps = [
     { key = "enter", at = "text", not_ran = "tactic" },
   ], left = "any", seconds = 120 },
 ]
+
+[[test]]
+task = "T233"
+name = "a team tweak under More: the rest opened as the fourth row, one picked there by its id is on"
+at = "kickoff"
+fresh = true
+repeat = 2
+steps = [
+  { start = "match --no-talk" },
+  { until = "status", path = "DuringMatch", is = "True", seconds = 600, every = 10, live = true },
+  { until = "tweak", path = "#", not = "0", seconds = 300, every = 10, live = true, note = "tweaks are offered once the match has kicked off" },
+  { stop = true },
+  { read = "tweak", path = "?Id=GetPhysical.0.WillBeOn", is = "False", live = true },
+  { term = [
+    { say = "be patient with the ball", say_tr = "topu dolaştıralım, sabır", at = "line" },
+    { say = "4", at = "menu" },
+    { say = "GetPhysical", at = "menu", ran = "tweak GetPhysical" },
+  ], left = "any", seconds = 120 },
+  { until = "tweak", path = "?Id=GetPhysical.0.WillBeOn", is = "True", seconds = 60, every = 5, live = true },
+]
