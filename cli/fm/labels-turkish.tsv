@@ -3120,7 +3120,7 @@ Which one: learned delete <number> (or all)	Hangisi: learned delete <numara> (ya
 Forgot all {0}.	{0} kaydın hepsi unutuldu.
 No such number: {0} (1-{1})	Böyle bir numara yok: {0} (1-{1})
 Forgot: {0}	Unutuldu: {0}
-Nothing learned yet: a command picked from the list offered for a sentence is learned.	Henüz öğrenilen bir şey yok: bir cümleye karşı sunulan listeden seçilen komut öğrenilir.
+Nothing learned yet: a command or a value picked from the list offered for a sentence is learned.	Henüz öğrenilen bir şey yok: bir cümleye karşı sunulan listeden seçilen komut ya da değer öğrenilir.
 Learned from your choices:	Seçimlerinden öğrenilenler:
 Forget one: learned delete <number> · all: learned delete all	Birini unutmak için: learned delete <numara> · hepsi: learned delete all
 learned         what sentences taught: the commands you picked for them, the players you picked by name;  learned delete <number>|all	learned         cümlelerden öğrenilenler: onlar için seçtiğin komutlar, adıyla seçtiğin oyuncular;  learned delete <numara>|all

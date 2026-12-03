@@ -44,10 +44,11 @@ internal sealed class Neighbours
 	/// example's, in place of those given before. Unlike a shipped example, one the user types
 	/// again finds itself.
 	/// </summary>
-	public void Learn(List<(string Text, string Call)> learned, string cacheDir)
+	/// <param name="kind">the name its index is cached under; one per reader that learns</param>
+	public void Learn(List<(string Text, string Call)> learned, string cacheDir, string kind = "learned")
 	{
 		_examples.RemoveRange(_shipped, _examples.Count - _shipped);
-		var index = learned.Count == 0 ? [] : Cached(cacheDir, learned, "learned") ?? Build(cacheDir, learned, "learned");
+		var index = learned.Count == 0 ? [] : Cached(cacheDir, learned, kind) ?? Build(cacheDir, learned, kind);
 		_examples.AddRange(learned);
 		_index = [.. _shippedIndex, .. index];
 		_weight = [.. Enumerable.Repeat(1f, _shipped), .. Enumerable.Repeat(LearnedWeight, learned.Count)];

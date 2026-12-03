@@ -18,6 +18,13 @@ internal sealed class ArgKinds(Embedder embedder, string resource, string cacheD
 		return rows;
 	}
 
+	/// <summary>
+	/// The values the user picked for sentences (Learned.Values), read beside the shipped examples: the same sentence again
+	/// finds its own pick first. Each call replaces the ones given before.
+	/// </summary>
+	public void Learn(List<(string Text, string Kind)> picked) =>
+		_kinds.Learn([.. picked.Select(p => (_shape(p.Text), p.Kind))], cacheDir, "values-" + Path.GetFileNameWithoutExtension(resource));
+
 	/// <summary>The kinds kept, the nearest first, each by its nearest example.</summary>
 	public List<(string Kind, float Near)> Rank(string sentence, Func<string, bool>? keep = null)
 	{

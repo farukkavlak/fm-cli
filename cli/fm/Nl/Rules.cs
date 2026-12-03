@@ -312,12 +312,13 @@ internal static partial class Router
 				// Said in words the list does not know: asked between the model's nearest. Off only by its own plain word.
 				if (tweak == null && !c.Has("ince ayar*", "tweak*", "sifirla", "reset"))
 				{
-					var (near, man) = TweakKinds.Read(c);
+					var (near, man, read) = TweakKinds.Read(c);
 					if (near.Count > 0)
 					{
 						c.Set("player", man);
 						c.Ask("tweak");
 						c.Near["tweak"] = near;
+						c.NearFrom["tweak"] = read;
 						if (c.W.Any(w => w is "kapat" or "kaldir") || c.Find("turn off") >= 0 || c.Find("take off") >= 0) c.Set("off", true);
 					}
 				}

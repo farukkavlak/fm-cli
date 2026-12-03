@@ -84,4 +84,18 @@ public sealed class LearnedTests : IDisposable
 		Learned.Picked("ali", SaveName.Player, "6", "Ali Yılmaz");
 		Assert.Equal("Ali Yılmaz #6", Program.Named("ali", save, byId: true));
 	}
+
+	private static Learned.Value V(string text, string id) => new(text, "koşar " + text, "fm_tweak", "tweak", id, id);
+
+	[Fact]
+	public void A_value_picked_is_kept_by_its_words_and_a_later_pick_puts_it_right()
+	{
+		Learned.ValuePicked(V("biraz ağırdan alsın", "EaseOff"));
+		Learned.ValuePicked(V("topu basit dağıtsın", "KeepItSimple"));
+		Learned.ValuePicked(V("biraz ağırdan alsın", "StickToThePlan"));
+		var store = Learned.Load();
+		Assert.Equal([("topu basit dağıtsın", "KeepItSimple"), ("biraz ağırdan alsın", "StickToThePlan")], Learned.Values(store, "fm_tweak", "tweak"));
+		Assert.Empty(Learned.Values(store, "fm_tweak", "player"));
+		Assert.Empty(Learned.Values(store, "fm_tactic_pi", "tweak"));
+	}
 }

@@ -35,6 +35,9 @@ internal sealed partial class Ctx(Text text, string? tool = null)
 	/// <summary>An argument asked for that is one of a few values: those (Call.Near).</summary>
 	public readonly Dictionary<string, List<string>> Near = [];
 
+	/// <summary>The words a <see cref="Near"/> list was read from, kept with the value the user picks (Learned.Values).</summary>
+	public readonly Dictionary<string, string> NearFrom = [];
+
 	public void Set(string key, JsonNode? value)
 	{
 		if (value != null) Args[key] = value;

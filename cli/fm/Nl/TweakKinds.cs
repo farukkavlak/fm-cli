@@ -19,17 +19,18 @@ internal static class TweakKinds
 	private const int Shown = 3;
 
 	/// <summary>The tweaks near alike, the nearest first; none when none is asked ("hangi ince ayarlar var").</summary>
-	public static (List<string> Near, string? Player) Read(Ctx c)
+	public static (List<string> Near, string? Player, string Text) Read(Ctx c)
 	{
-		if (Current is not { } kinds) return ([], null);
+		if (Current is not { } kinds) return ([], null, "");
 		// a player of the save: any other word taken for a name ("ritmini") is one of the sentence
 		var named = c.Names().Where(n => n.Name.Split(' ').Any(w => Ctx.FullNames.Any(f => f.Any(x => x.Length >= 4 && NameFit.Fit(w, x) >= NameFit.Ended)))).ToList();
 		var player = named.Count > 0 ? named[0].Name : null;
 		// as written, without the player's name: the folded words are read otherwise by the model
 		var left = c.T.Raw.Split(' ', StringSplitOptions.RemoveEmptyEntries)
 			.Where(t => !new Text(t).Words.Any(w => named.Any(n => c.W.Skip(n.At).Take(n.Len).Contains(w))));
-		var ranked = kinds.Rank(string.Join(' ', left), k => k == "-" || Own.Contains(k) == named.Count > 0);
-		if (ranked.Count < 2 || ranked[0].Kind == "-") return ([], player);
-		return ([.. ranked.Where(r => r.Kind != "-").Take(Shown).Select(r => r.Kind)], player);
+		var text = string.Join(' ', left);
+		var ranked = kinds.Rank(text, k => k == "-" || Own.Contains(k) == named.Count > 0);
+		if (ranked.Count < 2 || ranked[0].Kind == "-") return ([], player, text);
+		return ([.. ranked.Where(r => r.Kind != "-").Take(Shown).Select(r => r.Kind)], player, text);
 	}
 }

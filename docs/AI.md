@@ -49,8 +49,10 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
   - Bar was: the one meant among those shown ≥80%, run unasked and wrong ~0, <2 s
   - [ ] Try again with a newer small model or the user's cloud key (smart mode) before T233
   - Script: `~/.cache/fm-cli/genexp/llm2.py` (to move into `tools/` if it is used again)
-- [ ] T234 The user's picks teach it: a choice picked for a sentence is kept as that user's example, by the game's id, and comes
-  first the next time; data, not code (`fm learned` shows and removes them)
+- [x] T234 The user's picks teach it: a tweak picked among the few shown is kept with the words it was read from (without the
+  player's name), by the game's id, and comes first the next time; data, not code (`fm learned` shows and removes them).
+  Live `tests/live/match-talk.toml` TR + EN 2/2; offline: the same words for another player too, other sentences unchanged
+  - [ ] Instructions (`tactic pi`, `tactic instructions`) once their values are asked among a few shown (T233)
 - [ ] T235 Example sentences from several models (`tools/nl-gen.py`, checked by another model with `tools/nl-check.py`)
   - [ ] Finished cheaply after the OpenCode Go limit resets: 5 choices a request, fast models, about one 5-hour window
   - [ ] Measured only with every choice covered (29 of 132 covered made Turkish worse: right among 8 15 → 10/20)

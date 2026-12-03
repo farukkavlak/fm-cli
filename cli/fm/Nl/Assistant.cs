@@ -132,6 +132,7 @@ internal static partial class Program
 			var call = calls[i];
 			await DropWeakNames(call);
 			await WithLead(call, sentence);
+			valuePicks.Clear();
 			if (!AskFor(call) || !await NamePlayers(call)) return Stopped(done, calls.Skip(i), NothingRun, calls.Count);
 			if (Typed(call) is not { } words) continue;
 			var shown = Shown(words);
@@ -150,6 +151,10 @@ internal static partial class Program
 			OpenedPlayer = null;
 			code = await execute(words);
 			if (code == 0) KeepLastPlayer(call);
+			// a value picked among the few shown, which then ran, is learned for the words it was read from (T234)
+			if (code == 0)
+				foreach (var (arg, id, said, from) in valuePicks)
+					Learned.ValuePicked(new Learned.Value(from, sentence, call.Tool, arg, id, said));
 			// what the user chose for a sentence of one ask is learned (the tool only), unless it failed
 			if (code == 0 && yes && calls.Count == 1)
 				Learned.Chose(new Learned.Sentence(seen ?? sentence, sentence, call.Tool, shown), Rivals(understood, call));
@@ -266,6 +271,16 @@ internal static partial class Program
 	/// <summary>A match was on when the last sentence was read (<see cref="ShutNow"/>).</summary>
 	private static bool inMatch;
 
+	/// <summary>The values the user picked among the few shown for the call being asked (T234): kept once it runs.</summary>
+	private static readonly List<(string Arg, string Id, string Shown, string From)> valuePicks = [];
+
+	/// <summary>A value picked among a few shown: noted when the reader said which words it read them from.</summary>
+	private static void PickedValue(Nl.Router.Call call, string name, string id, string shown)
+	{
+		if (call.Near.ContainsKey(name) && call.NearFrom.TryGetValue(name, out var from) && from.Length > 0)
+			valuePicks.Add((name, id, shown, from));
+	}
+
 	private static string? learnedFrom;
 
 	/// <summary>The user's own sentences put in the vote, again whenever the file has changed (a session goes on learning).</summary>
@@ -273,7 +288,9 @@ internal static partial class Program
 	{
 		var stamp = File.Exists(Learned.File) ? $"{File.GetLastWriteTimeUtc(Learned.File).Ticks}" : "";
 		if (stamp == learnedFrom) return model;
-		model.Learn(Learned.Examples(Learned.Load()), dir);
+		var store = Learned.Load();
+		model.Learn(Learned.Examples(store), dir);
+		Nl.TweakKinds.Current?.Learn(Learned.Values(store, "fm_tweak", "tweak"));
 		learnedFrom = stamp;
 		return model;
 	}
@@ -495,6 +512,7 @@ internal static partial class Program
 				{
 					if (Ui.Ask(question, shown, cancel: L("None")) is not { } row) return false;
 					call.Args[name] = choices[row];
+					PickedValue(call, name, choices[row], shown[row]);
 					continue;
 				}
 				Console.WriteLine(question);
@@ -510,6 +528,7 @@ internal static partial class Program
 					return false;
 				}
 				call.Args[name] = choices[at];
+				PickedValue(call, name, choices[at], shown[at]);
 				continue;
 			}
 			// a player the sentence did not name: the one last named in this session is offered ("bu

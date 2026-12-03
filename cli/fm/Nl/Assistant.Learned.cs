@@ -18,6 +18,8 @@ internal static partial class Program
 			rows.Add(($"\"{p.Sentence.Typed}\" → {p.Sentence.Shown}  {Dim(L("(kept at the next command, unless it puts this right)"))}", () => store.Pending = null));
 		foreach (var n in store.Names)
 			rows.Add(($"\"{n.Typed}\" → {n.Full}", () => store.Names.Remove(n)));
+		foreach (var v in store.Values)
+			rows.Add(($"\"{v.Typed}\" → {v.Shown}", () => store.Values.Remove(v)));
 
 		var words = Words(args).ToList();
 		if (words.Count > 0 && Nl.Text.Fold(words[0]) is "delete" or "sil" or "unut" or "forget")
@@ -47,7 +49,7 @@ internal static partial class Program
 
 		if (rows.Count == 0)
 		{
-			Console.WriteLine(L("Nothing learned yet: a command picked from the list offered for a sentence is learned."));
+			Console.WriteLine(L("Nothing learned yet: a command or a value picked from the list offered for a sentence is learned."));
 			return 0;
 		}
 		Console.WriteLine(L("Learned from your choices:"));

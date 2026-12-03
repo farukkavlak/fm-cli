@@ -12,6 +12,8 @@ namespace FmCli.Nl;
 /// <item>names: a typed word and the one of the save's people the user picked between two who
 /// fit, by the game's id.</item>
 /// </list>
+/// <item>values: a sentence and the value the user picked for one argument among the few shown (a tweak, T234), by the
+/// game's id. The sentence is kept as that argument's reader saw it (without the player's name).</item>
 /// A choice waits as pending until the next command: when that command is one of the others
 /// that were offered, the choice was a mistake put right and is forgotten.
 /// </summary>
@@ -23,10 +25,13 @@ internal static class Learned
 
 	public sealed record Pending(Sentence Sentence, List<string> Rivals);
 
+	public sealed record Value(string Text, string Typed, string Tool, string Arg, string Id, string Shown);
+
 	public sealed class Store
 	{
 		public List<Sentence> Sentences { get; set; } = [];
 		public List<Name> Names { get; set; } = [];
+		public List<Value> Values { get; set; } = [];
 		public Pending? Pending { get; set; }
 	}
 
@@ -97,6 +102,22 @@ internal static class Learned
 		store.Sentences.Add(pending.Sentence);
 		store.Pending = null;
 	}
+
+	/// <summary>
+	/// The user picked <paramref name="id"/> for <paramref name="tool"/>'s <paramref name="arg"/> among the values shown for
+	/// a sentence, and it ran. A later pick for the same words puts it right.
+	/// </summary>
+	public static void ValuePicked(Value value)
+	{
+		var store = Load();
+		store.Values.RemoveAll(v => v.Text == value.Text && v.Tool == value.Tool && v.Arg == value.Arg);
+		store.Values.Add(value);
+		Save(store);
+	}
+
+	/// <summary>The sentences and the values picked for them, for one argument of one tool.</summary>
+	public static List<(string Text, string Kind)> Values(Store store, string tool, string arg) =>
+		[.. store.Values.Where(v => v.Tool == tool && v.Arg == arg).Select(v => (v.Text, v.Id))];
 
 	/// <summary>The user picked <paramref name="full"/> for the words <paramref name="typed"/>.</summary>
 	public static void Picked(string typed, string kind, string id, string full)

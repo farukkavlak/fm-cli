@@ -17,6 +17,9 @@ internal static partial class Router
 	{
 		/// <summary>An argument asked for that is one of a few values near alike: those values.</summary>
 		public Dictionary<string, List<string>> Near { get; init; } = [];
+
+		/// <summary>The words each <see cref="Near"/> list was read from.</summary>
+		public Dictionary<string, string> NearFrom { get; init; } = [];
 	}
 
 	public sealed record Result(List<Call> Calls, List<(string Tool, double Score)> Others);
@@ -168,7 +171,7 @@ internal static partial class Router
 			ctx.Ask(need);
 		foreach (var (_, when, unless, need) in Needs.Where(n => n.Tool == tool))
 			if (ctx.Args.ContainsKey(when) && (unless is null || !ctx.Args.ContainsKey(unless))) ctx.Ask(need);
-		return new Call(tool, ctx.Args, ctx.Asks, score) { Near = ctx.Near };
+		return new Call(tool, ctx.Args, ctx.Asks, score) { Near = ctx.Near, NearFrom = ctx.NearFrom };
 	}
 
 	/// <summary>
@@ -319,7 +322,12 @@ internal static partial class Router
 			// tools/nl-learn.py: sentences taught as if the user had picked them
 			if (Opt("--learned-weight") is { } lw) Neighbours.LearnedWeight = float.Parse(lw, System.Globalization.CultureInfo.InvariantCulture);
 			if (Opt("--learned-near") is { } ln) Neighbours.LearnedNear = float.Parse(ln, System.Globalization.CultureInfo.InvariantCulture);
-			if (Opt("--learned") is { } learned) near.Learn(Learned.Examples(Learned.Load(learned)), model);
+			if (Opt("--learned") is { } learned)
+			{
+				var store = Learned.Load(learned);
+				near.Learn(Learned.Examples(store), model);
+				TweakKinds.Current.Learn(Learned.Values(store, "fm_tweak", "tweak"));
+			}
 			var vectors = near.Embed([.. texts.Select(t => t.Text)]);
 			for (var i = 0; i < texts.Count; i++)
 			{
@@ -358,6 +366,7 @@ internal static partial class Router
 						["effects"] = new JsonArray([.. u.Calls.Select(c => (JsonNode)$"{c.Tool} {Mcp.EffectOf(c.Tool, c.Args)} {c.Args.ToJsonString()}")]),
 						["options"] = new JsonArray([.. u.Options.Select(x => (JsonNode)$"{x.Call.Tool} {x.Weight:0.00}")]),
 						["near"] = new JsonArray([.. u.Calls.Concat(u.Options.Select(x => x.Call)).Take(1).SelectMany(c => c.Near.TryGetValue("tweak", out var n) ? n : []).Select(n => (JsonNode)n)]),
+						["near_from"] = u.Calls.Concat(u.Options.Select(x => x.Call)).Take(1).Select(c => c.NearFrom.GetValueOrDefault("tweak")).FirstOrDefault(),
 					};
 				}
 			// --cloud: smart mode, the cloud model (FM_AI_URL, FM_AI_KEY, FM_AI_MODEL) asked where the router is not sure
