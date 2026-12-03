@@ -68,9 +68,10 @@ def main():
     todo = [r for r in rows if (r["model"], r["language"], r["text"]) not in done]
 
     # each sentence is read by the next model after its writer
-    models = gen.MODELS
     groups = {}
     for r in todo:
+        # read by another model of the same set as the writer (the fast ones read the fast ones' sentences)
+        models = gen.FAST if r["model"] in gen.FAST else gen.MODELS
         reader = models[(models.index(r["model"]) + 1) % len(models)] if r["model"] in models else models[0]
         groups.setdefault((r["language"], reader), []).append(r)
     jobs = []
