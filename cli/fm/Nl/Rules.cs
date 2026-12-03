@@ -579,7 +579,7 @@ internal static partial class Router
 				}
 				if (c.Has("once goster", "first show", "dry")) c.Set("dry", true);
 			}),
-		R("fm_tactic_bench", "yedek kalsin=4; yedege al=4; yedekte baslasin=4; yedek otursun=4; kulubede otursun=4; kulubeye al=4; ilk 11den cikar=4; " +
+		R("fm_tactic_bench", "yedek kalsin=4; yedege al=4; yedekte baslasin=4; yedek baslasin=4; yedekten baslasin=4; yedek otursun=4; kulubede otursun=4; kulubeye al=4; ilk 11den cikar=4; " +
 			"bench #name=4; drop #name=3; start on the bench=4; to the bench=3; out of the eleven=4; out of the starting=4", c =>
 			{
 				// "rinaldi yedek kalsın, yerine tosto": the first name goes out, the one after "yerine"/"for" comes in.

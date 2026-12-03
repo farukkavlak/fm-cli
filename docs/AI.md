@@ -109,9 +109,11 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
     right command and arguments, TR + EN
   - [x] "X'in kulübüyle pazarlık yap": a suffix after an apostrophe ends the name, and "kulüp"/"club"/"takımı" forms are
     never a name (was: name "kulubu")
-  - [x] The rules' one call with a strong cue (score 5+: "haggle", "pazarlık") is offered when the model is unsure and left
-    it out ("haggle over X" offered sub, player, pi). Held set, the right command among those shown: 423 → 425 of 455;
-    chat sentences shown something 4 → 6 of 65. Cue 4: 425 and 11; cue 6: 424 and 5. `FM_NL_OFFERED=1 fm __route` prints them
+  - [x] The rules' one call with a cue of its own (score 3+) goes first among those an unsure model offers. Held set, the
+    right command first: 401 → 411 of 455 (threshold picked there); final set: 221 → 232 of 264.
+    `FM_NL_OFFERED=1 fm __route --model …` prints what is shown
+  - [ ] Adding the rules' call when the model left it out ("haggle over X" offers sub, player, pi): final set +1 right,
+    +4 of 43 chat sentences shown something. Not kept
   - [x] One held sentence no longer split: "… sonra kulübe genel bakış" was board request + player "kulube" (right by luck
     in the vote count, recall@3 held 95.9 → 95.7%); not tuned back, it is held
   - [ ] English "negotiate with X" reads near `contract` (a real double meaning): both shown. "negotiate with X's club"
@@ -120,6 +122,11 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
   - [ ] "kiralık listesine koy": `listing` has no loan list; not read
   - [ ] Live: not tried
 - [ ] T217 The week by talking: `tactic bench` not sure ("ferrari maça yedek başlasın" goes to `tactic player`)
+  - [x] "yedek başlasın" is a bench cue, and the rules' pick goes first: bench, player, role offered (3 Dec, offline)
+  - [x] Offline TR + EN: rest, lighter training, individual training, schedule, opponent, prep: right command
+  - [ ] "bireysel antrenman ver, şut": the focus is read in English ("Finishing") only
+  - [ ] "maç hazırlığını savunmaya odakla": no focus read
+  - [ ] Live: not tried
 - [ ] T218 Match day by talking
   - [ ] A player's own tweaks: EN "turn off ease off for koşar" lists `tactic player` first; a question about his tweaks goes to `training` / `player`
   - [ ] Half-time and full-time talks by words not seen live

@@ -232,8 +232,8 @@ internal static partial class Router
 	public const float Unsure = 0.5f;
 	/// <summary>When "nothing does this" wins, a tool with this share of the vote is still offered.</summary>
 	public const float Maybe = 0.2f;
-	/// <summary>A rule's score from which its call is offered beside an unsure model's (<see cref="Understand"/>).</summary>
-	public const double StrongCue = 5;
+	/// <summary>A rule's score from which its call, when an unsure model offers it too, is offered first.</summary>
+	public const double FirstCue = 3;
 
 	/// <summary>
 	/// The model picks the tool by the nearest examples and the rules fill its arguments; a
@@ -263,13 +263,17 @@ internal static partial class Router
 		if (Shut(pick)) pick = rank.Count > 0 ? rank[0].Call : "null";
 		if (pick.StartsWith('[')) return new Understood(r.Calls, [], [], Doubt: r.Calls.Count > 1 ? SplitDoubt(text, r, near, shut) : null);
 		List<string> voted = [.. tools.Select(t => t.Tool).Take(5)];
-		// the rules' one call said by a strong cue of its own ("haggle", "pazarlık") is offered when the model is not sure and
-		// left it out: the model has not seen every way of saying it ("haggle over X" came nearest to a substitution)
+		// the rules' one call said by a cue of its own ("yedek başlasın") goes first among those an unsure model offers: the
+		// model ranks by examples, the rules by the words said (final set, the right one first: 221 → 232 of 264)
 		List<(Call, float)> WithRule(IEnumerable<(Call Call, float Weight)> options)
 		{
 			var list = options.ToList();
-			if (r.Calls is [var only] && only.Score >= StrongCue && list.All(o => o.Call.Tool != only.Tool) && !Shut(JsonValue.Create(only.Tool)!.ToJsonString()))
-				list.Add((Fill(only.Tool, new Text(text), 0), 0f));
+			if (r.Calls is [var only] && only.Score >= FirstCue && list.FindIndex(o => o.Call.Tool == only.Tool) is var at and > 0)
+			{
+				var it = list[at];
+				list.RemoveAt(at);
+				list.Insert(0, it);
+			}
 			return list;
 		}
 		if (pick == "null")
