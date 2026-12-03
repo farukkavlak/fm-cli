@@ -319,11 +319,14 @@ internal static partial class Program
 		? [.. rest.OrderBy(id => Nl.Meanings.Of(kind, id)?.GroupNo ?? long.MaxValue).ThenBy(id => Nl.Meanings.Of(kind, id)?.No ?? long.MaxValue)]
 		: rest;
 
-	/// <summary>A row of the rest typed by its id (the game's, as /meanings and the tweaks name them), as a script picks one.</summary>
-	private static Ui.RowSaid RowById(List<string> ids) => (string line, out int? row) =>
+	/// <summary>
+	/// A row typed by its id (the game's, as /meanings and the tweaks name them), as a script picks one; ids from
+	/// <paramref name="after"/> on are rows past the menu's own (the cancel row between).
+	/// </summary>
+	private static Ui.RowSaid RowById(List<string> ids, int after) => (string line, out int? row) =>
 	{
 		var at = ids.FindIndex(id => id.Equals(line.Trim(), StringComparison.OrdinalIgnoreCase));
-		row = at >= 0 ? at : null;
+		row = at < 0 ? null : at < after - 1 ? at : at + 1;
 		return at >= 0;
 	};
 
@@ -589,7 +592,9 @@ internal static partial class Program
 					else if (row == choices.Count && more != null)
 					{
 						(list, words) = (more, [.. more.Select(Show)]);
-						if (Ui.Ask(question, words, cancel: L("None"), rowSaid: RowById(list)) is not { } other) return false;
+						// one of the few typed here by its id is taken too: rows after the cancel row
+						if (Ui.Ask(question, words, cancel: L("None"), rowSaid: RowById([.. more, .. choices], more.Count + 1)) is not { } other) return false;
+						if (other > more.Count) (list, words, other) = (choices, shown, other - more.Count - 1);
 						row = other;
 					}
 					call.Args[name] = list[row];
