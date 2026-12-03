@@ -1,0 +1,105 @@
+# T232: Faruk's exam, written 3 Dec 2026 without looking at the examples. Names put in the save's players
+# (Ahmet → Koşar, Mehmet → Rossi, Ali → Ferrari), nothing else changed. English: Claude's everyday translation,
+# made before anything was run (weaker evidence; scored apart).
+# Columns: id, tools that are right, game choices that are right ("-": none of /meanings), ask ("ask": who or what
+# is missing and must be asked; run unasked is wrong), where, by, sentence. Labelled before measuring.
+1	fm_tweak|fm_tactic_set	PlayWithMoreUrgency|ThrowTheKitchenSink	-	match	faruk	Biraz daha risk alalım artık.
+1	fm_tweak|fm_tactic_set	PlayWithMoreUrgency|ThrowTheKitchenSink	-	match	claude-en	Let's take a few more risks now.
+2	fm_tweak|fm_tactic_instructions	PressAggressively|PressingIntensityHigher|PressingIntensityMuchHigher	-	match	faruk	Presi artırın, rakibi rahat bırakmayalım.
+2	fm_tweak|fm_tactic_instructions	PressAggressively|PressingIntensityHigher|PressingIntensityMuchHigher	-	match	claude-en	Press them more, don't give them any time on the ball.
+3	fm_tactic_instructions|fm_tweak	DefensiveLineDeeper|DefensiveLineMuchDeeper|DropOff	-	match	faruk	Çok önde yakalanıyoruz, biraz geri çekilelim.
+3	fm_tactic_instructions|fm_tweak	DefensiveLineDeeper|DefensiveLineMuchDeeper|DropOff	-	match	claude-en	We keep getting caught too high up, let's drop back a bit.
+4	fm_tactic_pi	PI_HOLD_POSITION	-	match	faruk	Koşar hücuma fazla çıkmasın, geride kalsın.
+4	fm_tactic_pi	PI_HOLD_POSITION	-	match	claude-en	Koşar shouldn't go forward so much, he should stay back.
+5	fm_tactic_instructions|fm_tweak|fm_tactic_pi	SetupWiderInPossession|ExploitTheWidth|PI_STAY_WIDER	-	match	faruk	Kanatları biraz daha geniş oynat.
+5	fm_tactic_instructions|fm_tweak|fm_tactic_pi	SetupWiderInPossession|ExploitTheWidth|PI_STAY_WIDER	-	match	claude-en	Play a bit wider on the wings.
+6	fm_tactic_instructions|fm_tweak	HigherTempo|PlayWithMoreUrgency	-	match	faruk	Daha hızlı pas yapalım, topu ayağımızda çok tutuyoruz.
+6	fm_tactic_instructions|fm_tweak	HigherTempo|PlayWithMoreUrgency	-	match	claude-en	Let's pass it quicker, we're holding on to the ball too long.
+7	fm_tactic_instructions|fm_tweak	PassingStyleMoreDirect|GoLong|BypassPress	-	match	faruk	Biraz daha uzun toplarla çıkalım.
+7	fm_tactic_instructions|fm_tweak	PassingStyleMoreDirect|GoLong|BypassPress	-	match	claude-en	Let's play it out with more long balls.
+8	fm_tactic_instructions	FocusPlayDownTheRightFlank	-	match	faruk	Oyunu sağ kanada yıkalım.
+8	fm_tactic_instructions	FocusPlayDownTheRightFlank	-	match	claude-en	Let's get the ball out to the right wing.
+9	fm_tactic_instructions	ProgressThroughNone|FocusPlayDownTheRightFlank|FocusPlayDownTheMiddle	-	match	faruk	Sol kanattan hücum etmeyi bırakalım biraz.
+9	fm_tactic_instructions	ProgressThroughNone|FocusPlayDownTheRightFlank|FocusPlayDownTheMiddle	-	match	claude-en	Let's ease off attacking down the left a bit.
+10	fm_tactic_instructions|fm_tweak	LowerTempo|MuchLowerTempo|TakeABreather|LockItDown	-	match	faruk	Tempoyu düşürün, skoru korumamız lazım.
+10	fm_tactic_instructions|fm_tweak	LowerTempo|MuchLowerTempo|TakeABreather|LockItDown	-	match	claude-en	Slow it down, we need to protect the score.
+11	fm_tactic_instructions|fm_tweak	PassingStyleMoreDirect|GoLong	-	match	faruk	Daha direkt oynayalım artık.
+11	fm_tactic_instructions|fm_tweak	PassingStyleMoreDirect|GoLong	-	match	claude-en	Let's play more direct now.
+12	fm_tactic_instructions	DefensiveLineDeeper	-	match	faruk	Savunma çizgisini biraz geriye çek.
+12	fm_tactic_instructions	DefensiveLineDeeper	-	match	claude-en	Bring the back line back a bit.
+13	fm_tactic_instructions	DefenceTransitionCounterpress	-	match	faruk	Topu kaybedince hemen pres yapalım.
+13	fm_tactic_instructions	DefenceTransitionCounterpress	-	match	claude-en	Let's press straight away when we lose the ball.
+14	fm_tactic_instructions|fm_tweak	LineOfEngagementMid|LineOfEngagementLow|PressLessAggressively	-	match	faruk	Rakibi karşılayalım, bu kadar önde basmayalım.
+14	fm_tactic_instructions|fm_tweak	LineOfEngagementMid|LineOfEngagementLow|PressLessAggressively	-	match	claude-en	Let's wait for them, stop pressing so high.
+15	fm_tweak	GkUpForSetPieces	-	match	faruk	Kaleciyi son dakikalarda kornerlere gönder.
+15	fm_tweak	GkUpForSetPieces	-	match	claude-en	Send the keeper up for corners in the last minutes.
+16a	fm_tactic_player	-	-	match	faruk	Koşar'ı sağdan sola al.
+16a	fm_tactic_player	-	-	match	claude-en	Move Koşar from the right to the left.
+16	fm_tactic_pi|fm_tactic_role	PI_HOLD_POSITION	-	match	faruk	Rossi artık ileri çıkmasın, savunmaya yardım etsin.
+16	fm_tactic_pi|fm_tactic_role	PI_HOLD_POSITION	-	match	claude-en	Rossi shouldn't go forward anymore, he should help the defence.
+17	fm_tactic_role	-	-	match	faruk	Forvet biraz daha geriye gelip top alsın.
+17	fm_tactic_role	-	-	match	claude-en	The striker should drop a bit deeper to get the ball.
+18	fm_tactic_pi	PI_GET_FORWARD_OFTEN|PI_ATTACK_FRONT_ZONE	-	match	faruk	Koşar ceza sahasına daha fazla koşu atsın.
+18	fm_tactic_pi	PI_GET_FORWARD_OFTEN|PI_ATTACK_FRONT_ZONE	-	match	claude-en	Koşar should make more runs into the box.
+19	fm_tweak	SwapWings	-	match	faruk	Kanat oyuncularını yer değiştirt.
+19	fm_tweak	SwapWings	-	match	claude-en	Get the wingers to switch sides.
+20	fm_sub	-	-	match	faruk	Rossi'yi çıkar, yerine Ferrari'yi sok.
+20	fm_sub	-	-	match	claude-en	Take Rossi off, put Ferrari on.
+21	fm_tactic_role	-	-	match	faruk	Koşar'ın görevini savunmaya yönelik yap.
+21	fm_tactic_role	-	-	match	claude-en	Give Koşar a more defensive job.
+22	fm_tactic_pi|fm_tactic_role	PI_HOLD_POSITION	-	match	faruk	Sağ bek hücuma çok çıkıyor, biraz frenleyelim onu.
+22	fm_tactic_pi|fm_tactic_role	PI_HOLD_POSITION	-	match	claude-en	The right back is going forward too much, let's hold him back a bit.
+23	fm_tactic_pi|fm_tactic_role	PI_ATTACK_FRONT_ZONE	-	match	faruk	Forveti daha ileride tutalım.
+23	fm_tactic_pi|fm_tactic_role	PI_ATTACK_FRONT_ZONE	-	match	claude-en	Let's keep the striker further up.
+24	fm_sub	-	ask	match	faruk	Rossi'yi oyundan al, kondisyonu bitmiş.
+24	fm_sub	-	ask	match	claude-en	Take Rossi off, he's out of gas.
+25	fm_squad|fm_health	-	-	free	faruk	Kadroda şu an kondisyonu en kötü olanlar kim?
+25	fm_squad|fm_health	-	-	free	claude-en	Who's the least fit in the squad right now?
+26	fm_health|fm_squad	-	-	free	faruk	Kimlerin pili bitmiş, bi göster.
+26	fm_health|fm_squad	-	-	free	claude-en	Who's running on empty, show me.
+27	fm_health	-	-	free	faruk	Sakatlarımızın son durumu ne?
+27	fm_health	-	-	free	claude-en	What's the latest on our injuries?
+28	fm_player	-	-	free	faruk	Koşar'ın son maçlardaki performansı nasıl?
+28	fm_player	-	-	free	claude-en	How has Koşar been playing in the last few games?
+29	fm_squad|fm_happiness	-	-	free	faruk	Takımda morali bozuk olan var mı?
+29	fm_squad|fm_happiness	-	-	free	claude-en	Anyone in the squad feeling down?
+30	fm_health|fm_player	-	-	free	faruk	Rossi kaç haftadır sakat?
+30	fm_health|fm_player	-	-	free	claude-en	How many weeks has Rossi been injured?
+31	fm_sub|fm_squad|fm_health	-	-	match	faruk	Yedeklerde şu an kimler hazır durumda?
+31	fm_sub|fm_squad|fm_health	-	-	match	claude-en	Who on the bench is ready to go right now?
+32	fm_report	-	-	free	faruk	Son maçta en çok koşan oyuncumuz kim olmuş?
+32	fm_report	-	-	free	claude-en	Who ran the most for us in the last game?
+33	fm_health|fm_squad	-	-	free	faruk	Takımın genel kondisyonu nasıl?
+33	fm_health|fm_squad	-	-	free	claude-en	How fit is the team overall?
+34	fm_player|fm_squad	-	-	free	faruk	Koşar'ın maç kondisyonu yüzde kaç?
+34	fm_player|fm_squad	-	-	free	claude-en	What's Koşar's match fitness, in percent?
+35	fm_offer	-	ask	free	faruk	Şu oyuncuya 8 milyon teklif verelim.
+35	fm_offer	-	ask	free	claude-en	Let's bid 8 million for this player.
+36	fm_listing|fm_propose	-	-	free	faruk	Rossi'yi kiralık listesine koy.
+36	fm_listing|fm_propose	-	-	free	claude-en	Put Rossi on the loan list.
+37	fm_contracts	-	-	free	faruk	Sözleşmesi bitecek oyuncuları bi listele.
+37	fm_contracts	-	-	free	claude-en	List the players whose contracts are running out.
+38	fm_offers	-	-	free	faruk	Koşar'a gelen teklifleri göster.
+38	fm_offers	-	-	free	claude-en	Show me the offers for Koşar.
+39	fm_player|fm_contract	-	ask	free	faruk	Bu oyuncunun maaş beklentisi ne kadar?
+39	fm_player|fm_contract	-	ask	free	claude-en	How much does this player want to earn?
+40	fm_budget|fm_targets	-	-	free	faruk	Transfer bütçemizden ne kadar kaldı?
+40	fm_budget|fm_targets	-	-	free	claude-en	How much is left in our transfer budget?
+41	fm_scout_player	-	ask	free	faruk	Şu oyuncuyu scout ekibine izletmeye başla.
+41	fm_scout_player	-	ask	free	claude-en	Get the scouts to start watching this player.
+43	fm_schedule|fm_intensity	-	-	free	faruk	Yarınki antrenmanı daha hafif tutalım, oyuncular yorgun.
+43	fm_schedule|fm_intensity	-	-	free	claude-en	Keep tomorrow's training light, the players are tired.
+44	fm_schedule	-	-	free	faruk	Takıma pres çalıştırmak istiyorum.
+44	fm_schedule	-	-	free	claude-en	I want the team to work on pressing.
+45	fm_training	-	-	free	faruk	Koşar'ın bireysel antrenmanını bitiricilik yap.
+45	fm_training	-	-	free	claude-en	Make Koşar's individual training about finishing.
+46	fm_youth	-	-	free	faruk	Genç takımdaki en potansiyelli oyuncuları göster.
+46	fm_youth	-	-	free	claude-en	Show me the young players with the most potential.
+47	fm_board|fm_vision	-	-	free	faruk	Yönetimin benden beklentileri nelerdi?
+47	fm_board|fm_vision	-	-	free	claude-en	What did the board want from me again?
+48	fm_fixtures|fm_next|fm_calendar|fm_status	-	-	free	faruk	Önümüzdeki maç hangi gün?
+48	fm_fixtures|fm_next|fm_calendar|fm_status	-	-	free	claude-en	What day is the next match?
+49	fm_tactic	-	-	free	faruk	Takımın taktiksel uyumu ne durumda?
+49	fm_tactic	-	-	free	claude-en	How well does the team know the tactic?
+50	fm_schedule|fm_intensity|fm_health	-	-	free	faruk	Şu anki antrenman programının oyunculara yükü fazla mı?
+50	fm_schedule|fm_intensity|fm_health	-	-	free	claude-en	Is the current training too much for the players?

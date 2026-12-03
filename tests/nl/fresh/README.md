@@ -13,3 +13,4 @@ Rule, set before measuring: a set of examples stays only if
 - sure and wrong does not rise,
 - right answers rise by 3 or more of 71,
 - the player's 19 do not drop.
+- `2026-12-03-faruk.tsv`: T232, 50 sentences by a player (Turkish), each with Claude's everyday English; labelled before measuring.
