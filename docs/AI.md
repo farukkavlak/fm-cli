@@ -89,8 +89,12 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
   - [x] `More…` after the few shown (instructions and tweaks): the rest of the kind, instructions in the game's order; a pick
     there is learned like one of the few, so the same words show it first next time. Any of them also taken by its id at the
     first menu. Live T233 (picked by id, then first by itself) TR + EN 2/2; `More…` row, a pick there, and leaving it TR + EN 1/1
-  - [ ] Each phrase list (`TweakIds`, `PlayerInstructions`, `TeamInstructions`, terms…) goes only where the new way beats it
-    on the same tests, TR + EN
+  - [x] Each phrase list (`TweakIds`, `PlayerInstructions`, `TeamInstructions`, terms…) goes only where the new way beats it
+    on the same tests, TR + EN. Measured 3 Dec (T232's 34 instruction sentences, `fm __route --model`): the lists answer 6,
+    5 right and nothing asked (wrong: "topu kaybedince hemen pres" → Trigger Press, not counter-press); the reader has the
+    right one among 3 for about half, always asked. The lists stay
+  - [ ] 10 of those 34 go to a wrong command (`table`, `contract`, `role`, `match`, `shout`, `opposition`, `player`, or `pi` for
+    a team instruction). The tool choice for tactic sentences is the larger gap (a round of its own)
 - [ ] T236 Played by talking for 3–5 days (Faruk), every sentence logged: then where it got stuck, read together
   - [x] `~/.config/fm-cli/talk-log.jsonl`: time, in a match, the sentence, what was read (calls, options, near values), picks,
     each command with its code and the start of its answer; the test tool's sentences kept apart; `tools/talk-report.py`
@@ -101,7 +105,20 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
 ## Open
 
 - [ ] T216 Transfers by talking: find ("sol bek ara, 23 yaş altı, 2 milyona kadar"), shortlist, bid, haggle, sell
-  - [ ] English "negotiate with X over Y" reads near `contract` (a real double meaning): both shown
+  - [x] Offline (3 Dec, `fm __route --model`): find with position, age and value, shortlist, bid, raise, sell, list, offers:
+    right command and arguments, TR + EN
+  - [x] "X'in kulübüyle pazarlık yap": a suffix after an apostrophe ends the name, and "kulüp"/"club"/"takımı" forms are
+    never a name (was: name "kulubu")
+  - [x] The rules' one call with a strong cue (score 5+: "haggle", "pazarlık") is offered when the model is unsure and left
+    it out ("haggle over X" offered sub, player, pi). Held set, the right command among those shown: 423 → 425 of 455;
+    chat sentences shown something 4 → 6 of 65. Cue 4: 425 and 11; cue 6: 424 and 5. `FM_NL_OFFERED=1 fm __route` prints them
+  - [x] One held sentence no longer split: "… sonra kulübe genel bakış" was board request + player "kulube" (right by luck
+    in the vote count, recall@3 held 95.9 → 95.7%); not tuned back, it is held
+  - [ ] English "negotiate with X" reads near `contract` (a real double meaning): both shown. "negotiate with X's club"
+    offers approach, offer, contract
+  - [ ] "hızlı bir santrfor": the attribute is not read (no attribute words from the game yet)
+  - [ ] "kiralık listesine koy": `listing` has no loan list; not read
+  - [ ] Live: not tried
 - [ ] T217 The week by talking: `tactic bench` not sure ("ferrari maça yedek başlasın" goes to `tactic player`)
 - [ ] T218 Match day by talking
   - [ ] A player's own tweaks: EN "turn off ease off for koşar" lists `tactic player` first; a question about his tweaks goes to `training` / `player`

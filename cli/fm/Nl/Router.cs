@@ -232,6 +232,8 @@ internal static partial class Router
 	public const float Unsure = 0.5f;
 	/// <summary>When "nothing does this" wins, a tool with this share of the vote is still offered.</summary>
 	public const float Maybe = 0.2f;
+	/// <summary>A rule's score from which its call is offered beside an unsure model's (<see cref="Understand"/>).</summary>
+	public const double StrongCue = 5;
 
 	/// <summary>
 	/// The model picks the tool by the nearest examples and the rules fill its arguments; a
@@ -261,15 +263,24 @@ internal static partial class Router
 		if (Shut(pick)) pick = rank.Count > 0 ? rank[0].Call : "null";
 		if (pick.StartsWith('[')) return new Understood(r.Calls, [], [], Doubt: r.Calls.Count > 1 ? SplitDoubt(text, r, near, shut) : null);
 		List<string> voted = [.. tools.Select(t => t.Tool).Take(5)];
+		// the rules' one call said by a strong cue of its own ("haggle", "pazarlık") is offered when the model is not sure and
+		// left it out: the model has not seen every way of saying it ("haggle over X" came nearest to a substitution)
+		List<(Call, float)> WithRule(IEnumerable<(Call Call, float Weight)> options)
+		{
+			var list = options.ToList();
+			if (r.Calls is [var only] && only.Score >= StrongCue && list.All(o => o.Call.Tool != only.Tool) && !Shut(JsonValue.Create(only.Tool)!.ToJsonString()))
+				list.Add((Fill(only.Tool, new Text(text), 0), 0f));
+			return list;
+		}
 		if (pick == "null")
-			return new Understood([], [.. tools.Where(t => t.Weight >= Maybe).Take(3).Select(t => (Fill(t.Tool, new Text(text), 0), t.Weight))], voted);
+			return new Understood([], WithRule(tools.Where(t => t.Weight >= Maybe).Take(3).Select(t => (Fill(t.Tool, new Text(text), 0), t.Weight))), voted);
 		var tool = JsonNode.Parse(pick)!.GetValue<string>();
 		var weight = tools.FirstOrDefault(t => t.Tool == tool).Weight;
 		if (weight >= Sure) return new Understood([Fill(tool, new Text(text), 0)], [], voted, tool);
 		var n = weight >= Unsure ? 3 : 5;
 		// the pick is among them however the wider vote ranks it; shown by share
 		var options = tools.Where(t => t.Tool == tool).Concat(tools.Where(t => t.Tool != tool)).Take(n).OrderByDescending(t => t.Weight);
-		return new Understood([], [.. options.Select(t => (Fill(t.Tool, new Text(text), 0), t.Weight))], voted, tool);
+		return new Understood([], WithRule(options.Select(t => (Fill(t.Tool, new Text(text), 0), t.Weight))), voted, tool);
 	}
 
 	/// <summary>
@@ -313,6 +324,8 @@ internal static partial class Router
 		var clouds = new Understood?[texts.Count];
 		var inMatch = new JsonObject?[texts.Count];
 		var cloudSeconds = new double?[texts.Count];
+		// FM_NL_OFFERED: what a person would be shown, the calls run or offered, in order (the rules' strong pick included)
+		var offered = new JsonArray?[texts.Count];
 		if (Opt("--model") is { } model)
 		{
 			model = Path.GetFullPath(model.Replace("~", Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)));
@@ -377,6 +390,12 @@ internal static partial class Router
 						["near_from"] = u.Calls.Concat(u.Options.Select(x => x.Call)).Take(1).Select(c => c.NearFrom.GetValueOrDefault("tweak")).FirstOrDefault(),
 					};
 				}
+			if (Environment.GetEnvironmentVariable("FM_NL_OFFERED") != null)
+				for (var i = 0; i < texts.Count; i++)
+				{
+					var u = Understand(texts[i].Text, near);
+					offered[i] = new JsonArray([.. u.Calls.Select(c => c.Tool).Concat(u.Options.Select(x => x.Call.Tool)).Select(t => (JsonNode)t)]);
+				}
 			// --cloud: smart mode, the cloud model (FM_AI_URL, FM_AI_KEY, FM_AI_MODEL) asked where the router is not sure
 			if (args.Contains("--cloud") && Cloud.Current() is { } settings)
 			{
@@ -429,6 +448,7 @@ internal static partial class Router
 			if (perAsk[i] is { } pa)
 				o["asks"] = new JsonArray([.. pa.Select(a => (JsonNode)new JsonArray([.. a.Select(t => (JsonNode)t)]))]);
 			if (inMatch[i] is { } im) o["in_match"] = im;
+			if (offered[i] is { } off) o["offered"] = off;
 			if (shares[i] is { } sh)
 				o["share"] = Math.Round(sh, 3);
 			if (cloudSeconds[i] is { } cs)

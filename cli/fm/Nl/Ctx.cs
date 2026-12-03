@@ -303,6 +303,9 @@ internal sealed partial class Ctx(Text text, string? tool = null)
 		"once", "first", "before", "gondermeden", "gondermden", "another", "other", "different", "baska", "baskasi", "diger", "yolla", "gonder", "goster", "getir", "koy", "yap", "ver",
 		// what is asked about someone: "rinaldi hakkında bilgi ver" names rinaldi only
 		"hakkinda", "hakkindaki", "bilgi", "bilgisi", "bilgileri", "detay", "detaylari", "info", "details", "detail",
+		// someone's club, not one by name: "rossi'nin kulübüyle pazarlık yap", "negotiate with his club"
+		"kulup", "kulubu", "kulubuyle", "kulubunu", "kulubune", "kulubunun", "kulubunden", "kulubuile", "club", "clubs",
+		"takimi", "takimiyla", "takimina", "takimini", "takiminin", "takimindan",
 	];
 
 	public static bool IsStop(string w) => Stop.Contains(w);
@@ -418,7 +421,7 @@ internal sealed partial class Ctx(Text text, string? tool = null)
 			if (!Nameish(i)) continue;
 			var j = i;
 			// a case ending comes on a name's last word only: "konateyi isidori ile" is two names
-			while (j + 1 < W.Length && j - i < 2 && Nameish(j + 1) && !CaseEnded(W[j])) j++;
+			while (j + 1 < W.Length && j - i < 2 && Nameish(j + 1) && !CaseEnded(W[j]) && !T.Suffixed.Contains(j)) j++;
 			var (a, b) = (i, j);
 			bool Uncommon(int x, int y) => W[x..(y + 1)].Any(w => !Common.Value.ContainsKey(w));
 			while (b > a && CommonIn(W[b], "en") && Uncommon(a, b - 1)) b--;
@@ -432,9 +435,10 @@ internal sealed partial class Ctx(Text text, string? tool = null)
 			i = j;
 		}
 		// a common word is a name only when nothing less common is: "sell rinaldi" names rinaldi; a save player's
-		// surname stays one ("take ferrari off and bring greco on")
+		// surname stays one ("take ferrari off and bring greco on", "rossi'nin kulübüyle")
 		if (names.Any(n => !n.Name.Split(' ').All(IsCommon)))
 			names = [.. names.Where(n => !n.Name.Split(' ').All(IsCommon) || runs.Any(f => string.Join(' ', f) == n.Name)
+				|| Enumerable.Range(n.At, n.Len).Any(k => ours[k] != null)
 				|| FullNames.Any(f => f.Length >= 2 && f[^1] == n.Name))];
 		names = [.. names.OrderBy(n => n.At)];
 		return names;

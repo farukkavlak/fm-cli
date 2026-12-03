@@ -13,10 +13,16 @@ internal sealed partial class Text
 	public readonly string Raw;
 	public readonly string[] Words;
 
+	/// <summary>
+	/// The words a Turkish suffix after an apostrophe came off ("rossi'nin" → "rossi"): a name ends there, whatever follows
+	/// ("rossi'nin kulübüyle" is Rossi, then his club).
+	/// </summary>
+	public readonly HashSet<int> Suffixed = [];
+
 	public Text(string raw)
 	{
 		Raw = raw;
-		Words = Split(raw);
+		Words = Split(raw, Suffixed);
 	}
 
 	public static string Fold(string s)
@@ -38,17 +44,26 @@ internal sealed partial class Text
 
 	private static readonly HashSet<string> EnglishS = ["who", "what", "where", "how", "it", "that", "there", "let", "he", "she", "here", "when", "whats"];
 
-	private static string[] Split(string raw)
+	private static string[] Split(string raw, HashSet<int>? suffixed = null)
 	{
 		var s = Fold(raw);
+		// a word whose Turkish suffix goes is marked with a character no word holds, then found by its place
+		const char mark = '\u0001';
 		s = Apostrophe().Replace(s, m =>
 		{
 			var (head, tail) = (m.Groups[1].Value, m.Groups[2].Value);
 			if (tail is "t" or "re" or "ll" or "ve" or "d" or "m") return head + tail;
 			if (tail == "s") return EnglishS.Contains(head) ? head + "s" : head;
-			return head;
+			return tail.Length > 0 ? head + mark : head;
 		});
-		return [.. Word().Matches(s).Select(m => m.Value.TrimEnd('.'))];
+		var words = new List<string>();
+		foreach (Match m in Word().Matches(s))
+		{
+			var end = m.Index + m.Length;
+			if (end < s.Length && s[end] == mark) suffixed?.Add(words.Count);
+			words.Add(m.Value.TrimEnd('.'));
+		}
+		return [.. words];
 	}
 
 	[GeneratedRegex(@"([a-z0-9]+)'([a-z]*)")]
