@@ -47,18 +47,22 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
   - Picker (qwen2.5 3B, llama3.2 3B, qwen3 1.7B via Ollama): the right group first at best T232 TR 11/20, EN 14/20,
     in-match tweaks 5/24 and 4/20. Never says "none" (0/6 sentences that are no choice). 3–4.5 s with the game open (8 GB Mac)
   - Bar was: the one meant among those shown ≥80%, run unasked and wrong ~0, <2 s
-  - [ ] Try again with a newer small model or the user's cloud key (smart mode) before T233
+  - [ ] Try again with a newer small model or the user's cloud key (smart mode)
   - Script: `~/.cache/fm-cli/genexp/llm2.py` (to move into `tools/` if it is used again)
 - [x] T234 The user's picks teach it: a tweak picked among the few shown is kept with the words it was read from (without the
   player's name), by the game's id, and comes first the next time; data, not code (`fm learned` shows and removes them).
   Live `tests/live/match-talk.toml` TR + EN 2/2; offline: the same words for another player too, other sentences unchanged
   - [ ] Instructions (`tactic pi`, `tactic instructions`) once their values are asked among a few shown (T233)
 - [ ] T235 Example sentences from several models (`tools/nl-gen.py`, checked by another model with `tools/nl-check.py`)
-  - [ ] Finished cheaply after the OpenCode Go limit resets: 5 choices a request, fast models, about one 5-hour window
-  - [ ] Measured only with every choice covered (29 of 132 covered made Turkish worse: right among 8 15 → 10/20)
-  - [ ] Kept only if it beats the game's words alone on T232 and the fresh exams; never used as an exam
-- [ ] T233 If T231 holds: phrase lists replaced one at a time (`TweakIds`, `PlayerInstructions`, `TeamInstructions`, terms…),
-  each only where the new way beats the old on the same tests, TR + EN
+  - [ ] Every choice, 3 fast models (`FAST`), 5 choices a request, TR + EN: ~160 requests, to `tests/nl/gen/fast.jsonl`
+  - [ ] Measured with `tools/nl-choices.py`, each choice given the same number of examples. Now (game words alone):
+    T232 TR first 6, in 3 12/20; EN 8, 15/20. In-match tweaks TR 2, 8/24; EN 6, 14/20
+  - [ ] Kept only if it beats the game's words alone there; never used as an exam
+- [ ] T233 Instructions by the game's words, examples and the user's picks, in place of the phrase lists
+  - [ ] `tactic pi` / `tactic instructions` values asked among the 3 nearest choices (from `/meanings`), like tweaks; the pick
+    learned (T234)
+  - [ ] Each phrase list (`TweakIds`, `PlayerInstructions`, `TeamInstructions`, terms…) goes only where the new way beats it
+    on the same tests, TR + EN
 - Known sentences for the exam, not to be patched one by one: "koşar, bekin üstüne git", "conti stop overplaying it, release it
   early", "take your foot off the gas", "park the bus", "ücreti olsun", "let the assistant pick the squad list and send it"
 
