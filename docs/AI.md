@@ -39,12 +39,20 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
 
 - [x] T230 The game's choices as the arguments: `/meanings` (176 choices by id, TR + EN, menu / game / tactics alike);
   the CLI reads it once per game language (`Nl.Meanings`), kept in `~/.config/fm-cli/meanings/<language>.json`
+- [x] T232 Faruk's exam: 50 sentences, Turkish, with everyday English (`tests/nl/fresh/2026-12-03-faruk.tsv`), labelled before measuring
 - [ ] T231 A small local model picks among the game's choices (1–3B, optional download, free, no key)
-  - [ ] Given the sentence and 3–8 candidates (names + descriptions from `/meanings`), it picks one or says none
-  - [ ] Measured on the fresh exams (`2026-12-02-inmatch`, `-dribble`, `-style`) and T232: right first ≥80%, run unasked and wrong ~0, <2 s on this Mac
-  - [ ] Not sure: asked between the game's names. Never run blind
+  - [ ] Candidates: the 8 nearest by the game's own words, with a general multilingual model (`paraphrase-multilingual-mpnet`),
+    not the router's. Measured on T232: the right one among 8 for TR 15/20, EN 17/20 (router model: far worse)
+  - [ ] Given the sentence and the 8 (names + descriptions from `/meanings`), it picks one or says none
+  - [ ] Showing the options and letting the user pick is fine (Faruk, 3 Dec): the bar is the one meant among those shown ≥80%,
+    run unasked and wrong ~0, <2 s on this Mac. Measured on T232 and the fresh exams (`2026-12-02-inmatch`, `-dribble`, `-style`)
   - [ ] Fails the bar: said plainly; free play stays at common sentences plus "did you mean"
-- [ ] T232 An exam Faruk writes: ~50 sentences, without looking at examples (tweaks, instructions, terms, the squad list)
+- [ ] T234 The user's picks teach it: a choice picked for a sentence is kept as that user's example, by the game's id, and comes
+  first the next time; data, not code (`fm learned` shows and removes them)
+- [ ] T235 Example sentences from several models (`tools/nl-gen.py`, checked by another model with `tools/nl-check.py`)
+  - [ ] Finished cheaply after the OpenCode Go limit resets: 5 choices a request, fast models, about one 5-hour window
+  - [ ] Measured only with every choice covered (29 of 132 covered made Turkish worse: right among 8 15 → 10/20)
+  - [ ] Kept only if it beats the game's words alone on T232 and the fresh exams; never used as an exam
 - [ ] T233 If T231 holds: phrase lists replaced one at a time (`TweakIds`, `PlayerInstructions`, `TeamInstructions`, terms…),
   each only where the new way beats the old on the same tests, TR + EN
 - Known sentences for the exam, not to be patched one by one: "koşar, bekin üstüne git", "conti stop overplaying it, release it

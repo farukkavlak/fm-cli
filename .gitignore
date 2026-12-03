@@ -29,3 +29,4 @@ docs/reference/fm27/moments/
 
 # Local working notes for the coding assistant (kept on disk, not published)
 CLAUDE.md
+tests/nl/gen/
