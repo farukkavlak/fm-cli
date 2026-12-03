@@ -2,7 +2,7 @@ namespace FmCli;
 
 /// <summary>
 /// The 3D looks of the radar — isometric, a low "raycast" camera on the pitch, and voxels — drawn
-/// from the same frame as the flat ones, after the catalog's `tools/catalog/scene.py` and `voxel.py`.
+/// from the same frame as the flat ones.
 /// A scene is laid out for a picture eight by sixteen pixels a cell, drawn half as large again,
 /// shrunk to two colours a cell (sextants, or half blocks where the terminal has no sextants).
 /// The camera follows the ball, a little behind it so it does not jerk from frame to frame.

@@ -41,7 +41,7 @@ internal static partial class Program
 		var opened = OpenedPlayer;
 		OpenedPlayer = null;
 		if (!PlayerArgs.TryGetValue(call.Tool, out var args)) return;
-		var named = args.Select(a => call.Args[a] is JsonValue v && v.TryGetValue<string>(out var n) ? n : null).Where(n => n is { Length: > 0 }).ToList();
+		var named = args.Select(a => call.Args[a] is JsonValue v && v.TryGetValue<string>(out var n) ? n : null).OfType<string>().Where(n => n.Length > 0).ToList();
 		// "Name #id" tells one of two of ours apart: it is kept as it is
 		if (named is [var one]) lastPlayer = opened != null && !one.Contains('#') ? opened : one;
 	}

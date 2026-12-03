@@ -28,8 +28,6 @@ internal static partial class Program
 
 	private static readonly Dictionary<string, Kept> recalled = [];
 
-	internal static void ForgetRecalled() => recalled.Clear();
-
 	private static bool Keepable(string command, string[] args)
 	{
 		if (KeptReads.Contains(command)) return true;
