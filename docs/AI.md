@@ -122,7 +122,8 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
   - [ ] "kiralık listesine koy": `listing` has no loan list; not read
   - [x] Live: the 7 earlier T216 talking tests (listing, bids, haggling, prices) TR + EN 3/3 after the router changes
   - [ ] Live, the new search + shortlist test: the search runs, the length is asked, then the game asks which shortlist;
-    typing the active list's name ("cli test") at that menu was not taken (TR + EN 0/1). Not looked into yet
+    the test looked for the command started at the list's menu, but it starts at the length (TR + EN 0/1). Test moved
+    (`ran` on the length), not run again yet
 - [ ] T217 The week by talking: `tactic bench` not sure ("ferrari maça yedek başlasın" goes to `tactic player`)
   - [x] "yedek başlasın" is a bench cue, and the rules' pick goes first: bench, player, role offered (3 Dec, offline)
   - [x] Offline TR + EN: rest, lighter training, individual training, schedule, opponent, prep: right command

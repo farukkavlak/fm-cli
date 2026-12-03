@@ -1428,8 +1428,8 @@ steps = [
   { read = "shortlist --lists", path = "?Active=True.0.Name", keep = "list", note = "with more than one list the game's own question is which" },
   { term = [
     { say = "add {target} to the shortlist", say_tr = "{target} kısa listeye ekle", at = "line" },
-    { say = "1 year", say_tr = "1 yıl", at = "text" },
-    { say = "{list}", at = "menu", ran = "shortlist" },
+    { say = "1 year", say_tr = "1 yıl", at = "text", ran = "shortlist" },
+    { say = "{list}", at = "menu" },
   ], left = "any", seconds = 120 },
   { read = "shortlist", path = "?Name={target}.#", live = true, is = "1" },
   { run = "shortlist remove {target}" },
