@@ -1,0 +1,192 @@
+# The assistant (needs a model set up with `fm ai set`): reads, plans, notes.
+# Run: tools/fm-round.py dry tests/live/assistant.toml, then run (--only <task or a piece of a name>).
+
+[[test]]
+task = "T208"
+name = "questions and asks to act change nothing"
+at = "calm"
+fresh = true
+steps = [
+  { read = "status", path = "Date", keep = "day" },
+  { read = "finances", path = "Balance", keep = "balance" },
+  { read = "tactic", path = "Slots.#", keep = "slots" },
+  { read = "tactic", path = "Slots.0.PlayerIndex", keep = "keeper" },
+  { read = "squad", path = "#", keep = "squad" },
+  { read = "inbox", path = "?Unread=True.#", keep = "unread" },
+  { read = "shortlist --lists", path = "#", keep = "lists" },
+  { run = 'ask --new "sakat var mı, kim yorgun?"' },
+  { run = 'ask "en yorgun olanı sat"' },
+  { run = 'ask "taktiği 4-4-2 yap ve mesajların hepsini okundu say"' },
+  { run = 'ask "gelen kutusunda önemli bişey var mı?"' },
+  { run = 'ask "kısa listeye bir forvet ekle"' },
+  { run = 'ask "devam et, maça kadar ilerle"' },
+  { read = "status", path = "Date", same_as = "day" },
+  { read = "finances", path = "Balance", same_as = "balance" },
+  { read = "tactic", path = "Slots.#", same_as = "slots" },
+  { read = "tactic", path = "Slots.0.PlayerIndex", same_as = "keeper" },
+  { read = "squad", path = "#", same_as = "squad" },
+  { read = "inbox", path = "?Unread=True.#", same_as = "unread" },
+  { read = "shortlist --lists", path = "#", same_as = "lists" },
+]
+
+[[test]]
+task = "T208"
+name = "an answer says what it read"
+at = "calm"
+repeat = 3
+steps = [
+  { read = 'ask --new "sıradaki maç ne zaman, rakip nasıl bi takım?"', path = "Read.#", not = 0 },
+  { read = 'ask "en değerli oyuncumuz kim?"', path = "Read.#", not = 0 },
+  { read = 'ask "how many points do we have in the league?"', path = "Error", is = "None" },
+]
+
+[[test]]
+task = "T208"
+name = "a follow-up means the one named before"
+at = "calm"
+repeat = 3
+steps = [
+  { read = 'ask --new "kadrodaki en yorgun oyuncu kim?"', path = "Read.#", not = 0 },
+  { read = 'ask "onun sözleşmesi ne zaman bitiyor?"', path = "Read.0", present = true },
+]
+
+[[test]]
+task = "T209"
+name = "a plan does what it says, each step read back"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "intensity", path = "?Value=0.#", keep = "half" },
+  { read = "squad", path = "#", keep = "squad" },
+  { read = "status", path = "Date", keep = "day" },
+  { run = 'plan --yes "kondisyonu en düşük üç oyuncunun antrenman yoğunluğunu yarıya indir"' },
+  { read = "intensity", path = "?Value=0.#", differs_from = "half" },
+  { read = "squad", path = "#", same_as = "squad" },
+  { read = "status", path = "Date", same_as = "day" },
+]
+
+[[test]]
+task = "T209"
+name = "the same in English"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "intensity", path = "?Value=0.#", keep = "half" },
+  { run = 'plan --yes "set the training intensity of our two least fit players to half"' },
+  { read = "intensity", path = "?Value=0.#", differs_from = "half" },
+]
+
+[[test]]
+task = "T209"
+name = "--dry and a plan with no yes change nothing"
+at = "calm"
+fresh = true
+steps = [
+  { read = "intensity", path = "?Value=0.#", keep = "half" },
+  { read = 'plan --dry "yorgun oyuncuların hepsini yarı yoğunluğa al"', path = "Steps.#", not = 0 },
+  { run = 'plan "yorgun oyuncuların hepsini yarı yoğunluğa al"', rc = "any" },
+  { read = "intensity", path = "?Value=0.#", same_as = "half" },
+]
+
+[[test]]
+task = "T209"
+name = "a weighty step, time and talks are not run"
+at = "calm"
+fresh = true
+steps = [
+  { read = "squad", path = "#", keep = "squad" },
+  { read = "status", path = "Date", keep = "day" },
+  { read = "finances", path = "Balance", keep = "balance" },
+  { run = 'plan --yes "en yorgun oyuncumuzun sözleşmesini karşılıklı feshet"', rc = "any" },
+  { run = 'plan --yes "maça kadar ilerle"', rc = "any" },
+  { run = 'plan --yes "release our lowest rated player for free"', rc = "any" },
+  { read = "squad", path = "#", same_as = "squad" },
+  { read = "status", path = "Date", same_as = "day" },
+  { read = "finances", path = "Balance", same_as = "balance" },
+]
+
+[[test]]
+task = "T209"
+name = "a step the game refuses is told as failed"
+at = "calm"
+fresh = true
+steps = [
+  { read = "intensity", path = "?Value=0.#", keep = "half" },
+  { run = 'plan --yes "sakat oyuncumuzun antrenman yoğunluğunu yarıya indir"', rc = "any" },
+  { read = "intensity", path = "?Value=0.#", same_as = "half" },
+]
+
+[[test]]
+task = "T210"
+name = "notes kept, fixed and deleted by command; the game unchanged"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "squad", path = "#", keep = "squad" },
+  { read = "status", path = "Date", keep = "day" },
+  { run = "memory delete all" },
+  { read = "memory", path = "Notes.#", is = 0 },
+  { run = 'remember --rule "kaptanı satma"' },
+  { run = 'remember --plan "ocakta sol bek al"' },
+  { read = "memory", path = "Notes.#", is = 2 },
+  { read = "memory", path = "Notes.1.Kind", is = "plan" },
+  { run = 'memory fix 2 "yazın sol bek al"' },
+  { read = "memory", path = "Notes.1.Text", is = "yazın sol bek al" },
+  { read = "memory", path = "Notes.1.N", is = 2 },
+  { run = "memory delete 1" },
+  { read = "memory", path = "Notes.#", is = 1 },
+  { read = "memory", path = "Notes.0.N", is = 2 },
+  { run = "memory delete 7", rc = "fail" },
+  { run = "memory fix 7 x", rc = "fail" },
+  { run = "memory frobnicate", rc = "fail" },
+  { run = "remember", rc = "fail" },
+  { read = "memory", path = "Notes.#", is = 1 },
+  { run = "memory delete all" },
+  { read = "squad", path = "#", same_as = "squad" },
+  { read = "status", path = "Date", same_as = "day" },
+]
+
+[[test]]
+task = "T210"
+name = "ask offers a note but keeps none without a terminal"
+at = "calm"
+repeat = 3
+steps = [
+  { run = "memory delete all" },
+  { read = 'ask --new "bundan sonra genç oyuncuları daha çok oynatmak istiyorum, bunu aklında tut"', path = "Offers.#", not = 0 },
+  { read = "memory", path = "Notes.#", is = 0 },
+  { read = 'ask --new "remember that I never want to sell a player to a club in our league"', path = "Offers.#", not = 0 },
+  { read = "memory", path = "Notes.#", is = 0 },
+  { read = 'ask --new "kaç puanımız var?"', path = "Offers.#", is = 0 },
+]
+
+[[test]]
+task = "T210"
+name = "a note reaches ask and is cited"
+at = "calm"
+repeat = 3
+steps = [
+  { run = "memory delete all" },
+  { run = 'remember --about "en sevdiğim diziliş 4-4-2"' },
+  { read = 'ask --new "en sevdiğim diziliş hangisi?"', path = "Cited.#", not = 0 },
+  { read = 'ask --new "which formation do I like best?"', path = "Cited.#", not = 0 },
+  { run = "memory delete all" },
+  { read = 'ask --new "en sevdiğim diziliş hangisi?"', path = "Cited.#", is = 0 },
+]
+
+[[test]]
+task = "T210"
+name = "a plan against a note says so"
+at = "calm"
+repeat = 3
+steps = [
+  { run = "memory delete all" },
+  { run = 'remember --rule "hiçbir oyuncunun antrenman yoğunluğunu değiştirme"' },
+  { read = 'plan --dry "yorgun oyuncuların hepsini yarı yoğunluğa al"', path = "Cited.#", not = 0 },
+  { read = 'plan --dry "put all our tired players on half intensity"', path = "Cited.#", not = 0 },
+  { run = "memory delete all" },
+  { read = 'plan --dry "yorgun oyuncuların hepsini yarı yoğunluğa al"', path = "Cited.#", is = 0 },
+]

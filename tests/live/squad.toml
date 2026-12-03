@@ -1,0 +1,591 @@
+# The squad: roles, planner, youth, flags, morale, wages, the table.
+# Run: tools/fm-round.py dry tests/live/squad.toml, then run (--only <task or a piece of a name>).
+
+[[test]]
+task = "T12"
+name = "the planner's positions and seasons"
+at = "window"
+fresh = true
+repeat = 2
+steps = [
+  { read = "planner --season current --position ST", path = "Season", is = "0" },
+  { read = "planner --position ST", path = "Players.0.Name", present = true },
+  { read = "planner --position GK", path = "PositionMask", is = "1" },
+  { run = "planner --position zzzq", rc = "fail" },
+  { read = "planner --season next", path = "Season", is = "1" },
+  { read = "planner --season after", path = "Season", is = "2" },
+  { read = "planner --season current", path = "Season", is = "0" },
+]
+
+[[test]]
+task = "T12"
+name = "planner add, move, remove, suggest"
+at = "window"
+repeat = 3
+steps = [
+  { read = "planner --season current --position GK", path = "Players.#", keep = "before" },
+  { run = "planner add zzzq", rc = "fail" },
+  { run = "planner remove zzzq", rc = "fail" },
+  { run = "planner suggest zzzq", rc = "fail" },
+  { read = "planner --position GK", path = "Players.0.Name", keep = "first" },
+  { read = "planner --position GK", path = "Players.1.Name", keep = "second" },
+  { run = "planner move {second} 1" },
+  { read = "planner --position GK", path = "Players.0.Name", same_as = "second" },
+  { run = "planner move {second} 2" },
+  { run = "planner move {first} 99", rc = "fail" },
+  { run = "planner remove {second}" },
+  { read = "planner --position GK", path = "Players.#", differs_from = "before" },
+  { run = "planner add {second}" },
+  { read = "planner --position GK", path = "Players.#", same_as = "before" },
+  { run = "planner suggest position" },
+  { run = "planner --season current" },
+]
+
+[[test]]
+task = "T13"
+name = "a place is left empty and filled again; two starters swap; the wrong ones"
+at = "kickoff"
+fresh = true
+repeat = 3
+steps = [
+  { read = "tactic", path = "Slots.3.PlayerIndex", keep = "was", live = true },
+  { read = "tactic", path = "Slots.3.Player", keep = "name", live = true },
+  { read = "tactic", path = "Slots.9.Player", keep = "other", live = true },
+  { read = "tactic", path = "Slots.9.PlayerIndex", keep = "otherindex", live = true },
+  { run = "tactic player 99 --clear", rc = "fail" },
+  { run = "tactic player 4 --clear" },
+  { read = "tactic", path = "Slots.3.PlayerIndex", is = "-1" },
+  { read = "tactic", path = "Slots.9.PlayerIndex", same_as = "otherindex", note = "only that place" },
+  { run = "tactic player 4 --clear", note = "already empty" },
+  { run = "tactic player 4 {name}" },
+  { read = "tactic", path = "Slots.3.PlayerIndex", same_as = "was" },
+  { run = "tactic player 4 {other}", note = "a starter: the two swap" },
+  { read = "tactic", path = "Slots.3.PlayerIndex", same_as = "otherindex" },
+  { read = "tactic", path = "Slots.9.PlayerIndex", same_as = "was" },
+  { run = "tactic player 4 {name}" },
+  { read = "tactic", path = "Slots.3.PlayerIndex", same_as = "was" },
+  { run = "squad", note = "from another page" },
+  { run = "tactic player 4 --clear" },
+  { read = "tactic", path = "Slots.3.PlayerIndex", is = "-1" },
+  { run = "tactic player 4 {name}" },
+]
+
+# One first half: cards came by 35' at normal speed. A card with no tweak still counts as an apply; the log says what each did.
+
+[[test]]
+task = "T55"
+name = "the season's vision meeting: remove, refuse the required one, undo"
+at = "season-end"
+fresh = true
+steps = [
+  { read = "inbox", path = "?NewsItemIsPriority=True.?NewsHasResponded=False.#", not = "0", live = true },
+  { read = "inbox", path = "?NewsItemIsPriority=True.?NewsHasResponded=False.0.NewsTitleString", keep = "a", live = true },
+  { read = "inbox", path = "?NewsItemIsPriority=True.?NewsHasResponded=False.1.NewsTitleString", keep = "b", live = true },
+  { run = "reply {a} 2", rc = "any" },
+  { run = "reply {b} 2", rc = "any" },
+  { read = "vision", path = "Goals.#", keep = "all", live = true },
+  { read = "vision", path = "Goals.?Required.0.No", keep = "required", live = true },
+  { read = "vision", path = "Goals.?Required=False.0.No", keep = "free", live = true },
+  { run = "vision remove {free}" },
+  { read = "vision", path = "Goals.#", differs_from = "all", live = true },
+  { run = "vision undo" },
+  { read = "vision", path = "Goals.#", same_as = "all", live = true },
+  { run = "vision remove {required}", rc = "fail" },
+  { read = "vision", path = "Goals.#", same_as = "all", live = true, note = "the required one stays" },
+  { run = "vision reset", rc = "fail", note = "nothing changed: the game closes Reset" },
+  { run = "vision remove {free}" },
+  { run = "vision reset" },
+  { read = "vision", path = "Goals.#", same_as = "all", live = true },
+]
+
+# Players whose contracts end on the season's last day are listed with that date.
+
+[[test]]
+task = "T55"
+name = "contracts ending at the season's end"
+at = "season-end"
+steps = [
+  { read = "contracts", path = "#", not = "0", live = true },
+  { read = "contracts", path = "0.Ends", keep = "first", live = true },
+]
+
+[[test]]
+task = "T55"
+name = "squad flags carry the game's numbers"
+at = "season-end"
+fresh = true
+steps = [
+  { read = "squad", path = "#", not = "0", live = true },
+  { read = "squad", path = "?Flags.#", not = "0", live = true },
+  { read = "squad", path = "?Flags.0.Flags.0.Type", not = "-1", live = true },
+  { read = "squad", path = "?Flags.0.Flags.0.Id", present = true, live = true },
+]
+
+[[test]]
+task = "T13"
+name = "personalised role on and off, read back, from a fresh load"
+at = "kickoff"
+fresh = true
+steps = [
+  { read = "tactic personal", path = "#", not = "0", live = true },
+  { read = "tactic personal", path = "0.Position", keep = "pos", live = true },
+  { read = "tactic personal", path = "0.Personal", is = "False", live = true },
+  { read = "tactic personal", path = "1.Personal", keep = "other", live = true },
+  { run = "tactic personal {pos} on" },
+  { read = "tactic personal", path = "0.Personal", is = "True", live = true },
+  { read = "tactic personal", path = "1.Personal", same_as = "other", live = true, note = "only that place" },
+  { run = "tactic personal {pos} on", note = "already on: said, nothing pressed" },
+  { read = "tactic personal", path = "0.Personal", is = "True", live = true },
+  { run = "tactic personal {pos} off" },
+  { read = "tactic personal", path = "0.Personal", is = "False", live = true },
+]
+
+# Another page open first, then the tactics page already open; the negatives.
+
+[[test]]
+task = "T13"
+name = "personalised role from another page, the page open, and the negatives"
+at = "kickoff"
+repeat = 3
+steps = [
+  { run = "squad" },
+  { read = "tactic personal", path = "0.Position", keep = "pos", live = true },
+  { run = "tactic personal {pos} on" },
+  { read = "tactic personal", path = "0.Personal", is = "True", live = true },
+  { run = "tactic personal {pos} off" },
+  { read = "tactic personal", path = "0.Personal", is = "False", live = true },
+  { run = "tactic personal zzq on", rc = "fail" },
+  { run = "tactic personal {pos} maybe", rc = 64 },
+  { run = "tactic personal {pos} on --dry" },
+  { read = "tactic personal", path = "0.Personal", is = "False", live = true, note = "a dry run changes nothing" },
+]
+
+[[test]]
+task = "T55"
+name = "award winners page"
+at = "helmond-june"
+fresh = true
+steps = [
+  { read = "read award-winners", path = "Parts.?Rows.#", not = "0", live = true },
+  { read = "read award-winners", path = "Parts.?Rows.0.Head.#", not = "0", live = true },
+  { read = "read award-winners", path = "Parts.?Rows.0.Rows.#", not = "0", live = true },
+]
+
+[[test]]
+task = "T120"
+name = "table right after a fresh load"
+at = "helmond-june"
+fresh = true
+repeat = 3
+steps = [
+  { read = "table", path = "#", not = "0", live = true },
+]
+
+# targets: the thin positions read, one searched for by its code from the read; a wrong word refused.
+
+[[test]]
+task = "T120"
+name = "targets and depth: positions by the game's words, a wrong one refused"
+at = "helmond-june"
+steps = [
+  { read = "depth", path = "GK.#", not = "0", live = true },
+  { read = "targets", path = "Thin.#", present = true, live = true },
+  { run = "targets zzq", rc = 64 },
+  { run = "targets GK --max-value 1" },
+]
+
+[[test]]
+task = "T85"
+name = "tactic save: the title box by its binding"
+at = "kickoff"
+fresh = true
+steps = [
+  { run = "tactic save fmcli-r17 --note r17 --yes" },
+  { read = "tactic saved", path = "?Name=fmcli-r17.#", is = "1", live = true },
+]
+
+# The club's cards read in the game's words.
+
+[[test]]
+task = "T28"
+name = "youth candidates from the club's data"
+at = "intake"
+fresh = true
+repeat = 3
+steps = [
+  { read = "youth candidates", path = "#", not = "0", live = true },
+  { read = "youth candidates", path = "0.Name", not = "", live = true },
+  { read = "youth candidates", path = "0.Potential", not = "0", live = true },
+]
+
+# Before the intake: none yet, as an empty list.
+
+[[test]]
+task = "T28"
+name = "youth candidates before the intake"
+at = "spring"
+fresh = true
+steps = [
+  { read = "youth candidates", path = "#", is = "0", live = true },
+]
+
+# A job offer: its talks entered, the card read with its terms while still without a club; then left without signing.
+
+[[test]]
+task = "T59"
+name = "intake: candidates on trial, one offered a youth contract, a wrong action refused"
+at = "intake"
+fresh = true
+repeat = 3
+steps = [
+  { read = "youth candidates", path = "#", not = "0", live = true },
+  { read = "youth candidates", path = "?Signed=True.#", is = "0", live = true, note = "all on trial on the day after the intake" },
+  { read = "youth candidates", path = "0.Name", keep = "who", live = true },
+  { run = "actions {who} zzq", rc = "fail" },
+  { read = "contract {who}", path = "Terms.#", not = "0", live = true, note = "a candidate on trial: talks by the game's approach to sign" },
+  { run = "contract --next" },
+  { run = "contract --sign --yes" },
+  { run = "contract", rc = "fail", note = "the talks closed; his answer comes by message" },
+]
+
+[[test]]
+task = "T59"
+name = "intake preview read in October"
+at = "kickoff"
+fresh = true
+repeat = 3
+steps = [
+  { read = "youth preview", path = "Title", not = "", live = true },
+  { read = "youth preview", path = "Verdict", not = "", live = true },
+  { read = "youth preview", path = "Positions.#", not = "0", live = true },
+  { read = "youth candidates", path = "#", is = "0", live = true, note = "no candidates before the intake" },
+]
+
+[[test]]
+task = "T85"
+name = "youth: prospects and dynamics from the club's data, cold, page open, another page open"
+at = "career-2034-06-29"
+fresh = true
+repeat = 3
+steps = [
+  { read = "youth", path = "Candidates.#", is = "3", note = "cold" },
+  { read = "youth", path = "Candidates.0.Player", keep = "first" },
+  { read = "youth", path = "Candidates.0.Age", not = "" },
+  { read = "youth", path = "Candidates.0.Position", not = "" },
+  { read = "youth", path = "Dynamics.#", is = "2" },
+  { read = "youth", path = "Dynamics.0.Level", not = "" },
+  { read = "youth", path = "Dynamics.1.Points.#", not = "0" },
+  { read = "youth", path = "Level", not = "", note = "page open" },
+  { read = "youth", path = "Candidates.0.Player", same_as = "first" },
+  { run = "squad", note = "another page over it" },
+  { read = "youth", path = "Candidates.0.Player", same_as = "first" },
+  { read = "youth", path = "Level", not = "" },
+  { run = "inbox" },
+  { read = "youth", path = "Dynamics.0.Points.#", not = "0" },
+]
+
+[[test]]
+task = "T85"
+name = "youth: a club with no prospects lists none, dynamics still read"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "youth", path = "Candidates.#", is = "0" },
+  { read = "youth", path = "Dynamics.#", is = "2" },
+  { read = "youth", path = "Level", not = "" },
+  { read = "youth candidates", path = "#", is = "0", note = "the intake's list untouched" },
+]
+
+[[test]]
+task = "T85"
+name = "youth --training: close season, nobody rated, no average"
+at = "career-2034-06-29"
+fresh = true
+repeat = 3
+steps = [
+  { read = "youth --training", path = "Players.#", is = "6" },
+  { read = "youth --training", path = "Average", is = "" },
+  { read = "youth --training", path = "Players.0.Rating", is = "-" },
+]
+
+# - T11 `transferroom new`: `--choices` reads each list's offers with the game's value and sends nothing; a position is
+#   put on the pitch its flag names (#ip- / #oop-pitch-frame, by its tab), FM27's form opening on the out-of-possession one.
+
+[[test]]
+task = "T85i"
+name = "mentoring new with no players lists them and leaves the groups as they were"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "mentoring", path = "#", keep = "groups" },
+  { read = "mentoring new", path = "#", not = "0" },
+  { read = "mentoring", path = "#", same_as = "groups" },
+  { read = "mentoring new", path = "#", not = "0", note = "again, with the first still gone" },
+  { read = "mentoring", path = "#", same_as = "groups" },
+]
+
+[[test]]
+task = "T85i"
+name = "a group of three built, read back, broken up; a made-up player refused and nothing left"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "mentoring new", path = "0.Player", keep = "a" },
+  { read = "mentoring new", path = "1.Player", keep = "b" },
+  { read = "mentoring new", path = "2.Player", keep = "c" },
+  { run = "mentoring new {a} {b} zzqqx", rc = "fail" },
+  { read = "mentoring", path = "#", is = "0", note = "the refused one left no empty group" },
+  { run = "mentoring new {a} {b} {c}" },
+  { read = "mentoring", path = "#", is = "1" },
+  { read = "mentoring", path = "0.Members.#", is = "3" },
+  { read = "mentoring", path = "0.Members.?Player={a}.#", is = "1" },
+  { read = "mentoring", path = "0.Name", keep = "group" },
+  { run = "mentoring remove {group} --yes" },
+  { read = "mentoring", path = "#", is = "0" },
+]
+
+[[test]]
+task = "T85i"
+name = "an unhappy player's fee: proposed in the window the game shows, confirmed; confirm with no window refused"
+at = "unhappy"
+fresh = true
+repeat = 3
+steps = [
+  { read = "inbox", path = "?NewsItemIsPriority=True.?NewsHasResponded=False.0.NewsTitleString", keep = "msg", live = true },
+  { run = "reply {msg} 4", note = "talk to him about it" },
+  { run = "talk 3", note = "a fair offer lets him go" },
+  { run = "talk confirm", rc = "fail", note = "no fee window yet" },
+  { run = "talk 1", note = "how about this: the fee window" },
+  { run = "talk fee zzqq", rc = "fail" },
+  { run = "talk confirm" },
+  { read = "talk", path = "Answers.#", not = "0", live = true, note = "the talk goes on after the fee (whether he asks again is his: 15 Nov EN he ended it)" },
+  { run = "talk confirm", rc = "fail", note = "the window went with the fee" },
+]
+
+[[test]]
+task = "T85i"
+name = "a captain's change lands and reads back (the assistant's closing button pressed after)"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "captains", path = "ViceCaptain", keep = "vice" },
+  { read = "captains", path = "Captain", keep = "captain" },
+  { run = "captains --captain {vice}" },
+  { read = "captains", path = "Captain", same_as = "vice" },
+  { run = "captains --captain {captain}" },
+  { read = "captains", path = "Captain", same_as = "captain" },
+]
+
+[[test]]
+task = "T152"
+name = "morale: every player of the squad, every time"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "squad", path = "#", keep = "squad" },
+  { read = "squad --morale", path = "#", same_as = "squad" },
+  { read = "squad --morale", path = "?MoraleString.#", same_as = "squad" },
+  { run = "calendar" },
+  { read = "squad --morale", path = "?MoraleString.#", same_as = "squad" },
+]
+
+[[test]]
+task = "T152"
+name = "the season's fixtures, the board's expectations and the depth do not depend on the page up"
+at = "calm"
+repeat = 3
+steps = [
+  { read = "fixtures --all", path = "#", keep = "matches" },
+  { read = "fixtures --all", path = "0.Day", keep = "first" },
+  { read = "board", path = "Expectations.#", keep = "aims" },
+  { read = "board", path = "Expectations.#", not = "0" },
+  { read = "depth", path = "ST.0", keep = "striker" },
+  { run = "squad" },
+  { read = "fixtures --all", path = "#", same_as = "matches" },
+  { read = "fixtures --all", path = "0.Day", same_as = "first" },
+  { read = "board", path = "Expectations.#", same_as = "aims" },
+  { read = "depth", path = "ST.0", same_as = "striker" },
+]
+
+[[test]]
+task = "T152"
+name = "inbox: a number of its own, each message with its sender"
+at = "calm"
+repeat = 3
+steps = [
+  { read = "inbox", path = "#", is = "30" },
+  { read = "inbox", path = "?Sender.#", is = "30" },
+  { read = "inbox --all", path = "#", keep = "all" },
+  { read = "inbox --all", path = "?Sender.#", same_as = "all" },
+  { run = "prep" },
+  { read = "inbox", path = "?Sender.#", is = "30" },
+]
+
+[[test]]
+task = "T152"
+name = "text size: listed, changed, read back, refused when unknown"
+at = "calm"
+repeat = 3
+steps = [
+  { run = "settings settings.TextScaling Normal" },
+  { read = "settings all", path = "?Key=settings\\.TextScaling.#", is = "1" },
+  { read = "settings all", path = "?Key=settings\\.AdaptiveScalingLevelIndex.#", is = "1" },
+  { read = "settings settings.TextScaling", path = "Value", keep = "before" },
+  { run = "settings settings.TextScaling zzzq", rc = "fail" },
+  { read = "settings settings.TextScaling", path = "Value", same_as = "before" },
+  { run = "settings settings.TextScaling Larger" },
+  { read = "settings settings.TextScaling", path = "Value", differs_from = "before" },
+  { run = "settings settings.TextScaling Normal" },
+  { read = "settings settings.TextScaling", path = "Value", same_as = "before" },
+  { read = "settings settings.TextScaling", path = "Choices.3", keep = "shown" },
+  { run = "settings settings.TextScaling {shown}" },
+  { read = "settings settings.TextScaling", path = "Value", same_as = "shown" },
+  { run = "settings settings.TextScaling {before}" },
+  { read = "settings settings.TextScaling", path = "Value", same_as = "before" },
+]
+
+[[test]]
+task = "T152"
+name = "a choice the resolution closes is refused and nothing changes"
+at = "calm"
+repeat = 3
+steps = [
+  { run = "settings settings.AdaptiveScalingLevelIndex Large" },
+  { run = "settings settings.SelectedResolution '1920 x 1080'" },
+  { read = "settings settings.AdaptiveScalingLevelIndex", path = "Value", keep = "before" },
+  { run = "settings settings.AdaptiveScalingLevelIndex Small", rc = "fail" },
+  { read = "settings settings.AdaptiveScalingLevelIndex", path = "Value", same_as = "before" },
+]
+
+[[test]]
+task = "T152"
+name = "the same answers at the largest text"
+at = "calm"
+repeat = 2
+steps = [
+  { run = "settings settings.TextScaling Normal" },
+  { read = "squad --morale", path = "#", keep = "players" },
+  { read = "fixtures --all", path = "#", keep = "matches" },
+  { read = "inbox", path = "?Sender.#", keep = "senders" },
+  { read = "register", path = "Players.#", keep = "listed" },
+  { read = "register", path = "Players.0.Name", keep = "first" },
+  { run = "settings settings.TextScaling Larger" },
+  { read = "squad --morale", path = "#", same_as = "players" },
+  { read = "fixtures --all", path = "#", same_as = "matches" },
+  { read = "inbox", path = "?Sender.#", same_as = "senders" },
+  { read = "register", path = "Players.#", same_as = "listed" },
+  { read = "register", path = "Players.0.Name", same_as = "first" },
+  { run = "settings settings.TextScaling Normal" },
+]
+
+[[test]]
+task = "T152"
+# Once a language: each change of resolution has the game lay its screens out again, longer every time (seconds at
+# first, some three minutes by the sixteenth).
+name = "the same answers on a larger screen at the smallest information display"
+at = "calm"
+repeat = 1
+steps = [
+  { run = "settings settings.TextScaling Normal" },
+  { run = "settings settings.AdaptiveScalingLevelIndex Large" },
+  { run = "settings settings.SelectedResolution '1920 x 1080'" },
+  { read = "squad --morale", path = "#", keep = "players" },
+  { read = "fixtures --all", path = "#", keep = "matches" },
+  { read = "inbox", path = "#", keep = "messages" },
+  { read = "register", path = "Players.#", keep = "listed" },
+  { read = "register", path = "Players.0.Name", keep = "first" },
+  { read = "settings settings.SelectedResolution", path = "Value", keep = "screen" },
+  { run = "settings settings.SelectedResolution '2560 x 1440'" },
+  { run = "settings settings.AdaptiveScalingLevelIndex Small" },
+  { read = "squad --morale", path = "#", same_as = "players" },
+  { read = "fixtures --all", path = "#", same_as = "matches" },
+  { read = "inbox", path = "#", same_as = "messages" },
+  { read = "register", path = "Players.#", same_as = "listed" },
+  { read = "register", path = "Players.0.Name", same_as = "first" },
+  { run = "settings settings.AdaptiveScalingLevelIndex Large" },
+  { run = "settings settings.SelectedResolution {screen}" },
+]
+
+[[test]]
+task = "T85"
+name = "mentality and style lists: from a fresh load, the tactics page and another page"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "tactic mentality", path = "Choices.#", is = "7" },
+  { read = "tactic style", path = "Choices.#", not = "0", keep = "styles" },
+  { run = "tactic" },
+  { read = "tactic mentality", path = "Choices.#", is = "7" },
+  { read = "tactic style", path = "Choices.#", same_as = "styles" },
+  { run = "squad" },
+  { read = "tactic mentality", path = "Choices.#", is = "7" },
+  { read = "tactic style", path = "Choices.#", same_as = "styles" },
+]
+
+[[test]]
+task = "T85"
+name = "wages by status: the whole-squad entry left out, the statuses add up to the squad"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "finances", path = "WagesByStatus.#", not = "0", keep = "statuses" },
+  { run = "squad" },
+  { read = "finances", path = "WagesByStatus.#", same_as = "statuses" },
+]
+
+[[test]]
+task = "T85"
+name = "the training schedule is read from its session buttons"
+at = "calm"
+repeat = 3
+steps = [
+  { read = "schedule", path = "#", not = "0", keep = "days" },
+  { run = "squad" },
+  { read = "schedule", path = "#", same_as = "days" },
+]
+
+[[test]]
+task = "T85"
+name = "register: a player taken off and put back, read back; an unknown name refused"
+at = "season-lists"
+fresh = true
+repeat = 3
+steps = [
+  { read = "register", live = true, path = "Players.?CanChange=True.?On=True.0.Name", keep = "who" },
+  { read = "register", live = true, path = "Players.?On=True.#", keep = "listed" },
+  { run = "register --out {who}" },
+  { read = "register", live = true, path = "Players.?Name={who}.0.On", is = "False" },
+  { read = "register", live = true, path = "Players.?On=True.#", differs_from = "listed" },
+  { run = "register --out {who}", note = "already off: nothing to press" },
+  { read = "register", live = true, path = "Players.?Name={who}.0.On", is = "False" },
+  { run = "register --in {who}" },
+  { read = "register", live = true, path = "Players.?Name={who}.0.On", is = "True" },
+  { read = "register", live = true, path = "Players.?On=True.#", same_as = "listed" },
+  { run = "register --out zzzq", rc = "fail" },
+  { read = "register", live = true, path = "Players.?On=True.#", same_as = "listed" },
+]
+
+[[test]]
+task = "T85"
+name = "without --yes a sale stays unsent and a player stays; a holiday moves the date"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "squad", path = "1.Name", keep = "b" },
+  { read = "squad", path = "#", keep = "players" },
+  { run = "propose {b}", rc = "any" },
+  { run = "release {b}", rc = "any" },
+  { read = "squad", path = "?Name={b}.#", live = true, is = "1" },
+  { read = "squad", path = "#", same_as = "players" },
+  { read = "status", path = "Date", keep = "date" },
+  { run = "holiday week", within = 900 },
+  { read = "status", path = "Date", live = true, differs_from = "date" },
+]

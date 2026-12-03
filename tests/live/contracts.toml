@@ -1,0 +1,81 @@
+# Contracts: renewals, promises, the manager's contract, contracts ending.
+# Run: tools/fm-round.py dry tests/live/contracts.toml, then run (--only <task or a piece of a name>).
+
+[[test]]
+task = "T61"
+name = "renewal: promises, terms, offer sent; one the game will not talk with refused"
+at = "june"
+fresh = true
+repeat = 3
+steps = [
+  { read = "contracts", path = "#", not = "0", live = true },
+  { read = "contracts", path = "0.Name", keep = "first", live = true },
+  { read = "contracts", path = "1.Name", keep = "second", live = true },
+  { run = "contract {second}", rc = "fail", note = "the game gives no talks with him in this save" },
+  { read = "contract {first}", path = "Terms.#", not = "0", live = true },
+  { run = "contract --next" },
+  { read = "contract", path = "Terms.#", not = "0", live = true },
+  { run = "contract --sign --yes" },
+  { run = "contract", rc = "fail", note = "the talks are closed" },
+]
+
+[[test]]
+task = "T61"
+name = "unhappy player: his message answered, the talk to its end"
+at = "unhappy"
+fresh = true
+repeat = 3
+steps = [
+  { read = "inbox", path = "?NewsItemIsPriority=True.?NewsHasResponded=False.0.NewsTitleString", keep = "msg", live = true },
+  { run = "reply {msg} 9", rc = "fail", note = "no ninth answer" },
+  { run = "reply {msg} 4", note = "talk to him about it" },
+  { read = "talk", path = "Answers.#", not = "0", live = true },
+  { run = "talk 99", rc = "fail" },
+  { run = "talk 3", note = "a fair offer lets him go" },
+  { run = "talk 1", rc = "any" },
+  { run = "talk confirm", rc = "any", note = "a fee asked for is sent; elsewhere refused" },
+  { run = "talk 1", rc = "any" },
+  { run = "talk confirm", rc = "any" },
+  { run = "talk 1", rc = "any" },
+  { run = "talk confirm", rc = "any" },
+  { run = "talk 1", rc = "any" },
+  { run = "talk 1", rc = "any" },
+  { read = "talk", path = "Answers.#", is = "0", live = true, note = "the talk is over" },
+  { run = "talk", rc = "fail", note = "no open conversation" },
+  { read = "inbox", path = "?NewsTitleString={msg}.0.NewsHasResponded", is = "True", live = true },
+]
+
+[[test]]
+task = "T61"
+name = "a player's concern talked through with a promise; one thinking of leaving for free talked round"
+at = "caught-2028-08-14"
+fresh = true
+repeat = 3
+steps = [
+  { read = "inbox", path = "?UniqueId=640404.0.NewsTitleString", keep = "msg", live = true },
+  { run = "reply {msg} 3", note = "talk to him" },
+  { read = "talk", path = "Answers.#", not = "0", live = true },
+  { until = "talk", path = "Answers.#", is = "0", doing = "talk 1", seconds = 240, note = "talk 1 until the conversation is over" },
+  { read = "inbox", path = "?UniqueId=640404.0.NewsHasResponded", is = "True", live = true },
+]
+
+[[test]]
+task = "T140"
+name = "contracts set to expire: a row's decision taken, read back by the row and by the contract"
+at = "contracts-expire"
+fresh = true
+repeat = 3
+steps = [
+  { read = "contracts --expiring", path = "?Name=Muhammed Erkasap.0.Done", is = "False" },
+  { read = "player 'Muhammed Erkasap'", path = "Player.ContractEnds", keep = "end" },
+  { read = "player 'Ömürcan Acar'", path = "Player.ContractEnds", keep = "other" },
+  { run = "contracts --expiring Erkasap 9", rc = "fail", note = "negative: no such choice" },
+  { run = "contracts --expiring zzqx 2", rc = "fail", note = "negative: no such player in the table" },
+  { read = "contracts --expiring", path = "?Name=Muhammed Erkasap.0.Done", is = "False" },
+  { run = "contracts --expiring Erkasap 2", note = "Trigger Extension" },
+  { read = "contracts --expiring", path = "?Name=Muhammed Erkasap.0.Done", is = "True" },
+  { run = "contracts --expiring Erkasap 2", rc = "fail", note = "decided already" },
+  { run = "next" },
+  { read = "player 'Muhammed Erkasap'", path = "Player.ContractEnds", differs_from = "end" },
+  { read = "player 'Ömürcan Acar'", path = "Player.ContractEnds", same_as = "other", note = "a row not decided keeps its contract" },
+]

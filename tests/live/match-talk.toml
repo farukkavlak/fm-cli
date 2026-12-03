@@ -1,0 +1,311 @@
+# A match by talking: sentences said in a match go to the right tool or are asked.
+# Run: tools/fm-round.py dry tests/live/match-talk.toml, then run (--only <task or a piece of a name>).
+
+[[test]]
+task = "T218"
+name = "a shout by its code, read back; a code not offered refused"
+at = "kickoff"
+fresh = true
+repeat = 3
+steps = [
+  { start = "match --no-talk" },
+  { until = "status", path = "DuringMatch", is = "True", seconds = 600, every = 10, live = true },
+  { until = "shout", path = "#", not = "0", seconds = 300, every = 10, live = true },
+  { stop = true },
+  { read = "shout", path = "0.Action", keep = "a", live = true },
+  { run = "shout --action 999", rc = 64 },
+  { read = "shout --action {a!}", path = "Heard", is = "True", live = true },
+  { run = "shout", rc = "fail", note = "a shout waits: no new one for a while" },
+]
+
+[[test]]
+task = "T218"
+name = "a shout said in a sentence"
+at = "kickoff"
+fresh = true
+repeat = 3
+steps = [
+  { start = "match --no-talk" },
+  { until = "status", path = "DuringMatch", is = "True", seconds = 600, every = 10, live = true },
+  { until = "shout", path = "?Action=16.#", is = "1", seconds = 300, every = 10, live = true },
+  { stop = true },
+  { session = ["calm down shout", ""], session_tr = ["sakin olun diye bağır", ""] },
+  { run = "shout", rc = "fail", note = "the shout was heard: no new one for a while" },
+]
+
+[[test]]
+task = "T218"
+name = "a substitution said in a sentence during the match"
+at = "kickoff"
+fresh = true
+repeat = 3
+steps = [
+  { start = "match --no-talk" },
+  { until = "status", path = "DuringMatch", is = "True", seconds = 600, every = 10, live = true },
+  { until = "sub", path = "OnPitch.#", is = "11", seconds = 300, every = 10, live = true },
+  { stop = true },
+  { read = "sub", path = "OnPitch.10", keep = "off", live = true },
+  { read = "sub", path = "BenchPlayers.?Position>1.0.Name", keep = "on", live = true, note = "an outfield substitute (1 is the goalkeeper)" },
+  { session = ["take {off!} off and put {on!} on", ""], session_tr = ["{off!} çıksın {on!} girsin", ""] },
+  { read = "sub", path = "BenchPlayers.?Name={on}.#", is = "0", live = true },
+]
+
+[[test]]
+task = "T218"
+name = "the mentality said in a sentence during the match, read back; a question changes nothing"
+at = "kickoff"
+fresh = true
+repeat = 3
+steps = [
+  { start = "match --no-talk" },
+  { until = "status", path = "DuringMatch", is = "True", seconds = 600, every = 10, live = true },
+  { until = "tactic mentality", path = "Choices.#", not = "0", seconds = 300, every = 10, live = true },
+  { stop = true },
+  { read = "tactic mentality", path = "Value", keep = "m", live = true },
+  { session = ["what is our mentality", ""], session_tr = ["mentalitemiz ne", ""] },
+  { read = "tactic mentality", path = "Value", same_as = "m", live = true },
+  { run = "tactic mentality zzzq", rc = "fail" },
+  { session = ["go attacking", ""], session_tr = ["hücuma geç", ""] },
+  { until = "tactic mentality", path = "Choices.#", not = "0", seconds = 60, every = 5, live = true, note = "a replay hides the match bar for a moment" },
+  { read = "tactic mentality", path = "Value", differs_from = "m", live = true },
+]
+
+[[test]]
+task = "T218"
+name = "a tweak said in a sentence during the match, read back by its id; taken off; a question changes nothing"
+at = "kickoff"
+fresh = true
+repeat = 3
+steps = [
+  { start = "match --no-talk" },
+  { until = "status", path = "DuringMatch", is = "True", seconds = 600, every = 10, live = true },
+  { until = "tweak", path = "#", not = "0", seconds = 300, every = 10, live = true, note = "tweaks are offered once the match has kicked off" },
+  { stop = true },
+  { read = "tweak", path = "?Id=LockItDown.0.WillBeOn", is = "False", live = true },
+  { read = "tweak", path = "?WillBeOn=True.#", keep = "on", live = true },
+  { session = ["which tweaks are on", ""], session_tr = ["hangi ince ayarlar açık", ""] },
+  { read = "tweak", path = "?WillBeOn=True.#", same_as = "on", live = true },
+  { run = "tweak zzzq", rc = "fail" },
+  { session = ["lock it down now", ""], session_tr = ["kepenkleri indirin", ""] },
+  { until = "tweak", path = "?Id=LockItDown.0.WillBeOn", is = "True", seconds = 60, every = 5, live = true },
+  { session = ["turn lock it down off", ""], session_tr = ["kepenkleri kaldır", ""] },
+  { until = "tweak", path = "?Id=LockItDown.0.WillBeOn", is = "False", seconds = 60, every = 5, live = true },
+]
+
+[[test]]
+task = "T218"
+name = "a substitution by surnames alone, one reading as a verb"
+at = "kickoff"
+fresh = true
+repeat = 3
+steps = [
+  { start = "match --no-talk" },
+  { until = "status", path = "DuringMatch", is = "True", seconds = 600, every = 10, live = true },
+  { until = "sub", path = "OnPitch.#", is = "11", seconds = 300, every = 10, live = true },
+  { stop = true },
+  { read = "sub", path = "OnPitch.10", is = "Ahmet Koşar", live = true },
+  { read = "sub", path = "BenchPlayers.?Name=Samuel Abifade.#", is = "1", live = true },
+  { run = "sub Koşar zzzq", rc = "fail" },
+  { session = ["take zzzq off and put abifade on", ""], session_tr = ["zzzq çıksın abifade girsin", ""], rc = "any" },
+  { read = "sub", path = "BenchPlayers.?Name=Samuel Abifade.#", is = "1", live = true },
+  { session = ["take koşar off and put abifade on", ""], session_tr = ["koşar çıksın abifade girsin", ""] },
+  { read = "sub", path = "BenchPlayers.?Name=Samuel Abifade.#", is = "0", live = true },
+  { read = "sub", path = "OnPitch.10", not = "Ahmet Koşar", live = true },
+]
+
+[[test]]
+task = "T218"
+name = "a player's own tweak said in a sentence during the match, read back by its id; taken off; a question changes nothing"
+at = "kickoff"
+fresh = true
+repeat = 3
+steps = [
+  { start = "match --no-talk" },
+  { until = "status", path = "DuringMatch", is = "True", seconds = 600, every = 10, live = true },
+  { until = "tweak", path = "#", not = "0", seconds = 300, every = 10, live = true, note = "tweaks are offered once the match has kicked off" },
+  { stop = true },
+  { read = "tweak --player Koşar", path = "?Id=EaseOff.0.On", is = "False", live = true },
+  { session = ["show koşar's tweaks", ""], session_tr = ["koşarın ince ayarlarını göster", ""] },
+  { run = "tweak EaseOff --player zzzq", rc = "fail" },
+  { read = "tweak --player Koşar", path = "?On=True.#", is = "0", live = true },
+  { session = ["tell koşar to ease off", ""], session_tr = ["koşar bu maçta temkinli oynasın", ""] },
+  { until = "tweak --player Koşar", path = "?Id=EaseOff.0.On", is = "True", seconds = 60, every = 5, live = true },
+  { session = ["turn off ease off for koşar", ""], session_tr = ["koşar için temkinli oyna ayarını kapat", ""] },
+  { until = "tweak --player Koşar", path = "?Id=EaseOff.0.On", is = "False", seconds = 60, every = 5, live = true },
+]
+
+[[test]]
+task = "T218"
+name = "a player's tweak in other words: asked between the nearest, the one picked is on; left, nothing changes"
+at = "kickoff"
+fresh = true
+repeat = 2
+steps = [
+  { start = "match --no-talk" },
+  { until = "status", path = "DuringMatch", is = "True", seconds = 600, every = 10, live = true },
+  { until = "tweak", path = "#", not = "0", seconds = 300, every = 10, live = true, note = "tweaks are offered once the match has kicked off" },
+  { stop = true },
+  { read = "tweak --player Koşar", path = "?Id=EaseOff.0.On", is = "False", live = true },
+  { term = [
+    { say = "tell koşar to take it easy", say_tr = "koşar yavaşlasın biraz", at = "line" },
+    { say = "1", at = "list" },
+    { key = "esc", at = "menu", not_ran = "tweak" },
+  ], left = "any", seconds = 120 },
+  { read = "tweak --player Koşar", path = "?Id=EaseOff.0.On", is = "False", live = true },
+  { term = [
+    { say = "tell koşar to take it easy", say_tr = "koşar yavaşlasın biraz", at = "line" },
+    { say = "1", at = "list" },
+    { say = "ease off", say_tr = "temkinli oyna", at = "menu", ran = "tweak EaseOff" },
+  ], left = "any", seconds = 120 },
+  { until = "tweak --player Koşar", path = "?Id=EaseOff.0.On", is = "True", seconds = 60, every = 5, live = true },
+]
+
+[[test]]
+task = "T218"
+name = "a team tweak in other words: asked between the nearest; left, nothing changes; the one picked is on"
+at = "kickoff"
+fresh = true
+repeat = 2
+steps = [
+  { start = "match --no-talk" },
+  { until = "status", path = "DuringMatch", is = "True", seconds = 600, every = 10, live = true },
+  { until = "tweak", path = "#", not = "0", seconds = 300, every = 10, live = true, note = "tweaks are offered once the match has kicked off" },
+  { stop = true },
+  { read = "tweak", path = "?Id=PlayWithMorePatience.0.WillBeOn", is = "False", live = true },
+  { term = [
+    { say = "be patient with the ball", say_tr = "topu dolaştıralım, sabır", at = "line" },
+    { say = "1", at = "list", only = "en" },
+    { key = "esc", at = "menu", not_ran = "tweak" },
+  ], left = "any", seconds = 120 },
+  { read = "tweak", path = "?Id=PlayWithMorePatience.0.WillBeOn", is = "False", live = true },
+  { term = [
+    { say = "be patient with the ball", say_tr = "topu dolaştıralım, sabır", at = "line" },
+    { say = "1", at = "list", only = "en" },
+    { say = "1", at = "menu", ran = "tweak PlayWithMorePatience" },
+  ], left = "any", seconds = 120 },
+  { until = "tweak", path = "?Id=PlayWithMorePatience.0.WillBeOn", is = "True", seconds = 60, every = 5, live = true },
+]
+
+[[test]]
+task = "T218"
+name = "a player's tweak with his name: the tweaks first, asked; left, nothing changes; the one picked is on"
+at = "kickoff"
+fresh = true
+repeat = 2
+steps = [
+  { start = "match --no-talk" },
+  { until = "status", path = "DuringMatch", is = "True", seconds = 600, every = 10, live = true },
+  { until = "tweak", path = "#", not = "0", seconds = 300, every = 10, live = true, note = "tweaks are offered once the match has kicked off" },
+  { stop = true },
+  { read = "tweak --player Koşar", path = "?Id=EaseOff.0.On", is = "False", live = true },
+  { term = [
+    { say = "koşar should slow down a bit", say_tr = "koşar biraz ağırdan alsın", at = "line" },
+    { say = "1", at = "list", only = "en" },
+    { say = "e", at = "yesno", only = "tr" },
+    { key = "esc", at = "menu", not_ran = "sub" },
+  ], left = "any", seconds = 120 },
+  { read = "tweak --player Koşar", path = "?Id=EaseOff.0.On", is = "False", live = true },
+  { term = [
+    { say = "koşar should slow down a bit", say_tr = "koşar biraz ağırdan alsın", at = "line" },
+    { say = "1", at = "list", only = "en" },
+    { say = "e", at = "yesno", only = "tr" },
+    { say = "1", at = "menu", ran = "tweak EaseOff" },
+  ], left = "any", seconds = 120 },
+  { until = "tweak --player Koşar", path = "?Id=EaseOff.0.On", is = "True", seconds = 60, every = 5, live = true },
+]
+
+[[test]]
+task = "T218"
+name = "a player's way on the ball: asked; left, nothing changes; Keep It Simple picked is on"
+at = "kickoff"
+fresh = true
+repeat = 2
+steps = [
+  { start = "match --no-talk" },
+  { until = "status", path = "DuringMatch", is = "True", seconds = 600, every = 10, live = true },
+  { until = "tweak", path = "#", not = "0", seconds = 300, every = 10, live = true, note = "tweaks are offered once the match has kicked off" },
+  { stop = true },
+  { read = "tweak --player Koşar", path = "?Id=KeepItSimple.0.On", is = "False", live = true },
+  { term = [
+    { say = "koşar should keep his passing simple", say_tr = "koşar topu basit dağıtsın", at = "line", ran = "" },
+    { say = "0", only = "tr", ran = "" },
+    { key = "esc", only = "en", ran = "" },
+  ], left = "any", seconds = 120 },
+  { read = "tweak --player Koşar", path = "?Id=KeepItSimple.0.On", is = "False", live = true },
+  { term = [
+    { say = "koşar should keep his passing simple", say_tr = "koşar topu basit dağıtsın", at = "line" },
+    { say = "2", only = "tr" },
+    { say = "1", only = "tr", ran = "tweak KeepItSimple" },
+    { say = "2", only = "en", ran = "tweak KeepItSimple" },
+  ], left = "any", seconds = 120 },
+  { until = "tweak --player Koşar", path = "?Id=KeepItSimple.0.On", is = "True", seconds = 60, every = 5, live = true },
+]
+
+[[test]]
+task = "T218"
+name = "take on your man, of a man playing: no sub; asked; left, nothing changes; Dribble More picked is on"
+at = "kickoff"
+fresh = true
+repeat = 2
+steps = [
+  { start = "match --no-talk" },
+  { until = "status", path = "DuringMatch", is = "True", seconds = 600, every = 10, live = true },
+  { until = "tweak", path = "#", not = "0", seconds = 300, every = 10, live = true, note = "the match has kicked off" },
+  { stop = true },
+  { read = "tactic pi Koşar", path = "Instructions.?Label=Dribbling Frequency.0.Value", is = "Standard", live = true },
+  { term = [
+    { say = "koşar take on your man", say_tr = "koşar bire bire girsin", at = "line", ran = "" },
+    { say = "n", at = "yesno", ran = "" },
+  ], left = "any", seconds = 120 },
+  { read = "tactic pi Koşar", path = "Instructions.?Label=Dribbling Frequency.0.Value", is = "Standard", live = true },
+  { term = [
+    { say = "koşar take on your man", say_tr = "koşar bire bire girsin", at = "line" },
+    { say = "y", at = "yesno", ran = "tactic pi" },
+  ], left = "any", seconds = 120 },
+  { until = "tactic pi Koşar", path = "Instructions.?Label=Dribbling Frequency.0.Value", is = "Dribble More", seconds = 60, every = 5, live = true },
+]
+
+[[test]]
+task = "T218"
+name = "koşar, take the full back on: no page, no sub; asked; left, nothing changes; Dribble More picked is on"
+at = "kickoff"
+fresh = true
+repeat = 2
+steps = [
+  { start = "match --no-talk" },
+  { until = "status", path = "DuringMatch", is = "True", seconds = 600, every = 10, live = true },
+  { until = "tweak", path = "#", not = "0", seconds = 300, every = 10, live = true, note = "the match has kicked off" },
+  { stop = true },
+  { read = "tactic pi Koşar", path = "Instructions.?Label=Dribbling Frequency.0.Value", is = "Standard", live = true },
+  { term = [
+    { say = "koşar, take the full back on", say_tr = "koşar, bire bire gir", at = "line", ran = "" },
+    { say = "0", at = "list", only = "en" },
+    { key = "enter", at = "command", only = "en", ran = "" },
+    { say = "h", at = "yesno", only = "tr", ran = "" },
+  ], left = "any", seconds = 120 },
+  { read = "tactic pi Koşar", path = "Instructions.?Label=Dribbling Frequency.0.Value", is = "Standard", live = true },
+  { term = [
+    { say = "koşar, take the full back on", say_tr = "koşar, bire bire gir", at = "line" },
+    { say = "1", at = "list", only = "en", ran = "tactic pi" },
+    { say = "e", at = "yesno", only = "tr", ran = "tactic pi" },
+  ], left = "any", seconds = 120 },
+  { until = "tactic pi Koşar", path = "Instructions.?Label=Dribbling Frequency.0.Value", is = "Dribble More", seconds = 60, every = 5, live = true },
+]
+
+[[test]]
+task = "T218"
+name = "a man on the bench said to come on is still a substitution (who goes off asked)"
+at = "kickoff"
+fresh = true
+repeat = 2
+steps = [
+  { start = "match --no-talk" },
+  { until = "status", path = "DuringMatch", is = "True", seconds = 600, every = 10, live = true },
+  { until = "tweak", path = "#", not = "0", seconds = 300, every = 10, live = true, note = "the match has kicked off" },
+  { stop = true },
+  { read = "sub", path = "Bench.0", keep = "b", live = true },
+  { term = [
+    { say = "bring {b} on", say_tr = "{b} oyuna girsin", at = "line", ran = "" },
+    { key = "enter", at = "text", not_ran = "tactic" },
+  ], left = "any", seconds = 120 },
+]

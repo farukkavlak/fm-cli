@@ -23,7 +23,7 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
 - `fm ask`: read-only assistant; each call checked again, says what it read, flags names no read holds (`Nl/Ask.cs`).
 - `fm plan`: steps proposed by the model, checked by our code, run on a yes, each read back (`Nl/Plan.cs`).
 - Notes per save, given to `ask` and `plan` as the user's word; `ask` offers one, kept only on a yes; a plan against a note names it (`Nl/Memory.cs`, `fm memory`, `fm remember`).
-- Live tests: `tests/live/round79.toml` (ask), `round80.toml` (plan), `round81.toml` (notes).
+- Live tests: `tests/live/assistant.toml` (ask, plan, notes).
 
 ## Safety
 
@@ -37,7 +37,7 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
   - MCP: hosts get `readOnlyHint` / `destructiveHint`; a call missing a required argument is refused, nothing run
   - Sentences: a weighty call is shown and runs only on a yes
 - A chain of commands that stops part way says what was done and what was not.
-- Bench: `tests/FmCli.Tests/SafetyTests.cs`; live: `tests/live/round68.toml` (read-only tools change nothing).
+- Bench: `tests/FmCli.Tests/SafetyTests.cs`; live: `tests/live/tool.toml` (T153, read-only tools change nothing).
 
 ## Free play by talking
 

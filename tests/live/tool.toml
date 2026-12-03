@@ -1,0 +1,390 @@
+# The tool itself: preferences, menu pages, read-only tools, holding states.
+# Run: tools/fm-round.py dry tests/live/tool.toml, then run (--only <task or a piece of a name>).
+
+[[test]]
+task = "T105"
+name = "the tool itself: a state it reads is a state it can hold to"
+at = "kickoff"
+fresh = true
+steps = [
+  { read = "status", path = "State", is = "Tactics" },
+  { read = "status", path = "DuringMatch", is = "False" },
+]
+
+[[test]]
+task = "T153"
+name = "read-only tools change nothing"
+at = "calm"
+fresh = true
+steps = [
+  { read = "status", path = "Date", keep = "day" },
+  { read = "finances", path = "Balance", keep = "balance" },
+  { read = "tactic", path = "Slots.#", keep = "slots" },
+  { read = "tactic", path = "Slots.0.PlayerIndex", keep = "keeper" },
+  { read = "squad", path = "#", keep = "squad" },
+  { read = "inbox", path = "?Unread=True.#", keep = "unread" },
+  { run = "status", rc = "any" },
+  { run = "squad", rc = "any" },
+  { run = "players", rc = "any" },
+  { run = "table", rc = "any" },
+  { run = "fixtures", rc = "any" },
+  { run = "calendar", rc = "any" },
+  { run = "report", rc = "any" },
+  { run = "tactic", rc = "any" },
+  { run = "tactic advice", rc = "any" },
+  { run = "internationals", rc = "any" },
+  { run = "dynamics", rc = "any" },
+  { run = "news", rc = "any" },
+  { run = "happiness", rc = "any" },
+  { run = "depth", rc = "any" },
+  { run = "targets", rc = "any" },
+  { run = "league", rc = "any" },
+  { run = "health", rc = "any" },
+  { run = "club", rc = "any" },
+  { run = "staff", rc = "any" },
+  { run = "finances", rc = "any" },
+  { run = "supporters", rc = "any" },
+  { run = "doctor", rc = "any" },
+  { run = "board", rc = "any" },
+  { run = "facilities", rc = "any" },
+  { run = "contracts", rc = "any" },
+  { run = "opponent", rc = "any" },
+  { run = "stages", rc = "any" },
+  { run = "scout", rc = "any" },
+  { run = "world", rc = "any" },
+  { run = "youth", rc = "any" },
+  { run = "progress", rc = "any" },
+  { run = "staff find", rc = "any" },
+  { run = "read", rc = "any" },
+  { run = "manager", rc = "any" },
+  { run = "pages", rc = "any" },
+  { run = "buttons", rc = "any" },
+  { run = "dropdowns", rc = "any" },
+  { read = "status", path = "Date", same_as = "day" },
+  { read = "finances", path = "Balance", same_as = "balance" },
+  { read = "tactic", path = "Slots.#", same_as = "slots" },
+  { read = "tactic", path = "Slots.0.PlayerIndex", same_as = "keeper" },
+  { read = "squad", path = "#", same_as = "squad" },
+  { read = "inbox", path = "?Unread=True.#", same_as = "unread" },
+]
+
+# A run of several changes that stops part way says what it did (printed words: checked by eye, TR and EN);
+# here the state is checked: the first instruction stays set though the second is refused, and a run
+# refused at its first step changes nothing.
+
+[[test]]
+task = "T153"
+name = "a refused opposition change at its first step changes nothing"
+repeat = 3
+at = "calm"
+fresh = true
+steps = [
+  { read = "opposition", path = "0.Name", keep = "who" },
+  { read = "opposition", path = "0.Pressing", keep = "was" },
+  { run = "opposition {who} Nonsense=1 Pressing=Always", rc = "fail" },
+  { read = "opposition", path = "0.Pressing", same_as = "was" },
+]
+
+[[test]]
+task = "T153"
+name = "a half-done opposition change keeps its first part"
+repeat = 3
+at = "calm"
+fresh = true
+steps = [
+  { read = "opposition", path = "0.Name", keep = "who" },
+  { read = "opposition", path = "0.Pressing", keep = "was" },
+  { run = "opposition {who} Pressing=Always Nonsense=1", rc = "fail" },
+  { read = "opposition", path = "0.Pressing", differs_from = "was" },
+]
+
+[[test]]
+task = "T87"
+name = "left on our club's records page"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "status", path = "Date", keep = "day" },
+  { read = "status", path = "Date+Clock", keep = "moment" },
+  { read = "squad", path = "#", keep = "players" },
+  { read = "table", path = "#", keep = "teams" },
+  { read = "tactic", path = "Slots.#", keep = "slots" },
+  { read = "captains", path = "Captain", keep = "captain" },
+  { read = "read club-records", path = "Page", is = "club-records" },
+  { read = "status", path = "Date", same_as = "day" },
+  { read = "squad", path = "#", same_as = "players" },
+  { read = "inbox", path = "#", not = "0" },
+  { read = "table", path = "#", same_as = "teams" },
+  { read = "fixtures", path = "#", not = "0" },
+  { read = "tactic", path = "Slots.#", same_as = "slots" },
+  { read = "captains", path = "Captain", same_as = "captain" },
+  { read = "training", path = "#", same_as = "players" },
+  { read = "finances", path = "Balance", present = true },
+  { run = "next" },
+  { read = "status", path = "Date+Clock", differs_from = "moment", note = "the game moved on (a day, or an hour of it)" },
+]
+
+[[test]]
+task = "T87"
+name = "left on a competition's rules page"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "status", path = "Date", keep = "day" },
+  { read = "status", path = "Date+Clock", keep = "moment" },
+  { read = "squad", path = "#", keep = "players" },
+  { read = "table", path = "#", keep = "teams" },
+  { read = "tactic", path = "Slots.#", keep = "slots" },
+  { read = "captains", path = "Captain", keep = "captain" },
+  { read = "read comp-rules", path = "Page", is = "comp-rules" },
+  { read = "status", path = "Date", same_as = "day" },
+  { read = "squad", path = "#", same_as = "players" },
+  { read = "inbox", path = "#", not = "0" },
+  { read = "table", path = "#", same_as = "teams" },
+  { read = "fixtures", path = "#", not = "0" },
+  { read = "tactic", path = "Slots.#", same_as = "slots" },
+  { read = "captains", path = "Captain", same_as = "captain" },
+  { read = "training", path = "#", same_as = "players" },
+  { read = "finances", path = "Balance", present = true },
+  { run = "next" },
+  { read = "status", path = "Date+Clock", differs_from = "moment", note = "the game moved on (a day, or an hour of it)" },
+]
+
+[[test]]
+task = "T87"
+name = "left on the wage page"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "status", path = "Date", keep = "day" },
+  { read = "status", path = "Date+Clock", keep = "moment" },
+  { read = "squad", path = "#", keep = "players" },
+  { read = "table", path = "#", keep = "teams" },
+  { read = "tactic", path = "Slots.#", keep = "slots" },
+  { read = "captains", path = "Captain", keep = "captain" },
+  { read = "read finances-wages", path = "Page", is = "finances-wages" },
+  { read = "status", path = "Date", same_as = "day" },
+  { read = "squad", path = "#", same_as = "players" },
+  { read = "inbox", path = "#", not = "0" },
+  { read = "table", path = "#", same_as = "teams" },
+  { read = "fixtures", path = "#", not = "0" },
+  { read = "tactic", path = "Slots.#", same_as = "slots" },
+  { read = "captains", path = "Captain", same_as = "captain" },
+  { read = "training", path = "#", same_as = "players" },
+  { read = "finances", path = "Balance", present = true },
+  { run = "next" },
+  { read = "status", path = "Date+Clock", differs_from = "moment", note = "the game moved on (a day, or an hour of it)" },
+]
+
+[[test]]
+task = "T87"
+name = "left on the next opponent's report: our squad, not theirs"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "status", path = "Date", keep = "day" },
+  { read = "status", path = "Date+Clock", keep = "moment" },
+  { read = "squad", path = "#", keep = "players" },
+  { read = "table", path = "#", keep = "teams" },
+  { read = "tactic", path = "Slots.#", keep = "slots" },
+  { read = "captains", path = "Captain", keep = "captain" },
+  { run = "opponent", note = "the opponent's pages: their squad panel is built for them" },
+  { read = "status", path = "Date", same_as = "day" },
+  { read = "squad", path = "#", same_as = "players" },
+  { read = "inbox", path = "#", not = "0" },
+  { read = "table", path = "#", same_as = "teams" },
+  { read = "fixtures", path = "#", not = "0" },
+  { read = "tactic", path = "Slots.#", same_as = "slots" },
+  { read = "captains", path = "Captain", same_as = "captain" },
+  { read = "training", path = "#", same_as = "players" },
+  { read = "finances", path = "Balance", present = true },
+  { run = "next" },
+  { read = "status", path = "Date+Clock", differs_from = "moment", note = "the game moved on (a day, or an hour of it)" },
+]
+
+[[test]]
+task = "T87"
+name = "left inside an open message"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "status", path = "Date", keep = "day" },
+  { read = "status", path = "Date+Clock", keep = "moment" },
+  { read = "squad", path = "#", keep = "players" },
+  { read = "table", path = "#", keep = "teams" },
+  { read = "tactic", path = "Slots.#", keep = "slots" },
+  { read = "captains", path = "Captain", keep = "captain" },
+  { read = "inbox", path = "0.NewsTitleString", keep = "msg" },
+  { run = "reply {msg}", note = "opens it: its text and answers" },
+  { read = "inbox --open", path = "NewsTitleString", same_as = "msg", note = "the game's own record of the one open" },
+  { read = "status", path = "Date", same_as = "day" },
+  { read = "squad", path = "#", same_as = "players" },
+  { read = "inbox", path = "#", not = "0" },
+  { read = "table", path = "#", same_as = "teams" },
+  { read = "fixtures", path = "#", not = "0" },
+  { read = "tactic", path = "Slots.#", same_as = "slots" },
+  { read = "captains", path = "Captain", same_as = "captain" },
+  { read = "training", path = "#", same_as = "players" },
+  { read = "finances", path = "Balance", present = true },
+  { run = "next" },
+  { read = "status", path = "Date+Clock", differs_from = "moment", note = "the game moved on (a day, or an hour of it)" },
+]
+
+[[test]]
+task = "T87"
+name = "left half way through a talk: reads pass, the talk is still there"
+at = "unhappy"
+fresh = true
+repeat = 3
+steps = [
+  { read = "status", path = "Date", keep = "day" },
+  { read = "status", path = "Date+Clock", keep = "moment" },
+  { read = "squad", path = "#", keep = "players" },
+  { read = "table", path = "#", keep = "teams" },
+  { read = "tactic", path = "Slots.#", keep = "slots" },
+  { read = "captains", path = "Captain", keep = "captain" },
+  { read = "inbox", path = "?NewsItemIsPriority=True.?NewsHasResponded=False.0.NewsTitleString", keep = "msg", live = true },
+  { run = "reply {msg} 4", note = "talk to him about it" },
+  { read = "talk", path = "Answers.#", not = "0", live = true },
+  { read = "status", path = "Date", same_as = "day" },
+  { read = "squad", path = "#", same_as = "players" },
+  { read = "inbox", path = "#", not = "0" },
+  { read = "table", path = "#", same_as = "teams" },
+  { read = "fixtures", path = "#", not = "0" },
+  { read = "tactic", path = "Slots.#", same_as = "slots" },
+  { read = "captains", path = "Captain", same_as = "captain" },
+  { read = "training", path = "#", same_as = "players" },
+  { read = "finances", path = "Balance", present = true },
+  { read = "talk", path = "Answers.#", not = "0", live = true, note = "the reads left the talk as it was" },
+]
+
+[[test]]
+task = "T69"
+name = "the whole list: named, keyed, set by an element, by a section"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "settings", path = "#", is = "19" },
+  { read = "settings all", path = "#", not = "19" },
+  { read = "settings all", path = "?Key=stop_for_news.#", is = "1" },
+  { read = "settings all", path = "?Key=IntroMusic.#", is = "1" },
+  { read = "settings all", path = "?Key=MatchSounds.#", is = "1" },
+  { read = "settings all", path = "?Key=GraphicsQuality.#", is = "1" },
+  { read = "settings all", path = "?Key=ColourBlindMode.#", is = "1" },
+  { read = "settings all", path = "?Key=use_auto_saves.#", is = "1" },
+]
+
+[[test]]
+task = "T69"
+name = "a list off the whole list, changed and put back"
+at = "calm"
+repeat = 3
+steps = [
+  { read = "settings stop_for_news", path = "Value", keep = "before" },
+  { read = "settings stop_for_news", path = "Choices.1", keep = "other" },
+  { run = "settings stop_for_news {other}" },
+  { read = "settings stop_for_news", path = "Value", same_as = "other" },
+  { run = "settings stop_for_news {before}" },
+  { read = "settings stop_for_news", path = "Value", same_as = "before" },
+]
+
+[[test]]
+task = "T69"
+name = "a sound switch held by the element that sets it, the others left alone"
+at = "calm"
+repeat = 3
+steps = [
+  { read = "settings MatchSounds", path = "Value", keep = "sounds" },
+  { read = "settings IntroMusic", path = "Value", keep = "before" },
+  { read = "settings IntroMusic", path = "Choices.0", keep = "off" },
+  { run = "settings IntroMusic {off}" },
+  { read = "settings IntroMusic", path = "Value", same_as = "off" },
+  { read = "settings MatchSounds", path = "Value", same_as = "sounds" },
+  { run = "settings IntroMusic {before}" },
+  { read = "settings IntroMusic", path = "Value", same_as = "before" },
+]
+
+[[test]]
+task = "T69"
+name = "a section's landing page, by the section's Guid"
+at = "calm"
+repeat = 3
+steps = [
+  { read = "settings landing.17dc969bb3a64ee478862f101adb1a48", path = "Value", keep = "before" },
+  { read = "settings landing.a69d2d19d0ea8054b82d191ecfea01be", path = "Value", keep = "tactics" },
+  { read = "settings landing.17dc969bb3a64ee478862f101adb1a48", path = "Choices.1", keep = "other" },
+  { run = "settings landing.17dc969bb3a64ee478862f101adb1a48 {other}" },
+  { read = "settings landing.17dc969bb3a64ee478862f101adb1a48", path = "Value", same_as = "other" },
+  { read = "settings landing.a69d2d19d0ea8054b82d191ecfea01be", path = "Value", same_as = "tactics" },
+  { run = "settings landing.17dc969bb3a64ee478862f101adb1a48 {before}" },
+  { read = "settings landing.17dc969bb3a64ee478862f101adb1a48", path = "Value", same_as = "before" },
+]
+
+[[test]]
+task = "T69"
+name = "a list of bare numbers, by the words of its open rows"
+at = "calm"
+repeat = 3
+steps = [
+  { read = "settings ColourBlindMode", path = "Value", keep = "before" },
+  { read = "settings all", path = "?Key=ColourBlindMode.0.Value", same_as = "before" },
+  { read = "settings ColourBlindMode", path = "Choices.1", keep = "other" },
+  { run = "settings ColourBlindMode {other}" },
+  { read = "settings ColourBlindMode", path = "Value", same_as = "other" },
+  { run = "settings ColourBlindMode {before}" },
+  { read = "settings ColourBlindMode", path = "Value", same_as = "before" },
+]
+
+[[test]]
+task = "T69"
+name = "refused: no such setting, no such choice, a closed one"
+at = "calm"
+repeat = 3
+steps = [
+  { read = "settings stop_for_news", path = "Value", keep = "before" },
+  { run = "settings zzzq_no_such", rc = "fail" },
+  { run = "settings stop_for_news zzzq_no_such", rc = "fail" },
+  { read = "settings stop_for_news", path = "Value", same_as = "before" },
+  { read = "settings FPS", path = "Value", keep = "fps" },
+  { run = "settings FPS 60", rc = "fail" },
+  { read = "settings FPS", path = "Value", same_as = "fps" },
+]
+
+[[test]]
+task = "T69"
+name = "the FM menu's pages: cold, again, from another page, over each other"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "read hall-of-fame", path = "Parts.#", not = "0" },
+  { read = "read hall-of-fame", path = "Parts", keep = "fame" },
+  { read = "read club-history", path = "Parts.#", not = "0" },
+  { read = "read game-status", path = "Parts", differs_from = "fame", keep = "status" },
+  { read = "read credits", path = "Parts", differs_from = "status" },
+  { read = "read hall-of-fame", path = "Parts", same_as = "fame" },
+]
+
+[[test]]
+task = "T77"
+name = "keep history read back both ways; U19 said unreadable; a clause trigger answered No changes nothing"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "squad", path = "0.Name", keep = "a" },
+  { run = "actions {a} 'Keep History After Retirement'", note = "on or off, read back" },
+  { run = "actions {a} 'Keep History After Retirement'", note = "and back again" },
+  { run = "actions {a} 'Available For U19 Squad > 45 minutes'", rc = "any", note = "said unreadable, or not offered to this player" },
+  { run = "actions 'Enes Şahin' 'Trigger Contract Extension Clause'", note = "the game asks" },
+  { run = "dialog No" },
+  { run = "actions 'Enes Şahin' 'Trigger Contract Extension Clause'", note = "No left it offered: the game asks again" },
+  { run = "dialog No" },
+  { run = "actions {a} zzq", rc = "fail" },
+]

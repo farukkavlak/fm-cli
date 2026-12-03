@@ -1,0 +1,427 @@
+# Transfers: TransferRoom, bids, offers, clauses, free agents, search by name.
+# Run: tools/fm-round.py dry tests/live/transfers.toml, then run (--only <task or a piece of a name>).
+
+[[test]]
+task = "T11"
+name = "adverts, transfers and loans, every row read"
+at = "window"
+fresh = true
+steps = [
+  { read = "transferroom", path = "#", keep = "adverts", not = "0" },
+  { read = "transferroom", path = "0.Club", present = true },
+  { read = "transferroom --loan", path = "0.Club", present = true },
+  { run = "transferroom offer 999", rc = "fail" },
+  { run = "transferroom offer zzzq", rc = "fail" },
+]
+
+[[test]]
+task = "T11"
+name = "a player offered to an advert is listed as offered"
+at = "window"
+repeat = 3
+steps = [
+  { read = "transferroom activity", path = "#", keep = "offered" },
+  { run = "transferroom offer 1" },
+  { run = "talk 1", rc = "any", note = "some players' question has two answers, and offer leaves that to the player" },
+  { read = "transferroom activity", path = "#", differs_from = "offered" },
+]
+
+[[test]]
+task = "T11"
+name = "a requirement made, read and deleted"
+at = "window"
+repeat = 3
+steps = [
+  { run = "transferroom new --position Q --role zzzq", rc = "fail" },
+  { read = "transferroom wanted", path = "#", is = "0" },
+  { read = "transferroom", path = "0.Position", keep = "position" },
+  { run = "transferroom new --position {position} --max-age 28" },
+  { read = "transferroom wanted", path = "0.Position", same_as = "position", live = true },
+  { run = "transferroom delete 9", rc = "fail" },
+  { run = "transferroom delete 1" },
+  { read = "transferroom wanted", path = "#", is = "0" },
+]
+
+[[test]]
+task = "T11"
+name = "a player agents offered is discarded"
+at = "window"
+repeat = 3
+steps = [
+  { read = "transferroom agents", path = "#", keep = "offered" },
+  { read = "transferroom agents", path = "0.Player", keep = "first" },
+  { run = "transferroom discard zzzq", rc = "fail" },
+  { run = "transferroom discard {first}" },
+  { read = "transferroom agents", path = "#", differs_from = "offered" },
+]
+
+[[test]]
+task = "T56"
+name = "deadline day: the deadline message answered; offers listed, an answer the game does not give refused"
+at = "deadline"
+fresh = true
+repeat = 3
+steps = [
+  { read = "inbox", path = "?NewsItemIsPriority=True.?NewsHasResponded=False.#", keep = "waiting", live = true },
+  { read = "inbox", path = "?NewsItemIsPriority=True.?NewsHasResponded=False.0.NewsTitleString", keep = "msg", live = true },
+  { run = "reply {msg} 9", rc = "fail", note = "no ninth answer" },
+  { read = "inbox", path = "?NewsItemIsPriority=True.?NewsHasResponded=False.#", same_as = "waiting", live = true },
+  { run = "reply {msg} 2" },
+  { read = "inbox", path = "?NewsItemIsPriority=True.?NewsHasResponded=False.#", differs_from = "waiting", live = true },
+  { read = "offers", path = "#", not = "0", live = true },
+  { read = "offers", path = "#", keep = "offers", live = true },
+  { run = "offers 99 reject --yes", rc = "fail" },
+  { read = "offers", path = "#", same_as = "offers", live = true },
+  { run = "offers 1 reject --yes", rc = "fail", note = "the game gives no reject here" },
+  { read = "offers", path = "#", same_as = "offers", live = true },
+]
+
+[[test]]
+task = "T85"
+name = "scout focus: made through both steps of the form, read back, removed"
+at = "kickoff"
+fresh = true
+repeat = 3
+steps = [
+  { read = "scout", path = "#", keep = "before", live = true },
+  { run = "scout new --position GK --priority standard --name fmclir17" },
+  { read = "scout", path = "#", differs_from = "before", live = true },
+  { run = "scout remove fmclir17 --yes" },
+  { read = "scout", path = "#", same_as = "before", live = true },
+]
+
+# The tactic saved under a name typed into the title box (by its binding), found in the saved list.
+
+[[test]]
+task = "T85"
+name = "scout with no focus, one, none again"
+at = "kickoff"
+fresh = true
+steps = [
+  { read = "scout", path = "#", is = "0", live = true },
+  { run = "scout new --position GK --priority standard --name fmclir18" },
+  { read = "scout", path = "#", is = "1", live = true },
+  { run = "scout remove fmclir18 --yes" },
+  { read = "scout", path = "#", is = "0", live = true },
+]
+
+[[test]]
+task = "T56"
+name = "fee bids: one rejected, one accepted, read back"
+at = "window-bids"
+fresh = true
+repeat = 3
+steps = [
+  { read = "offers", path = "#", keep = "all", live = true },
+  { read = "offers", path = "2.Player", keep = "player3", live = true },
+  { read = "offers", path = "2.Status", keep = "status3", live = true },
+  { run = "offers 99 reject --yes", rc = "fail" },
+  { run = "offers 2 reject --yes" },
+  { read = "offers", path = "#", differs_from = "all", live = true },
+  { read = "offers", path = "1.Player", same_as = "player3", live = true, note = "the third offer is second now" },
+  { run = "offers 2 accept --yes" },
+  { read = "offers", path = "1.Status", differs_from = "status3", live = true },
+]
+
+[[test]]
+task = "T11"
+name = "a requirement made by the lists' values, read back and deleted; a wrong value refused"
+at = "window"
+fresh = true
+repeat = 3
+steps = [
+  { read = "transferroom", path = "0.Position", keep = "position" },
+  { read = "transferroom wanted", path = "#", is = "0" },
+  { run = "transferroom new --position {position} --time 999", rc = "fail" },
+  { run = "transferroom new --position {position} --time 4 --role 0 --min-age 20 --max-age 28" },
+  { read = "transferroom wanted", path = "#", is = "1", live = true },
+  { read = "transferroom wanted", path = "0.Age", is = "20-28", live = true },
+  { read = "transferroom wanted", path = "0.PlayingTime", not = "-", keep = "time", live = true },
+  { run = "transferroom delete 1" },
+  { read = "transferroom wanted", path = "#", is = "0" },
+  { run = "transferroom delete 1", rc = "fail", note = "nothing left" },
+]
+
+[[test]]
+task = "T11"
+name = "a requirement's lists refuse a wrong word; discard --all"
+at = "window"
+fresh = true
+repeat = 3
+steps = [
+  { read = "transferroom", path = "0.Position", keep = "position" },
+  { run = "transferroom new --position {position} --time zzzq", rc = "fail" },
+  { run = "transferroom new --position {position} --type zzzq", rc = "fail" },
+  { run = "transferroom new --position {position} --oop-role zzzq", rc = "fail" },
+  { read = "transferroom wanted", path = "#", is = "0" },
+  { read = "transferroom agents", path = "#", not = "0" },
+  { run = "transferroom discard --all" },
+  { read = "transferroom agents", path = "#", is = "0" },
+  { run = "transferroom discard --all", note = "nobody left" },
+]
+
+[[test]]
+task = "T56"
+name = "read transfer-activity: cold, open, from another page"
+at = "window-bids"
+fresh = true
+repeat = 3
+steps = [
+  { read = "status", path = "Date", keep = "day" },
+  { read = "read transfer-activity", path = "Page", is = "transfer-activity" },
+  { read = "read transfer-activity", path = "Parts.#", not = 0 },
+  { read = "read transfer-activity", path = "Parts.#", not = 0, note = "the page already open" },
+  { run = "squad" },
+  { read = "read transfer-activity", path = "Parts.#", not = 0, note = "another page open" },
+  { read = "status", path = "Date", same_as = "day" },
+]
+
+[[test]]
+task = "T9"
+name = "a clause by its English name, by its code, changed once in; closed and unknown ones refused"
+at = "window-bids"
+fresh = true
+repeat = 3
+steps = [
+  { read = "offer \"Emirhan İlkhan\" --dry", live = true, path = "Terms.?Code=nspc.#", is = "0" },
+  { read = "offer \"Emirhan İlkhan\" --term \"Percentage Of Next Sale=20%\" --dry", live = true, path = "Terms.?Code=nspc.#", is = "1" },
+  { read = "offer --json", live = true, path = "Terms.?Code=nspc.0.Value", keep = "v20" },
+  { read = "offer \"Emirhan İlkhan\" --term \"Percentage Of Next Sale=30%\" --dry", live = true, path = "Terms.?Code=nspc.0.Value", differs_from = "v20", note = "already in: the row by the same name" },
+  { read = "offer \"Emirhan İlkhan\" --term \"nspc=20%\" --dry", live = true, path = "Terms.?Code=nspc.0.Value", same_as = "v20", note = "by the code" },
+  { read = "offer \"Emirhan İlkhan\" --term \"Instalments (6 monthly)\" --dry", live = true, path = "Terms.?Code=In6m.#", is = "1", note = "a fee's entry" },
+  { run = "offer \"Emirhan İlkhan\" --term \"Can Be Recalled From Loan Back\" --dry", rc = "fail", note = "closed in the list" },
+  { run = "offer \"Emirhan İlkhan\" --term \"Zzz Clause=5\" --dry", rc = "fail" },
+  { read = "offer --json", live = true, path = "Terms.?Code=nspc.#", is = "1", note = "a refusal changed nothing" },
+  { run = "offer --close" },
+]
+
+[[test]]
+task = "T142"
+name = "a clause the game will not take on a one-year deal is named by its record, not left unmarked"
+at = "contracts-expire"
+fresh = true
+repeat = 3
+steps = [
+  { run = "contracts --expiring Eray 1", note = "renewal talks opened from the message" },
+  { run = "contract --next" },
+  { run = "contract --term 'Contract Length=2 years'", run_tr = "contract --term 'Sözleşme Süresi=2 yıl'" },
+  { read = "contract", path = "Facts.NotTaken", absent = true, live = true, note = "negative: two years, every clause taken" },
+  { run = "contract --term 'Contract Length=1 year'", run_tr = "contract --term 'Sözleşme Süresi=1 yıl'" },
+  { read = "contract", path = "Facts.NotTaken", present = true, live = true, note = "the promotion wage rise is not taken on one year" },
+  { run = "contract --sign --yes", rc = "fail", note = "nothing goes to the agent, and it says why" },
+]
+
+[[test]]
+task = "T143"
+name = "players leaving on an agreed move are not counted as cover"
+at = "squad-gaps"
+fresh = true
+repeat = 3
+steps = [
+  { read = "targets", path = "Leaving", keep = "leaving", present = true, live = true },
+  { read = "targets", path = "Thin.?Slot=GK.0.Fit.#", is = "0", live = true, note = "the only goalkeeper is leaving" },
+  { read = "squad", path = "?Name=Renato Marin.0.Flags.?Id=14.#", is = "1", live = true, note = "by the game's own status" },
+  { read = "targets", path = "Thin.?Slot=DCR.#", is = "0", live = true, note = "negative: a position with cover is not thin" },
+]
+
+[[test]]
+task = "T144"
+name = "free agents in one position: every row is of that position"
+at = "squad-gaps"
+fresh = true
+repeat = 3
+steps = [
+  { read = "targets GK --free", path = "#", keep = "all", not = "0", live = true },
+  { read = "targets GK --free", path = "?PositionCombinedString=GK.#", same_as = "all", live = true },
+]
+
+[[test]]
+task = "T145"
+name = "an offer for a free agent points to contract; one for a player with a club opens the card"
+at = "squad-gaps"
+fresh = true
+repeat = 3
+steps = [
+  { run = "offer 'Kyle Groves' --dry", rc = "fail", note = "free agent: contract instead" },
+  { run = "contract 'Kyle Groves'", note = "the talks open" },
+  { run = "contract --cancel" },
+  { run = "offer 'Ahmet Doğan Yıldırım' --dry", note = "negative: a player with a club, the card opens" },
+  { run = "offer --close" },
+]
+
+[[test]]
+task = "T146"
+name = "an offer the card marks as breaking a rule names the term"
+at = "contracts-expire"
+fresh = true
+repeat = 3
+steps = [
+  { run = "contracts --expiring Asaf 1", note = "renewal talks: the agent's fee is above the club's percentage" },
+  { run = "contract --next" },
+  { read = "contract", path = "Terms.?Warning=True.#", is = "0", live = true, note = "negative: the agent's own terms break nothing" },
+  { run = "contract --wage 43000", note = "his wage now: the agent's fee is then above the club's percentage" },
+  { read = "contract", path = "Terms.?Warning=True.#", not = "0", live = true },
+  { run = "contract --sign --yes", rc = "fail", note = "names the agent fee" },
+  { run = "contract --cancel" },
+]
+
+[[test]]
+task = "T141"
+name = "a name one typo from another club's player is not opened; the right name and one of ours are"
+at = "hunt-cup-extra-time"
+fresh = true
+repeat = 3
+steps = [
+  { run = "player 'Eray Cömart'", rc = "fail", note = "Eray Cömert of Al-Tai is offered, not opened" },
+  { run = "player 'Ali Habesoglo'", rc = "fail", note = "Ali Habeşoğlu of Samsunspor is offered, not opened" },
+  { read = "player 'Eray Cömert'", path = "Player.Name", is = "Eray Cömert", note = "negative: the name as it is opens" },
+  { read = "player 'Eray Özbek'", path = "Player.Name", is = "Eray Özbek", note = "one of ours opens" },
+  { run = "player 'Zzqx Wwyy'", rc = "fail", note = "nobody of that name" },
+  { run = "player 'Erai Özbec'", rc = "fail", note = "one of ours a typo away is offered too, not opened" },
+  { read = "player 'Özbek'", path = "Player.Name", is = "Eray Özbek", note = "a part of the name still opens" },
+]
+
+[[test]]
+task = "T11"
+name = "transferroom new: choices send nothing; role by value; position and oop position on their own pitches; loan by its word"
+at = "window"
+fresh = true
+repeat = 3
+steps = [
+  { read = "transferroom", path = "0.Position", keep = "position" },
+  { read = "transferroom new --position {position} --choices", path = "role.0.Value", is = "0" },
+  { read = "transferroom new --position {position} --choices", path = "role.1.Value", keep = "role" },
+  { read = "transferroom new --position {position} --choices", path = "type.1.Text", keep = "loan" },
+  { read = "transferroom wanted", path = "#", is = "0", note = "choices made nothing" },
+  { run = "transferroom new --position {position} --role {role}" },
+  { read = "transferroom wanted", path = "0.Position", same_as = "position", live = true },
+  { read = "transferroom wanted", path = "0.Role", not = "-", live = true },
+  { read = "transferroom wanted", path = "0.OutOfPossession", is = "-", live = true },
+  { run = "transferroom new --position {position} --oop-position {position}" },
+  { read = "transferroom wanted", path = "1.Position", same_as = "position", live = true },
+  { read = "transferroom wanted", path = "1.OutOfPossession", same_as = "position", live = true },
+  { read = "transferroom wanted", path = "1.Role", is = "-", live = true },
+  { run = "transferroom new --position {position} --oop-position zzzq", rc = "fail" },
+  { run = "transferroom new --position {position} --type {loan}" },
+  { read = "transferroom wanted --loan", path = "#", is = "1", live = true },
+  { read = "transferroom wanted", path = "#", is = "2" },
+  { run = "transferroom delete 1 --loan" },
+  { run = "transferroom delete 2" },
+  { run = "transferroom delete 1" },
+  { read = "transferroom wanted", path = "#", is = "0" },
+]
+
+[[test]]
+task = "T11"
+name = "transferroom new and delete with a loan requirement: no fatal error at delete --loan"
+at = "window"
+fresh = true
+repeat = 3
+steps = [
+  { read = "transferroom", path = "0.Position", keep = "position" },
+  { read = "transferroom new --position {position} --choices", path = "type.1.Text", keep = "loan" },
+  { read = "transferroom wanted", path = "#", is = "0" },
+  { run = "transferroom new --position {position}" },
+  { run = "transferroom new --position {position} --type {loan}", note = "kept words come quoted already" },
+  { read = "transferroom wanted --loan", path = "#", is = "1", live = true },
+  { read = "transferroom wanted", path = "#", is = "1" },
+  { run = "transferroom delete 1 --loan" },
+  { read = "transferroom wanted --loan", path = "#", is = "0", live = true },
+  { run = "transferroom delete 1" },
+  { read = "transferroom wanted", path = "#", is = "0" },
+  { run = "transferroom delete 1", rc = "fail", note = "negative: nothing left to delete" },
+]
+
+[[test]]
+task = "T11"
+name = "transferroom new: choices send nothing; role by value; position and oop position on their own pitches; loan"
+at = "window"
+fresh = true
+repeat = 3
+steps = [
+  { read = "transferroom", path = "0.Position", keep = "position" },
+  { read = "transferroom new --position {position} --choices", path = "role.0.Value", is = "0" },
+  { read = "transferroom new --position {position} --choices", path = "role.1.Value", keep = "role" },
+  { read = "transferroom new --position {position} --choices", path = "type.1.Text", keep = "loan" },
+  { read = "transferroom wanted", path = "#", is = "0", note = "choices made nothing" },
+  { run = "transferroom new --position {position} --role {role}" },
+  { read = "transferroom wanted", path = "0.Position", same_as = "position", live = true },
+  { read = "transferroom wanted", path = "0.Role", not = "-", live = true },
+  { read = "transferroom wanted", path = "0.OutOfPossession", is = "-", live = true },
+  { run = "transferroom new --position {position} --oop-position {position}" },
+  { read = "transferroom wanted", path = "1.Position", same_as = "position", live = true },
+  { read = "transferroom wanted", path = "1.OutOfPossession", same_as = "position", live = true },
+  { read = "transferroom wanted", path = "1.Role", is = "-", live = true },
+  { run = "transferroom new --position {position} --oop-position zzzq", rc = "fail" },
+  { run = "transferroom new --position {position} --type {loan}" },
+  { read = "transferroom wanted --loan", path = "#", is = "1", live = true },
+  { read = "transferroom wanted", path = "#", is = "2" },
+  { run = "transferroom delete 1 --loan" },
+  { run = "transferroom delete 2" },
+  { run = "transferroom delete 1" },
+  { read = "transferroom wanted", path = "#", is = "0" },
+]
+
+[[test]]
+task = "T11"
+name = "transferroom new with an oop role, a playing time and ages by value, read back in the game's words"
+at = "window"
+fresh = true
+repeat = 3
+steps = [
+  { read = "transferroom", path = "0.Position", keep = "position" },
+  { read = "transferroom new --position {position} --oop-position {position} --choices", path = "oop-role.2.Value", keep = "oprole" },
+  { read = "transferroom new --position {position} --choices", path = "time.2.Value", keep = "time" },
+  { read = "transferroom new --position {position} --choices", path = "time.2.Text", keep = "timetext" },
+  { run = "transferroom new --position {position} --oop-position {position} --oop-role {oprole} --time {time} --min-age 18 --max-age 25" },
+  { read = "transferroom wanted", path = "0.OutOfPossessionRole", not = "-", live = true },
+  { read = "transferroom wanted", path = "0.PlayingTime", same_as = "timetext", live = true },
+  { read = "transferroom wanted", path = "0.Age", is = "18-25", live = true },
+  { run = "transferroom new --position {position} --oop-position {position} --oop-role 1", rc = "fail", note = "negative: a goalkeeper's role is not in a defender's list" },
+  { read = "transferroom wanted", path = "#", is = "1" },
+  { run = "transferroom delete 1" },
+  { read = "transferroom wanted", path = "#", is = "0" },
+]
+
+[[test]]
+task = "T11"
+name = "transferroom offer through an advert listing several of our players"
+at = "window"
+fresh = true
+repeat = 3
+steps = [
+  { read = "transferroom", path = "?RecommendedCount>1.0.No", keep = "advert" },
+  { read = "transferroom offer {advert}", path = "#", not = "1" },
+  { read = "transferroom offer {advert}", path = "1.Text", keep = "who" },
+  { run = "transferroom offer {advert} zzzq", rc = "fail", note = "negative: nobody of that name" },
+  { read = "transferroom activity", path = "#", keep = "offered" },
+  { run = "transferroom offer {advert} {who}" },
+  { run = "talk 1", rc = "any", note = "some players' question has two answers, and offer leaves that to the player" },
+  { read = "transferroom activity", path = "#", differs_from = "offered" },
+]
+
+[[test]]
+task = "T85"
+name = "a value limit lands on the row just added, each search on its own"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "targets GK --max-value 5M", path = "#", keep = "limited" },
+  { read = "targets GK --max-value 10M", path = "#", present = true },
+  { read = "targets GK --max-value 5M", path = "#", same_as = "limited" },
+  { run = "targets GK --max-value nonsense", rc = 64 },
+]
+
+[[test]]
+task = "T85"
+name = "an offer's terms still read, a clause added and read back; nothing sent"
+at = "window-bids"
+fresh = true
+repeat = 3
+steps = [
+  { read = "offer \"Emirhan İlkhan\" --dry", live = true, path = "Terms.#", not = "0" },
+  { read = "offer \"Emirhan İlkhan\" --dry", live = true, path = "Terms.?Code=nspc.#", is = "0" },
+  { read = "offer \"Emirhan İlkhan\" --term \"Percentage Of Next Sale=20%\" --dry", live = true, path = "Terms.?Code=nspc.#", is = "1" },
+  { read = "offer --json", live = true, path = "Terms.?Code=nspc.0.Value", present = true },
+]

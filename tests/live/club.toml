@@ -1,0 +1,365 @@
+# The club and the job: board, vision, captains, staff advice, applications, a new club.
+# Run: tools/fm-round.py dry tests/live/club.toml, then run (--only <task or a piece of a name>).
+
+[[test]]
+task = "T106"
+name = "an unknown captain is refused, nothing changes"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "captains", path = "Captain", keep = "before", present = true },
+  { run = "captains --captain zzzq", rc = "fail" },
+  { read = "captains", path = "Captain", same_as = "before" },
+]
+
+[[test]]
+task = "T106"
+name = "an unknown vice captain is refused, nothing changes"
+at = "calm"
+repeat = 3
+steps = [
+  { read = "captains", path = "ViceCaptain", keep = "before", present = true },
+  { run = "captains --vice zzzq", rc = "fail" },
+  { read = "captains", path = "ViceCaptain", same_as = "before" },
+]
+
+[[test]]
+task = "T106"
+name = "a captain's change lands and reads back"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "captains", path = "ViceCaptain", keep = "vice" },
+  { read = "captains", path = "Captain", keep = "captain" },
+  { run = "captains --captain {vice}" },
+  { read = "captains", path = "Captain", same_as = "vice" },
+]
+
+[[test]]
+task = "T106"
+name = "a vice-captain's change lands and reads back, and back again the same day"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "captains", path = "Captain", keep = "other" },
+  { read = "captains", path = "ViceCaptain", keep = "vice" },
+  { run = "captains --vice {other}" },
+  { read = "captains", path = "ViceCaptain", same_as = "other" },
+  { run = "captains --vice {vice}" },
+  { read = "captains", path = "ViceCaptain", same_as = "vice" },
+]
+
+[[test]]
+task = "T1"
+name = "a new job's first day: tactic new opens the wizard with no tactic"
+at = "newjob"
+fresh = true
+repeat = 3
+steps = [
+  { run = "tactic new" },
+]
+
+[[test]]
+task = "T93"
+name = "the 5 Year Plan: read, add, undo, wrong number"
+at = "season-end"
+fresh = true
+repeat = 3
+steps = [
+  { read = "vision", path = "Goals", keep = "goals", live = true },
+  { read = "vision plan", path = "Seasons.#", not = "0", live = true },
+  { read = "vision plan", path = "Seasons", keep = "plan", live = true },
+  { read = "vision plan", path = "Seasons", same_as = "plan", live = true, note = "read twice, the same" },
+  { read = "vision", path = "Goals", same_as = "goals", live = true, note = "the objectives' tab again" },
+  { read = "vision plan", path = "CanAdd.#", not = "0", live = true },
+  { run = "vision add 99", rc = "fail" },
+  { read = "vision plan", path = "Seasons", same_as = "plan", live = true },
+  { run = "vision add 1" },
+  { read = "vision plan", path = "Seasons", differs_from = "plan", live = true },
+  { run = "vision undo" },
+  { read = "vision plan", path = "Seasons", same_as = "plan", live = true },
+  { run = "vision add 1" },
+  { run = "vision reset" },
+  { read = "vision plan", path = "Seasons", same_as = "plan", live = true },
+  { read = "vision", path = "Goals", same_as = "goals", live = true },
+]
+
+# Every status a player has comes with the game's own numbers: its kind always, its flag (-1 for a status that is
+# not a flag, such as a holiday). The squad page does not open over the meeting: a fresh copy.
+
+[[test]]
+task = "T85"
+name = "board request: list, refused ones, one asked and read back"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "board request", path = "#", not = "0", live = true },
+  { read = "board request", path = "#", keep = "all", live = true },
+  { read = "board request", path = "?Kind.0.No", keep = "n", live = true },
+  { run = "board request zzq --yes", rc = 64 },
+  { run = "board request {n}", rc = 1, note = "no --yes: said, not asked" },
+  { read = "board request", path = "#", same_as = "all", live = true },
+  { run = "board request {n} --yes" },
+  { read = "board request", path = "#", differs_from = "all", live = true },
+]
+
+# The registration rules: by their data path, each line as the game writes it.
+
+[[test]]
+task = "T85"
+name = "register: the competition's rules read by their data path"
+at = "kickoff"
+fresh = true
+steps = [
+  { read = "register", path = "Notes.#", not = "0", live = true },
+  { read = "register", path = "Players.#", not = "0", live = true },
+]
+
+# The wage condition: the game's sort value, in any language.
+
+[[test]]
+task = "T85"
+name = "query by wage"
+at = "kickoff"
+steps = [
+  { read = "query wage>1", path = "#", not = "0", live = true },
+  { read = "query wage>100000000", path = "#", is = "0", live = true },
+]
+
+[[test]]
+task = "T85"
+name = "facilities and supporters read"
+at = "kickoff"
+fresh = true
+steps = [
+  { read = "facilities", path = "Stadium.Name", not = "", live = true },
+  { read = "supporters", path = "Profile.#", not = "0", live = true },
+]
+
+[[test]]
+task = "T60"
+name = "job offer: the contract card read while unemployed"
+at = "job-offer"
+fresh = true
+repeat = 3
+steps = [
+  { read = "inbox", path = "?NewsItemIsPriority=True.?NewsHasResponded=False.0.NewsTitleString", keep = "msg", live = true },
+  { run = "reply {msg} 2", rc = "any" },
+  { read = "contract", path = "Terms.#", not = "0", live = true },
+  { run = "contract zzq", rc = "fail", note = "a player's name still needs a club" },
+]
+
+[[test]]
+task = "T93"
+name = "vision plan still read (Under now asked for)"
+at = "season-end"
+fresh = true
+steps = [
+  { read = "inbox", path = "?NewsItemIsPriority=True.?NewsHasResponded=False.0.NewsTitleString", keep = "a", live = true },
+  { read = "inbox", path = "?NewsItemIsPriority=True.?NewsHasResponded=False.1.NewsTitleString", keep = "b", live = true },
+  { run = "reply {a} 2", rc = "any" },
+  { run = "reply {b} 2", rc = "any" },
+  { read = "vision plan", path = "Seasons.#", not = "0", live = true },
+  { read = "vision plan", path = "Seasons.0.Season", not = "", live = true },
+]
+
+[[test]]
+task = "T127"
+name = "collective bonuses: a level picked, high refused, confirmed, the transfer budget moves"
+at = "bonuses"
+fresh = true
+repeat = 3
+steps = [
+  { read = "inbox", path = "?UniqueId=1258601.0.NewsTitleString", keep = "msg", live = true, note = "collective bonuses to be decided" },
+  { read = "budget", path = "0.Value", keep = "budget", live = true },
+  { run = "reply {msg} --pick 3", rc = "fail", note = "high is greyed out by the game" },
+  { run = "reply {msg} --pick 9", rc = "fail" },
+  { run = "reply {msg} --pick 2" },
+  { run = "reply {msg} --pick 1" },
+  { run = "reply {msg} --pick 1", note = "already that one" },
+  { run = "reply {msg} 1" },
+  { read = "inbox", path = "?UniqueId=1258601.0.NewsHasResponded", is = "True", live = true },
+  { read = "budget", path = "0.Value", differs_from = "budget", live = true },
+]
+
+[[test]]
+task = "T130"
+name = "an application sent is read back by the post; a post applied for, or taking none, refused"
+at = "unemployed-may"
+fresh = true
+repeat = 3
+steps = [
+  { read = "jobs --all", path = "?Club=TSG Hoffenheim.0.Open", is = "True", live = true },
+  { run = "jobs 'TSG Hoffenheim' apply --yes" },
+  { read = "jobs --all", path = "?Club=TSG Hoffenheim.0.Open", is = "False", live = true, note = "the post's own state moved" },
+  { run = "jobs 'TSG Hoffenheim' apply --yes", rc = "fail", note = "applied already: the button is off" },
+  { run = "jobs 'Newcastle' apply --yes", rc = "fail", note = "a post with a manager takes no applications" },
+  { run = "jobs 'Willem II' apply --yes" },
+  { read = "jobs --all", path = "?Club=Willem II.0.Open", is = "False", live = true },
+]
+
+[[test]]
+task = "T85"
+name = "resign: not without --yes, then resigned, then refused while unemployed"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { run = "resign", rc = 64 },
+  { run = "squad --json", note = "still employed" },
+  { run = "resign --yes" },
+  { run = "squad --json", rc = "fail", note = "no club now" },
+  { run = "resign --yes", rc = "fail", note = "unemployed" },
+]
+
+[[test]]
+task = "T85"
+name = "mentality: chosen, read back, put back; an unknown one refused and nothing changed"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "tactic mentality", path = "Value", keep = "was" },
+  { read = "tactic mentality", path = "Choices.0", keep = "low" },
+  { read = "tactic mentality", path = "Choices.6", keep = "high" },
+  { run = "tactic mentality {low}" },
+  { read = "tactic mentality", path = "Value", same_as = "low" },
+  { run = "tactic mentality {high}" },
+  { read = "tactic mentality", path = "Value", same_as = "high" },
+  { run = "tactic mentality zzqq", rc = "fail" },
+  { read = "tactic mentality", path = "Value", same_as = "high" },
+  { run = "tactic mentality {was}" },
+  { read = "tactic mentality", path = "Value", same_as = "was" },
+]
+
+[[test]]
+task = "T85"
+name = "style: chosen, read back, put back; an unknown one refused and nothing changed"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "tactic style", path = "Value", keep = "was" },
+  { read = "tactic style", path = "Choices.0", keep = "one" },
+  { read = "tactic style", path = "Choices.2", keep = "other" },
+  { run = "tactic style {one}" },
+  { read = "tactic style", path = "Value", same_as = "one" },
+  { run = "tactic style {other}" },
+  { read = "tactic style", path = "Value", same_as = "other" },
+  { run = "tactic style zzqq", rc = "fail" },
+  { read = "tactic style", path = "Value", same_as = "other" },
+  { run = "tactic style {was}" },
+  { read = "tactic style", path = "Value", same_as = "was" },
+]
+
+[[test]]
+task = "T85"
+name = "a page on a subtab bar opens from a fresh load and from another page"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "coaches", path = "Areas.#", not = "0", keep = "areas" },
+  { read = "dynamics", path = "Groups.#", not = "0" },
+  { read = "coaches", path = "Areas.#", same_as = "areas" },
+]
+
+[[test]]
+task = "T85"
+name = "reads answer, and a wrong word is refused with nothing changed"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "saves", path = "#", not = "0", keep = "saves" },
+  { read = "squad", path = "0.Name", keep = "a" },
+  { read = "squad", path = "1.Name", keep = "b" },
+  { read = "squad", path = "#", keep = "players" },
+  { read = "compare {a} {b}", live = true, path = "Players.#", is = "2" },
+  { read = "compare {a} {b}", live = true, path = "Attributes.#", not = "0" },
+  { read = "takers corner", path = "0.Lists.#", not = "0" },
+  { read = "responsibilities", path = "#", not = "0" },
+  { read = "intensity", path = "#", not = "0" },
+  { read = "shortlist", path = "#", keep = "shortlist" },
+  { read = "diff --reset", path = "First", is = "True" },
+  { read = "diff", path = "League.Points.#", is = "2" },
+  { run = "export /tmp/fm-round75.md status" },
+  { run = "completion zsh" },
+  { run = "help" },
+  { run = "lang" },
+  { run = "compare zzzq zzzr", rc = "fail" },
+  { run = "takers zzzq", rc = "fail" },
+  { run = "release zzzq", rc = "fail" },
+  { run = "propose zzzq", rc = "fail" },
+  { run = "interest zzzq --top", rc = "fail" },
+  { run = "enquire zzzq", rc = "fail", note = "the game's search answers with a like name; nothing is done to it" },
+  { run = "trial zzzq --for '1 week'", rc = "fail" },
+  { run = "holiday zzzq", rc = "fail" },
+  { run = "sub", rc = "fail", note = "only during a match" },
+  { run = "skip", rc = "fail", note = "only during a match" },
+  { run = "draw", rc = "fail", note = "no draw open" },
+  { run = "select zzzq zzzr --dry", rc = "fail" },
+  { run = "intensity {a} zzzq", rc = "fail" },
+  { run = "responsibilities delegate zzzq", rc = "fail" },
+  { run = "shortlist add zzzq --for '1 year'", rc = "fail" },
+  { read = "shortlist", path = "#", same_as = "shortlist" },
+  { read = "squad", path = "#", same_as = "players" },
+  { read = "saves", path = "#", same_as = "saves" },
+]
+
+[[test]]
+task = "T85"
+name = "a change read back and undone: intensity, a staff duty, a taker, the shortlist"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "squad", path = "1.Name", keep = "b" },
+  { read = "intensity", path = "?Name={b}.0.Value", live = true, keep = "level" },
+  { run = "intensity {b} double" },
+  { read = "intensity", path = "?Name={b}.0.Value", live = true, differs_from = "level" },
+  { run = "intensity {b} automatic" },
+  { read = "responsibilities", path = "?By=manager.0.Duty", keep = "duty" },
+  { read = "responsibilities", path = "?By=manager.#", keep = "mine" },
+  { run = "responsibilities delegate {duty}" },
+  { read = "responsibilities", path = "?By=manager.#", live = true, differs_from = "mine" },
+  { run = "responsibilities take {duty}" },
+  { read = "responsibilities", path = "?By=manager.#", live = true, same_as = "mine" },
+  { read = "takers corner", path = "0.Lists.0.Takers.0.Name", keep = "first" },
+  { run = "takers corner right move 1 2" },
+  { read = "takers corner", path = "0.Lists.0.Takers.0.Name", live = true, differs_from = "first" },
+  { run = "takers corner right move 2 1" },
+  { read = "takers corner", path = "0.Lists.0.Takers.0.Name", live = true, same_as = "first" },
+  { read = "players", path = "0.Name", keep = "target" },
+  { read = "shortlist --lists", path = "?Active=True.0.Name", keep = "list" },
+  { run = "shortlist add {target} --for '1 year' --to {list}" },
+  { read = "shortlist", path = "?Name={target}.#", live = true, is = "1" },
+  { run = "shortlist remove {target}" },
+  { read = "shortlist", path = "?Name={target}.#", live = true, is = "0" },
+]
+
+[[test]]
+task = "T170"
+name = "advice listed, one applied and one seen, read back; refusals change nothing"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "advice", path = "#", not = "0", keep = "rows" },
+  { read = "advice", path = "?Kind=apply.0.No", keep = "apply" },
+  { read = "advice {apply} apply", path = "Done", is = "True" },
+  { read = "advice", path = "?Kind=apply.0.No", keep = "seen" },
+  { read = "advice {seen} seen", path = "Seen", is = "True" },
+  { run = "squad" },
+  { read = "advice", path = "#", not = "0", note = "from a page with no advice button" },
+  { read = "advice", path = "?Kind=card.0.No", keep = "card" },
+  { run = "advice {card} apply", rc = "fail", note = "a card of its own in the game: not carried out" },
+  { run = "advice 999 apply", rc = "fail" },
+  { run = "advice zzzq apply", rc = "fail" },
+  { run = "advice 1 zzzq", rc = "fail" },
+  { read = "advice", path = "#", not = "0" },
+]

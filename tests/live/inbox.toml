@@ -1,0 +1,396 @@
+# Messages, news and press: reply, talks, next, attachments, the inbox's order.
+# Run: tools/fm-round.py dry tests/live/inbox.toml, then run (--only <task or a piece of a name>).
+
+[[test]]
+task = "T66"
+name = "a team meeting opens a talk that ends"
+at = "calm"
+fresh = true
+repeat = 2
+steps = [
+  { run = "meeting" },
+  { read = "talk", path = "Lines", present = true, live = true, note = "the talk is open" },
+]
+
+[[test]]
+task = "T113"
+name = "talk --json numbers the answers"
+at = "interview"
+fresh = true
+steps = [
+  { read = "inbox", path = "?NewsItemIsPriority=True.?NewsHasResponded=False.0.NewsTitleString", keep = "invite", live = true },
+  { run = "reply {invite} 2", note = "attend (the game's second answer; the first declines)" },
+  { read = "talk", path = "Answers.0.Number", is = "1", live = true },
+  { read = "talk", path = "Answers.#", not = "0", live = true },
+  { read = "talk", path = "Answers.0.Label", keep = "first", live = true },
+  { run = "talk 99", rc = "fail" },
+]
+
+[[test]]
+task = "T114"
+name = "the date goes on after deadline day's coverage"
+at = "deadline"
+fresh = true
+steps = [
+  { read = "status", path = "Date", is = "2029-09-03", live = true },
+  { read = "inbox", path = "?NewsItemIsPriority=True.?NewsHasResponded=False.0.NewsTitleString", keep = "deadline", live = true },
+  { run = "reply {deadline} 1", note = "take part (the game's first answer)" },
+  { run = "next", rc = "any" },
+  { run = "offers \"Giovanie Frans\" reject --yes", rc = "any", note = "Twente bids for him at 09:00 and again later; a waiting offer stops next" },
+  { run = "next", rc = "any" },
+  { run = "offers \"Giovanie Frans\" reject --yes", rc = "any", note = "Twente bids for him at 09:00 and again later; a waiting offer stops next" },
+  { run = "next", rc = "any" },
+  { run = "offers \"Giovanie Frans\" reject --yes", rc = "any", note = "Twente bids for him at 09:00 and again later; a waiting offer stops next" },
+  { run = "next", rc = "any" },
+  { run = "offers \"Giovanie Frans\" reject --yes", rc = "any", note = "Twente bids for him at 09:00 and again later; a waiting offer stops next" },
+  { run = "next", rc = "any" },
+  { run = "offers \"Giovanie Frans\" reject --yes", rc = "any", note = "Twente bids for him at 09:00 and again later; a waiting offer stops next" },
+  { run = "next", rc = "any" },
+  { run = "offers \"Giovanie Frans\" reject --yes", rc = "any", note = "Twente bids for him at 09:00 and again later; a waiting offer stops next" },
+  { run = "next", rc = "any" },
+  { run = "offers \"Giovanie Frans\" reject --yes", rc = "any", note = "Twente bids for him at 09:00 and again later; a waiting offer stops next" },
+  { run = "next", rc = "any" },
+  { run = "offers \"Giovanie Frans\" reject --yes", rc = "any", note = "Twente bids for him at 09:00 and again later; a waiting offer stops next" },
+  { run = "next", rc = "any" },
+  { run = "offers \"Giovanie Frans\" reject --yes", rc = "any", note = "Twente bids for him at 09:00 and again later; a waiting offer stops next" },
+  { run = "next", rc = "any" },
+  { run = "offers \"Giovanie Frans\" reject --yes", rc = "any", note = "Twente bids for him at 09:00 and again later; a waiting offer stops next" },
+  { run = "next", rc = "any" },
+  { run = "offers \"Giovanie Frans\" reject --yes", rc = "any", note = "Twente bids for him at 09:00 and again later; a waiting offer stops next" },
+  { run = "next", rc = "any" },
+  { run = "offers \"Giovanie Frans\" reject --yes", rc = "any", note = "Twente bids for him at 09:00 and again later; a waiting offer stops next" },
+  { read = "status", path = "Date", not = "2029-09-03", note = "not stuck on deadline day" },
+]
+
+[[test]]
+task = "T115"
+name = "an older message is still found after next"
+at = "intl-break"
+fresh = true
+repeat = 3
+steps = [
+  { read = "inbox", path = "#", not = "0", live = true },
+  { read = "inbox", path = "30.NewsTitleString", keep = "old", live = true },
+  { read = "inbox", path = "?NewsItemIsPriority=False.25.NewsTitleString", keep = "older", live = true },
+  { run = "next" },
+  { run = "reply {old}" },
+  { run = "reply {older}" },
+  { run = "reply zzqqxx-no-such-message", rc = "fail" },
+]
+
+[[test]]
+task = "T116"
+name = "status and reply with the vision meeting open answer at once"
+at = "season-end"
+fresh = true
+repeat = 3
+steps = [
+  { read = "inbox", path = "?NewsItemIsPriority=True.?NewsHasResponded=False.0.NewsTitleString", keep = "a", live = true },
+  { read = "inbox", path = "?NewsItemIsPriority=True.?NewsHasResponded=False.1.NewsTitleString", keep = "b", live = true },
+  { run = "reply {a} 2", rc = "any", within = 20 },
+  { run = "reply {b} 2", rc = "any", within = 20 },
+  { read = "vision", path = "Goals.#", not = "0", live = true },
+  { run = "reply {a} 2", rc = "fail", within = 10, note = "the meeting is open: refused at once" },
+  { run = "status", within = 20 },
+  { run = "status", within = 20 },
+  { run = "status", within = 20 },
+]
+
+# The plan: every season with its objectives, the ones the board offers; an add read back, undone; a wrong number.
+# The objectives' tab comes back for `vision` after the plan's tab was shown.
+
+[[test]]
+task = "T119"
+name = "news: a story's whole text, from its own record"
+at = "helmond-june"
+fresh = true
+repeat = 3
+steps = [
+  { read = "news", path = "#", not = "0", live = true },
+  { read = "news", path = "0.Title", keep = "t1", live = true },
+  { read = "news", path = "2.Title", keep = "t3", live = true },
+  { read = "news 1", path = "Title", same_as = "t1", live = true },
+  { read = "news 1", path = "Body", not = "", live = true },
+  { read = "news 3", path = "Title", same_as = "t3", live = true },
+  { read = "news 3", path = "Body", not = "", live = true },
+  { read = "news 1", path = "Body", keep = "b1", live = true },
+  { read = "news 3", path = "Body", differs_from = "b1", live = true, note = "another story, another text" },
+  { run = "news 9999", rc = "fail" },
+]
+
+# The award winners' page: its table with headings and rows.
+
+[[test]]
+task = "T119"
+name = "news story still read (Under now asked for)"
+at = "helmond-june"
+fresh = true
+steps = [
+  { read = "news 1", path = "Body", not = "", live = true },
+]
+
+[[test]]
+task = "T64"
+name = "unveiling press conference: attended and answered to its end"
+at = "press"
+fresh = true
+repeat = 3
+steps = [
+  { read = "inbox", path = "?NewsItemIsPriority=True.?NewsHasResponded=False.0.NewsTitleString", keep = "msg", live = true },
+  { run = "reply {msg} 9", rc = "fail", note = "no ninth answer" },
+  { run = "reply {msg} 2" },
+  { read = "talk", path = "Answers.#", not = "0", live = true },
+  { run = "talk 99", rc = "fail" },
+  { run = "talk 1", note = "start" },
+  { run = "talk 1", rc = "any" },
+  { run = "talk 1", rc = "any" },
+  { run = "talk 1", rc = "any" },
+  { run = "talk 1", rc = "any" },
+  { run = "talk 1", rc = "any" },
+  { run = "talk 1", rc = "any" },
+  { run = "talk 1", rc = "any" },
+  { run = "talk 1", rc = "any", note = "up to nine answers; the unveiling has six questions and an exit" },
+  { read = "talk", path = "Answers.#", is = "0", live = true, note = "the conference is over" },
+  { run = "talk", rc = "fail", note = "no open conversation" },
+]
+
+[[test]]
+task = "T64"
+name = "a journalist's question declined"
+at = "caught-2028-08-14"
+fresh = true
+repeat = 3
+steps = [
+  { read = "inbox", path = "?UniqueId=640077.0.NewsTitleString", keep = "msg", live = true },
+  { read = "inbox", path = "?UniqueId=640077.0.NewsHasResponded", is = "False", live = true },
+  { run = "reply {msg} 1", note = "decline" },
+  { read = "inbox", path = "?UniqueId=640077.0.NewsHasResponded", is = "True", live = true },
+  { read = "talk", path = "Answers.#", is = "0", live = true, note = "no conversation opened" },
+]
+
+[[test]]
+task = "T119"
+name = "news: every story with its age and subject; a story's text from its own record"
+at = "helmond-june"
+fresh = true
+repeat = 3
+steps = [
+  { read = "news", path = "#", not = "0", live = true },
+  { read = "news", path = "?Age.#", keep = "aged", live = true },
+  { read = "news", path = "#", same_as = "aged", live = true, note = "every story has its age" },
+  { read = "news", path = "0.Title", keep = "t1", live = true },
+  { read = "news 1", path = "Title", same_as = "t1", live = true },
+  { read = "news 1", path = "Age", not = "", live = true },
+  { read = "news 1", path = "Body", not = "", live = true },
+  { run = "news 9999", rc = "fail" },
+]
+
+[[test]]
+task = "T119"
+name = "news after a day moved on: the newest stories have an age too"
+at = "calm"
+fresh = true
+steps = [
+  { run = "next", rc = "any" },
+  { read = "news", path = "#", not = "0", live = true },
+  { read = "news", path = "?Age.#", keep = "aged", live = true },
+  { read = "news", path = "#", same_as = "aged", live = true },
+]
+
+[[test]]
+task = "T99"
+name = "a message asked again holds next until it is answered"
+at = "asked-again"
+fresh = true
+repeat = 3
+steps = [
+  { read = "inbox", path = "?UniqueId=1018252.0.NewsTitleString", keep = "msg", live = true, note = "Ujkani keen to discuss personal matters" },
+  { read = "inbox", path = "?UniqueId=1018252.0.CanRespond", is = "True", live = true },
+  { run = "next", rc = "fail", note = "the message asked again holds the day" },
+  { run = "reply {msg} 9", rc = "fail" },
+  { run = "reply {msg} 1", note = "Decline" },
+  { run = "next", note = "answered, the day goes on (the game keeps CanRespond True on it)" },
+]
+
+[[test]]
+task = "T126"
+name = "inbox --all in one order; a message only it reaches is opened"
+at = "intl-break"
+fresh = true
+repeat = 3
+steps = [
+  { read = "inbox --all", path = "#", keep = "count", live = true },
+  { read = "inbox --all", path = "20.UniqueId", keep = "twentieth", live = true },
+  { read = "inbox --all", path = "#", same_as = "count", live = true },
+  { read = "inbox --all", path = "20.UniqueId", same_as = "twentieth", live = true },
+  { read = "inbox --all", path = "?UniqueId=985420.0.NewsTitleString", keep = "msg", live = true, note = "a postponement request, below the first window" },
+  { run = "reply {msg}" },
+  { run = "reply 'zzzq no such message'", rc = "fail" },
+]
+
+[[test]]
+task = "T128"
+name = "the Tasks filter is put back; a long inbox read whole twice the same"
+at = "bonuses"
+fresh = true
+repeat = 3
+steps = [
+  { run = "inbox --tasks" },
+  { read = "inbox", path = "#", not = "0", live = true, note = "back on all messages" },
+  { read = "inbox --all", path = "#", keep = "count", live = true },
+  { read = "inbox --all", path = "#", same_as = "count", live = true },
+  { read = "inbox --all", path = "?UniqueId=1258601.0.NewsTitleString", present = true, live = true, note = "collective bonuses, the newest" },
+]
+
+[[test]]
+task = "T98"
+name = "a press conference talked to its end"
+at = "press"
+fresh = true
+repeat = 3
+steps = [
+  { read = "inbox", path = "?NewsItemIsPriority=True.?NewsHasResponded=False.0.NewsTitleString", keep = "msg", live = true },
+  { run = "reply {msg} 2" },
+  { read = "talk", path = "Answers.#", not = "0", live = true },
+  { until = "talk", path = "Answers.#", is = "0", seconds = 300, every = 2, doing = "talk 1", live = true },
+]
+
+[[test]]
+task = "T133"
+name = "a subject several messages share: numbered when none awaits, the one awaiting taken"
+at = "unemployed-may"
+fresh = true
+repeat = 3
+steps = [
+  { run = "reply 'Rumeysa Bozali'", rc = "fail", note = "several, none awaiting an answer: each listed with a number" },
+  { run = "reply 'zzqx no such subject'", rc = "fail" },
+  { run = "jobs 'Willem II' apply --yes" },
+  { run = "reply 'Willem II'", note = "the application's message opened, though a press leak may share the club's name" },
+]
+
+[[test]]
+task = "T137"
+name = "the squad page over the inbox: reply opens the inbox itself and the message"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "inbox", path = "#", not = "0" },
+  { run = "squad --views", note = "the squad page is put over the inbox" },
+  { run = "reply 1", note = "opens the first message although the inbox was not on screen" },
+  { run = "squad --views" },
+  { run = "reply zzqqx", rc = "fail", note = "negative: no such subject" },
+]
+
+[[test]]
+task = "T147"
+name = "a press introduction given to staff for next time: reply says the game still waits on it"
+at = "press-intro"
+fresh = true
+repeat = 3
+steps = [
+  { run = "next", rc = "any", note = "the game holds at the introduction's message" },
+  { read = "inbox", path = "?UniqueId=2441352.0.NewsTitleString", keep = "msg", live = true },
+  { run = "reply {msg} 1", note = "the staff member takes such conferences from now on" },
+  { read = "status", path = "State", is = "PressConference", note = "this one still waits" },
+  { run = "reply {msg} 9", rc = "fail", note = "negative: no such answer" },
+  { run = "reply {msg} 1", note = "decline: now it is done" },
+  { read = "status", path = "State", not = "PressConference" },
+]
+
+[[test]]
+task = "T85"
+name = "dynamics: groups by kind from the team's data, from the inbox and from the squad page, most influential first"
+at = "kickoff"
+fresh = true
+repeat = 3
+steps = [
+  { read = "dynamics", path = "Groups.#", not = "0" },
+  { read = "dynamics", path = "Groups.0.Players.0.Standing", keep = "top" },
+  { read = "dynamics", path = "Groups.0.Kind", present = true },
+  { run = "squad", note = "the squad page over the inbox" },
+  { read = "dynamics", path = "Groups.0.Players.0.Standing", same_as = "top" },
+  { run = "inbox", note = "the inbox over the squad page" },
+  { read = "dynamics", path = "Groups.0.Players.#", not = "0" },
+]
+
+[[test]]
+task = "T85"
+name = "youth --training: ratings from the players' data, cold, another page open, from the inbox"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "youth --training", path = "Players.#", is = "13", note = "cold" },
+  { read = "youth --training", path = "Average", not = "" },
+  { read = "youth --training", path = "Players.0.Player", keep = "best" },
+  { read = "youth --training", path = "Players.0.Rating", not = "-" },
+  { read = "youth --training", path = "Players.12.Rating", is = "-", note = "one did not train" },
+  { read = "youth --training", path = "Players.0.Status", not = "" },
+  { run = "squad", note = "another page over it" },
+  { read = "youth --training", path = "Players.0.Player", same_as = "best" },
+  { run = "inbox" },
+  { read = "youth --training", path = "Players.#", is = "13" },
+]
+
+[[test]]
+task = "T150"
+name = "next under Read Messages reads the unread messages, then the clock moves"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "settings 'unread messages'", path = "Value", keep = "mode" },
+  { read = "settings 'unread messages'", path = "Choices.0", keep = "readmode" },
+  { run = "settings 'unread messages' {readmode}" },
+  { read = "status", path = "Clock", keep = "clock" },
+  { read = "inbox --all", path = "?NewsItemHasBeenRead=False.0.UniqueId", keep = "first" },
+  { run = "next" },
+  { read = "status", path = "Clock", differs_from = "clock" },
+  { read = "inbox --all", path = "?UniqueId={first}.0.NewsItemHasBeenRead", is = "True" },
+  { run = "settings 'unread messages' {mode}" },
+  { read = "settings 'unread messages'", path = "Value", same_as = "mode" },
+]
+
+[[test]]
+task = "T150"
+name = "negative: next under Continue Processing reads nothing and goes on"
+at = "calm"
+fresh = true
+repeat = 3
+steps = [
+  { read = "settings 'unread messages'", path = "Value", keep = "mode" },
+  { read = "settings 'unread messages'", path = "Choices.1", keep = "goon" },
+  { run = "settings 'unread messages' {goon}" },
+  { read = "status", path = "Clock", keep = "clock" },
+  { read = "inbox --all", path = "?NewsItemHasBeenRead=False.0.UniqueId", keep = "first" },
+  { run = "next" },
+  { read = "status", path = "Clock", differs_from = "clock" },
+  { read = "inbox --all", path = "?UniqueId={first}.0.NewsItemHasBeenRead", is = "False" },
+  { run = "settings 'unread messages' {mode}" },
+  { read = "settings 'unread messages'", path = "Value", same_as = "mode" },
+]
+
+[[test]]
+task = "T117"
+name = "attachments read whole the first time: a table, lines, a long list; none once another page is up"
+at = "window"
+fresh = true
+repeat = 3
+steps = [
+  { run = "inbox", note = "the numbers reply takes are the ones inbox last showed" },
+  { run = "reply 1", note = "the league's signings: a table" },
+  { read = "inbox --attachment", path = "?Kind=head.#", is = "1" },
+  { read = "inbox --attachment", path = "?Kind=row.#", not = "0" },
+  { read = "inbox --attachment", path = "#", keep = "table" },
+  { read = "inbox --attachment", path = "#", same_as = "table" },
+  { run = "reply 3", note = "the league's rules: lines" },
+  { read = "inbox --attachment", path = "#", not = "0", keep = "rules" },
+  { read = "inbox --attachment", path = "#", same_as = "rules" },
+  { run = "reply 13", note = "the scouting update: a long list" },
+  { read = "inbox --attachment", path = "#", keep = "scouts" },
+  { read = "inbox --attachment", path = "?Kind=row.#", not = "0" },
+  { read = "inbox --attachment", path = "#", same_as = "scouts" },
+  { run = "squad", note = "another page over the inbox" },
+  { run = "inbox --attachment", rc = "fail", note = "negative: no message open, no attachment" },
+]

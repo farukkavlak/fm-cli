@@ -1,0 +1,193 @@
+# The calendar: friendlies, international breaks, scouting assignments.
+# Run: tools/fm-round.py dry tests/live/calendar.toml, then run (--only <task or a piece of a name>).
+
+[[test]]
+task = "T58"
+name = "internationals: who is away now and until when"
+at = "intl-break"
+fresh = true
+repeat = 3
+steps = [
+  { read = "internationals", path = "#", not = "0", live = true },
+  { read = "internationals", path = "?Away.#", not = "0", live = true },
+  { read = "internationals", path = "?Away.0.AwayReason", is = "5", live = true },
+  { read = "internationals", path = "?Away.0.Back", not = "", live = true },
+  { read = "internationals", path = "?Away.0.AwayStatus", not = "", live = true },
+  { read = "squad", path = "?Flags.0.Flags.0.Ineligible", present = true, live = true },
+]
+
+# No break: nobody away.
+
+[[test]]
+task = "T58"
+name = "internationals: nobody away outside a break"
+at = "kickoff"
+fresh = true
+steps = [
+  { read = "internationals", path = "#", not = "0", live = true },
+  { read = "internationals", path = "?Away.#", is = "0", live = true },
+]
+
+[[test]]
+task = "T62"
+name = "friendly: list, refused ones, a proposal sent"
+at = "denbosch-june"
+fresh = true
+repeat = 3
+steps = [
+  { read = "friendly", path = "Opponents.#", not = "0", live = true },
+  { read = "friendly", path = "Dates.#", not = "0", live = true },
+  { run = "friendly 9999", rc = 64 },
+  { run = "friendly 1 --date 2000-01-01", rc = 64 },
+  { run = "friendly 1 --rules 9", rc = 64 },
+  { run = "friendly 1", rc = 1, note = "no --yes: said, the panel closed" },
+  { read = "friendly 1 --yes", path = "Sent", is = "True", live = true },
+]
+
+# A friendly the other club proposes: accepted by its message, on the calendar once the game has moved on.
+
+[[test]]
+task = "T62"
+name = "friendly proposed to us: accepted, then on the calendar"
+at = "window"
+fresh = true
+steps = [
+  { read = "calendar 2028-07", path = "?Matches.#", is = "0", live = true },
+  { read = "inbox", path = "?NewsItemIsPriority=True.?NewsHasResponded=False.0.NewsTitleString", keep = "msg", live = true },
+  { run = "reply {msg} 2" },
+  { run = "next", rc = "any" },
+  { read = "calendar 2028-07", path = "?Matches.#", is = "1", live = true },
+]
+
+# Fee bids for our players: one rejected (gone from the list), one accepted (its status moves on).
+
+[[test]]
+task = "T62"
+name = "pre-season team meeting: answered and talked to its end"
+at = "preseason"
+fresh = true
+repeat = 3
+steps = [
+  { read = "inbox", path = "?UniqueId=598197.0.NewsTitleString", keep = "msg", live = true, note = "the meeting's message, by its id in this save" },
+  { run = "reply {msg} 9", rc = "fail" },
+  { run = "reply {msg} 1" },
+  { read = "talk", path = "Answers.#", not = "0", live = true },
+  { run = "talk 99", rc = "fail" },
+  { run = "talk 1", rc = "any" },
+  { run = "talk 1", rc = "any" },
+  { run = "talk 1", rc = "any" },
+  { run = "talk 1", rc = "any" },
+  { run = "talk 1", rc = "any" },
+  { run = "talk 1", rc = "any" },
+  { run = "talk 1", rc = "any" },
+  { run = "talk 1", rc = "any" },
+  { run = "talk 1", rc = "any" },
+  { run = "talk 1", rc = "any" },
+  { run = "talk 1", rc = "any" },
+  { run = "talk 1", rc = "any" },
+  { run = "talk 1", rc = "any" },
+  { run = "talk 1", rc = "any" },
+  { run = "talk 1", rc = "any" },
+  { run = "talk 1", rc = "any" },
+  { run = "talk 1", rc = "any" },
+  { run = "talk 1", rc = "any" },
+  { run = "talk 1", rc = "any" },
+  { run = "talk 1", rc = "any" },
+  { run = "talk 1", rc = "any" },
+  { run = "talk 1", rc = "any" },
+  { run = "talk 1", rc = "any" },
+  { run = "talk 1", rc = "any" },
+  { read = "talk", path = "Answers.#", is = "0", live = true, note = "the meeting is over" },
+  { run = "talk", rc = "fail" },
+  { read = "inbox", path = "?UniqueId=598197.0.NewsHasResponded", is = "True", live = true },
+]
+
+[[test]]
+task = "T62"
+name = "season expectations: cold, page open, another page open"
+at = "preseason"
+fresh = true
+repeat = 3
+steps = [
+  { read = "board", path = "Expectations.#", is = "2", live = true, note = "league and cup" },
+  { read = "board", path = "Expectations.0.Expectation", not = "", keep = "league", live = true },
+  { read = "board", path = "Expectations.0.Expectation", same_as = "league", live = true, note = "the page already open" },
+  { run = "schedule" },
+  { read = "board", path = "Expectations.#", is = "2", live = true, note = "another page open" },
+  { read = "board", path = "Expectations.1.Expectation", not = "", live = true },
+]
+
+[[test]]
+task = "T62"
+name = "pre-season stage of a coming week changed by the game's numbers and back"
+at = "preseason"
+fresh = true
+repeat = 3
+steps = [
+  { read = "schedule style 12", path = "CurrentId", is = "0.0", live = true, note = "the first stage, recommended" },
+  { read = "schedule style 12", path = "Schedules.?Recommended=True.0.Id", is = "0.0", live = true },
+  { run = "schedule style 12 0.1" },
+  { read = "schedule style 12", path = "CurrentId", is = "0.1", live = true },
+  { run = "schedule style 12 0.1", note = "already that one" },
+  { run = "schedule style 12 0.0" },
+  { read = "schedule style 12", path = "CurrentId", is = "0.0", live = true },
+  { run = "schedule style 12 9.9", rc = "fail" },
+  { run = "schedule style 4 0.1", rc = "fail", note = "the week under way: the game's selector is off" },
+]
+
+[[test]]
+task = "T31"
+name = "an assignment made, cancelled and read back; a second cancel refused"
+at = "deadline"
+fresh = true
+repeat = 3
+steps = [
+  { run = "scout player \"Prince Zagadou\" --cancel --dry", rc = "fail", note = "not scouted yet" },
+  { run = "scout player \"Prince Zagadou\" --for \"1 week\"" },
+  { run = "dialog Yes", rc = "any", note = "the scouting budget's question, when asked" },
+  { run = "scout player \"Prince Zagadou\" --cancel --dry" },
+  { run = "scout player \"Prince Zagadou\" --cancel --dry", note = "the dry run changed nothing" },
+  { run = "squad", note = "from another page" },
+  { run = "scout player \"Prince Zagadou\" --cancel" },
+  { run = "scout player \"Prince Zagadou\" --cancel --dry", rc = "fail" },
+  { run = "scout player \"Prince Zagadou\" --cancel", rc = "fail", note = "nothing left to cancel" },
+]
+
+[[test]]
+task = "T31"
+name = "of two assignments only the one named is cancelled"
+at = "deadline"
+fresh = true
+repeat = 3
+steps = [
+  { run = "scout player \"Prince Zagadou\" --for \"1 week\"" },
+  { run = "dialog Yes", rc = "any" },
+  { run = "scout player \"Victor Dedes\" --for \"1 week\"" },
+  { run = "dialog Yes", rc = "any" },
+  { run = "scout player \"Victor Dedes\" --cancel --dry" },
+  { run = "scout player \"Prince Zagadou\" --cancel" },
+  { run = "scout player \"Prince Zagadou\" --cancel --dry", rc = "fail" },
+  { run = "scout player \"Victor Dedes\" --cancel --dry", note = "the other one stays" },
+  { run = "scout player \"Victor Dedes\" --cancel" },
+  { run = "scout player \"Victor Dedes\" --cancel --dry", rc = "fail" },
+]
+
+[[test]]
+task = "T58"
+name = "postponement requests: one asked for, one declined, read back as answered"
+at = "postpone"
+fresh = true
+repeat = 3
+steps = [
+  { read = "inbox", path = "?UniqueId=984971.0.NewsTitleString", keep = "mvv", live = true, note = "request the MVV match's postponement" },
+  { read = "inbox", path = "?UniqueId=984972.0.NewsTitleString", keep = "helmond", live = true },
+  { read = "inbox", path = "?UniqueId=984971.0.NewsHasResponded", is = "False", live = true },
+  { run = "reply {mvv} 9", rc = "fail" },
+  { read = "inbox", path = "?UniqueId=984971.0.NewsHasResponded", is = "False", live = true },
+  { run = "reply {mvv} 2" },
+  { read = "inbox", path = "?UniqueId=984971.0.NewsHasResponded", is = "True", live = true },
+  { run = "reply {helmond} 1" },
+  { read = "inbox", path = "?UniqueId=984972.0.NewsHasResponded", is = "True", live = true },
+  { run = "reply {helmond} 2", rc = "any", note = "a second answer changes nothing" },
+  { read = "inbox", path = "?UniqueId=984972.0.NewsHasResponded", is = "True", live = true },
+]
