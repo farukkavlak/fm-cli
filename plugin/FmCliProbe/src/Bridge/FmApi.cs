@@ -101,6 +101,7 @@ internal static partial class FmApi
 		"menuoptions" => Buttons.MenuOptions(),
 		"menuoption" => Buttons.MenuOption(q),
 		"instructions" => Instructions.Current(),
+		"meanings" => Meanings.Read(),
 		"tiles" => Instructions.Tiles(),
 		"texts" => Texts.Around(q),
 		"attachment" => q["state"] == "1" ? Attachment.State() : Attachment.Read(),

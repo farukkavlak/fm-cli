@@ -67,6 +67,8 @@ internal static partial class Program
 		}
 
 		var known = await SaveNames();
+		// the game's choices in its language, for reading what a sentence asks of them
+		await Nl.Meanings.Load(Fm);
 		sentence = NameFit.ClubsNamed(sentence, known);
 		Nl.Ctx.ClubWords = [.. known.Where(k => k.Kind == SaveName.Club).SelectMany(k => new Nl.Text(k.Name).Words)];
 		Nl.Ctx.FullNames = [.. known.Where(k => k.Kind == SaveName.Player).Select(k => new Nl.Text(k.Name).Words.ToArray()).Where(w => w.Length >= 1)];

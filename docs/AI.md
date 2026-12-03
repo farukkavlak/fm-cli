@@ -37,7 +37,8 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
 
 ## Next (in this order)
 
-- [ ] T230 The game's choices as the arguments: `/meanings` tried in EN, committed; the CLI reads it once per game language
+- [x] T230 The game's choices as the arguments: `/meanings` (176 choices by id, TR + EN, menu / game / tactics alike);
+  the CLI reads it once per game language (`Nl.Meanings`), kept in `~/.config/fm-cli/meanings/<language>.json`
 - [ ] T231 A small local model picks among the game's choices (1–3B, optional download, free, no key)
   - [ ] Given the sentence and 3–8 candidates (names + descriptions from `/meanings`), it picks one or says none
   - [ ] Measured on the fresh exams (`2026-12-02-inmatch`, `-dribble`, `-style`) and T232: right first ≥80%, run unasked and wrong ~0, <2 s on this Mac
