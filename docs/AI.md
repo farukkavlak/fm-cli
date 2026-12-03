@@ -54,7 +54,9 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
   Live `tests/live/match-talk.toml` TR + EN 2/2; offline: the same words for another player too, other sentences unchanged
   - [ ] Instructions (`tactic pi`, `tactic instructions`) once their values are asked among a few shown (T233)
 - [ ] T235 Example sentences from several models (`tools/nl-gen.py`, checked by another model with `tools/nl-check.py`)
-  - [ ] Every choice, 3 fast models (`FAST`), 5 choices a request, TR + EN: ~160 requests, to `tests/nl/gen/fast.jsonl`
+  - [x] Every choice, 3 fast models (`FAST`), 5 choices a request, TR + EN: 4563 sentences in `tests/nl/gen/fast.jsonl` (3 Dec)
+  - [x] Measured (general model, all choices, in 3): T232 TR 12 → 10, EN 15 → 12; in-match tweaks TR 8 → 8, EN 14 → 11.
+    Worse for tweaks: not used there. Better for instructions only (T233)
   - [ ] Measured with `tools/nl-choices.py`, each choice given the same number of examples. Now (game words alone):
     T232 TR first 6, in 3 12/20; EN 8, 15/20. In-match tweaks TR 2, 8/24; EN 6, 14/20
   - [ ] Kept only if it beats the game's words alone there; never used as an exam
@@ -67,6 +69,9 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
   - [x] Measured 3 Dec (`tools/nl-instructions.py`): 18 instruction sentences a language (T232 + the live one), right one
     among the 3 shown. Router model TR 3, EN 6; general model TR 5, EN 8; general with the game's descriptions TR 7, EN 9.
     Better, still under half: weakest on line height, tempo, passing length, holding a player back
+  - [x] With the T235 examples beside the game's words (same tool, `--examples`): router TR 7, EN 9; general TR 10, EN 12.
+    Next: ship them in `instruction-answers.tsv` for the router model (no download), then live T233 TR; the general model
+    (best, ~300 MB): Faruk decides
   - [x] `tactic pi` offered settings the role shuts (Make More Runs for a Centre Forward): the shut ones are read for the group
     asked and refused by name, TR + EN 2/2
   - [x] Handed over by number (`tactic pi Hrelja #3 #22`, `tactic instructions #21 #1345339954`), as names differ by language

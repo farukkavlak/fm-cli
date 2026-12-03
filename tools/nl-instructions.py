@@ -6,7 +6,8 @@ player instructions only, else the team's. Each choice read from the words Instr
 name, full), then with the game's description added. Printed: the right one first, and among the 3 shown.
 
 Needs the router model (~/.cache/fm-cli/nl/model) and paraphrase-multilingual-mpnet-base-v2 in the Hugging Face cache:
-HF_HUB_OFFLINE=1 ~/.cache/fm-cli/nl-venv/bin/python tools/nl-instructions.py [-v]   (-v: the misses)
+HF_HUB_OFFLINE=1 ~/.cache/fm-cli/nl-venv/bin/python tools/nl-instructions.py [-v] [--examples tests/nl/gen/fast.jsonl]
+(-v: the misses; --examples: also each choice with the generated sentences beside its words)
 """
 import json, os, sys
 import numpy as np, torch, onnxruntime as ort
@@ -60,17 +61,21 @@ exam = [l.rstrip("\n").split("\t") for l in open(f"{ROOT}/tests/nl/fresh/2026-12
 extra = {"turkish": [("Hrelja ceza sahasına daha fazla koşu atsın", "PI_GET_FORWARD_OFTEN|PI_ATTACK_FRONT_ZONE")],
          "english": [("Hrelja should make more runs into the box", "PI_GET_FORWARD_OFTEN|PI_ATTACK_FRONT_ZONE")]}
 NAMES.add("hrelja")
+EX = sys.argv[sys.argv.index("--examples") + 1] if "--examples" in sys.argv else None
+gen = [json.loads(l) for l in open(EX, encoding="utf-8")] if EX else []
 for lang in ("turkish", "english"):
     ms = [m for m in json.load(open(os.path.expanduser(f"~/.config/fm-cli/meanings/{lang}.json"))) if m["Kind"] in ("player", "team") and not reset(m)]
     ids = {m["Id"] for m in ms}
     rows = [(e[6], e[2]) for e in exam if e[2] != "-" and LANG[e[5]] == lang] + extra[lang]
     rows = [(s, set(a.split("|"))) for s, a in rows if set(a.split("|")) & ids]
-    for form in ("reader", "+desc"):
+    for form in ("reader", "+desc") + (("+examples",) if gen else ()):
         texts, owner = [], []
         for m in ms:
             t = [m["Name"]] + ([f"{m['GroupName']} {m['Name']}"] if m["GroupName"] else []) + ([m["Full"]] if m["Full"] and m["Full"] != m["Name"] else [])
             if form == "+desc":
                 t += [d for d in m["Description"].split(" | ") if d]
+            if form == "+examples":
+                t += [r["text"] for r in gen if r["language"] == lang and r["id"] == m["Id"]]
             texts += t; owner += [m["Id"]] * len(t)
         for mname, emb in (("router", router), ("general", general)):
             E = emb(texts)
