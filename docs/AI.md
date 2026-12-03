@@ -81,7 +81,9 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
     and save ("Shots" / "Shooting"); both commands take `#n`. Read back TR + EN 2/2, an unknown number lists the options
   - [ ] Live (`tests/live/squad.toml` T233): EN 2/2. TR 0/1: the pick ran by number and was set, but the three shown for
     "Hrelja ceza sahasına daha fazla koşu atsın" held no Forward Runs (Dribble More, Shoot Less, Shoot More): understanding,
-    left to T235 or the general model
+    left to T235 or the general model. With the shipped examples (3 Dec) still TR 0/1: no model reaches this sentence offline
+    either (router: Dribble More, Shoot Less, Shoot More; general: box sides). Examples with the generator's names taken out:
+    TR same, EN 11 → 8, not kept
   - [ ] Each phrase list (`TweakIds`, `PlayerInstructions`, `TeamInstructions`, terms…) goes only where the new way beats it
     on the same tests, TR + EN
 - [ ] T236 Played by talking for 3–5 days (Faruk), every sentence logged: then where it got stuck, read together
