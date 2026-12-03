@@ -38,6 +38,9 @@ internal sealed partial class Ctx(Text text, string? tool = null)
 	/// <summary>The words a <see cref="Near"/> list was read from, kept with the value the user picks (Learned.Values).</summary>
 	public readonly Dictionary<string, string> NearFrom = [];
 
+	/// <summary>The rest of a <see cref="Near"/> list's kind, offered under "More…": a pick there is learned as well.</summary>
+	public readonly Dictionary<string, List<string>> More = [];
+
 	public void Set(string key, JsonNode? value)
 	{
 		if (value != null) Args[key] = value;

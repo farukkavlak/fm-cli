@@ -592,7 +592,7 @@ steps = [
 
 [[test]]
 task = "T233"
-name = "a player instruction in words the lists do not know: asked among the game's nearest; left, nothing changes; picked, it is set; the same words again have it first"
+name = "a player instruction in words the lists do not know: asked among the game's nearest; left, nothing changes; picked by its id (among the nearest or the rest under More), it is set; the same words again have it first"
 at = "kickoff"
 fresh = true
 repeat = 2
@@ -609,7 +609,7 @@ steps = [
   { read = "tactic pi Hrelja", path = "Instructions.?Id=3.0.Value", is = "Standard" },
   { term = [
     { say = "Hrelja should make more runs into the box.", say_tr = "Hrelja ceza sahasına daha fazla koşu atsın.", at = "line" },
-    { say = "1", at = "menu", ran = "tactic pi" },
+    { say = "PI_GET_FORWARD_OFTEN", at = "menu", ran = "tactic pi" },
   ], left = "any", seconds = 120 },
   { read = "tactic pi Hrelja", path = "Instructions.?Id=6.0.Value", is = "Standard" },
   { read = "tactic pi Hrelja", path = "Instructions.?Id=3.0.Value", is = "Make More Runs" },
@@ -621,4 +621,27 @@ steps = [
   ], left = "any", seconds = 120 },
   { read = "tactic pi Hrelja", path = "Instructions.?Id=6.0.Value", is = "Standard" },
   { read = "tactic pi Hrelja", path = "Instructions.?Id=3.0.Value", is = "Make More Runs" },
+]
+
+[[test]]
+task = "T233"
+name = "More: the rest of the options opened as the fourth row, one picked there by its id is set"
+at = "kickoff"
+fresh = true
+repeat = 2
+steps = [
+  { read = "tactic pi Hrelja", path = "Instructions.?Id=13.0.Value", is = "Standard" },
+  { term = [
+    { say = "Hrelja should make more runs into the box.", say_tr = "Hrelja ceza sahasına daha fazla koşu atsın.", at = "line" },
+    { say = "4", at = "menu" },
+    { say = "PI_GET_STUCK_IN", at = "menu", ran = "tactic pi" },
+  ], left = "any", seconds = 120 },
+  { read = "tactic pi Hrelja", path = "Instructions.?Id=13.0.Value", is = "Tackle Harder" },
+  { run = "tactic pi Hrelja #13 #0" },
+  { term = [
+    { say = "Hrelja should make more runs into the box.", say_tr = "Hrelja ceza sahasına daha fazla koşu atsın.", at = "line" },
+    { say = "4", at = "menu" },
+    { key = "esc", at = "menu", not_ran = "tactic pi" },
+  ], left = "any", seconds = 120 },
+  { read = "tactic pi Hrelja", path = "Instructions.?Id=13.0.Value", is = "Standard" },
 ]

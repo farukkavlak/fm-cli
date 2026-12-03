@@ -97,7 +97,8 @@ fm stop [--save|--no-save]    # close the game; asks about saving first
 
 - What you pick from the list is learned: the same sentence, or one close to it, then runs that command.
 - A pick put right by the next command (another of the offered ones) is forgotten.
-- The command is learned, and a tweak picked from the few shown: the same words again show it first.
+- The command is learned, and a tweak or an instruction picked from the few shown: the same words again show it first.
+  - The one meant not among them: `More…` opens the rest (all the player's instructions, in the game's order). A pick there is learned too.
 - Names and numbers are read again every time.
 - A player picked between two with one name is remembered, while he is in the save.
 - `fm learned` lists what was learned; `fm learned delete 2` (or `all`) forgets it.

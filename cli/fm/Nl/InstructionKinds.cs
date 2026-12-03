@@ -19,7 +19,10 @@ internal static class InstructionKinds
 	private static Neighbours? near;
 	private static string? builtFor;
 
-	/// <summary>The options near alike, the nearest first (ids of /meanings); none when nothing comes near enough to ask.</summary>
+	/// <summary>
+	/// Every option offered, the nearest first (ids of /meanings): the first <see cref="Shown"/> are asked between, the rest
+	/// offered after them; none when nothing can be read.
+	/// </summary>
 	public static (List<string> Near, string? Player, string Text) Read(Ctx c, bool player)
 	{
 		var (text, man) = TweakKinds.WithoutPlayer(c);
@@ -29,7 +32,7 @@ internal static class InstructionKinds
 			&& Program.InstructionWords(player, m.GroupNo, m.No) != null).Select(m => m.Id).ToHashSet();
 		if (offered.Count == 0) return ([], man, text);
 		var q = index.Embed([text])[0];
-		var ranked = index.Nearest(q, int.MaxValue, offered.Contains).GroupBy(n => n.Call).Select(g => g.Key).Take(Shown).ToList();
+		var ranked = index.Nearest(q, int.MaxValue, offered.Contains).GroupBy(n => n.Call).Select(g => g.Key).ToList();
 		return (ranked, man, text);
 	}
 

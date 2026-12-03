@@ -19,7 +19,8 @@ internal static partial class Router
 		var (near, _, read) = InstructionKinds.Read(c, player);
 		if (near.Count == 0) return;
 		c.Ask("value");
-		c.Near["value"] = near;
+		c.Near["value"] = [.. near.Take(InstructionKinds.Shown)];
+		c.More["value"] = [.. near.Skip(InstructionKinds.Shown)];
 		c.NearFrom["value"] = read;
 	}
 
@@ -330,7 +331,8 @@ internal static partial class Router
 					{
 						c.Set("player", man);
 						c.Ask("tweak");
-						c.Near["tweak"] = near;
+						c.Near["tweak"] = [.. near.Take(TweakKinds.Shown)];
+						c.More["tweak"] = [.. near.Skip(TweakKinds.Shown)];
 						c.NearFrom["tweak"] = read;
 						if (c.W.Any(w => w is "kapat" or "kaldir") || c.Find("turn off") >= 0 || c.Find("take off") >= 0) c.Set("off", true);
 					}

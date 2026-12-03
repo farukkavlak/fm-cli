@@ -311,6 +311,22 @@ internal static partial class Program
 		call.Args["value"] = $"#{m.No}";
 	}
 
+	/// <summary>
+	/// The rest of an instruction's options in the game's own order (instruction, then option), easier to look through;
+	/// tweaks as read, the nearest first.
+	/// </summary>
+	private static List<string> Ordered(Nl.Router.Call call, List<string> rest) => OptionOf(call) is { } kind
+		? [.. rest.OrderBy(id => Nl.Meanings.Of(kind, id)?.GroupNo ?? long.MaxValue).ThenBy(id => Nl.Meanings.Of(kind, id)?.No ?? long.MaxValue)]
+		: rest;
+
+	/// <summary>A row of the rest typed by its id (the game's, as /meanings and the tweaks name them), as a script picks one.</summary>
+	private static Ui.RowSaid RowById(List<string> ids) => (string line, out int? row) =>
+	{
+		var at = ids.FindIndex(id => id.Equals(line.Trim(), StringComparison.OrdinalIgnoreCase));
+		row = at >= 0 ? at : null;
+		return at >= 0;
+	};
+
 	/// <summary>A value picked among a few shown: noted when the reader said which words it read them from.</summary>
 	private static void PickedValue(Nl.Router.Call call, string name, string id, string shown)
 	{
@@ -544,31 +560,64 @@ internal static partial class Program
 			var choices = call.Near.TryGetValue(name, out var few) ? few : schema?["enum"] is JsonArray e ? e.Select(c => c!.GetValue<string>()).ToList() : [];
 			if (choices.Count > 0)
 			{
-				var shown = choices.Select(c => call.Tool == "fm_tweak" && name == "tweak" ? TweakWord(c)
+				string Show(string c) => call.Tool == "fm_tweak" && name == "tweak" ? TweakWord(c)
 					: few != null && OptionOf(call) is { } kind && Nl.Meanings.Of(kind, c) is { } m ? $"{m.GroupName}: {m.Name}"
-					: ChoiceText(call.Tool, name, c)).ToList();
+					: ChoiceText(call.Tool, name, c);
+				var shown = choices.Select(Show).ToList();
+				// the rest of the kind, after the few shown: the one meant may not be among them, and a pick there is
+				// learned like one of the few, so the same words have it first the next time
+				var more = few != null && call.More.TryGetValue(name, out var rest) && rest.Count > 0 ? Ordered(call, rest) : null;
+				var rows = more != null ? [.. shown, L("More…")] : shown;
 				// the menu takes its number, its words or the arrows; a sentence that is none of them is the next line
 				if (Ui.Interactive)
 				{
-					if (Ui.Ask(question, shown, cancel: L("None")) is not { } row) return false;
-					call.Args[name] = choices[row];
-					PickedValue(call, name, choices[row], shown[row]);
+					// one of the rest typed here by its id or its words is taken as well: rows after the cancel row
+					var restSaid = more?.Select(Show).ToList();
+					Ui.RowSaid? ofRest = more == null ? null : (string line, out int? to) =>
+					{
+						var t = line.Trim();
+						var j = more.FindIndex(id => id.Equals(t, StringComparison.OrdinalIgnoreCase)) is var k and >= 0 ? k
+							: restSaid!.FindIndex(w => Nl.Text.Fold(w) == Nl.Text.Fold(t));
+						var i = choices.FindIndex(id => id.Equals(t, StringComparison.OrdinalIgnoreCase));
+						to = i >= 0 ? i : j >= 0 ? choices.Count + 1 + j : null;
+						return to != null;
+					};
+					if (Ui.Ask(question, rows, cancel: L("None"), rowSaid: ofRest) is not { } row) return false;
+					var (list, words) = (choices, shown);
+					if (row > choices.Count && more != null)
+						(list, words, row) = (more, restSaid!, row - choices.Count - 1);
+					else if (row == choices.Count && more != null)
+					{
+						(list, words) = (more, [.. more.Select(Show)]);
+						if (Ui.Ask(question, words, cancel: L("None"), rowSaid: RowById(list)) is not { } other) return false;
+						row = other;
+					}
+					call.Args[name] = list[row];
+					PickedValue(call, name, list[row], words[row]);
 					continue;
 				}
+				var (all, said) = (choices, shown);
 				Console.WriteLine(question);
-				for (var i = 0; i < choices.Count; i++) Console.WriteLine($"  {i + 1}. {shown[i]}");
-				Console.Write(L($"Which one (1-{choices.Count}, Enter: none)? "));
+				for (var i = 0; i < rows.Count; i++) Console.WriteLine($"  {i + 1}. {rows[i]}");
+				Console.Write(L($"Which one (1-{rows.Count}, Enter: none)? "));
 				var typed = TestMarks.ReadLine("which")?.Trim() ?? "";
-				var at = int.TryParse(typed, out var n) && n >= 1 && n <= choices.Count ? n - 1
-					: choices.FindIndex(c => c.Equals(typed, StringComparison.OrdinalIgnoreCase)) is var i2 and >= 0 ? i2
-					: shown.FindIndex(c => Nl.Text.Fold(c) == Nl.Text.Fold(typed));
+				if (more != null && int.TryParse(typed, out var asked) && asked == rows.Count)
+				{
+					(all, said) = (more, [.. more.Select(Show)]);
+					for (var i = 0; i < all.Count; i++) Console.WriteLine($"  {i + 1}. {said[i]}");
+					Console.Write(L($"Which one (1-{all.Count}, Enter: none)? "));
+					typed = TestMarks.ReadLine("which")?.Trim() ?? "";
+				}
+				var at = int.TryParse(typed, out var n) && n >= 1 && n <= all.Count ? n - 1
+					: all.FindIndex(c => c.Equals(typed, StringComparison.OrdinalIgnoreCase)) is var i2 and >= 0 ? i2
+					: said.FindIndex(c => Nl.Text.Fold(c) == Nl.Text.Fold(typed));
 				if (at < 0)
 				{
 					AnotherLine(typed);
 					return false;
 				}
-				call.Args[name] = choices[at];
-				PickedValue(call, name, choices[at], shown[at]);
+				call.Args[name] = all[at];
+				PickedValue(call, name, all[at], said[at]);
 				continue;
 			}
 			// a player the sentence did not name: the one last named in this session is offered ("bu

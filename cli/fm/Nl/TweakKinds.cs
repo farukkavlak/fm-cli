@@ -16,16 +16,19 @@ internal static class TweakKinds
 	internal static readonly HashSet<string> Own = ["KeepItSimple", "MakeSomethingHappen", "ExpressYourself", "StickToThePlan", "EngageYourOpponent", "EaseOff"];
 
 	/// <summary>How many are asked between.</summary>
-	private const int Shown = 3;
+	internal const int Shown = 3;
 
-	/// <summary>The tweaks near alike, the nearest first; none when none is asked ("hangi ince ayarlar var").</summary>
+	/// <summary>
+	/// Every tweak of the kind (the player's own or the team's), the nearest first: the first <see cref="Shown"/> are asked
+	/// between, the rest offered after them; none when none is asked ("hangi ince ayarlar var").
+	/// </summary>
 	public static (List<string> Near, string? Player, string Text) Read(Ctx c)
 	{
 		if (Current is not { } kinds) return ([], null, "");
 		var (text, player) = WithoutPlayer(c);
 		var ranked = kinds.Rank(text, k => k == "-" || Own.Contains(k) == (player != null));
 		if (ranked.Count < 2 || ranked[0].Kind == "-") return ([], player, text);
-		return ([.. ranked.Where(r => r.Kind != "-").Take(Shown).Select(r => r.Kind)], player, text);
+		return ([.. ranked.Where(r => r.Kind != "-").Select(r => r.Kind)], player, text);
 	}
 
 	/// <summary>

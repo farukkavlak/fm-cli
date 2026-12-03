@@ -79,13 +79,16 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
     asked and refused by name, TR + EN 2/2
   - [x] Handed over by number (`tactic pi Hrelja #3 #22`, `tactic instructions #21 #1345339954`), as names differ by language
     and save ("Shots" / "Shooting"); both commands take `#n`. Read back TR + EN 2/2, an unknown number lists the options
-  - [ ] Live (`tests/live/squad.toml` T233): EN 2/2. TR 0/1: the pick ran by number and was set, but the three shown for
+  - [x] Live (`tests/live/squad.toml` T233): TR + EN 2/2 with `More…` (3 Dec). Before it, TR 0/1: the pick ran by number and was set, but the three shown for
     "Hrelja ceza sahasına daha fazla koşu atsın" held no Forward Runs (Dribble More, Shoot Less, Shoot More): understanding,
     left to T235 or the general model. With the shipped examples (3 Dec) still TR 0/1: no model reaches this sentence offline
     either (router: Dribble More, Shoot Less, Shoot More; general: box sides). Examples with the generator's names taken out:
     TR same, EN 11 → 8, not kept. 1324 more TR sentences from two strong models (`deepseek-v4-pro`, `qwen4-max`,
     `tests/nl/gen/strong-tr.jsonl`, no exam copy): TR still 7/18, the runs sentence still missed, not kept.
     The router model's limit for this reader; next is the general model (Faruk decides) or the sentence left open
+  - [x] `More…` after the few shown (instructions and tweaks): the rest of the kind, instructions in the game's order; a pick
+    there is learned like one of the few, so the same words show it first next time. Any of them also taken by its id at the
+    first menu. Live T233 (picked by id, then first by itself) TR + EN 2/2; `More…` row, a pick there, and leaving it TR + EN 1/1
   - [ ] Each phrase list (`TweakIds`, `PlayerInstructions`, `TeamInstructions`, terms…) goes only where the new way beats it
     on the same tests, TR + EN
 - [ ] T236 Played by talking for 3–5 days (Faruk), every sentence logged: then where it got stuck, read together

@@ -20,6 +20,9 @@ internal static partial class Router
 
 		/// <summary>The words each <see cref="Near"/> list was read from.</summary>
 		public Dictionary<string, string> NearFrom { get; init; } = [];
+
+		/// <summary>The rest of a <see cref="Near"/> list's kind, offered after it.</summary>
+		public Dictionary<string, List<string>> More { get; init; } = [];
 	}
 
 	public sealed record Result(List<Call> Calls, List<(string Tool, double Score)> Others);
@@ -171,7 +174,7 @@ internal static partial class Router
 			ctx.Ask(need);
 		foreach (var (_, when, unless, need) in Needs.Where(n => n.Tool == tool))
 			if (ctx.Args.ContainsKey(when) && (unless is null || !ctx.Args.ContainsKey(unless))) ctx.Ask(need);
-		return new Call(tool, ctx.Args, ctx.Asks, score) { Near = ctx.Near, NearFrom = ctx.NearFrom };
+		return new Call(tool, ctx.Args, ctx.Asks, score) { Near = ctx.Near, NearFrom = ctx.NearFrom, More = ctx.More };
 	}
 
 	/// <summary>
