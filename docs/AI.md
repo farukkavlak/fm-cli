@@ -64,9 +64,10 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
     tried live. Offline on T232 with the game's words alone: the right one among those shown TR 4/20, EN 4/20 (router model)
   - [ ] `instruction-answers.tsv` filled from T235 where it helps; if still weak, the general model (`paraphrase-multilingual-mpnet`,
     ~300 MB more) for this reader: Faruk decides
-  - [ ] Live (`tests/live/squad.toml` T233): read, offered and mapped right (talk log); but `tactic pi` itself fails on Forward
-    Runs ("the game did not take the change", direct too, while Shots and Dribbling take), and its instruction names differ
-    by language ("Shots" in TR, "Shooting" in EN): take instructions and options by number, then run the test again
+  - [ ] Live (`tests/live/squad.toml` T233): read, offered and mapped right (talk log). `tactic pi` offered settings the role
+    shuts (Make More Runs for a Centre Forward): fixed, the shut ones are read for the group asked and refused by name, TR + EN 2/2.
+    Left: instruction names differ by language ("Shots" in TR, "Shooting" in EN): take instructions and options by number,
+    then run the test again
   - [ ] Each phrase list (`TweakIds`, `PlayerInstructions`, `TeamInstructions`, terms…) goes only where the new way beats it
     on the same tests, TR + EN
 - [ ] T236 Played by talking for 3–5 days (Faruk), every sentence logged: then where it got stuck, read together

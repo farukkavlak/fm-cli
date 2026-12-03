@@ -92,13 +92,20 @@ internal static partial class Program
 			return 1;
 		}
 		// Some settings are not on offer to every role ("Cut Inside" for a centre-back), as on the card.
-		var open = group.Options.Where(o => !now[group.Id].Disabled.Contains(o.Id)).ToList();
+		// They are read only when one group is asked alone: the reading above asked them all.
+		var disabled = (await PlayerInstructionsNow(index, [group])).GetValueOrDefault(group.Id)?.Disabled ?? [];
+		var open = group.Options.Where(o => !disabled.Contains(o.Id)).ToList();
 		var choices = open.Select(o => o.Name).ToList();
 
 		string choice;
 		if (words.Count > 2)
 		{
-			if (Choose(choices, string.Join(" ", words.Skip(2)), name) is not { } picked) return 1;
+			if (Choose(group.Options.Select(o => o.Name).ToList(), string.Join(" ", words.Skip(2)), name) is not { } picked) return 1;
+			if (!choices.Contains(picked))
+			{
+				Console.Error.WriteLine(L($"{name}: {Shown(picked)} is not open to this role{(slot.Role.Length > 0 ? $" ({(group.WithBall ? slot.Role : slot.RoleWithoutBall)})" : "")}. Options: {string.Join(" · ", choices.Select(Shown))}"));
+				return 1;
+			}
 			choice = picked;
 		}
 		else if (Ui.Interactive && !dry)
