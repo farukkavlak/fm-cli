@@ -111,7 +111,7 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
     never a name (was: name "kulubu")
   - [x] The rules' one call with a cue of its own (score 3+) goes first among those an unsure model offers. Held set, the
     right command first: 401 → 411 of 455 (threshold picked there); final set: 221 → 232 of 264.
-    `FM_NL_OFFERED=1 fm __route --model …` prints what is shown
+    `tools/nl-offered.py` measures what is shown
   - [ ] Adding the rules' call when the model left it out ("haggle over X" offers sub, player, pi): final set +1 right,
     +4 of 43 chat sentences shown something. Not kept
   - [x] One held sentence no longer split: "… sonra kulübe genel bakış" was board request + player "kulube" (right by luck
