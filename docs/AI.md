@@ -83,7 +83,9 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
     "Hrelja ceza sahasına daha fazla koşu atsın" held no Forward Runs (Dribble More, Shoot Less, Shoot More): understanding,
     left to T235 or the general model. With the shipped examples (3 Dec) still TR 0/1: no model reaches this sentence offline
     either (router: Dribble More, Shoot Less, Shoot More; general: box sides). Examples with the generator's names taken out:
-    TR same, EN 11 → 8, not kept
+    TR same, EN 11 → 8, not kept. 1324 more TR sentences from two strong models (`deepseek-v4-pro`, `qwen4-max`,
+    `tests/nl/gen/strong-tr.jsonl`, no exam copy): TR still 7/18, the runs sentence still missed, not kept.
+    The router model's limit for this reader; next is the general model (Faruk decides) or the sentence left open
   - [ ] Each phrase list (`TweakIds`, `PlayerInstructions`, `TeamInstructions`, terms…) goes only where the new way beats it
     on the same tests, TR + EN
 - [ ] T236 Played by talking for 3–5 days (Faruk), every sentence logged: then where it got stuck, read together
