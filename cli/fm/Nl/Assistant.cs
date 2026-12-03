@@ -301,15 +301,14 @@ internal static partial class Program
 	} : null;
 
 	/// <summary>
-	/// An option picked by the game's id becomes the command's own words for it: the instruction and the option, found by
-	/// their numbers in the tactic's data (T233). Left as it is when the catalogue does not hold it: the command says so.
+	/// An option picked by the game's id is handed to the command by the instruction's and the option's numbers in the
+	/// tactic's data ("#3" "#22"): names differ by language and save, the numbers do not (T233).
 	/// </summary>
 	private static void OptionWords(Nl.Router.Call call)
 	{
 		if (OptionOf(call) is not { } kind || call.Args["value"]?.GetValue<string>() is not { } id || Nl.Meanings.Of(kind, id) is not { } m) return;
-		if (InstructionWords(kind == Nl.Meanings.Player, m.GroupNo, m.No) is not { } words) return;
-		call.Args["name"] = words.Name;
-		call.Args["value"] = words.Value;
+		call.Args["name"] = $"#{m.GroupNo}";
+		call.Args["value"] = $"#{m.No}";
 	}
 
 	/// <summary>A value picked among a few shown: noted when the reader said which words it read them from.</summary>

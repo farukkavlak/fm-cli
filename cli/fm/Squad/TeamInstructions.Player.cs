@@ -82,8 +82,12 @@ internal static partial class Program
 			return 0;
 		}
 
-		if (Choose(groups.Select(g => g.Name).ToList(), words[1], spot) is not { } named) return 1;
-		var group = groups.First(g => g.Name == named);
+		var group = ByNumber(groups, g => g.Id, words[1]);
+		if (group == null)
+		{
+			if (Choose(groups.Select(g => g.Name).ToList(), words[1], spot) is not { } named) return 1;
+			group = groups.First(g => g.Name == named);
+		}
 		var name = $"{spot} · {Shown(group.Name)}";
 		var current = Setting(group);
 		if (Fixed(group))
@@ -100,7 +104,8 @@ internal static partial class Program
 		string choice;
 		if (words.Count > 2)
 		{
-			if (Choose(group.Options.Select(o => o.Name).ToList(), string.Join(" ", words.Skip(2)), name) is not { } picked) return 1;
+			var typed = string.Join(" ", words.Skip(2));
+			if ((ByNumber(group.Options, o => o.Id, typed) is { Name: { } byId } ? byId : Choose(group.Options.Select(o => o.Name).ToList(), typed, name)) is not { } picked) return 1;
 			if (!choices.Contains(picked))
 			{
 				Console.Error.WriteLine(L($"{name}: {Shown(picked)} is not open to this role{(slot.Role.Length > 0 ? $" ({(group.WithBall ? slot.Role : slot.RoleWithoutBall)})" : "")}. Options: {string.Join(" · ", choices.Select(Shown))}"));

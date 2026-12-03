@@ -35,6 +35,14 @@ internal static partial class Program
 	private static Task AskInstructionWords(List<TeamInstruction> catalogue) =>
 		GameWords.Ask(Fm, [.. catalogue.Select(i => i.Name), .. catalogue.SelectMany(i => i.Options.Select(o => o.Name))]);
 
+	/// <summary>
+	/// An instruction or a setting by the game's own number ("#22"), the same in every language and save: how the
+	/// language layer hands over a choice it read by id (T233). Default when it is not one of them: the name is tried, and
+	/// the options are listed.
+	/// </summary>
+	private static T? ByNumber<T>(IEnumerable<T> items, Func<T, long> id, string word) =>
+		word.StartsWith('#') && long.TryParse(word[1..], out var n) ? items.SingleOrDefault(i => id(i) == n) : default;
+
 	private static async Task<int> TacticInstructions(List<string> words, bool oop, bool dry, bool refresh)
 	{
 		if (!await Fm.InGame())
@@ -93,16 +101,20 @@ internal static partial class Program
 		// "Final Third/Dribbling" was how the screen's two Dribbling cells were told apart; it is one setting.
 		var asked = words[0];
 		if (asked.IndexOf('/') is var slash and > 0) asked = asked[(slash + 1)..];
-		var names = catalogue.Select(i => i.Name).ToList();
-		if (Choose(names, asked.Trim(), L("Instruction")) is not { } named) return 1;
-		var target = catalogue.First(i => i.Name == named);
+		var target = ByNumber(catalogue, i => i.Id, asked.Trim());
+		if (target == null)
+		{
+			if (Choose(catalogue.Select(i => i.Name).ToList(), asked.Trim(), L("Instruction")) is not { } named) return 1;
+			target = catalogue.First(i => i.Name == named);
+		}
 		var current = Setting(target);
 		var choices = target.Options.Select(o => o.Name).ToList();
 
 		string choice;
 		if (words.Count > 1)
 		{
-			if (Choose(choices, string.Join(" ", words.Skip(1)), Shown(target.Name)) is not { } picked) return 1;
+			var typed = string.Join(" ", words.Skip(1));
+			if ((ByNumber(target.Options, o => o.Id, typed) is { Name: { } byId } ? byId : Choose(choices, typed, Shown(target.Name))) is not { } picked) return 1;
 			choice = picked;
 		}
 		else if (Ui.Interactive && !dry)
