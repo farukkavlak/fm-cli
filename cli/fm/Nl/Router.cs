@@ -123,7 +123,13 @@ internal static partial class Router
 	{
 		if (r.Calls.Count < 2) return false;
 		if (new Text(text).Words.Any(w => Strong.Contains(w))) return true;
-		if (tools.FirstOrDefault() is not { Weight: >= Unsure } top) return true;
+		var top = tools.FirstOrDefault();
+		if (top.Weight < Unsure)
+		{
+			// unsure of the whole: each part has to be near its own call ("presi artırın, rakibi rahat bırakmayalım" is no player)
+			var halves = Parts(text);
+			return halves.Count != r.Calls.Count || halves.Zip(r.Calls).All(pc => near.Candidates(pc.First.Text, null).Take(3).Any(c => c.Tool == pc.Second.Tool));
+		}
 		// The pick is one part's tool: the other parts are asks of their own, unless they only read and the pick,
 		// read from the whole sentence, has arguments its own part does not ("stoper lazım, 25 yaş altı, 1 milyona kadar").
 		if (r.Calls.Where(c => c.Tool == top.Tool).ToList() is { Count: > 0 } own)

@@ -139,6 +139,12 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
     a start ~5 min slower; "no such player" at match day; "no message has '<subject>'" right after another reply
 - [ ] T223 Readable output: `health` injured and tired tables not seen live
 - [ ] T229 The split rule counted again on sentences it has not seen; `captains` answering the game's "are you sure" itself (Faruk decides)
+  - [x] Counted on T232 (100 sentences, in a match, 3 Dec): 6 split, 5 with a wrong part, all from a reason after a comma
+    and a word taken for a name ("artırın", "dont", "önde", "percent"). Reads only, or asked first: none ran unasked
+  - [x] An unsure model no longer lets a split pass unchecked: each part has to be near its own call. On T232: 3 of the
+    wrong splits now offer instructions / tweaks; 2 went to commands a match refuses anyway. Base set unchanged
+    (multi 46.4%), held and final shown unchanged
+  - [ ] Words taken for a name: an imperative ("artırın"), "dont", "önde", "percent"
 - [ ] T206 Club nicknames fans use that the game does not have ("cimbom")
 - [ ] T208 Anthropic's own API (no key to test with)
 - [ ] T209 A plan sometimes has a step for what already holds (shown as "already so")
