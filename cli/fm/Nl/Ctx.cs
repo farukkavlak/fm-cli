@@ -77,6 +77,8 @@ internal sealed partial class Ctx(Text text, string? tool = null)
 		{
 			var found = w switch
 			{
+				// a name alone as the whole cue: one of common words only ("dont", "önde") is no one to ask about
+				"#name" when words.Length == 1 => Names().Where(n => n.Name.Split(' ').Any(x => !IsCommon(x) || Ours(x))).Select(n => n.At).Where(i => i >= at).DefaultIfEmpty(-1).First(),
 				"#name" => Names().Select(n => n.At).Where(i => i >= at).DefaultIfEmpty(-1).First(),
 				"#pos" => Positions().Select(p => p.At).Where(i => i >= at).DefaultIfEmpty(-1).First(),
 				"#num" => Nums().Select(n => n.At).Where(i => i >= at).DefaultIfEmpty(-1).First(),

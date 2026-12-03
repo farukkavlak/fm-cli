@@ -144,7 +144,9 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
   - [x] An unsure model no longer lets a split pass unchecked: each part has to be near its own call. On T232: 3 of the
     wrong splits now offer instructions / tweaks; 2 went to commands a match refuses anyway. Base set unchanged
     (multi 46.4%), held and final shown unchanged
-  - [ ] Words taken for a name: an imperative ("artırın"), "dont", "önde", "percent"
+  - [x] Words taken for a name ("dont", "önde", "percent"): a name alone as a whole cue (`#name`) counts only with an uncommon
+    word or a save player's. T232 splits 6 → 1; recall@3 held 95.7 → 95.9%, final 91.8 → 92.2%; top-1 and shown unchanged
+  - [ ] "artırın" (an imperative, not a common word) still reads as a name
 - [ ] T206 Club nicknames fans use that the game does not have ("cimbom")
 - [ ] T208 Anthropic's own API (no key to test with)
 - [ ] T209 A plan sometimes has a step for what already holds (shown as "already so")
