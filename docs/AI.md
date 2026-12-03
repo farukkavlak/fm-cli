@@ -40,13 +40,15 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
 - [x] T230 The game's choices as the arguments: `/meanings` (176 choices by id, TR + EN, menu / game / tactics alike);
   the CLI reads it once per game language (`Nl.Meanings`), kept in `~/.config/fm-cli/meanings/<language>.json`
 - [x] T232 Faruk's exam: 50 sentences, Turkish, with everyday English (`tests/nl/fresh/2026-12-03-faruk.tsv`), labelled before measuring
-- [ ] T231 A small local model picks among the game's choices (1–3B, optional download, free, no key)
-  - [ ] Candidates: the 8 nearest by the game's own words, with a general multilingual model (`paraphrase-multilingual-mpnet`),
-    not the router's. Measured on T232: the right one among 8 for TR 15/20, EN 17/20 (router model: far worse)
-  - [ ] Given the sentence and the 8 (names + descriptions from `/meanings`), it picks one or says none
-  - [ ] Showing the options and letting the user pick is fine (Faruk, 3 Dec): the bar is the one meant among those shown ≥80%,
-    run unasked and wrong ~0, <2 s on this Mac. Measured on T232 and the fresh exams (`2026-12-02-inmatch`, `-dribble`, `-style`)
-  - [ ] Fails the bar: said plainly; free play stays at common sentences plus "did you mean"
+- [ ] T231 A small local model picks among the game's choices: measured 3 Dec, FAILS the bar (kept for a later model)
+  - Candidates: the 8 nearest by the game's own words (`paraphrase-multilingual-mpnet`, not the router's model); a save
+    player named → only player choices, else only the team's. The right one among 8: T232 TR 14/20, EN 17/20; in-match tweaks
+    (`2026-12-02-inmatch`) TR 11/24, EN 18/20
+  - Picker (qwen2.5 3B, llama3.2 3B, qwen3 1.7B via Ollama): the right group first at best T232 TR 11/20, EN 14/20,
+    in-match tweaks 5/24 and 4/20. Never says "none" (0/6 sentences that are no choice). 3–4.5 s with the game open (8 GB Mac)
+  - Bar was: the one meant among those shown ≥80%, run unasked and wrong ~0, <2 s
+  - [ ] Try again with a newer small model or the user's cloud key (smart mode) before T233
+  - Script: `~/.cache/fm-cli/genexp/llm2.py` (to move into `tools/` if it is used again)
 - [ ] T234 The user's picks teach it: a choice picked for a sentence is kept as that user's example, by the game's id, and comes
   first the next time; data, not code (`fm learned` shows and removes them)
 - [ ] T235 Example sentences from several models (`tools/nl-gen.py`, checked by another model with `tools/nl-check.py`)
