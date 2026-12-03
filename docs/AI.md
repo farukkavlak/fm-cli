@@ -64,8 +64,15 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
     tried live. Offline on T232 with the game's words alone: the right one among those shown TR 4/20, EN 4/20 (router model)
   - [ ] `instruction-answers.tsv` filled from T235 where it helps; if still weak, the general model (`paraphrase-multilingual-mpnet`,
     ~300 MB more) for this reader: Faruk decides
+  - [ ] Live (`tests/live/squad.toml` T233): read, offered and mapped right (talk log); but `tactic pi` itself fails on Forward
+    Runs ("the game did not take the change", direct too, while Shots and Dribbling take), and its instruction names differ
+    by language ("Shots" in TR, "Shooting" in EN): take instructions and options by number, then run the test again
   - [ ] Each phrase list (`TweakIds`, `PlayerInstructions`, `TeamInstructions`, terms…) goes only where the new way beats it
     on the same tests, TR + EN
+- [ ] T236 Played by talking for 3–5 days (Faruk), every sentence logged: then where it got stuck, read together
+  - [x] `~/.config/fm-cli/talk-log.jsonl`: time, in a match, the sentence, what was read (calls, options, near values), picks,
+    each command with its code and the start of its answer; the test tool's sentences kept apart; `tools/talk-report.py`
+  - [ ] The days played, then the report read together; its sentences become the next exam
 - Known sentences for the exam, not to be patched one by one: "koşar, bekin üstüne git", "conti stop overplaying it, release it
   early", "take your foot off the gas", "park the bus", "ücreti olsun", "let the assistant pick the squad list and send it"
 

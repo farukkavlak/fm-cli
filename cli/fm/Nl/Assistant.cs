@@ -59,6 +59,18 @@ internal static partial class Program
 	/// <param name="tried">the line was run as the command it starts with, and that did not understand it</param>
 	public static async Task<int> Understand(string sentence, Func<string[], Task<int>> execute, bool tried = false)
 	{
+		// every sentence and what came of it is kept for looking back (T236)
+		Nl.TalkLog.Begin(sentence, tried);
+		var code = 1;
+		try
+		{
+			return code = await UnderstandSentence(sentence, words => Nl.TalkLog.Ran(words, execute), tried);
+		}
+		finally { Nl.TalkLog.End(code, inMatch); }
+	}
+
+	private static async Task<int> UnderstandSentence(string sentence, Func<string[], Task<int>> execute, bool tried)
+	{
 		if (Model() is not { } model)
 		{
 			Console.Error.WriteLine(L($"unknown command: {sentence.Split(' ')[0]} — for the commands: `help`"));
@@ -75,11 +87,13 @@ internal static partial class Program
 		var seen = NameFit.StandIn(sentence, known);
 		var shut = await ShutNow();
 		var understood = Nl.Router.Understand(sentence, model, seen, shut);
+		Nl.TalkLog.Read(understood);
 		// smart mode: the cloud model the user set up, asked only when the router is not sure
 		if (understood.Calls.Count == 0 && Cloud.Current() is { } cloud)
 		{
 			Console.WriteLine(Dim(L($"Not sure; asking {cloud.Model}…")));
 			understood = await Nl.Router.AskCloud(sentence, model, seen, cloud, understood) ?? understood;
+			Nl.TalkLog.Read(understood);
 		}
 		if (understood.Calls.Count == 0 && understood.Options.Count == 0)
 		{
@@ -111,6 +125,7 @@ internal static partial class Program
 		if (calls.Count == 0)
 		{
 			(var pick, var own, byEnter) = Choose(understood.Options, known);
+			Nl.TalkLog.Picked(own != null ? $"typed: {string.Join(' ', own)}" : pick != null ? $"command: {pick.Tool}{(byEnter ? " (Enter)" : "")}" : "command: none");
 			if (own != null) return await RunInstead(own, understood, seen ?? sentence, sentence, execute);
 			if (pick == null) return NothingRun;
 			calls = [pick];
@@ -300,6 +315,7 @@ internal static partial class Program
 	/// <summary>A value picked among a few shown: noted when the reader said which words it read them from.</summary>
 	private static void PickedValue(Nl.Router.Call call, string name, string id, string shown)
 	{
+		Nl.TalkLog.Picked($"{name}: {id}");
 		if (call.Near.ContainsKey(name) && call.NearFrom.TryGetValue(name, out var from) && from.Length > 0)
 			valuePicks.Add((name, id, shown, from));
 	}

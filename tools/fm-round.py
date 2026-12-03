@@ -1165,6 +1165,8 @@ def run(args):
     # in a file of the round's own, so the player's learned.json is not touched.
     os.environ.setdefault("FM_AI_OFF", "1")
     os.environ["FM_LEARNED"] = str(pathlib.Path(tempfile.mkdtemp(prefix="fm-round-")) / "learned.json")
+    # the sentences a round types are kept in a log of its own, not in the player's (T236)
+    os.environ["FM_TALK_LOG"] = str(pathlib.Path(os.environ["FM_LEARNED"]).with_name("talk-log.jsonl"))
     tests = load_list(args.list)
     if args.only:
         wanted = set(args.only.split(","))
@@ -1589,6 +1591,8 @@ def hunt_dry(args):
 
 
 def main():
+    # whatever this tool types is not the player's talking (T236); run() gives a round its own log
+    os.environ.setdefault("FM_TALK_LOG", "off")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="what", required=True)
     sub.add_parser("scenarios").set_defaults(go=scenarios)
