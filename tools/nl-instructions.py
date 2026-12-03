@@ -7,7 +7,7 @@ name, full), then with the game's description added. Printed: the right one firs
 
 Needs the router model (~/.cache/fm-cli/nl/model) and paraphrase-multilingual-mpnet-base-v2 in the Hugging Face cache:
 HF_HUB_OFFLINE=1 ~/.cache/fm-cli/nl-venv/bin/python tools/nl-instructions.py [-v] [--examples tests/nl/gen/fast.jsonl]
-(-v: the misses; --examples: also each choice with the generated sentences beside its words)
+(-v: the misses; --examples: also each choice with the generated sentences beside its words; a .tsv is read as shipped)
 """
 import json, os, sys
 import numpy as np, torch, onnxruntime as ort
@@ -62,7 +62,9 @@ extra = {"turkish": [("Hrelja ceza sahasına daha fazla koşu atsın", "PI_GET_F
          "english": [("Hrelja should make more runs into the box", "PI_GET_FORWARD_OFTEN|PI_ATTACK_FRONT_ZONE")]}
 NAMES.add("hrelja")
 EX = sys.argv[sys.argv.index("--examples") + 1] if "--examples" in sys.argv else None
-gen = [json.loads(l) for l in open(EX, encoding="utf-8")] if EX else []
+# a .tsv: the shipped file (id, tab, sentence), both languages read together, as InstructionKinds reads it
+gen = ([{"id": a, "text": b, "language": "any"} for a, b in (l.rstrip("\n").split("\t") for l in open(EX, encoding="utf-8") if l.strip() and not l.startswith("#"))]
+       if EX and EX.endswith(".tsv") else [json.loads(l) for l in open(EX, encoding="utf-8")] if EX else [])
 for lang in ("turkish", "english"):
     ms = [m for m in json.load(open(os.path.expanduser(f"~/.config/fm-cli/meanings/{lang}.json"))) if m["Kind"] in ("player", "team") and not reset(m)]
     ids = {m["Id"] for m in ms}
@@ -75,7 +77,7 @@ for lang in ("turkish", "english"):
             if form == "+desc":
                 t += [d for d in m["Description"].split(" | ") if d]
             if form == "+examples":
-                t += [r["text"] for r in gen if r["language"] == lang and r["id"] == m["Id"]]
+                t += [r["text"] for r in gen if r["language"] in (lang, "any") and r["id"] == m["Id"]]
             texts += t; owner += [m["Id"]] * len(t)
         for mname, emb in (("router", router), ("general", general)):
             E = emb(texts)

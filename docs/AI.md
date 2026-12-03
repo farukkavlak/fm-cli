@@ -64,7 +64,10 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
   - [ ] `tactic pi` / `tactic instructions` values asked among the 3 nearest choices (from `/meanings`), like tweaks; the pick
     learned (T234). Written (`Nl.InstructionKinds`, numbers from `/meanings` mapped to the command's catalogue by id), not yet
     tried live. Offline on T232 with the game's words alone: the right one among those shown TR 4/20, EN 4/20 (router model)
-  - [ ] `instruction-answers.tsv` filled from T235 where it helps; if still weak, the general model (`paraphrase-multilingual-mpnet`,
+  - [x] `instruction-answers.tsv` filled from T235 (3867 sentences, player and team instructions, both languages in one file).
+    Measured as shipped (`tools/nl-instructions.py --examples cli/fm/Nl/instruction-answers.tsv`), router model, in 3:
+    TR 3 → 7, EN 6 → 11 (/18)
+  - [ ] Still weak in TR: if still weak, the general model (`paraphrase-multilingual-mpnet`,
     ~300 MB more) for this reader: Faruk decides
   - [x] Measured 3 Dec (`tools/nl-instructions.py`): 18 instruction sentences a language (T232 + the live one), right one
     among the 3 shown. Router model TR 3, EN 6; general model TR 5, EN 8; general with the game's descriptions TR 7, EN 9.
