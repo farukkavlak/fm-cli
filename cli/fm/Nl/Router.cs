@@ -317,6 +317,10 @@ internal static partial class Router
 			var embedder = new Embedder(model);
 			ListKinds.Current = new ArgKinds(embedder, "list-answers.tsv", model);
 			TweakKinds.Current = new ArgKinds(embedder, "tweak-answers.tsv", model);
+			// --meanings LANGUAGE: the game's choices as kept for that language (InstructionKinds reads them)
+			if (Opt("--meanings") is { } language) Meanings.Use(Meanings.Kept(language));
+			InstructionKinds.Embedder = embedder;
+			InstructionKinds.CacheDir = model;
 			AmountKinds.Current = new ArgKinds(embedder, "amount-answers.tsv", model, AmountKinds.Masked);
 			var near = new Neighbours(embedder, Neighbours.Examples(Opt("--cases") ?? "tests/nl", withHeld: false), model);
 			// tools/nl-learn.py: sentences taught as if the user had picked them
@@ -366,6 +370,7 @@ internal static partial class Router
 						["effects"] = new JsonArray([.. u.Calls.Select(c => (JsonNode)$"{c.Tool} {Mcp.EffectOf(c.Tool, c.Args)} {c.Args.ToJsonString()}")]),
 						["options"] = new JsonArray([.. u.Options.Select(x => (JsonNode)$"{x.Call.Tool} {x.Weight:0.00}")]),
 						["near"] = new JsonArray([.. u.Calls.Concat(u.Options.Select(x => x.Call)).Take(1).SelectMany(c => c.Near.TryGetValue("tweak", out var n) ? n : []).Select(n => (JsonNode)n)]),
+						["options_near"] = new JsonArray([.. u.Calls.Concat(u.Options.Select(x => x.Call)).Take(1).SelectMany(c => c.Near.TryGetValue("value", out var n) ? n : []).Select(n => (JsonNode)n)]),
 						["near_from"] = u.Calls.Concat(u.Options.Select(x => x.Call)).Take(1).Select(c => c.NearFrom.GetValueOrDefault("tweak")).FirstOrDefault(),
 					};
 				}

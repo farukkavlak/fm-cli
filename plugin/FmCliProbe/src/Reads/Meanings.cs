@@ -28,7 +28,7 @@ internal static class Meanings
 				{
 					var e = options[o];
 					if (e == null) continue;
-					rows.Add(Row("player", group.GroupID.ToString(), e.InstructionID.ToString(),
+					rows.Add(Row("player", group.GroupID.ToString(), e.InstructionID.ToString(), (long)group.GroupID, (long)e.InstructionID,
 						T(group.GroupName), T(e.InstructionTranslation), T(e.FullContextName),
 						Join(T(e.InstructionDescriptionTranslation), e.DescriptionTranslationIDList),
 						e.InstructionProsTranslations, e.InstructionConsTranslations));
@@ -43,7 +43,7 @@ internal static class Meanings
 			{
 				var e = options[o];
 				if (e == null) continue;
-				rows.Add(Row("team", i.InstructionID.ToString(), e.OptionID.ToString(),
+				rows.Add(Row("team", i.InstructionID.ToString(), e.OptionID.ToString(), (long)i.InstructionID, (long)e.OptionID,
 					T(i.NameTranslationID), T(e.NameTranslationID), T(e.FullContextName),
 					Join(T(e.MainDescriptionTranslationID), e.DescriptionTranslationIDList),
 					e.ProsTranslations, e.ConsTranslations));
@@ -53,16 +53,18 @@ internal static class Meanings
 		foreach (var e in UnityEngine.Resources.FindObjectsOfTypeAll<FM.UI.TacticalTweakEntry>())
 		{
 			if (e == null) continue;
-			rows.Add(Row("tweak", "", e.TweakID.ToString(), "", T(e.NameTranslationID), "", T(e.DescriptionTranslationID), null, null));
+			rows.Add(Row("tweak", "", e.TweakID.ToString(), -1, (long)e.TweakID, "", T(e.NameTranslationID), "", T(e.DescriptionTranslationID), null, null));
 		}
 
 		return "[" + string.Join(",\n", rows) + "]\n";
 	}
 
-	private static string Row(string kind, string group, string id, string groupName, string name, string full, string description,
+	/// <param name="groupNo">the instruction's number, as the tactic's data holds it (-1: none)</param>
+	/// <param name="no">the option's number, as the tactic's data holds it</param>
+	private static string Row(string kind, string group, string id, long groupNo, long no, string groupName, string name, string full, string description,
 		Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray<SI.Translation.TranslationID>? pros,
 		Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray<SI.Translation.TranslationID>? cons) =>
-		$"{{\"Kind\": \"{kind}\", \"Group\": \"{Report.Escape(group)}\", \"Id\": \"{Report.Escape(id)}\", \"GroupName\": \"{Report.Escape(groupName)}\", "
+		$"{{\"Kind\": \"{kind}\", \"Group\": \"{Report.Escape(group)}\", \"Id\": \"{Report.Escape(id)}\", \"GroupNo\": {groupNo}, \"No\": {no}, \"GroupName\": \"{Report.Escape(groupName)}\", "
 		+ $"\"Name\": \"{Report.Escape(name)}\", \"Full\": \"{Report.Escape(full)}\", \"Description\": \"{Report.Escape(description)}\", "
 		+ $"\"Pros\": \"{Report.Escape(Join("", pros))}\", \"Cons\": \"{Report.Escape(Join("", cons))}\"}}";
 

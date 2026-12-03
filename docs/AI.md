@@ -60,7 +60,10 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
   - [ ] Kept only if it beats the game's words alone there; never used as an exam
 - [ ] T233 Instructions by the game's words, examples and the user's picks, in place of the phrase lists
   - [ ] `tactic pi` / `tactic instructions` values asked among the 3 nearest choices (from `/meanings`), like tweaks; the pick
-    learned (T234)
+    learned (T234). Written (`Nl.InstructionKinds`, numbers from `/meanings` mapped to the command's catalogue by id), not yet
+    tried live. Offline on T232 with the game's words alone: the right one among those shown TR 4/20, EN 4/20 (router model)
+  - [ ] `instruction-answers.tsv` filled from T235 where it helps; if still weak, the general model (`paraphrase-multilingual-mpnet`,
+    ~300 MB more) for this reader: Faruk decides
   - [ ] Each phrase list (`TweakIds`, `PlayerInstructions`, `TeamInstructions`, terms…) goes only where the new way beats it
     on the same tests, TR + EN
 - Known sentences for the exam, not to be patched one by one: "koşar, bekin üstüne git", "conti stop overplaying it, release it

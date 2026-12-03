@@ -1,0 +1,2 @@
+# Example sentences for the instruction options (T233): an id of /meanings, a tab, a sentence. Read beside the game's own
+# words for each option; filled from tools/nl-gen.py output only where it beats the game's words on the same tests (T235).

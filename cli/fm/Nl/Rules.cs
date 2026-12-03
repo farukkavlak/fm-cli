@@ -10,6 +10,19 @@ namespace FmCli.Nl;
 /// </summary>
 internal static partial class Router
 {
+	/// <summary>
+	/// The value asked between the game's options nearest the sentence (InstructionKinds), by their ids: the call takes the
+	/// instruction's own words once one is picked (Assistant.OptionWords).
+	/// </summary>
+	private static void AskNearestOption(Ctx c, bool player)
+	{
+		var (near, _, read) = InstructionKinds.Read(c, player);
+		if (near.Count == 0) return;
+		c.Ask("value");
+		c.Near["value"] = near;
+		c.NearFrom["value"] = read;
+	}
+
 	public sealed record Rule(string Tool, Cue[] Cues, Action<Ctx>? Args);
 
 	public const string NoTool = "(none)";
@@ -534,6 +547,8 @@ internal static partial class Router
 					c.Set("name", parts[0]);
 					if (parts.Length > 1 && parts[1].Length > 0 && !c.Has("secenek", "choices", "options")) c.Set("value", Steer(c, parts[1]));
 				}
+				// Said in words the list does not know: asked between the game's nearest options (T233)
+				else if (!c.Has("secenek", "choices", "options", "takim talimat", "team instructions")) AskNearestOption(c, player: false);
 				if (c.Has("topsuz talimat", "without the ball")) c.Set("without_ball", true);
 			}),
 		R("fm_tactic_pi", "oyuncu talimat=4; daha cok sut=4; sut atsin=3; bindirme=4; calim=4; prese ciksin=4; tutsun=3; sut secenek=4; shoot more=4; dribble=4; " +
@@ -546,6 +561,8 @@ internal static partial class Router
 					c.Set("name", parts[0]);
 					if (parts.Length > 1 && parts[1].Length > 0 && !c.Has("secenek")) c.Set("value", Steer(c, parts[1]));
 				}
+				// Said in words the list does not know: asked between the game's nearest options (T233)
+				else if (!c.Has("secenek", "choices", "options", "oyuncu talimat", "player instructions")) AskNearestOption(c, player: true);
 			}),
 		R("fm_tactic_pick", "sen sec=4; hizli secim=4; otomatik diz=4; auto pick=5; best xi=4; choose the lineup=4; otomatik sec=4"),
 		R("fm_tactic_player", "#pos #name oynasin=1; oynasin=2.5; gecsin=1.5; baslasin=2.5; ilk 11e girsin=4; #pos #name=2.2; #name #pos=2.2; yedeklerde=3; swap sub=4; slot$=1; " +

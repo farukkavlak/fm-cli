@@ -134,6 +134,7 @@ internal static partial class Program
 			await WithLead(call, sentence);
 			valuePicks.Clear();
 			if (!AskFor(call) || !await NamePlayers(call)) return Stopped(done, calls.Skip(i), NothingRun, calls.Count);
+			OptionWords(call);
 			if (Typed(call) is not { } words) continue;
 			var shown = Shown(words);
 			var yes = chosen;
@@ -217,6 +218,8 @@ internal static partial class Program
 		near = new Neighbours(embedder, examples, dir);
 		ListKinds.Current = new ArgKinds(embedder, "list-answers.tsv", dir);
 		TweakKinds.Current = new ArgKinds(embedder, "tweak-answers.tsv", dir);
+		Nl.InstructionKinds.Embedder = embedder;
+		Nl.InstructionKinds.CacheDir = dir;
 		AmountKinds.Current = new ArgKinds(embedder, "amount-answers.tsv", dir, AmountKinds.Masked);
 		learnedFrom = null;
 		return Taught(near, dir);
@@ -273,6 +276,26 @@ internal static partial class Program
 
 	/// <summary>The values the user picked among the few shown for the call being asked (T234): kept once it runs.</summary>
 	private static readonly List<(string Arg, string Id, string Shown, string From)> valuePicks = [];
+
+	/// <summary>The kind of /meanings choice an instruction call's value is, when it was asked among the game's options.</summary>
+	private static string? OptionOf(Nl.Router.Call call) => call.Near.ContainsKey("value") ? call.Tool switch
+	{
+		"fm_tactic_pi" => Nl.Meanings.Player,
+		"fm_tactic_instructions" => Nl.Meanings.Team,
+		_ => null,
+	} : null;
+
+	/// <summary>
+	/// An option picked by the game's id becomes the command's own words for it: the instruction and the option, found by
+	/// their numbers in the tactic's data (T233). Left as it is when the catalogue does not hold it: the command says so.
+	/// </summary>
+	private static void OptionWords(Nl.Router.Call call)
+	{
+		if (OptionOf(call) is not { } kind || call.Args["value"]?.GetValue<string>() is not { } id || Nl.Meanings.Of(kind, id) is not { } m) return;
+		if (InstructionWords(kind == Nl.Meanings.Player, m.GroupNo, m.No) is not { } words) return;
+		call.Args["name"] = words.Name;
+		call.Args["value"] = words.Value;
+	}
 
 	/// <summary>A value picked among a few shown: noted when the reader said which words it read them from.</summary>
 	private static void PickedValue(Nl.Router.Call call, string name, string id, string shown)
@@ -506,7 +529,9 @@ internal static partial class Program
 			var choices = call.Near.TryGetValue(name, out var few) ? few : schema?["enum"] is JsonArray e ? e.Select(c => c!.GetValue<string>()).ToList() : [];
 			if (choices.Count > 0)
 			{
-				var shown = choices.Select(c => call.Tool == "fm_tweak" && name == "tweak" ? TweakWord(c) : ChoiceText(call.Tool, name, c)).ToList();
+				var shown = choices.Select(c => call.Tool == "fm_tweak" && name == "tweak" ? TweakWord(c)
+					: few != null && OptionOf(call) is { } kind && Nl.Meanings.Of(kind, c) is { } m ? $"{m.GroupName}: {m.Name}"
+					: ChoiceText(call.Tool, name, c)).ToList();
 				// the menu takes its number, its words or the arrows; a sentence that is none of them is the next line
 				if (Ui.Interactive)
 				{

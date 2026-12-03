@@ -281,6 +281,22 @@ internal static partial class Program
 		return catalogue;
 	}
 
+	/// <summary>
+	/// The command's own words for an instruction option (the plugin's English, kept with the catalogue), by its numbers in
+	/// the tactic's data: how a choice read by id becomes `tactic pi` / `tactic instructions` words. Null when the kept
+	/// catalogue does not hold it.
+	/// </summary>
+	internal static (string Name, string Value)? InstructionWords(bool player, long group, long option)
+	{
+		try
+		{
+			var kept = JsonSerializer.Deserialize<List<KeptInstruction>>(File.ReadAllText(player ? PlayerInstructionsFile : TeamInstructionsFile)) ?? [];
+			var i = kept.FirstOrDefault(k => k.Id == group);
+			return i?.Options.FirstOrDefault(o => o.Id == option) is { } o ? (i.Name, o.Name) : null;
+		}
+		catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { return null; }
+	}
+
 	private sealed record KeptOption(long Id, string Name);
 
 	private sealed record KeptInstruction(int Id, string Name, List<KeptOption> Options);
