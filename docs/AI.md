@@ -80,9 +80,6 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
     week's sessions. Not read as `schedule set` yet
   - [ ] Individual training position and role are still read from word lists (`TrainingPositions`, `TrainingRoles`); the
     game holds positions as flags (`PossibleTrainingPositions.Position`), not yet tied to their shown names
-- [ ] T218 Match day by talking: the talks at a terminal said in words pass EN 2/2, TR 1/2 (the miss was an injury's
-  who-comes-on menu, now answered by the test)
-  - [ ] TR once more (`tests/live/match-talk.toml`, `--only "the talks before"`)
 - [ ] T219 A month played by sentences only, TR + EN: what is left
   - [ ] Contract talks left for another page are known only from the tool's own opening
   - [ ] A free-text question's answer: 4 of 35 real names not in the save read as a command
