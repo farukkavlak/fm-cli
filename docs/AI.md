@@ -70,12 +70,15 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
 
 - [ ] T216 Transfers by talking: what is left
   - [ ] "hızlı bir santrfor": the attribute is not read (no attribute words from the game yet)
-  - [ ] "kiralık listesine koy": `listing` has no loan list; not read
+  - [ ] "kiralık listesine koy": `listing` has no loan list. FM27 puts it on a second tab of the Set Transfer Status
+    window (`SetTransferStatusLoanStatus`, flag ListedForLoan 7); the tab headers have no name and are no control the
+    plugin presses, and the loan list's values come only once its tab is drawn. Needs the plugin to press a tab by identity
 - [ ] T217 The week by talking: what is left
   - [ ] "maç hazırlığını savunmaya odakla": FM27 has no match focus to pick (`prep` says so); the preparation is the
     week's sessions. Not read as `schedule set` yet
   - [ ] Individual training position and role are still read from word lists (`TrainingPositions`, `TrainingRoles`); the
-    game holds positions as flags (`PossibleTrainingPositions.Position`), not yet tied to their shown names
+    game holds positions as flags (`PossibleTrainingPositions.Position`, `PlayingDataFlags+PositionMask`). The page's list
+    (binds `selectedpositionandrole`) gives each choice's flag as its value beside its shown name: the tie, no plugin change
 - [ ] T219 A month played by sentences only, TR + EN: what is left
   - [ ] Bugs seen once, not brought about again: match result asked while the event queue is held; the game froze after 11 h;
     a start ~5 min slower; "no such player" at match day; "no message has '<subject>'" right after another reply
