@@ -87,6 +87,25 @@ internal static partial class Program
 		catch (Exception e) when (e is FmError or FmUnavailable or FmBusy) { return null; }
 	}
 
+	/// <summary>
+	/// The game's search has a player or member of staff with every word in his name; asked only where a page may open
+	/// (not over a match or its results). The search window is shut again: the command that follows looks for him itself.
+	/// </summary>
+	private static async Task<bool> PersonFound(IReadOnlyList<string> words)
+	{
+		try
+		{
+			if (!await Fm.InGame()) return false;
+			var state = await Fm.GetJson("state");
+			if (Field(state, "DuringMatch") == "True" || Field(state, "State") == "Results") return false;
+			var query = string.Join(' ', words.Take(words.Count - 1).Append(NameFit.Stem(words[^1])));
+			var found = await SearchFor(query);
+			await CloseSearch();
+			return found.Any(r => Field(r, "Kind") is "Player" or "Staff" && Strong(words, Field(r, "Name")));
+		}
+		catch (Exception e) when (e is FmError or FmUnavailable or FmBusy or HttpRequestException or JsonException or TaskCanceledException) { return false; }
+	}
+
 	private static async Task<string?> OurClubId()
 	{
 		try { return Field(await Fm.Pull("Human.Club", "UniqueId"), "UniqueId"); }

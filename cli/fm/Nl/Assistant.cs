@@ -683,9 +683,11 @@ internal static partial class Program
 	{
 		if (CommandAlone(Session.Split(answer))) return false;
 		var words = new Nl.Text(answer).Words;
-		// Two words, none of them a name of the save, that the model surely reads as a command ("kimler sakat").
+		// Two words, none of them a name of the save, that the model surely reads as a command ("kimler sakat"),
+		// unless the game's search has someone with both in his name ("joao neves" read as `next`).
 		if (words.Length == 2 && !SaysSaveName(words) && Model() is { } model
-		    && Nl.Router.Understand(answer, model).Calls is [var only] && only.Tool != "fm_player") return false;
+		    && Nl.Router.Understand(answer, model).Calls is [var only] && only.Tool != "fm_player"
+		    && !PersonFound(words).GetAwaiter().GetResult()) return false;
 		return words.Length < 3 || words.Count(w => Ctx.IsStop(w) || Ctx.IsCommon(w) || Nl.Router.KnowsWord(w)) * 2 < words.Length;
 	}
 

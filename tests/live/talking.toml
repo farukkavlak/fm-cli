@@ -1209,6 +1209,24 @@ steps = [
 ]
 
 [[test]]
+task = "T219"
+name = "a question for a player's name: a real name not in the save that reads as a command is the answer"
+at = "june"
+repeat = 2
+steps = [
+  { term = [
+    { say = "show me a player's page", say_tr = "bir oyuncunun özelliklerini göster", at = "line" },
+    { say = "Ruben Dias", at = "text", ran = "player", not_ran = "next" },
+    { key = "enter", at = "menu" },  # two of that name in the game: player asks which
+    { say = "show me a player's page", say_tr = "bir oyuncunun özelliklerini göster", at = "line" },
+    { say = "Ousmane Dembele", at = "text", ran = "player", not_ran = "next" },
+    { key = "enter", at = "menu" },  # two of that name in the game: player asks which
+    { say = "show me a player's page", say_tr = "bir oyuncunun özelliklerini göster", at = "line" },
+    { say = "who's injured", say_tr = "kimler sakat", at = "text" , ran = "health", not_ran = "player" },
+  ], seconds = 300 },
+]
+
+[[test]]
 task = "T229"
 name = "a word of opinion is not read as a captain's name; the captain stays"
 at = "calm"
