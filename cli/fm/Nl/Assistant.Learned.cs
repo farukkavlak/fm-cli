@@ -62,8 +62,8 @@ internal static partial class Program
 
 	/// <summary>
 	/// `learned nick <name> <club>`: a name of the user's own for a club of the save ("cimbom" for Galatasaray), kept by the
-	/// club's id; a sentence that says it then means that club. The club is one of those the session knows (ours, the
-	/// fixtures', the offers').
+	/// club's id; a sentence that says it then means that club. A club the session knows (ours, the fixtures', the offers')
+	/// is taken as it is; any other is found with the game's search, several of one name asked or told apart in brackets.
 	/// </summary>
 	private static int NickCommand(List<string> words)
 	{
@@ -73,17 +73,45 @@ internal static partial class Program
 			return 64;
 		}
 		var nick = Nl.Text.Fold(words[0]);
+		var wanted = string.Join(' ', words.Skip(1));
 		var known = SaveNames().GetAwaiter().GetResult();
-		var clubs = NameFit.Who([.. new Nl.Text(string.Join(' ', words.Skip(1))).Words], known, SaveName.Club);
-		if (clubs.DistinctBy(c => c.Id).ToList() is not [var club])
+		var clubs = NameFit.Who([.. new Nl.Text(wanted).Words], known, SaveName.Club).DistinctBy(c => c.Id).ToList();
+		if (clubs.Count > 1)
 		{
-			Console.Error.WriteLine(clubs.Count == 0
-				? L($"No club of the save fits '{string.Join(' ', words.Skip(1))}' (the game has to be open; the clubs known are ours, the fixtures' and the offers').")
-				: L($"More than one club fits: {string.Join(", ", clubs.Select(c => c.Name).Distinct())}."));
+			Console.Error.WriteLine(L($"More than one club fits: {string.Join(", ", clubs.Select(c => c.Name).Distinct())}."));
 			return 1;
 		}
+		var club = clubs.Count == 1 ? clubs[0] : SearchedClub(wanted).GetAwaiter().GetResult();
+		if (club == null) return 1;
 		Learned.Picked(nick, SaveName.Club, club.Id, club.Name);
 		Console.WriteLine(L($"\"{nick}\" → {club.Name}"));
 		return 0;
+	}
+
+	/// <summary>A club of the save found with the game's search by its name ("Galatasaray (Süper Lig)" tells two apart), by its id.</summary>
+	private static async Task<SaveName?> SearchedClub(string wanted)
+	{
+		string? qualifier = null;
+		if (System.Text.RegularExpressions.Regex.Match(wanted, @"^(.+?)\s*\((.+)\)\s*$") is { Success: true } q)
+			(wanted, qualifier) = (q.Groups[1].Value, q.Groups[2].Value);
+		try
+		{
+			if (await NotNow() is not null) return null;
+			var found = (await SearchFor(wanted)).Where(r => Field(r, "Kind") == "Club").ToList();
+			var picked = await PickRecord(wanted, qualifier, found, ids: true);
+			await CloseSearch();
+			if (picked is not { } one) return null;
+			if (one.Id.Length == 0)
+			{
+				Console.Error.WriteLine(L($"The game did not give {RecordName(one.Record)}'s id; nothing was kept."));
+				return null;
+			}
+			return new SaveName(SaveName.Club, one.Id, RecordName(one.Record));
+		}
+		catch (Exception e) when (e is FmError or FmUnavailable or FmBusy)
+		{
+			Console.Error.WriteLine(e.Message);
+			return null;
+		}
 	}
 }

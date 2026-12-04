@@ -82,13 +82,13 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
     game holds positions as flags (`PossibleTrainingPositions.Position`), not yet tied to their shown names
 - [ ] T219 A month played by sentences only, TR + EN: what is left
   - [ ] Contract talks left for another page are known only from the tool's own opening
+  - [ ] Another club's page by a sentence ("galatasarayın sayfasını aç", "show galatasaray's page") goes to `open` or
+    `player`, never `read --of`; a club's nickname is put as its name first (T206), the route is what is missing
   - [ ] A free-text question's answer: 4 of 35 real names not in the save read as a command
   - [ ] Bugs seen once, not brought about again: match result asked while the event queue is held; the game froze after 11 h;
     a start ~5 min slower; "no such player" at match day; "no message has '<subject>'" right after another reply
 - [ ] T229 The split rule: what is left; `captains` answering the game's "are you sure" itself (Faruk decides)
   - [ ] "artırın" (an imperative, not a common word) still reads as a name
-- [ ] T206 Club nicknames fans use that the game does not have: `learned nick` done; what is left
-  - [ ] Clubs the session knows only: ours, the fixtures', the offers', the shortlist's; any other club is not found yet
 - [ ] T208 Anthropic's own API (no key to test with)
 - [ ] T209 A plan sometimes has a step for what already holds (shown as "already so")
 - [ ] T211 Transfer and tactic advice from real match data

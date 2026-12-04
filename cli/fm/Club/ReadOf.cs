@@ -11,6 +11,53 @@ internal static partial class Program
 {
 	private static readonly string[] RecordKinds = ["Club", "Competition", "Nation", "NationalTeam"];
 
+	private static string RecordName(JsonElement r) => Field(r, Field(r, "Kind"));
+	private static string RecordPath(JsonElement r) => Field(r, Field(r, "Kind") + "Path");
+
+	/// <summary>
+	/// The one record of the search's results that the words mean: an exact name, else one with every word; several are
+	/// told apart by what is in brackets (league, nation, kind) or asked. Null, said why, when none or no one is picked.
+	/// Id is the record's UniqueId for a club ("" for the others).
+	/// </summary>
+	private static async Task<(JsonElement Record, string Id)?> PickRecord(string wanted, string? qualifier, List<JsonElement> found, bool ids = false)
+	{
+		var exact = found.Where(r => Fold(RecordName(r)) == Fold(wanted)).ToList();
+		var worded = found.Where(r => Fold(wanted).Split(' ').All(w => Fold(RecordName(r)).Split(' ', '-').Contains(w))).ToList();
+		if (exact.Count > 0) found = exact;
+		else if (worded.Count > 0) found = worded;
+		if (found.Count == 0)
+		{
+			Console.Error.WriteLine(L($"No club, nation or competition called '{wanted}' was found."));
+			return null;
+		}
+		if (found.Count == 1 && !ids) return (found[0], "");
+		var read = await RecordDetails(found.Select(RecordPath).ToList(), found.Select(r => Field(r, "Kind")).ToList());
+		if (found.Count == 1) return (found[0], read[0].Id);
+		var about = read.Select(d => d.Detail).ToList();
+		var labels = found.Select((r, i) => $"{RecordName(r)} ({string.Join(", ", new[] { Field(r, "Shown"), about[i] }.Where(s => s.Length > 0))})").ToList();
+		var index = Enumerable.Range(0, found.Count).ToList();
+		var pickedOne = -1;
+		if (qualifier != null)
+		{
+			var words = System.Text.RegularExpressions.Regex.Split(Fold(qualifier), @"[^\p{L}\p{N}]+").Where(w => w.Length > 0).ToArray();
+			// Whole words first ("nation" is not "national", "men" not "women's"), then the start of one.
+			static string[] Of(string label) => System.Text.RegularExpressions.Regex.Split(Fold(label), @"[^\p{L}\p{N}]+");
+			var fits = index.Where(i => words.All(w => Of(labels[i]).Contains(w))).ToList();
+			if (fits.Count == 0) fits = index.Where(i => words.All(w => Of(labels[i]).Any(o => o.StartsWith(w, StringComparison.Ordinal)))).ToList();
+			if (fits.Count == 1) pickedOne = fits[0];
+			else if (fits.Count == 0) Console.Error.WriteLine(L($"'({qualifier})' matches none of them."));
+			else index = fits;
+		}
+		if (pickedOne < 0 && Ui.Ask(L($"'{wanted}' matches more than one:"), index.Select(i => labels[i]).ToList()) is { } picked) pickedOne = index[picked];
+		if (pickedOne < 0)
+		{
+			var last = index[^1];
+			if (!Ui.Interactive) Console.Error.WriteLine(L($"'{wanted}' matches more than one; tell them apart in brackets, e.g. \"{wanted} ({(about[last].Length > 0 ? about[last] : Field(found[last], "Shown"))})\":\n") + string.Join("\n", index.Select(i => "  " + labels[i])));
+			return null;
+		}
+		return (found[pickedOne], read[pickedOne].Id);
+	}
+
 	private static async Task<int> ReadOf(bool json, string wanted, string page)
 	{
 		if (await NotNow() is { } refused) return refused;
@@ -22,51 +69,19 @@ internal static partial class Program
 			(wanted, qualifier) = (q.Groups[1].Value, q.Groups[2].Value);
 
 		var found = (await SearchFor(wanted)).Where(r => RecordKinds.Contains(Field(r, "Kind"))).ToList();
-		string NameOf(JsonElement r) => Field(r, Field(r, "Kind"));
-		string PathOf(JsonElement r) => Field(r, Field(r, "Kind") + "Path");
-		var exact = found.Where(r => Fold(NameOf(r)) == Fold(wanted)).ToList();
-		var worded = found.Where(r => Fold(wanted).Split(' ').All(w => Fold(NameOf(r)).Split(' ', '-').Contains(w))).ToList();
-		if (exact.Count > 0) found = exact;
-		else if (worded.Count > 0) found = worded;
-		if (found.Count == 0)
+		if (await PickRecord(wanted, qualifier, found) is not { } picked)
 		{
 			await CloseSearch();
-			Console.Error.WriteLine(L($"No club, nation or competition called '{wanted}' was found."));
 			return 1;
 		}
-		if (found.Count > 1)
-		{
-			var about = await RecordDetails(found.Select(PathOf).ToList(), found.Select(r => Field(r, "Kind")).ToList());
-			var labels = found.Select((r, i) => $"{NameOf(r)} ({string.Join(", ", new[] { Field(r, "Shown"), about[i] }.Where(s => s.Length > 0))})").ToList();
-			var pickedOne = -1;
-			if (qualifier != null)
-			{
-				var words = System.Text.RegularExpressions.Regex.Split(Fold(qualifier), @"[^\p{L}\p{N}]+").Where(w => w.Length > 0).ToArray();
-				// Whole words first ("nation" is not "national", "men" not "women's"), then the start of one.
-				static string[] Of(string label) => System.Text.RegularExpressions.Regex.Split(Fold(label), @"[^\p{L}\p{N}]+");
-				var fits = labels.Select((l, i) => (l, i)).Where(x => words.All(w => Of(x.l).Contains(w))).Select(x => x.i).ToList();
-				if (fits.Count == 0) fits = labels.Select((l, i) => (l, i)).Where(x => words.All(w => Of(x.l).Any(o => o.StartsWith(w, StringComparison.Ordinal)))).Select(x => x.i).ToList();
-				if (fits.Count == 1) pickedOne = fits[0];
-				else if (fits.Count == 0) Console.Error.WriteLine(L($"'({qualifier})' matches none of them."));
-				else (found, labels) = (fits.Select(i => found[i]).ToList(), fits.Select(i => labels[i]).ToList());
-			}
-			if (pickedOne < 0 && Ui.Ask(L($"'{wanted}' matches more than one:"), labels) is { } picked) pickedOne = picked;
-			if (pickedOne < 0)
-			{
-				await CloseSearch();
-				if (!Ui.Interactive) Console.Error.WriteLine(L($"'{wanted}' matches more than one; tell them apart in brackets, e.g. \"{wanted} ({(about[^1].Length > 0 ? about[^1] : Field(found[^1], "Shown"))})\":\n") + string.Join("\n", labels.Select(l => "  " + l)));
-				return 1;
-			}
-			found = [found[pickedOne]];
-		}
-		var record = found[0];
+		var record = picked.Record;
 
 		// Its page is up once what is on screen (its texts and its bar: a nation's page has none) is not what was
 		// before and reads the same twice. A page opened again is a new bar.
 		async Task<string> Screen_() => await Fm.Get("barpages") + "\n##\n" + string.Join("\n", (await ShownTexts()).Select(t => Field(t, "Text")));
 		var screenBefore = await Screen_();
 		var before = await ShownTexts();
-		var pressed = await Arriving("searchopen", [("path", PathOf(record))]);
+		var pressed = await Arriving("searchopen", [("path", RecordPath(record))]);
 		if (pressed.StartsWith("error", StringComparison.Ordinal))
 		{
 			await CloseSearch();
@@ -93,7 +108,7 @@ internal static partial class Program
 			ReadablePages.FirstOrDefault(r => r.Guid == p.Guid && r.Tab == null)?.Key
 			?? (onBar.Count(o => Fold(Shown(o)) == Fold(Shown(p))) > 1 ? p.Guid[..8] : "");
 
-		var title = $"{NameOf(record)} · {Field(record, "Shown")}";
+		var title = $"{RecordName(record)} · {Field(record, "Shown")}";
 		if (page.Length == 0)
 		{
 			var code = await PrintPage(json, new ReadablePage("of", title, ""), before, opening: false);
@@ -116,7 +131,7 @@ internal static partial class Program
 		if (chosen.Count != 1)
 		{
 			Console.Error.WriteLine(chosen.Count == 0
-				? L($"{NameOf(record)} has no page '{page}'. Its pages: read --of \"{typedOf}\"")
+				? L($"{RecordName(record)} has no page '{page}'. Its pages: read --of \"{typedOf}\"")
 				: L($"'{page}' fits several pages: {string.Join(", ", chosen.Select(p => KeyOf(p) is { Length: > 0 } k ? k : Shown(p)))}"));
 			return 1;
 		}
@@ -128,11 +143,12 @@ internal static partial class Program
 
 	/// <summary>
 	/// What tells records of one name apart: a club's league (two clubs of one name and nation, one with no league),
-	/// a competition's nation. Each is put at a node of ours to be read ("" where none).
+	/// a competition's nation. Each is put at a node of ours to be read ("" where none), with a club's UniqueId.
 	/// </summary>
-	private static async Task<List<string>> RecordDetails(List<string> paths, List<string> kinds)
+	private static async Task<List<(string Detail, string Id)>> RecordDetails(List<string> paths, List<string> kinds)
 	{
 		var details = paths.Select(_ => "").ToList();
+		var ids = paths.Select(_ => "").ToList();
 		var read = paths.Select(_ => false).ToList();
 		var tag = Guid.NewGuid().ToString("N")[..8];
 		for (var i = 0; i < paths.Count; i++)
@@ -149,6 +165,7 @@ internal static partial class Program
 					// The league comes a reading after the rest: none is said only once the game gives it as no record.
 					if (Field(club, "UniqueId").Length == 0 || Field(club, "Division").Length == 0) continue;
 					read[i] = true;
+					ids[i] = Field(club, "UniqueId");
 					if (Field(club, "Division").Contains("CompReference", StringComparison.Ordinal))
 					{
 						details[i] = Field(await Fm.GetJson("pull", ("path", $"fmcli.rec{tag}.c{i}.Division"), ("props", "Name")), "Name");
@@ -160,6 +177,6 @@ internal static partial class Program
 			}
 			return read.All(r => r);
 		}, seconds: 4, every: 0.5);
-		return details;
+		return [.. details.Zip(ids)];
 	}
 }

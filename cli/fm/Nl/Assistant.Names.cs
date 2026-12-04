@@ -65,7 +65,14 @@ internal static partial class Program
 			var state = await Fm.GetJson("state");
 			var club = await Fm.Pull("Human.Club", "Name,UniqueId");
 			var key = $"{Field(state, "Date")}|{Field(club, "UniqueId")}";
-			List<SaveName> WithShown(List<SaveName> held) => [.. held, .. shownPeople.Where(s => held.All(h => h.Id != s.Id || h.Kind != s.Kind))];
+			// what was shown in this session, and the clubs the user named (`learned nick`, found by the game's search), by id
+			List<SaveName> WithShown(List<SaveName> held)
+			{
+				List<SaveName> all = [.. held, .. shownPeople.Where(s => held.All(h => h.Id != s.Id || h.Kind != s.Kind))];
+				foreach (var n in Learned.Load().Names.Where(n => n.Kind == SaveName.Club))
+					if (all.All(k => k.Id != n.Id || k.Kind != SaveName.Club)) all.Add(new SaveName(SaveName.Club, n.Id, n.Full));
+				return all;
+			}
 			if (saveNames is { } kept && kept.Key == key) return WithShown(kept.Names);
 
 			var names = new List<SaveName>();

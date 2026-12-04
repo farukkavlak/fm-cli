@@ -102,7 +102,7 @@ fm stop [--save|--no-save]    # close the game; asks about saving first
 - Names and numbers are read again every time.
 - A player picked between two with one name is remembered, while he is in the save.
 - `fm learned` lists what was learned; `fm learned delete 2` (or `all`) forgets it.
-- `fm learned nick cimbom Galatasaray`: your own name for a club of the save (ours, the fixtures', the offers'). Sentences then take it: `cimbomun teklifine bakalım`.
+- `fm learned nick cimbom Galatasaray`: your own name for any club of the save, found by the game's search (two of one name: asked, or `Galatasaray (Süper Lig)`). Sentences then take it: `cimbomun teklifine bakalım`.
 - Every sentence and what came of it (what was read, what you picked, what ran and the start of its answer) is kept on
   this computer in `~/.config/fm-cli/talk-log.jsonl`; `FM_TALK_LOG=off` keeps none. `tools/talk-report.py` sums it up.
 

@@ -3649,5 +3649,5 @@ Which club: '{0}'?	Hangi kulüp: '{0}'?
 {0}: {1} is not open to this role{2}. Options: {3}	{0}: {1} bu role açık değil{2}. Seçenekler: {3}
 More…	Diğerleri…
 Usage: learned nick <name> <club>  (e.g. learned nick cimbom Galatasaray)	Kullanım: learned nick <ad> <kulüp>  (örnek: learned nick cimbom Galatasaray)
-No club of the save fits '{0}' (the game has to be open; the clubs known are ours, the fixtures' and the offers').	Kayıtta '{0}' ile eşleşen kulüp yok (oyun açık olmalı; bilinen kulüpler: bizimki, fikstürdekiler ve tekliflerdekiler).
 More than one club fits: {0}.	Birden çok kulüp eşleşiyor: {0}.
+The game did not give {0}'s id; nothing was kept.	Oyun {0} kulübünün kimliğini vermedi; bir şey saklanmadı.
