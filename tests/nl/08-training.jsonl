@@ -2,11 +2,11 @@
 {"tr": "kim neye çalışıyo", "call": "fm_training", "split": "final"}
 {"tr": "oyuncuların antrenman odakları", "call": "fm_training", "split": "dev"}
 {"tr": "bireysel çalışmalar", "call": "fm_training", "split": "final"}
-{"tr": "rinaldi bitiricilik çalışsın", "call": "fm_training", "args": {"player": "rinaldi", "focus": "Bitiricilik"}, "split": "dev"}
-{"tr": "ghiglione orta açma çalışsın", "call": "fm_training", "args": {"player": "ghiglione", "focus": "Orta"}, "split": "held"}
-{"tr": "tosto hız çalışsın", "call": "fm_training", "args": {"player": "tosto", "focus": "Hız"}, "split": "dev"}
-{"tr": "fazzini uzaktan şut çalışsın", "call": "fm_training", "args": {"player": "fazzini", "focus": "Uzaktan Şut"}, "split": "final"}
-{"tr": "esposito kafa vuruşu", "call": "fm_training", "args": {"player": "esposito", "focus": "Kafa"}, "split": "held"}
+{"tr": "rinaldi bitiricilik çalışsın", "call": "fm_training", "args": {"player": "rinaldi"}, "ask": "focus", "split": "dev"}
+{"tr": "ghiglione orta açma çalışsın", "call": "fm_training", "args": {"player": "ghiglione"}, "ask": "focus", "split": "held"}
+{"tr": "tosto hız çalışsın", "call": "fm_training", "args": {"player": "tosto"}, "ask": "focus", "split": "dev"}
+{"tr": "fazzini uzaktan şut çalışsın", "call": "fm_training", "args": {"player": "fazzini", "focus": "22"}, "split": "final"}
+{"tr": "esposito kafa vuruşu", "call": "fm_training", "args": {"player": "esposito"}, "ask": "focus", "split": "held"}
 {"tr": "gyasi sol bekte antrenman yapsın", "call": "fm_training", "args": {"player": "gyasi", "position": "Sol Bek"}, "split": "held"}
 {"tr": "colombo stoper olarak çalışsın", "call": "fm_training", "args": {"player": "colombo", "position": "Stoper"}, "split": "dev"}
 {"tr": "rinaldi hedef adam rolü çalışsın", "call": "fm_training", "args": {"player": "rinaldi", "role": "Hedef Forvet"}, "split": "final"}
@@ -17,10 +17,10 @@
 {"tr": "fazzini uzaktan şut alışkanlığını bıraksın", "call": "fm_training", "args": {"player": "fazzini", "trait_remove": "Uzaktan Şut"}, "split": "final"}
 {"tr": "ghiglionenin öğrendiği hareketi iptal et", "call": "fm_training", "args": {"player": "ghiglione", "trait_cancel": true}, "split": "dev"}
 {"tr": "rinaldinin antrenmanını değiştir", "call": "fm_training", "args": {"player": "rinaldi"}, "split": "held"}
-{"tr": "bitiricilik calissin rinaldi", "call": "fm_training", "args": {"player": "rinaldi", "focus": "Bitiricilik"}, "split": "dev"}
+{"tr": "bitiricilik calissin rinaldi", "call": "fm_training", "args": {"player": "rinaldi"}, "ask": "focus", "split": "dev"}
 {"en": "individual training", "call": "fm_training", "split": "dev"}
-{"en": "rinaldi train finishing", "call": "fm_training", "args": {"player": "rinaldi", "focus": "Finishing"}, "split": "held"}
-{"en": "ghiglione focus on crossing", "call": "fm_training", "args": {"player": "ghiglione", "focus": "Crossing"}, "split": "final"}
+{"en": "rinaldi train finishing", "call": "fm_training", "args": {"player": "rinaldi"}, "ask": "focus", "split": "held"}
+{"en": "ghiglione focus on crossing", "call": "fm_training", "args": {"player": "ghiglione", "focus": "24"}, "split": "final"}
 {"en": "train gyasi as a left back", "call": "fm_training", "args": {"player": "gyasi", "position": "Left Back"}, "split": "final"}
 {"en": "training report on maleh", "call": "fm_training", "args": {"player": "maleh", "report": true}, "split": "held"}
 {"en": "what ppms can rinaldi learn", "call": "fm_training", "args": {"player": "rinaldi", "traits": true}, "split": "dev"}

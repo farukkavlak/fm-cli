@@ -176,6 +176,41 @@ internal sealed class Bridge
 		}
 	}
 
+	/// <summary>
+	/// Several lists at once, each with these properties of its entries: one batch a round, the game reading every list in
+	/// one frame, until each list's entries are filled (a list bound by a round is filled by a later frame) or the seconds
+	/// are up. One at a time when the plugin cannot batch. A list not read is an empty array.
+	/// </summary>
+	public async Task<List<JsonElement>> PullLists(IReadOnlyList<string> paths, string props, double seconds = 3)
+	{
+		var wanted = props.Split(',').Count(p => p is not ("Index" or "Row"));
+		var stamp = Interlocked.Increment(ref pulls).ToString() + DateTime.UtcNow.Ticks.ToString()[^6..];
+		var read = paths.Select(_ => (JsonElement?)null).ToList();
+		var started = Clock.ElapsedMilliseconds;
+		static bool Filled(JsonElement d, int wanted) => d.ValueKind == JsonValueKind.Array
+			&& d.EnumerateArray().All(r => r.EnumerateObject().Count(p => p.Name is not ("Index" or "Row" or "Null")) >= wanted);
+		while (true)
+		{
+			var open = Enumerable.Range(0, paths.Count).Where(i => read[i] is not { } d || !Filled(d, wanted)).ToList();
+			if (open.Count == 0 || Clock.ElapsedMilliseconds - started >= seconds * 1000) break;
+			var queries = open.Select(i => ("pull", new[] { ("path", paths[i]), ("props", props), ("list", "1"), ("gen", $"{stamp}x{i}"), ("shown", "") })).ToList();
+			if (await Batch(queries) is { } answers)
+				foreach (var (i, answer) in open.Zip(answers))
+				{
+					try { read[i] = JsonDocument.Parse(answer).RootElement.Clone(); }
+					catch (JsonException) { }
+				}
+			else
+			{
+				for (var i = 0; i < paths.Count; i++)
+					read[i] = await Pull(paths[i], props, list: true);
+				break;
+			}
+			await Task.Delay(TimeSpan.FromMilliseconds(100));
+		}
+		return [.. read.Select(d => d is { ValueKind: JsonValueKind.Array } a ? a : JsonDocument.Parse("[]").RootElement)];
+	}
+
 	/// <summary>A list of plain numbers at a path, bound first if need be: recent form as points per match.</summary>
 	public async Task<List<int>> Numbers(string path)
 	{

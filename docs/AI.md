@@ -126,9 +126,17 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
 - [ ] T217 The week by talking: `tactic bench` not sure ("ferrari maça yedek başlasın" goes to `tactic player`)
   - [x] "yedek başlasın" is a bench cue, and the rules' pick goes first: bench, player, role offered (3 Dec, offline)
   - [x] Offline TR + EN: rest, lighter training, individual training, schedule, opponent, prep: right command
-  - [ ] "bireysel antrenman ver, şut": the focus is read in English ("Finishing") only
-  - [ ] "maç hazırlığını savunmaya odakla": no focus read
-  - [ ] Live: not tried
+  - [x] Individual training focus by the game's own choices (Meanings kind `focus`): every player's
+    `PossibleIndividualTrainingTypes`, held by `SortValue`, with its name and `ImportantAttributes` in the game's language.
+    A name said is taken ("şut"); an attribute said asks between the focuses that train it ("bitiricilik"); a long word
+    of a name asks ("orta" → Orta Yapma). The FM26 word list is gone (its "Finishing" is no FM27 focus)
+  - [x] A focus's name differs by language ("Shots" read in a Turkish game, "Shooting" in an English one): held by its
+    number, named at run time
+  - [x] Live (4 Dec, `talking.toml`): focus said, read back, put back; an attribute's choice left, nothing changes. TR + EN 2/2
+  - [ ] "maç hazırlığını savunmaya odakla": FM27 has no match focus to pick (`prep` says so); the preparation is the
+    week's sessions. Not read as `schedule set` yet
+  - [ ] Individual training position and role are still read from word lists (`TrainingPositions`, `TrainingRoles`); the
+    game holds positions as flags (`PossibleTrainingPositions.Position`), not yet tied to their shown names
 - [ ] T218 Match day by talking
   - [ ] A player's own tweaks: EN "turn off ease off for koşar" lists `tactic player` first; a question about his tweaks goes to `training` / `player`
   - [ ] Half-time and full-time talks by words not seen live

@@ -158,6 +158,32 @@ internal static partial class Program
 	}
 
 	/// <summary>
+	/// The individual training focuses the game offers, for reading a sentence (Nl.Meanings, kind focus): each by its
+	/// number in the game's data (SortValue), its name as held and as shown, and the attributes it trains. Read from the
+	/// players' training data, no page: each player has his own list (a goalkeeper's is not an outfield player's), so
+	/// every player's is read and each focus kept once. Empty when it cannot be read.
+	/// </summary>
+	private static async Task<List<Nl.Meaning>> TrainingFocusMeanings()
+	{
+		try
+		{
+			var players = await PlayersTraining("AdditionalFocus.IndividualTrainingType.Name");
+			var lists = await Fm.PullLists([.. players.Select(p => $"{p.Row.Row}.PlayerTraining.AdditionalFocus.PossibleIndividualTrainingTypes")], "Name,SortValue");
+			var read = new List<(string Name, long No, string Row)>();
+			foreach (var f in lists.SelectMany(l => l.EnumerateArray()))
+				// "none" is no focus a sentence asks for
+				if (long.TryParse(Field(f, "SortValue"), out var no) && no >= 0 && Field(f, "Name") is { Length: > 0 } name && read.All(r => r.No != no))
+					read.Add((name, no, Field(f, "Row")));
+			var trained = (await Fm.PullLists([.. read.Select(r => $"{r.Row}.ImportantAttributes")], "Name"))
+				.Select(a => a.EnumerateArray().Select(x => Field(x, "Name")).Where(x => x.Length > 0).ToList()).ToList();
+			await GameWords.Ask(Fm, [.. read.Select(r => r.Name).Concat(trained.SelectMany(t => t)).Distinct()]);
+			return [.. read.Zip(trained, (r, t) => new Nl.Meaning(Nl.Meanings.Focus, "", r.No.ToString(System.Globalization.CultureInfo.InvariantCulture), "",
+				GameWords.Of(r.Name), r.Name, "", "", "", -1, r.No, string.Join(" | ", t.Select(GameWords.Of).Concat(t).Distinct())))];
+		}
+		catch (Exception e) when (e is FmError or FmUnavailable or FmBusy or HttpRequestException) { return []; }
+	}
+
+	/// <summary>
 	/// One part of a player's training, with the game's own list for him; null when done. A list
 	/// his assistant looks after is taken over only as asked (control: player, month or all).
 	/// </summary>

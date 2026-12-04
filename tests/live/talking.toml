@@ -473,6 +473,28 @@ steps = [
 ]
 
 [[test]]
+task = "T217"
+name = "an individual training focus said by the game's own word is set; an attribute's focuses are asked, none picked changes nothing"
+at = "calm"
+fresh = true
+repeat = 2
+steps = [
+  { read = "training", path = "3.Name", keep = "p" },
+  { read = "training", path = "3.Focus", keep = "was" },
+  { term = [
+    { say = "{p!} individual training on shooting", say_tr = "{p!} bireysel antrenmanda şut çalışsın", at = "line", ran = "training" },
+  ], seconds = 120 },
+  { read = "training", path = "3.Focus", is_en = "Shooting", is_tr = "Şut" },
+  { run = "training {p} --focus {was}" },
+  { read = "training", path = "3.Focus", same_as = "was" },
+  { term = [
+    { say = "{p!} individual training on finishing", say_tr = "{p!} bireysel antrenmanda bitiricilik çalışsın", at = "line" },
+    { key = "esc", at = "menu", ran = "" },
+  ], seconds = 120 },
+  { read = "training", path = "3.Focus", same_as = "was" },
+]
+
+[[test]]
 task = "T216"
 name = "a sentence with a price puts him on the transfer list asking it"
 at = "offer-stop"

@@ -282,10 +282,6 @@ internal static partial class Router
 		("kadro planlayici", "Kadro Planlayıcı"), ("veri merkez", "Veri Merkezi"), ("transfer merkez", "Transfer Merkezi"), ("ana sayfa", "Ana Sayfa"),
 		("squad planner", "Squad Planner"), ("data hub", "Data Hub"), ("transfer centre", "Transfer Centre"), ("home page", "Home"));
 
-	private static readonly Lex TrainingFocus = new(
-		("bitiricilik", "Bitiricilik"), ("orta acma", "Orta"), ("hiz$", "Hız"), ("kafa", "Kafa"), ("pas", "Pas"), ("finishing", "Finishing"), ("crossing", "Crossing"),
-		("pace", "Pace"), ("heading", "Heading"), ("passing", "Passing"));
-
 	private static readonly Lex TrainingPositions = new(
 		("sol bek", "Sol Bek"), ("sag bek", "Sağ Bek"), ("stoper", "Stoper"), ("forvet", "Forvet"), ("left back", "Left Back"), ("right back", "Right Back"),
 		("centre back", "Centre Back"), ("striker", "Striker"));
@@ -312,7 +308,38 @@ internal static partial class Router
 		if (c.Has("rapor", "report")) { c.Set("report", true); return; }
 		if (c.LexValue(TrainingRoles) is string r && c.Has("rol", "role")) { c.Set("role", r); return; }
 		if (c.LexValue(TrainingPositions) is string pos) { c.Set("position", pos); return; }
-		if (c.LexValue(TrainingFocus) is string f) c.Set("focus", f);
+		TrainingFocusOf(c);
+	}
+
+	/// <summary>
+	/// The individual training focus a sentence names, among the game's own (Meanings, kind focus): one named by its
+	/// words is taken; when none is, those that train an attribute named ("bitiricilik", "finishing") are asked between,
+	/// and when none does, those one long word of whose name is said ("orta" of "Orta Yapma"), asked even if one.
+	/// The value is the focus's number in the game's data, the same in every language (its name is not: "Shots" read in a
+	/// Turkish game is "Shooting" in an English one); the call takes the name in the game's language (Assistant.OptionWords).
+	/// </summary>
+	private static void TrainingFocusOf(Ctx c)
+	{
+		// the command's own words ("bireysel", "individual training") name no focus or attribute ("Individuals")
+		var own = Rules.Where(r => r.Tool == "fm_training").SelectMany(r => r.Cues).SelectMany(q => q.Words).Select(w => w.TrimEnd('$', '*')).ToHashSet();
+		var words = new Text(TweakKinds.WithoutPlayer(c).Text).Words.Where(w => !own.Any(o => Text.Matches(w, o, typo: false))).ToArray();
+		bool Said(string phrase)
+		{
+			var p = new Text(phrase).Words;
+			return p.Length > 0 && Enumerable.Range(0, Math.Max(0, words.Length - p.Length + 1))
+				.Any(i => p.Select((w, j) => Text.Matches(words[i + j], w)).All(m => m));
+		}
+		var focuses = Meanings.Current.Where(m => m.Kind == Meanings.Focus).ToList();
+		var named = focuses.Where(m => Said(m.Name) || Said(m.Full)).ToList();
+		if (named.Count == 0) named = [.. focuses.Where(m => m.Attributes.Split(" | ").Any(Said))];
+		var part = named.Count == 0;
+		if (part) named = [.. focuses.Where(m => new Text($"{m.Name} {m.Full}").Words.Any(w => w.Length >= 4 && words.Any(x => Text.Matches(x, w))))];
+		if (named.Count == 1 && !part) c.Set("focus", named[0].Id);
+		else if (named.Count > 0)
+		{
+			c.Ask("focus");
+			c.Near["focus"] = [.. named.Select(m => m.Id)];
+		}
 	}
 
 	private static void Contract(Ctx c)

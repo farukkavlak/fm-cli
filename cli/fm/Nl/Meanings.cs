@@ -8,8 +8,12 @@ namespace FmCli.Nl;
 /// </summary>
 /// <param name="GroupNo">the instruction's number in the tactic's data (-1 for a tweak)</param>
 /// <param name="No">the option's number in the tactic's data</param>
+/// <param name="Attributes">an individual training focus's attributes it trains, as shown and as the game holds them</param>
+/// <remarks>An individual training focus (kind focus): Id its number in the game's data, the same in every language; Name
+/// as shown, Full as the plugin reads it (in English words, but not the same in every game language), which the training
+/// command takes.</remarks>
 internal sealed record Meaning(string Kind, string Group, string Id, string GroupName, string Name, string Full,
-	string Description, string Pros, string Cons, long GroupNo = -1, long No = -1);
+	string Description, string Pros, string Cons, long GroupNo = -1, long No = -1, string Attributes = "");
 
 /// <summary>
 /// The game's choices (the plugin's /meanings), read once per game language and kept: in memory for the
@@ -19,7 +23,7 @@ internal sealed record Meaning(string Kind, string Group, string Id, string Grou
 /// </summary>
 internal static class Meanings
 {
-	public const string Player = "player", Team = "team", Tweak = "tweak";
+	public const string Player = "player", Team = "team", Tweak = "tweak", Focus = "focus";
 
 	/// <summary>A group's default ("Standard", "Balanced"), which a sentence asks for as less of another.</summary>
 	public static bool IsDefault(Meaning m) => m.Id.EndsWith("None", StringComparison.Ordinal) || m.Id == "PI_NONE" || m.Id.Contains("Standard", StringComparison.Ordinal);
@@ -39,8 +43,9 @@ internal static class Meanings
 	/// <summary>
 	/// Makes <see cref="Current"/> the game's choices in its language now: asked of the game only the first time
 	/// in a language (every answer says the game's language, so a language changed in the game is asked again).
+	/// <paramref name="more"/> reads the choices the plugin's /meanings does not hold (the training focuses).
 	/// </summary>
-	public static async Task Load(Bridge fm)
+	public static async Task Load(Bridge fm, Func<Task<List<Meaning>>>? more = null)
 	{
 		if (GameLanguage is { Length: > 0 } known && read.TryGetValue(known, out var kept))
 		{
@@ -54,6 +59,7 @@ internal static class Meanings
 		var all = Parse(answer);
 		// read in the language the answer came in, which the bridge has noted by now
 		if (all.Count == 0 || GameLanguage is not { Length: > 0 } language) return;
+		if (more != null) all.AddRange(await more());
 		read[language] = all;
 		Current = all;
 		try
@@ -83,7 +89,7 @@ internal static class Meanings
 			string F(string name) => r.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() ?? "" : "";
 			long N(string name) => r.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.Number && v.TryGetInt64(out var n) ? n : -1;
 			if (F("Kind") is not { Length: > 0 } kind || F("Id") is not { Length: > 0 } id) continue;
-			all.Add(new Meaning(kind, F("Group"), id, F("GroupName"), F("Name"), F("Full"), F("Description"), F("Pros"), F("Cons"), N("GroupNo"), N("No")));
+			all.Add(new Meaning(kind, F("Group"), id, F("GroupName"), F("Name"), F("Full"), F("Description"), F("Pros"), F("Cons"), N("GroupNo"), N("No"), F("Attributes")));
 		}
 		return all;
 	}

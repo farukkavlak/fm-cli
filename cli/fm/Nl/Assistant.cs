@@ -80,7 +80,7 @@ internal static partial class Program
 
 		var known = await SaveNames();
 		// the game's choices in its language, for reading what a sentence asks of them
-		await Nl.Meanings.Load(Fm);
+		await Nl.Meanings.Load(Fm, TrainingFocusMeanings);
 		sentence = NameFit.ClubsNamed(sentence, known);
 		Nl.Ctx.ClubWords = [.. known.Where(k => k.Kind == SaveName.Club).SelectMany(k => new Nl.Text(k.Name).Words)];
 		Nl.Ctx.FullNames = [.. known.Where(k => k.Kind == SaveName.Player).Select(k => new Nl.Text(k.Name).Words.ToArray()).Where(w => w.Length >= 1)];
@@ -306,6 +306,9 @@ internal static partial class Program
 	/// </summary>
 	private static void OptionWords(Nl.Router.Call call)
 	{
+		// a training focus, read by its number in the game's data: the command takes its name in the game's language now
+		if (call.Tool == "fm_training" && call.Args["focus"]?.GetValue<string>() is { } focus && Nl.Meanings.Of(Nl.Meanings.Focus, focus) is { } f)
+			call.Args["focus"] = f.Full;
 		if (OptionOf(call) is not { } kind || call.Args["value"]?.GetValue<string>() is not { } id || Nl.Meanings.Of(kind, id) is not { } m) return;
 		call.Args["name"] = $"#{m.GroupNo}";
 		call.Args["value"] = $"#{m.No}";
@@ -564,6 +567,7 @@ internal static partial class Program
 			if (choices.Count > 0)
 			{
 				string Show(string c) => call.Tool == "fm_tweak" && name == "tweak" ? TweakWord(c)
+					: call.Tool == "fm_training" && name == "focus" && Nl.Meanings.Of(Nl.Meanings.Focus, c) is { } focus ? focus.Name
 					: few != null && OptionOf(call) is { } kind && Nl.Meanings.Of(kind, c) is { } m ? $"{m.GroupName}: {m.Name}"
 					: ChoiceText(call.Tool, name, c);
 				var shown = choices.Select(Show).ToList();

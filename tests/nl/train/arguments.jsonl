@@ -145,12 +145,12 @@
 {"en": "rest lombardi for a week", "call": "fm_intensity", "args": {"player": "lombardi", "level": "rest 7"}}
 {"en": "moretti on half intensity", "call": "fm_intensity", "args": {"player": "moretti", "level": "half"}}
 {"en": "put fontana back on normal training", "call": "fm_intensity", "args": {"player": "fontana", "level": "normal"}}
-{"tr": "lombardi bitiricilik üzerine çalışsın", "call": "fm_training", "args": {"player": "lombardi", "focus": "Bitiricilik"}}
-{"tr": "moretti pas çalışsın", "call": "fm_training", "args": {"player": "moretti", "focus": "Pas"}}
-{"tr": "fontana kafa vuruşuna çalışsın", "call": "fm_training", "args": {"player": "fontana", "focus": "Kafa"}}
+{"tr": "lombardi bitiricilik üzerine çalışsın", "call": "fm_training", "args": {"player": "lombardi"}, "ask": "focus"}
+{"tr": "moretti pas çalışsın", "call": "fm_training", "args": {"player": "moretti", "focus": "23"}}
+{"tr": "fontana kafa vuruşuna çalışsın", "call": "fm_training", "args": {"player": "fontana"}, "ask": "focus"}
 {"tr": "ricci hangi hareketleri öğrenebilir", "call": "fm_training", "args": {"player": "ricci", "traits": true}}
-{"en": "lombardi work on finishing", "call": "fm_training", "args": {"player": "lombardi", "focus": "Finishing"}}
-{"en": "have moretti train passing", "call": "fm_training", "args": {"player": "moretti", "focus": "Passing"}}
+{"en": "lombardi work on finishing", "call": "fm_training", "args": {"player": "lombardi"}, "ask": "focus"}
+{"en": "have moretti train passing", "call": "fm_training", "args": {"player": "moretti", "focus": "23"}}
 {"en": "what traits can ricci learn", "call": "fm_training", "args": {"player": "ricci", "traits": true}}
 {"tr": "lombardiye 12 milyon teklif yap", "call": "fm_offer", "args": {"name": "lombardi", "fee": "12M"}}
 {"tr": "moretti için 800 bin teklif ver", "call": "fm_offer", "args": {"name": "moretti", "fee": "800K"}}
