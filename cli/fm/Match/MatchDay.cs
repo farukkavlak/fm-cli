@@ -512,6 +512,8 @@ internal static partial class Program
 					: await Fm.Get("select", ("ptr", line.Pointer), ("choice", line.Choice), ("fire", "1"));
 				if (sent.StartsWith("error", StringComparison.Ordinal)) return Report(sent);
 				Console.WriteLine($"  » {GameWords.Of(line.Label)}");
+				// for the test tool: a line said at this talk stop, by the stop's own state name
+				TestMarks.Runs(["line", flow ?? "", (chosen + 1).ToString(System.Globalization.CultureInfo.InvariantCulture)]);
 
 				// What comes back, and whether there is more to say, arrives a moment later.
 				var before = string.Join("|", lines.Select(l => l.Label));

@@ -55,7 +55,9 @@ Steps:
                              at = "line"     what it must be reading when this is typed (line, menu, yes, yesno, list, which, text, live)
                              only = "<lang>" typed in that language alone (a question only it is asked)
                              ran = "squad"   a command run after it, until it reads again, starts with this; "" = none was run
-                             not_ran = "…"   none that starts with it }
+                             not_ran = "…"   none that starts with it
+                             until_ran = "…" typed again at each reading of the same kind until a command starting so (or as one of a list) has run;
+                             else_at = ["menu"], else_key = "enter": a reading of those kinds in between answered by those keys }
                            `ran` on a line answered by a question is checked at the next reading: put it on the last entry.
                            At the end it must be back at the prompt ("line"), unless left = "any" on the step. A live entry (in a match) is typed as it is,
                            { raw = ":" } being keys the panel takes while it plays
@@ -273,6 +275,27 @@ def term(entries, kept, timeout, left=None):
                 if entry.get("plays"):
                     continue
                 ran, at = wait_read(entry.get("seconds", timeout))
+                # until_ran: typed again at each reading of the same kind until a command starting so has run
+                # (a match has as many talk stops before the one wanted as the game gives)
+                if "until_ran" in entry:
+                    runs, times = list(ran), 1
+                    wanted = entry["until_ran"] if isinstance(entry["until_ran"], list) else [entry["until_ran"]]
+                    while not any(r.startswith(w) for r in runs for w in wanted):
+                        if times >= 12:
+                            raise Failed(f"{said!r} typed {times} times: ran {runs}, reads {at}; wanted {entry['until_ran']!r}")
+                        if at != entry.get("at", at):
+                            # else_key: a question the game raises meanwhile (an injury: who comes on) answered so
+                            if at not in entry.get("else_at", []):
+                                raise Failed(f"{said!r}: reads {at} in between; ran {runs}; wanted {entry['until_ran']!r}")
+                            for key in entry["else_key"].split():
+                                os.write(fd, KEYS[key].encode())
+                                time.sleep(0.1)
+                        else:
+                            os.write(fd, (said + "\r").encode())
+                        more, at = wait_read(entry.get("seconds", timeout))
+                        runs += more
+                        times += 1
+                    ran = runs
             told.append(f"  {entry.get('raw') or said!r} -> ran {ran}, reads {at}")
             if "ran" in entry and not (any(r.lower().startswith(entry["ran"].lower()) for r in ran) if entry["ran"] else not ran):
                 raise Failed(f"{said!r}: ran {ran}, wanted {entry['ran']!r}")
@@ -823,7 +846,7 @@ def problems_in(tests):
                 if set(step) - {"term", "seconds", "left", "note"}:
                     found.append(f"{where} step {number}: unknown {sorted(set(step) - {'term', 'seconds', 'left', 'note'})}")
                 for entry in step["term"]:
-                    if isinstance(entry, dict) and (set(entry) - {"say", "key", "raw", "at", "ran", "not_ran", "plays", "seconds", "only"} - {f"say_{lang}" for lang in LANGUAGES}
+                    if isinstance(entry, dict) and (set(entry) - {"say", "key", "raw", "at", "ran", "not_ran", "plays", "seconds", "only", "until_ran", "else_at", "else_key"} - {f"say_{lang}" for lang in LANGUAGES}
                                                     or len({"say", "key", "raw"} & set(entry)) != 1):
                         found.append(f"{where} step {number}: entry {entry}")
             if kind == "start":

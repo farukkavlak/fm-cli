@@ -355,3 +355,19 @@ steps = [
   ], left = "any", seconds = 120 },
   { until = "tweak", path = "?Id=GetPhysical.0.WillBeOn", is = "True", seconds = 60, every = 5, live = true },
 ]
+
+[[test]]
+task = "T218"
+name = "the talks before the match, at half time and at full time said in words at a terminal: each one said, none passed by"
+at = "kickoff"
+fresh = true
+repeat = 2
+fast = true
+steps = [
+  { term = [
+    { say = "match", at = "line" },
+    { key = "enter", at = "menu" },
+    { say = "the second one", say_tr = "ikincisini söyle", at = "text", until_ran = "line SecondHalf", else_at = ["menu"], else_key = "enter", seconds = 2400 },
+    { say = "the last one", say_tr = "sonuncusu", at = "text", until_ran = ["line FullTimeTeamTalk", "line LeaveMatch"], else_at = ["menu"], else_key = "enter", seconds = 2400 },
+  ], seconds = 900, left = "any", note = "Enter at the first question is Watch; a line said marks `line <stop> <n>`; the talks before kick-off are as many as the game gives; the full-time talk is shown in LeaveMatch too; an injury's who-comes-on menu is answered with the first" },
+]

@@ -138,16 +138,19 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
   - [ ] Individual training position and role are still read from word lists (`TrainingPositions`, `TrainingRoles`); the
     game holds positions as flags (`PossibleTrainingPositions.Position`), not yet tied to their shown names
 - [ ] T218 Match day by talking
-  - [ ] A player's own tweaks: EN "turn off ease off for koşar" lists `tactic player` first; a question about his tweaks goes to `training` / `player`
-  - [ ] Half-time and full-time talks by words not seen live
+  - [x] A player's own tweaks: set, read back, taken off and asked about in a match, TR + EN 3/3 (4 Dec); in a match the
+    router puts `tweak` first for "turn off ease off for koşar" and "show koşar's tweaks"
+  - [x] The talks at a terminal said in words (tunnel, walking out, half time, full time): EN 2/2, TR 1/2 (4 Dec);
+    the full-time talk comes in LeaveMatch; the TR miss was an injury's who-comes-on menu the test had not answered
+  - [ ] TR once more with that menu answered by the test
 - [ ] T221 The game's own lines by words
-  - [ ] The dressing-room talk passed by unasked once (EN, 1 Dec); a forced empty read now asks; the real one not watched again
+  - [x] The dressing-room talk passed by unasked once (EN, 1 Dec): in 5 matches at a terminal (4 Dec) no talk was passed by
 - [ ] T219 A month played by sentences only, TR + EN: what is left
   - [ ] Contract talks left for another page are known only from the tool's own opening
   - [ ] A free-text question's answer: 4 of 35 real names not in the save read as a command
   - [ ] Bugs seen once, not brought about again: match result asked while the event queue is held; the game froze after 11 h;
     a start ~5 min slower; "no such player" at match day; "no message has '<subject>'" right after another reply
-- [ ] T223 Readable output: `health` injured and tired tables not seen live
+- [x] T223 Readable output: `health` injured and tired tables seen live TR + EN (4 Dec); the manual image shot again
 - [ ] T229 The split rule counted again on sentences it has not seen; `captains` answering the game's "are you sure" itself (Faruk decides)
   - [x] Counted on T232 (100 sentences, in a match, 3 Dec): 6 split, 5 with a wrong part, all from a reason after a comma
     and a word taken for a name ("artırın", "dont", "önde", "percent"). Reads only, or asked first: none ran unasked
