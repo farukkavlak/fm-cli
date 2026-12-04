@@ -69,10 +69,6 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
 ## Open
 
 - [ ] T216 Transfers by talking: what is left
-  - [ ] Adding the rules' call when the model left it out ("haggle over X" offers sub, player, pi): final set +1 right,
-    +4 of 43 chat sentences shown something. Not kept
-  - [ ] English "negotiate with X" reads near `contract` (a real double meaning): both shown. "negotiate with X's club"
-    offers approach, offer, contract
   - [ ] "hızlı bir santrfor": the attribute is not read (no attribute words from the game yet)
   - [ ] "kiralık listesine koy": `listing` has no loan list; not read
 - [ ] T217 The week by talking: what is left
