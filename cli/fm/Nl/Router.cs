@@ -172,6 +172,9 @@ internal static partial class Router
 	public static List<string> Asks(string sentence) =>
 		Route(sentence).Calls.Count > 1 ? [.. Parts(sentence).Select(p => p.Text)] : [sentence];
 
+	/// <summary>What the tool's reader takes from the sentence.</summary>
+	public static Call FillFor(string tool, string sentence) => Fill(tool, new Text(sentence), 1);
+
 	private static Call Fill(string tool, Text text, double score)
 	{
 		var ctx = new Ctx(text, tool);

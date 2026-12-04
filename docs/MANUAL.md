@@ -565,6 +565,7 @@ fm manager                  # your record: clubs, transfers, results
 
 - `fm read` lists the look-only pages; `fm read club-honours` reads one.
 - `fm read --of "Galatasaray (Super League)"` also lists the pages on that club's bar.
+- `fm read --of "Sivasspor #130382"`: one club of two with a name, by its id. A sentence ("galatasarayın sayfasını aç", "show me sivasspor's squad") becomes `read --of` that club.
 - Two of one name are told apart in brackets (kind, league).
 
 ![fm read --of](manual/img/club/read-of.png)

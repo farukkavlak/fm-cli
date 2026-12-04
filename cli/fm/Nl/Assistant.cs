@@ -119,6 +119,13 @@ internal static partial class Program
 			Console.WriteLine(Dim(L("Read as a sentence instead:")));
 		}
 
+		// another club's page, read as one of ours: `read --of` that club
+		for (var i = 0; i < understood.Calls.Count; i++) understood.Calls[i] = await OfAnother(understood.Calls[i], sentence, known);
+		for (var i = 0; i < understood.Options.Count; i++)
+			understood.Options[i] = (await OfAnother(understood.Options[i].Call, sentence, known), understood.Options[i].Weight);
+		if (understood.Options.Count > 1)
+			understood = understood with { Options = [.. understood.Options.DistinctBy(o => Typed(o.Call) is { } t ? string.Join(' ', t) : o.Call.Tool)] };
+
 		var calls = understood.Calls;
 		var chosen = false;
 		var byEnter = false;

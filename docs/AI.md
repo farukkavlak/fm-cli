@@ -82,8 +82,6 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
     game holds positions as flags (`PossibleTrainingPositions.Position`), not yet tied to their shown names
 - [ ] T219 A month played by sentences only, TR + EN: what is left
   - [ ] Contract talks left for another page are known only from the tool's own opening
-  - [ ] Another club's page by a sentence ("galatasarayın sayfasını aç", "show galatasaray's page") goes to `open` or
-    `player`, never `read --of`; a club's nickname is put as its name first (T206), the route is what is missing
   - [ ] A free-text question's answer: 4 of 35 real names not in the save read as a command
   - [ ] Bugs seen once, not brought about again: match result asked while the event queue is held; the game froze after 11 h;
     a start ~5 min slower; "no such player" at match day; "no message has '<subject>'" right after another reply

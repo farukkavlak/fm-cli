@@ -39,6 +39,14 @@ internal static class NameFit
 			|| Enumerable.Range(1, rest.Length - 1).Any(n => (Endings.Contains(rest[..n]) || !first && rest[..n] == "ki") && Ending(rest[n..], left - 1, false))
 			|| !first && rest == "ki");
 
+	/// <summary>The word without a case ending ("galatasarayin" → "galatasaray"), four letters at least; as it is when it has none.</summary>
+	public static string Stem(string w)
+	{
+		for (var n = 4; n < w.Length; n++)
+			if (Ending(w[n..])) return w[..n];
+		return w;
+	}
+
 	public static string[] Words(string name) =>
 		Text.Fold(name).Split([' ', '-', '\'', '.', '(', ')'], StringSplitOptions.RemoveEmptyEntries);
 

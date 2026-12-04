@@ -61,14 +61,24 @@ internal static partial class Program
 	private static async Task<int> ReadOf(bool json, string wanted, string page)
 	{
 		if (await NotNow() is { } refused) return refused;
-		var typedOf = wanted;
+		var typedOf = System.Text.RegularExpressions.Regex.Replace(wanted, @"\s*#\d+\s*$", "");
 
 		// "Galatasaray (Süper Lig)": what is in brackets tells apart records of one name, by kind, league or nation.
 		string? qualifier = null;
 		if (System.Text.RegularExpressions.Regex.Match(wanted, @"^(.+?)\s*\((.+)\)\s*$") is { Success: true } q)
 			(wanted, qualifier) = (q.Groups[1].Value, q.Groups[2].Value);
 
+		// "Sivasspor #1234": the club by its id (a sentence's club, known to the save), when the search holds several of the name
+		string? byId = null;
+		if (System.Text.RegularExpressions.Regex.Match(wanted, @"^(.+?)\s*#(\d+)\s*$") is { Success: true } h)
+			(wanted, byId) = (h.Groups[1].Value, h.Groups[2].Value);
+
 		var found = (await SearchFor(wanted)).Where(r => RecordKinds.Contains(Field(r, "Kind"))).ToList();
+		if (byId != null && found.Count > 1)
+		{
+			var ids = await RecordDetails(found.Select(RecordPath).ToList(), found.Select(r => Field(r, "Kind")).ToList());
+			if (found.Where((_, i) => ids[i].Id == byId).ToList() is [var it]) found = [it];
+		}
 		if (await PickRecord(wanted, qualifier, found) is not { } picked)
 		{
 			await CloseSearch();
