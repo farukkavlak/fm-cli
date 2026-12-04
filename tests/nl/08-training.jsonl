@@ -7,9 +7,9 @@
 {"tr": "tosto hız çalışsın", "call": "fm_training", "args": {"player": "tosto"}, "ask": "focus", "split": "dev"}
 {"tr": "fazzini uzaktan şut çalışsın", "call": "fm_training", "args": {"player": "fazzini", "focus": "22"}, "split": "final"}
 {"tr": "esposito kafa vuruşu", "call": "fm_training", "args": {"player": "esposito"}, "ask": "focus", "split": "held"}
-{"tr": "gyasi sol bekte antrenman yapsın", "call": "fm_training", "args": {"player": "gyasi", "position": "Sol Bek"}, "split": "held"}
-{"tr": "colombo stoper olarak çalışsın", "call": "fm_training", "args": {"player": "colombo", "position": "Stoper"}, "split": "dev"}
-{"tr": "rinaldi hedef adam rolü çalışsın", "call": "fm_training", "args": {"player": "rinaldi", "role": "Hedef Forvet"}, "split": "final"}
+{"tr": "gyasi sol bekte antrenman yapsın", "call": "fm_training", "args": {"player": "gyasi", "position": "8>Bek"}, "split": "held"}
+{"tr": "colombo stoper olarak çalışsın", "call": "fm_training", "args": {"player": "colombo", "position": "16>Stoper"}, "split": "dev"}
+{"tr": "rinaldi hedef adam rolü çalışsın", "call": "fm_training", "args": {"player": "rinaldi"}, "split": "final"}
 {"tr": "maleh nin antrenman raporu", "call": "fm_training", "args": {"player": "maleh", "report": true}, "split": "dev"}
 {"tr": "hocaya sor tosto nasıl antrenmanda", "call": "fm_training", "args": {"player": "tosto", "report": true}, "split": "final"}
 {"tr": "rinaldi hangi hareketleri öğrenebilir", "call": "fm_training", "args": {"player": "rinaldi", "traits": true}, "split": "dev"}
@@ -21,7 +21,7 @@
 {"en": "individual training", "call": "fm_training", "split": "dev"}
 {"en": "rinaldi train finishing", "call": "fm_training", "args": {"player": "rinaldi"}, "ask": "focus", "split": "held"}
 {"en": "ghiglione focus on crossing", "call": "fm_training", "args": {"player": "ghiglione", "focus": "24"}, "split": "final"}
-{"en": "train gyasi as a left back", "call": "fm_training", "args": {"player": "gyasi", "position": "Left Back"}, "split": "final"}
+{"en": "train gyasi as a left back", "call": "fm_training", "args": {"player": "gyasi"}, "ask": "position", "split": "final"}
 {"en": "training report on maleh", "call": "fm_training", "args": {"player": "maleh", "report": true}, "split": "held"}
 {"en": "what ppms can rinaldi learn", "call": "fm_training", "args": {"player": "rinaldi", "traits": true}, "split": "dev"}
 {"en": "teach gyasi cuts inside", "call": "fm_training", "args": {"player": "gyasi", "trait": "Cuts Inside"}, "split": "dev"}

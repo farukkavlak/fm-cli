@@ -73,9 +73,6 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
 - [ ] T217 The week by talking: what is left
   - [ ] "maç hazırlığını savunmaya odakla": FM27 has no match focus to pick (`prep` says so); the preparation is the
     week's sessions. Not read as `schedule set` yet
-  - [ ] Individual training position and role are still read from word lists (`TrainingPositions`, `TrainingRoles`); the
-    game holds positions as flags (`PossibleTrainingPositions.Position`, `PlayingDataFlags+PositionMask`). The page's list
-    (binds `selectedpositionandrole`) gives each choice's flag as its value beside its shown name: the tie, no plugin change
 - [ ] T219 A month played by sentences only, TR + EN: what is left
   - [ ] Bugs seen once, not brought about again: match result asked while the event queue is held; the game froze after 11 h;
     a start ~5 min slower; "no such player" at match day; "no message has '<subject>'" right after another reply

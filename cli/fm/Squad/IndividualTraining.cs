@@ -183,6 +183,53 @@ internal static partial class Program
 		catch (Exception e) when (e is FmError or FmUnavailable or FmBusy or HttpRequestException) { return []; }
 	}
 
+	/// <summary>The focuses read from the players' data, and the training positions kept when their page was last read.</summary>
+	private static async Task<List<Nl.Meaning>> TrainingMeanings() =>
+		[.. await TrainingFocusMeanings(), .. Nl.Meanings.Kept(GameLanguage).Where(m => m.Kind == Nl.Meanings.Position)];
+
+	/// <summary>
+	/// The positions and roles the page's list offers (its whole menu at once), kept for reading a sentence (Nl.Meanings,
+	/// kind position): a position by the game's flag for it (PlayingDataFlags.PositionMask, the menu row's value, the same
+	/// in every language), a role as "flag>role" under it, the role by its name in the game's language (its row has no id).
+	/// The list is the same for every outfield player; a goalkeeper's is his own and is not kept.
+	/// </summary>
+	private static async Task KeepTrainingPositions(string pointer)
+	{
+		try
+		{
+			var tree = (await Fm.GetJson("menu", ("ptr", pointer), ("tree", "1"))).EnumerateArray().ToList();
+			var tops = tree.Where(r => !Field(r, "Path").Contains(',') && r.GetProperty("Folder").GetBoolean()
+				&& long.TryParse(Field(r, "Value"), out var f) && f > 0).ToList();
+			if (tops.Count < 2) return;
+			var kept = new List<Nl.Meaning>();
+			foreach (var top in tops)
+			{
+				var (flag, name, path) = (Field(top, "Value"), Field(top, "Text"), Field(top, "Path"));
+				kept.Add(new Nl.Meaning(Nl.Meanings.Position, "", flag, "", name, name, "", "", ""));
+				foreach (var leaf in tree.Where(r => Field(r, "Path").StartsWith(path + ",", StringComparison.Ordinal) && Field(r, "Text").Length > 0))
+					kept.Add(new Nl.Meaning(Nl.Meanings.Position, flag, $"{flag}>{Field(leaf, "Text")}", name, Field(leaf, "Text"), $"{name}>{Field(leaf, "Text")}", "", "", ""));
+			}
+			Nl.Meanings.Put(Nl.Meanings.Position, kept);
+		}
+		catch (Exception e) when (e is FmError or FmUnavailable or FmBusy or HttpRequestException or JsonException or InvalidOperationException) { }
+	}
+
+	/// <summary>
+	/// The training positions read where none are kept yet in the game's language: the page is opened for this player
+	/// (the command about to run opens it too). False when they could not be read.
+	/// </summary>
+	internal static async Task<bool> ReadTrainingPositions(string playerWords)
+	{
+		if (Nl.Meanings.Current.Any(m => m.Kind == Nl.Meanings.Position)) return true;
+		if (await NotNow() is not null) return false;
+		var all = await TrainingRows();
+		var players = Matching(all, r => r.Name, playerWords);
+		var player = players.Count == 1 ? players[0] : all.FirstOrDefault();
+		if (player == null || await TrainingControl(player, TrainingData[0].Event) is not { } list) return false;
+		await KeepTrainingPositions(Field(list, "Pointer"));
+		return Nl.Meanings.Current.Any(m => m.Kind == Nl.Meanings.Position);
+	}
+
 	/// <summary>
 	/// One part of a player's training, with the game's own list for him; null when done. A list
 	/// his assistant looks after is taken over only as asked (control: player, month or all).
@@ -195,6 +242,8 @@ internal static partial class Program
 			return 1;
 		}
 		var pointer = Field(list, "Pointer");
+		// the positions as offered here, kept for the sentences that name one
+		if (part == 0) await KeepTrainingPositions(pointer);
 		var choices = list.GetProperty("Choices").EnumerateArray().Select(c => c.GetString() ?? "").ToList();
 		var top = choices.Select(c => c.Replace(" ›", "")).ToList();
 

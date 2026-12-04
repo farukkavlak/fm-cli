@@ -23,7 +23,7 @@ internal sealed record Meaning(string Kind, string Group, string Id, string Grou
 /// </summary>
 internal static class Meanings
 {
-	public const string Player = "player", Team = "team", Tweak = "tweak", Focus = "focus";
+	public const string Player = "player", Team = "team", Tweak = "tweak", Focus = "focus", Position = "position";
 
 	/// <summary>A group's default ("Standard", "Balanced"), which a sentence asks for as less of another.</summary>
 	public static bool IsDefault(Meaning m) => m.Id.EndsWith("None", StringComparison.Ordinal) || m.Id == "PI_NONE" || m.Id.Contains("Standard", StringComparison.Ordinal);
@@ -62,6 +62,29 @@ internal static class Meanings
 		if (more != null) all.AddRange(await more());
 		read[language] = all;
 		Current = all;
+		try
+		{
+			Directory.CreateDirectory(Folder);
+			File.WriteAllText(Path.Combine(Folder, language + ".json"), JsonSerializer.Serialize(all));
+		}
+		catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+	}
+
+	/// <summary>
+	/// The choices of one kind replaced by those just read from the game (the training positions, read only where their
+	/// page is open), in the game's language now, and kept for the next session.
+	/// </summary>
+	public static void Put(string kind, List<Meaning> fresh)
+	{
+		if (GameLanguage is not { Length: > 0 } language || fresh.Count == 0) return;
+		var loaded = read.TryGetValue(language, out var kept);
+		var all = (loaded ? kept! : Kept(language)).Where(m => m.Kind != kind).Concat(fresh).ToList();
+		// the session's choices only when the game's were read already: else Load reads them, these kept beside
+		if (loaded)
+		{
+			read[language] = all;
+			Current = all;
+		}
 		try
 		{
 			Directory.CreateDirectory(Folder);

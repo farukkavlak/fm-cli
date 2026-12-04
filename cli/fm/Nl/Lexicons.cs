@@ -282,12 +282,6 @@ internal static partial class Router
 		("kadro planlayici", "Kadro Planlayıcı"), ("veri merkez", "Veri Merkezi"), ("transfer merkez", "Transfer Merkezi"), ("ana sayfa", "Ana Sayfa"),
 		("squad planner", "Squad Planner"), ("data hub", "Data Hub"), ("transfer centre", "Transfer Centre"), ("home page", "Home"));
 
-	private static readonly Lex TrainingPositions = new(
-		("sol bek", "Sol Bek"), ("sag bek", "Sağ Bek"), ("stoper", "Stoper"), ("forvet", "Forvet"), ("left back", "Left Back"), ("right back", "Right Back"),
-		("centre back", "Centre Back"), ("striker", "Striker"));
-
-	private static readonly Lex TrainingRoles = new(("hedef adam", "Hedef Forvet"), ("target forward", "Target Forward"), ("pres forvet", "Pres Forvet"));
-
 	private static readonly Lex ScoutAreas = new(
 		("super lig", "Competition>Turkey>Super League"), ("turkiye", "Turkey"), ("guney amerika", "South America"), ("almanya", "Germany"), ("germany", "Germany"),
 		("avrupa", "Europe"), ("europe", "Europe"), ("italya", "Italy"), ("italy", "Italy"), ("ispanya", "Spain"), ("spain", "Spain"), ("brezilya", "Brazil"));
@@ -306,9 +300,83 @@ internal static partial class Router
 		if (c.Has("unlearn")) { if (c.LexValue(Traits) is string t) c.Set("trait_remove", t); return; }
 		if (c.Has("teach", "ogret")) { if (c.LexValue(Traits) is string t) c.Set("trait", t); return; }
 		if (c.Has("rapor", "report")) { c.Set("report", true); return; }
-		if (c.LexValue(TrainingRoles) is string r && c.Has("rol", "role")) { c.Set("role", r); return; }
-		if (c.LexValue(TrainingPositions) is string pos) { c.Set("position", pos); return; }
-		TrainingFocusOf(c);
+		if (TrainingPositionOf(c, whole: true)) return;
+		if (TrainingFocusOf(c)) return;
+		// no focus either: the roles that have some of its words are asked between ("left back": the game's Full-Back
+		// and Wing-Back on the left)
+		TrainingPositionOf(c, whole: false);
+	}
+
+	/// <summary>
+	/// The words of a training sentence that are no word of the command's own nor the player's name.
+	/// </summary>
+	private static string[] TrainingWords(Ctx c)
+	{
+		// the command's own words ("bireysel", "individual training") name no focus, position or attribute ("Individuals")
+		var own = Rules.Where(r => r.Tool == "fm_training").SelectMany(r => r.Cues).SelectMany(q => q.Words).Select(w => w.TrimEnd('$', '*')).ToHashSet();
+		return [.. new Text(TweakKinds.WithoutPlayer(c).Text).Words.Where(w => !own.Any(o => Text.Matches(w, o, typo: false)))];
+	}
+
+	/// <summary>
+	/// The training position and role a sentence names, among the game's own (Meanings, kind position, read from the
+	/// page's list in the game's language): a role and the position it is under, by their words ("sol bek": the role
+	/// "Bek" under "Defans (Sol)"). The one that has the most of the sentence's words is taken when it alone has a role
+	/// named whole; others that fit as well are asked between, and so are the roles of a position named alone. One the
+	/// user picked for the same words before is taken. False when no position or role is named.
+	/// </summary>
+	private static bool TrainingPositionOf(Ctx c, bool whole)
+	{
+		var all = Meanings.Current.Where(m => m.Kind == Meanings.Position).ToList();
+		if (all.Count == 0) return false;
+		// a common word may be one of a name ("sol"), so only the stop words are left out
+		var words = TrainingWords(c).Where(w => !Ctx.IsStop(w)).ToArray();
+		if (words.Length == 0) return false;
+		// as typed, with a Turkish ending ("bekte") or a typo, as a name is read
+		bool Has(string w) => words.Any(x => Text.Matches(x, w) || NameFit.Fit(x, w) >= NameFit.Ended);
+		// a name is said whole when every word of it is (its brackets dropped: "Defans (Sol)")
+		bool Whole(string name) => new Text(name).Words is { Length: > 0 } ws && ws.All(Has);
+		int Hits(string name) => new Text(name).Words.Distinct().Count(Has);
+		var from = string.Join(' ', words);
+		// the same words picked for before, still one of the game's choices
+		var learned = Learned.Values(Learned.Load(), "fm_training", "position").LastOrDefault(v => v.Text == from).Kind;
+		if (learned != null && all.Any(m => m.Id == learned))
+		{
+			c.Set("position", learned);
+			return true;
+		}
+		var roles = all.Where(m => m.Group.Length > 0).ToList();
+		var named = roles.Where(r => Whole(r.Name)).Select(r => (Role: r, Hits: Hits($"{r.GroupName} {r.Name}"))).ToList();
+		List<Meaning> offered;
+		if (!whole)
+		{
+			// a long word of the role's own name said, the position's words counted beside it
+			var some = roles.Where(r => new Text(r.Name).Words.Any(w => w.Length >= 4 && Has(w)))
+				.Select(r => (Role: r, Hits: Hits($"{r.GroupName} {r.Name}"))).ToList();
+			if (some.Count == 0) return false;
+			var most = some.Max(n => n.Hits);
+			offered = [.. some.Where(n => n.Hits == most).Select(n => n.Role)];
+			named = [];
+		}
+		else if (named.Count > 0)
+		{
+			var best = named.Max(n => n.Hits);
+			offered = [.. named.Where(n => n.Hits == best).Select(n => n.Role)];
+		}
+		else
+		{
+			// a position named whole, with no role: its roles are asked between
+			var tops = all.Where(m => m.Group.Length == 0 && Whole(m.Name)).Select(m => m.Id).ToHashSet();
+			offered = [.. roles.Where(r => tops.Contains(r.Group))];
+			if (offered.Count == 0) return false;
+		}
+		if (offered.Count == 1 && named.Count > 0) c.Set("position", offered[0].Id);
+		else
+		{
+			c.Ask("position");
+			c.Near["position"] = [.. offered.Select(m => m.Id)];
+		}
+		c.NearFrom["position"] = from;
+		return true;
 	}
 
 	/// <summary>
@@ -318,11 +386,9 @@ internal static partial class Router
 	/// The value is the focus's number in the game's data, the same in every language (its name is not: "Shots" read in a
 	/// Turkish game is "Shooting" in an English one); the call takes the name in the game's language (Assistant.OptionWords).
 	/// </summary>
-	private static void TrainingFocusOf(Ctx c)
+	private static bool TrainingFocusOf(Ctx c)
 	{
-		// the command's own words ("bireysel", "individual training") name no focus or attribute ("Individuals")
-		var own = Rules.Where(r => r.Tool == "fm_training").SelectMany(r => r.Cues).SelectMany(q => q.Words).Select(w => w.TrimEnd('$', '*')).ToHashSet();
-		var words = new Text(TweakKinds.WithoutPlayer(c).Text).Words.Where(w => !own.Any(o => Text.Matches(w, o, typo: false))).ToArray();
+		var words = TrainingWords(c);
 		bool Said(string phrase)
 		{
 			var p = new Text(phrase).Words;
@@ -340,6 +406,7 @@ internal static partial class Router
 			c.Ask("focus");
 			c.Near["focus"] = [.. named.Select(m => m.Id)];
 		}
+		return named.Count > 0;
 	}
 
 	private static void Contract(Ctx c)

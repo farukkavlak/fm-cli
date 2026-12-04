@@ -80,13 +80,18 @@ internal static partial class Program
 
 		var known = await SaveNames();
 		// the game's choices in its language, for reading what a sentence asks of them
-		await Nl.Meanings.Load(Fm, TrainingFocusMeanings);
+		await Nl.Meanings.Load(Fm, TrainingMeanings);
 		sentence = NameFit.ClubsNamed(sentence, known);
 		Nl.Ctx.ClubWords = [.. known.Where(k => k.Kind == SaveName.Club).SelectMany(k => new Nl.Text(k.Name).Words)];
 		Nl.Ctx.FullNames = [.. known.Where(k => k.Kind == SaveName.Player).Select(k => new Nl.Text(k.Name).Words.ToArray()).Where(w => w.Length >= 1)];
 		var seen = NameFit.StandIn(sentence, known);
 		var shut = await ShutNow();
 		var understood = Nl.Router.Understand(sentence, model, seen, shut);
+		// a training sentence where no training position is kept yet in the game's language: they are read once (their
+		// page is opened, as the command does) and the sentence read again, so a position or role it names is found
+		if (!Nl.Meanings.Current.Any(m => m.Kind == Nl.Meanings.Position) && understood.Calls is [{ Tool: "fm_training" } training]
+		    && training.Args.Count <= 1 && training.Ask.Count == 0 && await ReadTrainingPositions(training.Args["player"]?.GetValue<string>() ?? ""))
+			understood = Nl.Router.Understand(sentence, model, seen, shut);
 		Nl.TalkLog.Read(understood);
 		// smart mode: the cloud model the user set up, asked only when the router is not sure
 		if (understood.Calls.Count == 0 && Cloud.Current() is { } cloud)
@@ -316,6 +321,10 @@ internal static partial class Program
 		// a training focus, read by its number in the game's data: the command takes its name in the game's language now
 		if (call.Tool == "fm_training" && call.Args["focus"]?.GetValue<string>() is { } focus && Nl.Meanings.Of(Nl.Meanings.Focus, focus) is { } f)
 			call.Args["focus"] = f.Full;
+		// a training position and role, read by the game's flag for the position: the command takes their names as the
+		// game's list shows them now
+		if (call.Tool == "fm_training" && call.Args["position"]?.GetValue<string>() is { } place && Nl.Meanings.Of(Nl.Meanings.Position, place) is { } p)
+			call.Args["position"] = p.Full;
 		if (OptionOf(call) is not { } kind || call.Args["value"]?.GetValue<string>() is not { } id || Nl.Meanings.Of(kind, id) is not { } m) return;
 		call.Args["name"] = $"#{m.GroupNo}";
 		call.Args["value"] = $"#{m.No}";
@@ -575,6 +584,7 @@ internal static partial class Program
 			{
 				string Show(string c) => call.Tool == "fm_tweak" && name == "tweak" ? TweakWord(c)
 					: call.Tool == "fm_training" && name == "focus" && Nl.Meanings.Of(Nl.Meanings.Focus, c) is { } focus ? focus.Name
+					: call.Tool == "fm_training" && name == "position" && Nl.Meanings.Of(Nl.Meanings.Position, c) is { } place ? place.Full.Replace(">", " › ")
 					: few != null && OptionOf(call) is { } kind && Nl.Meanings.Of(kind, c) is { } m ? $"{m.GroupName}: {m.Name}"
 					: ChoiceText(call.Tool, name, c);
 				var shown = choices.Select(Show).ToList();
