@@ -416,7 +416,7 @@ fm offer "<player>" --yes    # sends the offer on screen
 fm offers                    # offers for our players, and our own bids
 fm offer "<player> <club>" <fee> --yes [--negotiate]   # their offer back with our terms
 fm propose "<player>" [fee] [--loan] [--yes]
-fm listing "<player>" [--off] [--status] [--price 2.5M]   # on the transfer list, or off it; --price sets the asking price
+fm listing "<player>" [--loan] [--off] [--status] [--price 2.5M]   # on the transfer list (--loan: the loan list), or off it; --price sets the asking price
 fm release "<player>" [--free|--mutual] [--yes]
 fm contract ["<player>"]     # talks: promises, then terms
 fm contract "<player>" --next
@@ -429,7 +429,7 @@ fm budget                    # transfer, wage and scouting budgets
   - `send the offer` (`teklifi gönder`) sends it, after a yes.
   - `Samsunspor ile Baray için 60 bine pazarlık yap` talks their offer for our player over; the club's name tells several bids apart.
   - `put him on the transfer list` (`bu oyuncu transfer listesine girsin`) takes the player last named (Enter).
-- `listing` asks nothing: `--off` takes it back. `--price` is in the money the game shows; the price is read back from the player.
+- `listing` asks nothing: `--off` takes it back. `--price` is in the money the game shows; the price is read back from the player. `--loan` uses the window's loan tab (available for loan), read back the same way.
 
 ![a bid in a sentence](manual/img/transfers/bid-sentence.png)
 

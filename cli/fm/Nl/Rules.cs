@@ -876,8 +876,11 @@ internal static partial class Router
 			"on the transfer list=5; off the transfer list=5; list him for sale=4; take him off the list=3", c =>
 			{
 				if (c.Name() is string p) c.Set("player", p);
+				// the loan list, by the words fm_propose reads it with
+				var loan = c.Has("kira", "loan");
+				if (loan) c.Set("loan", true);
 				if (c.Has("listesinden", "off the", "cikar", "kaldir", "remove", "take off", "take him off", "unlist")) c.Set("off", true);
-				else if (c.Money() is string price) c.Set("price", price);
+				else if (!loan && c.Money() is string price) c.Set("price", price);
 			}),
 		R("fm_release", "fesh=5; serbest birak=5; karsilikli anlas=3; yollarimizi=2; bedavaya gonder=5; kovalim=3; release$=5; terminate=5; mutual consent=2", c =>
 			{

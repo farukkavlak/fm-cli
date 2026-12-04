@@ -3548,7 +3548,7 @@ NAT	ULUS
 [dim]NAT[/]	[dim]ULUS[/]
 HAPPINESS	MUTLULUK
 (Enter: {0})	(Enter: {0})
-usage: listing <player> [--off] [--status] [--price <amount>]   (put one of our players on the transfer list, --price with an asking price, --off takes him off it, --status only says where he stands)	kullanım: listing <oyuncu> [--off] [--status] [--price <tutar>]   (oyuncumuzu satış listesine koy; --price istenen bedelle, --off listeden çıkarır, --status yalnız durumunu söyler)
+usage: listing <player> [--loan] [--off] [--status] [--price <amount>]   (put one of our players on the transfer list, --loan on the loan list, --price with an asking price, --off takes him off it, --status only says where he stands)	kullanım: listing <oyuncu> [--loan] [--off] [--status] [--price <tutar>]   (oyuncumuzu satış listesine koy; --loan kiralık listesine, --price istenen bedelle, --off listeden çıkarır, --status yalnız durumunu söyler)
 {0} has no transfer status to set (he may not be ours).	{0} için transfer durumu belirlenemiyor (bizim oyuncumuz olmayabilir).
 The transfer status window did not open.	Transfer durumu penceresi açılmadı.
 The game offers no such transfer status for {0}: {1}	Oyun {0} için böyle bir transfer durumu sunmuyor: {1}
@@ -3557,7 +3557,7 @@ The game did not take it: {0} is still on the transfer list.	Oyun kabul etmedi: 
 The game did not take it: {0} is not on the transfer list.	Oyun kabul etmedi: {0} satış listesinde değil.
 {0} is off the transfer list.	{0} satış listesinden çıkarıldı.
 {0} is on the transfer list.	{0} satış listesine kondu.
-listing <player> [--off] [--status] [--price <amount>]  put the player on the transfer list (--price: asking price, --off: take him off it)	listing <oyuncu> [--off] [--status] [--price <tutar>]  oyuncuyu satış listesine koy (--price: istenen bedel, --off: listeden çıkar)
+listing <player> [--loan] [--off] [--status] [--price <amount>]  put the player on the transfer list (--loan: the loan list, --price: asking price, --off: take him off it)	listing <oyuncu> [--loan] [--off] [--status] [--price <tutar>]  oyuncuyu satış listesine koy (--loan: kiralık listesi, --price: istenen bedel, --off: listeden çıkar)
 Takes {player} off the transfer list	{player} satış listesinden çıkarılır
 Puts {player} on the transfer list	{player} satış listesine konur
 Puts {player} on the transfer list asking {price}	{player} {price} istenen bedelle satış listesine konur
@@ -3571,7 +3571,7 @@ Sends the bid for {name}	{name} için teklif gönderilir
 Sends a bid	Teklif gönderilir
 Prepares a bid of {fee} for {name} (not sent)	{name} için {fee} teklif hazırlanır (gönderilmez)
 To send it: offer "{0}" --yes (or say "send the offer")	Göndermek için: offer "{0}" --yes (ya da "teklifi gönder" de)
-usage: listing <player> --price <amount>   (an amount as the game shows money, e.g. 2.5M; not with --off)	kullanım: listing <oyuncu> --price <tutar>   (oyunun gösterdiği gibi bir tutar, ör. 2,5M; --off ile olmaz)
+usage: listing <player> --price <amount>   (an amount as the game shows money, e.g. 2.5M; not with --off or --loan)	kullanım: listing <oyuncu> --price <tutar>   (oyunun gösterdiği gibi bir tutar, ör. 2,5M; --off ya da --loan ile olmaz)
 The game took {0}'s asking price as {1}, not {2}.	Oyun {0} için istenen bedeli {2} değil {1} olarak aldı.
 The game did not take {0}'s asking price.	Oyun {0} için istenen bedeli almadı.
 {0} is on the transfer list, asking {1}.	{0} satış listesinde, istenen bedel {1}.
@@ -3651,3 +3651,12 @@ More…	Diğerleri…
 Usage: learned nick <name> <club>  (e.g. learned nick cimbom Galatasaray)	Kullanım: learned nick <ad> <kulüp>  (örnek: learned nick cimbom Galatasaray)
 More than one club fits: {0}.	Birden çok kulüp eşleşiyor: {0}.
 The game did not give {0}'s id; nothing was kept.	Oyun {0} kulübünün kimliğini vermedi; bir şey saklanmadı.
+{0} is already on the loan list.	{0} zaten kiralık listesinde.
+{0} is still on the loan list.	{0} hâlâ kiralık listesinde.
+{0} is not on the loan list.	{0} kiralık listesinde değil.
+{0} is on the loan list.	{0} kiralık listesine kondu.
+{0} is off the loan list.	{0} kiralık listesinden çıkarıldı.
+{0} is still on the transfer list.	{0} hâlâ satış listesinde.
+The game did not take it: {0}	Oyun kabul etmedi: {0}
+The loan status could not be opened in the transfer status window.	Kiralık durumu, transfer durumu penceresinde açılamadı.
+The loan status could not be chosen.	Kiralık durumu seçilemedi.

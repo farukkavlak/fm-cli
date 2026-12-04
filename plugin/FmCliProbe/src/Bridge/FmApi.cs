@@ -122,6 +122,7 @@ internal static partial class FmApi
 		"namedrows" => NamedRows.Read(q),
 		"rowcontrols" => RowControls.Read(q),
 		"radioitems" => Radio.Items(q),
+		"tabs" => Tabs.Handle(q),
 		"talk" => Talk.Current(),
 		"coachareas" => CoachAreas.Current(),
 		"tweaks" => Tweaks.Handle(q),
