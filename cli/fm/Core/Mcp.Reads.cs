@@ -23,11 +23,11 @@ internal static partial class Mcp
 		foreach (var t in Tools)
 		{
 			if (NotForTheAssistant.Contains(t.Name)) continue;
-			if (t.Impact.Effect != Effect.Read && (t.Impact.When.Length == 0 || t.Impact.Without != Effect.Read)) continue;
+			if (t.Impact.Effect != Effect.Read && !t.Impact.BareReads) continue;
 			var schema = (JsonObject)JsonNode.Parse(t.Schema)!;
 			if (t.Impact.Effect != Effect.Read && schema["properties"] is JsonObject props)
 			{
-				foreach (var name in t.Impact.When.Select(w => w.Split('=', 2)[0]).Distinct()) props.Remove(name);
+				foreach (var name in t.Impact.AllWhen.Select(w => w.Split('=', 2)[0]).Distinct()) props.Remove(name);
 				// "dry" only matters beside an act
 				props.Remove("dry");
 				if (schema["required"] is JsonArray required)

@@ -1457,3 +1457,24 @@ steps = [
   { run = "shortlist remove {target}" },
   { read = "shortlist", path = "?Name={target}.#", live = true, is = "0" },
 ]
+
+[[test]]
+task = "T229"
+name = "a captain said in a sentence is asked first: no keeps the captain, yes changes it"
+at = "calm"
+fresh = true
+repeat = 2
+steps = [
+  { read = "captains", path = "ViceCaptain", keep = "vice" },
+  { read = "captains", path = "Captain", keep = "captain" },
+  { term = [
+    { say = "make {vice} captain", say_tr = "{vice} kaptan olsun", at = "line" },
+    { say = "n", say_tr = "h", at = "yesno", ran = "" },
+  ], left = "any", seconds = 120 },
+  { read = "captains", path = "Captain", same_as = "captain" },
+  { term = [
+    { say = "make {vice} captain", say_tr = "{vice} kaptan olsun", at = "line" },
+    { say = "y", say_tr = "e", at = "yesno", ran = "captains" },
+  ], left = "any", seconds = 180 },
+  { read = "captains", path = "Captain", same_as = "vice" },
+]

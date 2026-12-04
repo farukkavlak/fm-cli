@@ -23,14 +23,25 @@ internal static partial class Mcp
 	/// <summary>
 	/// A tool's effect and the arguments that bring it about: a name ("send") or a name with a value
 	/// ("answer=accept"). With none listed every call has the effect; with some, a call without
-	/// any of them has the effect Without (only reads, unless said: an offer prepared on screen is a change).
+	/// any of them has the effect Without (only reads, unless said: an offer prepared on screen is a change), or
+	/// Otherwise's when that is given: a tool with arguments of two weights (`captains`: the captain is weighty,
+	/// the stand-ins a change).
 	/// </summary>
-	internal sealed record Impact(Effect Effect, string[] When, Effect Without = Effect.Read)
+	internal sealed record Impact(Effect Effect, string[] When, Effect Without = Effect.Read, Impact? Otherwise = null)
 	{
 		public bool Applies(JsonObject arguments) =>
 			When.Length == 0 || When.Any(w => w.Split('=', 2) is [var name, var value]
 				? arguments[name]?.ToString() == value
 				: arguments[w] is { } given && given.ToString() is { Length: > 0 } text && text != "false");
+
+		/// <summary>The effect of a call with these arguments.</summary>
+		public Effect Of(JsonObject arguments) => Applies(arguments) ? Effect : Otherwise?.Of(arguments) ?? Without;
+
+		/// <summary>Every argument that brings an effect about, along the chain.</summary>
+		public IEnumerable<string> AllWhen => Otherwise == null ? When : When.Concat(Otherwise.AllWhen);
+
+		/// <summary>A call without any of those arguments only reads.</summary>
+		public bool BareReads => When.Length > 0 && (Otherwise?.BareReads ?? Without == Effect.Read);
 	}
 
 	private static readonly Impact Reads = new(Effect.Read, []);
@@ -40,7 +51,7 @@ internal static partial class Mcp
 
 	/// <summary>The effect a call has: its tool's own, or its Without (Read unless said) when none of the arguments that bring it about is given.</summary>
 	public static Effect EffectOf(string tool, JsonObject arguments) =>
-		Tools.FirstOrDefault(t => t.Name == tool) is { } t ? t.Impact.Applies(arguments) ? t.Impact.Effect : t.Impact.Without : Effect.Weighty;
+		Tools.FirstOrDefault(t => t.Name == tool) is { } t ? t.Impact.Of(arguments) : Effect.Weighty;
 
 	/// <summary>Every tool with its impact, for tests and the help.</summary>
 	public static IEnumerable<(string Name, Impact Impact, JsonObject Schema)> Impacts() =>
@@ -288,7 +299,7 @@ internal static partial class Mcp
 				: Str(a, "action") == "plan" ? ["vision", "plan", "--json"]
 				: Str(a, "action") is { Length: > 0 } act ? act == "confirm" ? ["vision", "confirm", "--yes"] : ["vision", act]
 				: ["vision", "--json"]),
-		new("fm_captains", Changes("captain", "vice", "standins_action"), "The captain and vice-captain; `captain` or `vice` with a player's name changes one (the game's confirmation is answered). standins=true lists the stand-ins, who lead the side in order when both are off; `standins_action` changes them: 'quick' (the assistant picks), 'add', 'remove' (with `player`) or 'clear'.",
+		new("fm_captains", new(Effect.Weighty, ["captain", "vice"], Otherwise: Changes("standins_action")), "The captain and vice-captain; `captain` or `vice` with a player's name changes one (the game asks whether we are sure, as the one replaced may take it badly and the vice-captain changes once a day; the call is that answer). standins=true lists the stand-ins, who lead the side in order when both are off; `standins_action` changes them: 'quick' (the assistant picks), 'add', 'remove' (with `player`) or 'clear'.",
 			"""{"type":"object","properties":{"captain":{"type":"string"},"vice":{"type":"string"},"standins":{"type":"boolean"},"standins_action":{"type":"string","enum":["quick","add","remove","clear"]},"player":{"type":"string"}}}""",
 			a => Flag(a, "standins", "--standins").Length > 0 || Str(a, "standins_action") is { Length: > 0 }
 				? ["captains", "--standins", .. (Str(a, "standins_action") is { Length: > 0 } act ? new[] { act } : []), .. (Str(a, "player") is { Length: > 0 } pl ? new[] { pl } : []), "--json"]

@@ -38,7 +38,7 @@ public class SafetyTests
 	public void TheArgumentsThatBringItAboutExist(string name)
 	{
 		var (_, impact, schema) = Tool(name);
-		foreach (var when in impact.When)
+		foreach (var when in impact.AllWhen)
 			Assert.NotNull(schema["properties"]?[when.Split('=')[0]]);
 	}
 
@@ -75,6 +75,10 @@ public class SafetyTests
 	[InlineData("fm_match", """{"mode":"instant"}""", false)]
 	[InlineData("fm_vision", """{}""", false)]
 	[InlineData("fm_vision", """{"action":"confirm"}""", true)]
+	[InlineData("fm_captains", """{}""", false)]
+	[InlineData("fm_captains", """{"captain":"Rinaldi"}""", true)]
+	[InlineData("fm_captains", """{"vice":"Rinaldi"}""", true)]
+	[InlineData("fm_captains", """{"standins":true,"standins_action":"quick"}""", false)]
 	public void TheSentenceLayerAsksBeforeHighImpactCalls(string tool, string arguments, bool asks) =>
 		Assert.Equal(asks, Program.IsWeighty(new Nl.Router.Call(tool, JsonNode.Parse(arguments)!.AsObject(), [], 1)));
 
