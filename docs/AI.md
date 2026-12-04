@@ -90,7 +90,6 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
 - [ ] T229 The split rule: what is left; `captains` answering the game's "are you sure" itself (Faruk decides)
   - [ ] "artırın" (an imperative, not a common word) still reads as a name
 - [ ] T208 Anthropic's own API (no key to test with)
-- [ ] T209 A plan sometimes has a step for what already holds (shown as "already so")
 - [ ] T211 Transfer and tactic advice from real match data
 - [ ] T212 Personality setting
 - [ ] T213 README demo
