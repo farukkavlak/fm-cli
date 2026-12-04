@@ -356,6 +356,49 @@ steps = [
 
 [[test]]
 task = "T216"
+name = "a player put on the loan list and taken off it, each twice; the transfer list is left as it was"
+at = "offer-stop"
+fresh = true
+repeat = 2
+steps = [
+  { read = "squad", path = "?UniqueId=70112029.0.Name", keep = "p" },
+  { read = "listing \"{p!}\" --status", path = "Listed", keep = "listed" },
+  { read = "listing \"{p!}\" --loan --status", path = "LoanListed", is = false },
+  { run = "listing \"{p!}\" --loan", within = 60 },
+  { read = "listing \"{p!}\" --loan --status", path = "LoanListed", is = true },
+  { run = "listing \"{p!}\" --loan", within = 60 },
+  { read = "listing \"{p!}\" --loan --status", path = "LoanListed", is = true },
+  { read = "listing \"{p!}\" --status", path = "Listed", same_as = "listed" },
+  { run = "listing \"{p!}\" --loan --off", within = 60 },
+  { read = "listing \"{p!}\" --loan --status", path = "LoanListed", is = false },
+  { run = "listing \"{p!}\" --loan --off", within = 60 },
+  { read = "listing \"{p!}\" --loan --status", path = "LoanListed", is = false },
+  { run = "listing \"{p!}\" --loan --price 1M", rc = "fail", note = "negative: no asking price on the loan list" },
+  { read = "listing \"{p!}\" --loan --status", path = "LoanListed", is = false },
+]
+
+[[test]]
+task = "T216"
+name = "a player put on the loan list by a sentence and taken off it by another"
+at = "offer-stop"
+fresh = true
+repeat = 2
+steps = [
+  { read = "squad", path = "?UniqueId=70112029.0.Name", keep = "p" },
+  { read = "listing \"{p!}\" --loan --status", path = "LoanListed", is = false },
+  { term = [
+    { say = "put {p!} on the loan list", say_tr = "{p!} kiralık listesine koy", at = "line", ran = "listing" },
+  ], seconds = 120 },
+  { read = "listing \"{p!}\" --loan --status", path = "LoanListed", is = true },
+  { term = [
+    # EN reads it less surely (listing or the shortlist): the options are shown, the first one is listing
+    { say = "take {p!} off the loan list", say_tr = "{p!} kiralık listesinden çıkar", at = "line", until_ran = "listing", else_at = ["list", "menu"], else_key = "enter" },
+  ], seconds = 120 },
+  { read = "listing \"{p!}\" --loan --status", path = "LoanListed", is = false },
+]
+
+[[test]]
+task = "T216"
 name = "no such player and a loanee are refused, and nobody's status moves"
 at = "offer-stop"
 fresh = true
@@ -492,6 +535,25 @@ steps = [
     { key = "esc", at = "menu", ran = "" },
   ], seconds = 120 },
   { read = "training", path = "3.Focus", same_as = "was" },
+]
+
+[[test]]
+task = "T217"
+name = "an individual training role said by the game's own words is set; several that fit are asked, none picked changes nothing"
+at = "calm"
+fresh = true
+repeat = 2
+steps = [
+  { read = "training", path = "3.Name", keep = "p" },
+  { term = [
+    { say = "{p!} individual training as a centre back", say_tr = "{p!} bireysel antrenmanda stoper olarak çalışsın", at = "line", ran = "training" },
+  ], seconds = 180 },
+  { read = "training", path = "3.Position", is_en = "Centre-Back", is_tr = "Stoper" },
+  { term = [
+    { say = "{p!} individual training at right wing back please", say_tr = "{p!} bireysel antrenmanda sağ kanat bek olsun lütfen", at = "line" },
+    { key = "esc", at = "menu", ran = "" },
+  ], seconds = 180 },
+  { read = "training", path = "3.Position", is_en = "Centre-Back", is_tr = "Stoper" },
 ]
 
 [[test]]
