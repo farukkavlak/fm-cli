@@ -81,7 +81,10 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
   - [ ] Individual training position and role are still read from word lists (`TrainingPositions`, `TrainingRoles`); the
     game holds positions as flags (`PossibleTrainingPositions.Position`), not yet tied to their shown names
 - [ ] T219 A month played by sentences only, TR + EN: what is left
-  - [ ] Contract talks left for another page are known only from the tool's own opening
+  - [ ] Contract talks left for another page are known only from the tool's own opening. No record found (4 Dec, promises
+    and terms stage, left by `tactic`): the player's `ContractEditSession`, `ContextTeamContractOfferContract` stay null,
+    `FullContract.HasRenewalOffer` / `ContractOfferStatus` unchanged; the talks' panel is gone from the UI. Next: the
+    talks' native object (sigdump), or the game's own way back to them
   - [ ] Bugs seen once, not brought about again: match result asked while the event queue is held; the game froze after 11 h;
     a start ~5 min slower; "no such player" at match day; "no message has '<subject>'" right after another reply
 - [ ] T208 Anthropic's own API (no key to test with)
