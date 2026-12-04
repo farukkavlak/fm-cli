@@ -84,8 +84,6 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
   - [ ] Bugs seen once, not brought about again: match result asked while the event queue is held; the game froze after 11 h;
     a start ~5 min slower; "no such player" at match day; "no message has '<subject>'" right after another reply
 - [ ] T208 Anthropic's own API (no key to test with)
-- [ ] T211 Transfer and tactic advice from real match data
-- [ ] T212 Personality setting
 - [ ] T213 README demo
 
 ## Before the release
@@ -93,3 +91,8 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
 - [ ] T226 Windows: everything since v0.9.5 (`ask`, `plan`, memory, stops, talking play), TR + EN
 - [ ] T228 README and `docs/MANUAL.md` tell the talking play as it is; images refreshed (`tools/manual-shot.py`); a counter-offer image
 - [ ] T227 Release notes since v0.9.5, a clean install test (curl + brew), the NL model released again if it changed
+
+## Later (cloud mode only; Faruk, 4 Dec)
+
+- [ ] T211 Transfer and tactic advice reasoned from real match data (needs a model; the game's own advice is `advice`, `tactic advice`)
+- [ ] T212 Personality setting (the assistant's tone; no tone without a model)
