@@ -33,7 +33,7 @@ BASES = {
 }
 
 
-def training_rows(noisy):
+def training_rows(noisy, splits):
 	rows, by_ref = [], {}
 	for f in sorted((ROOT / "tests/nl").glob("*.jsonl")):
 		for n, line in enumerate(f.read_text().splitlines(), 1):
@@ -42,7 +42,7 @@ def training_rows(noisy):
 			c = json.loads(line)
 			text = c.get("tr") or c.get("en")
 			by_ref[f"{f.name}:{n}"] = c["split"]
-			if c["split"] == "dev":
+			if c["split"] in splits:
 				rows.append((text, json.dumps(c.get("call"))))
 	# training-only sentences (never scored) and their noisy variants
 	for f in sorted((ROOT / "tests/nl/train").glob("*.jsonl")):
@@ -54,7 +54,7 @@ def training_rows(noisy):
 	if noisy and exp.exists():
 		for line in exp.read_text().splitlines():
 			c = json.loads(line)
-			if by_ref[c["from"]] == "dev":
+			if by_ref[c["from"]] in splits:
 				rows.append((c.get("tr") or c.get("en"), json.dumps(c.get("call"))))
 	exp = ROOT / "tests/nl/expanded/train.jsonl"
 	if noisy and exp.exists():
@@ -74,15 +74,16 @@ def main():
 	ap.add_argument("--lr", type=float, default=3e-5)
 	ap.add_argument("--unfreeze", action="store_true", help="train the word table too (~2.5 GB)")
 	ap.add_argument("--no-noisy", action="store_true", help="leave the noisy variants out")
+	ap.add_argument("--splits", default="dev", help="test splits trained on, comma-separated (held and final are then no longer an exam for this model)")
 	ap.add_argument("--name", help="output name (default: <base>-ft)")
 	ap.add_argument("--int8", action="store_true", help="also write <name>-q: weights in int8, a quarter of the size, same scores")
 	ap.add_argument("--each", action="store_true", help="write the model after every epoch too (<name>-e1, <name>-e2…), to pick by held")
 	a = ap.parse_args()
 
 	# a training sentence that repeats a test one makes the held numbers lie
-	check = subprocess.run([sys.executable, str(ROOT / "tools/nl-check.py")], capture_output=True, text=True)
+	check = subprocess.run([sys.executable, str(ROOT / "tools/nl-cases.py")], capture_output=True, text=True)
 	if check.returncode != 0:
-		sys.exit("tools/nl-check.py fails; fix the cases before training:\n"
+		sys.exit("tools/nl-cases.py fails; fix the cases before training:\n"
 			+ "\n".join(l for l in check.stdout.splitlines() + check.stderr.splitlines() if "error" in l.lower() or "repeated" in l))
 	repo, tokfile, prefix = BASES[a.base]
 	out = Path.home() / ".cache/fm-cli/nl" / (a.name or f"{a.base}-ft")
@@ -102,7 +103,7 @@ def main():
 	print(f"training {sum(p.numel() for p in train) / 1e6:.0f}M of {sum(p.numel() for p in model.parameters()) / 1e6:.0f}M parameters")
 	opt = torch.optim.AdamW(train, lr=a.lr)
 
-	rows = training_rows(not a.no_noisy)
+	rows = training_rows(not a.no_noisy, set(a.splits.split(",")))
 	by_label = defaultdict(list)
 	for t, l in rows:
 		by_label[l].append(t)

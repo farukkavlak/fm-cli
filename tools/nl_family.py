@@ -6,7 +6,7 @@ join families too: a test case near a training sentence has been seen, so its fa
 
 Every test case carries its side in "split": dev (tune on it), held (score new wording),
 final (scored only to confirm a decision; never tune on it). tools/nl-split.py fills it in for
-new cases, tools/nl-check.py checks that no family crosses sides.
+new cases, tools/nl-cases.py checks that no family crosses sides.
 """
 import hashlib
 import json

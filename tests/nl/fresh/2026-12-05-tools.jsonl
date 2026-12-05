@@ -1,0 +1,89 @@
+{"tr": "savunmacılar daha sert girsin", "call": "fm_tactic_instructions", "or": [{"call": "fm_tweak"}], "where": "match", "by": "claude"}
+{"tr": "rakibe daha önde baskı yapalım", "call": "fm_tactic_instructions", "or": [{"call": "fm_tweak"}], "where": "match", "by": "claude"}
+{"tr": "topu ayakta tutalım acele etmeyelim", "call": "fm_tactic_instructions", "or": [{"call": "fm_tweak"}], "where": "match", "by": "claude"}
+{"tr": "skoru koruyalım artık", "call": "fm_tweak", "or": [{"call": "fm_tactic_set"}, {"call": "fm_tactic_instructions"}], "where": "match", "by": "claude"}
+{"tr": "hücuma kalkalım gol lazım", "call": "fm_tweak", "or": [{"call": "fm_tactic_set"}, {"call": "fm_tactic_instructions"}], "where": "match", "by": "claude"}
+{"tr": "oyun anlayışını daha atak yap", "call": "fm_tactic_set", "where": "free", "by": "claude"}
+{"tr": "takımın stilini değiştirelim", "call": "fm_tactic_set", "where": "free", "by": "claude"}
+{"tr": "savunma hattını biraz yukarı al", "call": "fm_tactic_instructions", "or": [{"call": "fm_tweak"}], "where": "free", "by": "claude"}
+{"tr": "kalecimiz topu kısa versin", "call": "fm_tactic_instructions", "or": [{"call": "fm_tactic_pi"}], "where": "free", "by": "claude"}
+{"tr": "rossi daha çok şut çeksin", "call": "fm_tactic_pi", "or": [{"call": "fm_tweak"}], "where": "match", "by": "claude"}
+{"tr": "ferrari çalım atmayı azaltsın", "call": "fm_tactic_pi", "or": [{"call": "fm_tweak"}], "where": "free", "by": "claude"}
+{"tr": "conti rakip forvete yapışsın", "call": "fm_tactic_pi", "or": [{"call": "fm_tweak"}, {"call": "fm_opposition"}], "where": "match", "by": "claude"}
+{"tr": "sol bekin rolünü değiştir", "call": "fm_tactic_role", "where": "free", "by": "claude"}
+{"tr": "forvete koşar'ı koy", "call": "fm_tactic_player", "where": "free", "by": "claude"}
+{"tr": "rakibin golcüsünü maç boyu yakın takip edin", "call": "fm_opposition", "where": "free", "by": "claude"}
+{"tr": "oyunculara bağır biraz konsantre olsunlar", "call": "fm_shout", "where": "match", "by": "claude"}
+{"tr": "taktiğimiz ne durumda", "call": "fm_tactic", "where": "free", "by": "claude"}
+{"tr": "bonservisi bitecek iyi bir stoper arıyorum", "call": "fm_players", "or": [{"call": "fm_targets"}, {"call": "fm_query"}], "where": "free", "by": "claude"}
+{"tr": "genç ve yetenekli bir sol bek bul", "call": "fm_players", "or": [{"call": "fm_targets"}], "where": "free", "by": "claude"}
+{"tr": "bütçemize uygun bir sağ kanat lazım", "call": "fm_targets", "or": [{"call": "fm_players"}], "where": "free", "by": "claude"}
+{"tr": "sözleşmesi olmayan boşta oyuncu bul", "call": "fm_players", "where": "free", "by": "claude"}
+{"tr": "kadroda hangi mevkiler eksik", "call": "fm_targets", "or": [{"call": "fm_depth"}], "where": "free", "by": "claude"}
+{"tr": "kalecilerle ilgilenecek bir hoca lazım", "call": "fm_staff_find", "where": "free", "by": "claude"}
+{"tr": "icardi diye bir oyuncu ara", "call": "fm_search", "or": [{"call": "fm_players"}], "where": "free", "by": "claude"}
+{"tr": "gözlemcileri brezilyaya gönder", "call": "fm_scout_focus", "where": "free", "by": "claude"}
+{"tr": "aklımdaki transfer adaylarını göster", "call": "fm_shortlist", "or": [{"call": "fm_targets"}], "where": "free", "by": "claude"}
+{"tr": "rossi forvet çalışsın antrenmanda", "call": "fm_training", "where": "free", "by": "claude"}
+{"tr": "ferrari bu hafta dinlensin", "call": "fm_intensity", "where": "free", "by": "claude"}
+{"tr": "antrenman yükünü hafiflet herkes yorgun", "call": "fm_intensity", "or": [{"call": "fm_schedule"}], "where": "free", "by": "claude"}
+{"tr": "perşembe günü taktik çalışması koy", "call": "fm_schedule", "where": "free", "by": "claude"}
+{"tr": "maça nasıl hazırlanıyoruz", "call": "fm_prep", "or": [{"call": "fm_schedule"}], "where": "free", "by": "claude"}
+{"tr": "gençlere abi olacak oyuncuları ayarla", "call": "fm_mentoring", "where": "free", "by": "claude"}
+{"tr": "kim kimden ders alıyor", "call": "fm_mentoring", "where": "free", "by": "claude"}
+{"tr": "koşar'a uzaktan şut alışkanlığı kazandır", "call": "fm_training", "where": "free", "by": "claude"}
+{"tr": "en formda oyuncumuz kim", "call": "fm_squad", "or": [{"call": "fm_query"}], "where": "free", "by": "claude"}
+{"tr": "puan durumuna bak", "call": "fm_table", "or": [{"call": "fm_league"}], "where": "free", "by": "claude"}
+{"tr": "bir sonraki rakip kim", "call": "fm_opponent", "or": [{"call": "fm_fixtures"}], "where": "free", "by": "claude"}
+{"tr": "maç gününe kadar ilerle", "call": "fm_next", "where": "free", "by": "claude"}
+{"tr": "okumadığım mail var mı", "call": "fm_inbox", "where": "free", "by": "claude"}
+{"tr": "kimin sözleşmesi bitmek üzere", "call": "fm_contracts", "where": "free", "by": "claude"}
+{"tr": "maaş bütçesi ne kadar", "call": "fm_budget", "or": [{"call": "fm_finances"}], "where": "free", "by": "claude"}
+{"tr": "ferrari'yi satışa çıkar", "call": "fm_listing", "where": "free", "by": "claude"}
+{"tr": "şu ana kadarki ilerlemeyi kaydet", "call": "fm_save", "where": "free", "by": "claude"}
+{"tr": "en sevdiğin film hangisi", "call": null, "where": "free", "by": "claude"}
+{"tr": "akşam yemeğinde ne yesem", "call": null, "where": "free", "by": "claude"}
+{"en": "tell the defenders to stay on their feet", "call": "fm_tactic_instructions", "or": [{"call": "fm_tweak"}], "where": "match", "by": "claude"}
+{"en": "go into challenges harder", "call": "fm_tactic_instructions", "or": [{"call": "fm_tweak"}], "where": "match", "by": "claude"}
+{"en": "close them down higher up the pitch", "call": "fm_tactic_instructions", "or": [{"call": "fm_tweak"}], "where": "match", "by": "claude"}
+{"en": "slow the game down, keep the ball", "call": "fm_tactic_instructions", "or": [{"call": "fm_tweak"}], "where": "match", "by": "claude"}
+{"en": "we need a goal, throw everyone forward", "call": "fm_tweak", "or": [{"call": "fm_tactic_set"}, {"call": "fm_tactic_instructions"}], "where": "match", "by": "claude"}
+{"en": "shut up shop for the last ten minutes", "call": "fm_tweak", "or": [{"call": "fm_tactic_set"}, {"call": "fm_tactic_instructions"}], "where": "match", "by": "claude"}
+{"en": "switch the mentality to cautious", "call": "fm_tactic_set", "where": "free", "by": "claude"}
+{"en": "hold a higher line", "call": "fm_tactic_instructions", "or": [{"call": "fm_tweak"}], "where": "free", "by": "claude"}
+{"en": "make the keeper kick it long", "call": "fm_tactic_instructions", "or": [{"call": "fm_tactic_pi"}], "where": "free", "by": "claude"}
+{"en": "rossi should shoot on sight", "call": "fm_tactic_pi", "or": [{"call": "fm_tweak"}], "where": "match", "by": "claude"}
+{"en": "ferrari dribbles too much, tell him to pass", "call": "fm_tactic_pi", "or": [{"call": "fm_tweak"}], "where": "match", "by": "claude"}
+{"en": "have conti man-mark their striker", "call": "fm_tactic_pi", "or": [{"call": "fm_tweak"}, {"call": "fm_opposition"}], "where": "match", "by": "claude"}
+{"en": "change the right back's role", "call": "fm_tactic_role", "where": "free", "by": "claude"}
+{"en": "play koşar up front", "call": "fm_tactic_player", "where": "free", "by": "claude"}
+{"en": "force their number 7 onto his left", "call": "fm_opposition", "where": "free", "by": "claude"}
+{"en": "give the lads a gee up from the touchline", "call": "fm_shout", "where": "match", "by": "claude"}
+{"en": "what shape are we in at the moment", "call": "fm_tactic", "where": "free", "by": "claude"}
+{"en": "find me a centre back whose contract is running out", "call": "fm_players", "or": [{"call": "fm_targets"}], "where": "free", "by": "claude"}
+{"en": "look for a young left back with potential", "call": "fm_players", "or": [{"call": "fm_targets"}], "where": "free", "by": "claude"}
+{"en": "i need a winger we can afford", "call": "fm_targets", "or": [{"call": "fm_players"}], "where": "free", "by": "claude"}
+{"en": "who are the free agents out there", "call": "fm_players", "where": "free", "by": "claude"}
+{"en": "which positions are we short in", "call": "fm_targets", "or": [{"call": "fm_depth"}], "where": "free", "by": "claude"}
+{"en": "hire a new physio", "call": "fm_staff_find", "or": [{"call": "fm_staff_hire"}], "where": "free", "by": "claude"}
+{"en": "look up a player called icardi", "call": "fm_search", "or": [{"call": "fm_players"}], "where": "free", "by": "claude"}
+{"en": "send the scouts to south america", "call": "fm_scout_focus", "where": "free", "by": "claude"}
+{"en": "list the players i'm keeping tabs on", "call": "fm_shortlist", "where": "free", "by": "claude"}
+{"en": "train rossi as a striker", "call": "fm_training", "where": "free", "by": "claude"}
+{"en": "give ferrari a few days off", "call": "fm_intensity", "where": "free", "by": "claude"}
+{"en": "the squad is knackered, ease off in training", "call": "fm_intensity", "or": [{"call": "fm_schedule"}], "where": "free", "by": "claude"}
+{"en": "put a set piece session on friday", "call": "fm_schedule", "where": "free", "by": "claude"}
+{"en": "how are we preparing for the next game", "call": "fm_prep", "or": [{"call": "fm_schedule"}], "where": "free", "by": "claude"}
+{"en": "pair the kids with some senior players", "call": "fm_mentoring", "where": "free", "by": "claude"}
+{"en": "teach koşar to try killer balls", "call": "fm_training", "where": "free", "by": "claude"}
+{"en": "who is in the best form", "call": "fm_squad", "or": [{"call": "fm_query"}], "where": "free", "by": "claude"}
+{"en": "how does the league look", "call": "fm_table", "or": [{"call": "fm_league"}], "where": "free", "by": "claude"}
+{"en": "which team is up next for us", "call": "fm_opponent", "or": [{"call": "fm_fixtures"}], "where": "free", "by": "claude"}
+{"en": "jump forward to matchday", "call": "fm_next", "where": "free", "by": "claude"}
+{"en": "has anyone emailed me", "call": "fm_inbox", "where": "free", "by": "claude"}
+{"en": "whose deals expire this summer", "call": "fm_contracts", "where": "free", "by": "claude"}
+{"en": "what's our wage room like", "call": "fm_budget", "or": [{"call": "fm_finances"}], "where": "free", "by": "claude"}
+{"en": "make ferrari available for sale", "call": "fm_listing", "where": "free", "by": "claude"}
+{"en": "write a save now", "call": "fm_save", "where": "free", "by": "claude"}
+{"en": "what's the capital of peru", "call": null, "where": "free", "by": "claude"}
+{"en": "write me a poem about rain", "call": null, "where": "free", "by": "claude"}

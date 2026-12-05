@@ -36,7 +36,7 @@ def main():
 	print("new: " + (", ".join(f"{k} {v}" for k, v in changed.items()) or "none"))
 	print(" · ".join(f"{s} {counts[s]} ({100 * counts[s] / total:.0f}%)" for s in SPLITS))
 	if counts[None]:
-		print(f"{counts[None]} cases in a family with two sides: see tools/nl-check.py")
+		print(f"{counts[None]} cases in a family with two sides: see tools/nl-cases.py")
 
 
 if __name__ == "__main__":

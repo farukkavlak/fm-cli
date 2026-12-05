@@ -2134,7 +2134,7 @@
 {"tr": "brunoya ara pası öğret", "call": "fm_training", "args": {"player": "bruno"}}
 {"tr": "kaya topla koşma alışkanlığı kazansın", "call": "fm_training", "args": {"player": "kaya"}}
 {"tr": "demir kaleciyi geçmeyi öğrensin", "call": "fm_training", "args": {"player": "demir"}}
-{"tr": "lukas sert şut alışkanlığını bıraksın", "call": "fm_training", "args": {"player": "lukas"}}
+{"tr": "lukas o güçlü vuruş huyundan vazgeçsin", "call": "fm_training", "args": {"player": "lukas"}}
 {"tr": "ricci uzaktan şut atma huyunu bıraksın", "call": "fm_training", "args": {"player": "ricci"}}
 {"tr": "brunonun çalım alışkanlığını sil", "call": "fm_training", "args": {"player": "bruno"}}
 {"tr": "kaya plase vurma alışkanlığını unutsun", "call": "fm_training", "args": {"player": "kaya"}}
@@ -2179,9 +2179,8 @@
 {"en": "remove bruno from set piece coaching", "call": "fm_coaches"}
 {"en": "put kaya on the attacking training group", "call": "fm_coaches"}
 {"en": "demir should coach out of possession tactics", "call": "fm_coaches"}
-{"tr": "antrenman programını göster", "call": "fm_schedule"}
+{"tr": "bu haftanın idman takvimi nasıl", "call": "fm_schedule"}
 {"tr": "bu haftanın antrenman takvimi", "call": "fm_schedule"}
-{"tr": "haftalık antrenman planı", "call": "fm_schedule"}
 {"tr": "salı günü antrenmanını değiştir", "call": "fm_schedule"}
 {"tr": "perşembenin antrenman seansını değiştir", "call": "fm_schedule"}
 {"en": "change the training on one day", "call": "fm_schedule"}

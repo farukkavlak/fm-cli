@@ -17,7 +17,7 @@ Written the way people type: typos, no Turkish letters, slang, half sentences.
 
 | Command | Does |
 |---|---|
-| `tools/nl-check.py` | checks every case against the tools in `cli/fm/Core/Mcp.Tools.cs`; reports near-copies on two sides |
+| `tools/nl-cases.py` | checks every case against the tools in `cli/fm/Core/Mcp.Tools.cs`; reports near-copies on two sides |
 | `tools/nl-split.py` | gives new cases their side (dev, held, final); run it after adding cases |
 | `tools/nl-expand.py [--train]` | writes noisy variants: Turkish letters folded, a letter dropped, doubled, swapped or mistyped, filler words, odd capitals, another player's name |
 | `tools/nl-score.py` | scores a router; `--router CMD` for another one, `--given-tool` for the argument readers alone, `--fails N` to list misses, `--final` to score the final set too, `--save` to keep the result in `results/` |
@@ -84,7 +84,7 @@ Model `mpnet-f-q`, trained on the family-split dev only. From `results/mpnet-f-q
   lower-casing; 50 neighbours for candidates; one candidate list per ask.
 - Did not work: a threshold for "nothing", rules overriding, e5-small, squeezing doubled letters.
 - Traps: embed one sentence at a time (int8 batches differ); ONNX Runtime 1.23.2 (1.22.0 crashes on exit);
-  run `nl-check.py` before training (copies of test sentences inflate scores).
+  run `nl-cases.py` before training (copies of test sentences inflate scores).
 
 ## Case format
 
