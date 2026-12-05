@@ -525,7 +525,8 @@ internal static partial class Router
 		if (c.Has("filtreyi kaldir", "temizle", "sifirla", "clear the")) { c.Set("clear", true); return; }
 		if (c.Has("gorunum", "views")) { c.Set("list", "views"); return; }
 		if (c.Has("quick filters", "hizli filtre")) { c.Set("list", "filters"); return; }
-		if (c.Has("sutun", "columns")) { c.Set("view", "Contract"); return; }
+		// "şutu" reads as "sütun" by a typo: an attribute named is a search, not the columns
+		if (c.Has("sutun", "columns") && AttributesSaid(c).Count == 0) { c.Set("view", "Contract"); return; }
 		if (c.LexValue(PlayerFilters) is string f) c.Set("filter", f);
 		if (c.Has("satis listesi", "transfer listesi", "transfer listed", "transfer list")) c.Set("listed", true);
 		if (c.Has("kiralik", "kiralanabil", "kiraya", "loan listed", "for loan", "on loan")) c.Set("loan_listed", true);
