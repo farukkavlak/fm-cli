@@ -85,6 +85,10 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
 - [ ] T226 Windows: everything since v0.9.5 (`ask`, `plan`, memory, stops, talking play), TR + EN
 - [ ] T228 README and `docs/MANUAL.md` tell the talking play as it is; images refreshed (`tools/manual-shot.py`); a counter-offer image
 - [ ] T227 Release notes since v0.9.5, a clean install test (curl + brew), the NL model released again if it changed
+  - Model unchanged (`mpnet-l-q`). Retrained 5 Dec on dev + held + final + examples (`mpnet-s`), judged on
+    `tests/nl/fresh/2026-12-05-tools.jsonl` (`tools/nl-fresh.py`): l-q 74/89, sure and wrong 4; 1 epoch 76, 5; 2 epochs
+    80, 4, but TR 40 to 39 and the stop answers 143 to 138 of 153, 55 to 49 of 59, wrong answer 0 to 8. Not taken.
+    A model for stops apart from the one for tools (~275 MB more) is untried
 
 ## Later (cloud mode only; Faruk, 4 Dec)
 

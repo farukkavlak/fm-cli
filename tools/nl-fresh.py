@@ -2,8 +2,8 @@
 """Scores the router's tool choice on a fresh exam (tests/nl/fresh/*.jsonl): never taught, measured once per model.
 
 Right: the router's call is the case's call or one of its `or`. Top 3: among the three best votes.
-Sure and wrong: the best vote is at least Router.Sure (0.8), so the CLI runs it unasked, and it is wrong
-(for `call: null`, any call made sure). Printed per language, and the misses with -v.
+Sure and wrong: the pick's share of the 15 nearest ("share", what Router.Understand holds against Sure, 0.8) is
+at least 0.8, so the CLI runs it unasked, and it is wrong. The "votes" (50 nearest) only give the top 3. Printed per language, and the misses with -v.
 
   tools/nl-fresh.py tests/nl/fresh/2026-12-05-tools.jsonl --model ~/.cache/fm-cli/nl/mpnet-l-q [-v]
 """
@@ -35,14 +35,14 @@ for c, g in zip(cases, got):
 	call = g.get("call")
 	call = call[0] if isinstance(call, list) else call
 	votes = g.get("votes") or []
-	sure = bool(votes) and votes[0]["weight"] >= SURE
+	sure = call is not None and g.get("share", 0) >= SURE
 	right = call in want
 	top3 = right or any(v["call"] in want for v in votes[:3])
 	for k in (c["lang"], "all"):
 		t = tot[k]
 		t["n"] += 1; t["right"] += right; t["top3"] += top3; t["sure wrong"] += sure and not right
 	if a.v and not right:
-		print(f"  [{c['lang']}] {c[c['lang']]!r}: want {sorted(map(str, want))}, got {call} {'SURE' if sure else ''} "
+		print(f"  [{c['lang']}] {c[c['lang']]!r}: want {sorted(map(str, want))}, got {call} {'SURE' if sure else ''} share {g.get('share', 0):.2f} "
 			f"{[(v['call'], round(v['weight'], 2)) for v in votes[:3]]}")
 for k in ("tr", "en", "all"):
 	t = tot[k]
