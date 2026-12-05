@@ -2125,3 +2125,69 @@
 {"tr": "listeyi yardımcı doldurup bildirsin", "call": "fm_register"}
 {"tr": "kadroyu yardımcı belirlesin şimdilik", "call": "fm_register"}
 {"tr": "yardımcı listeyi yolladı mı", "call": "fm_register"}
+{"tr": "ricciye sert şut çekmeyi öğret", "call": "fm_training", "args": {"player": "ricci"}}
+{"tr": "bruno plase vuruş öğrensin", "call": "fm_training", "args": {"player": "bruno"}}
+{"tr": "kayaya verkaç yapmayı öğret", "call": "fm_training", "args": {"player": "kaya"}}
+{"tr": "demire uzaktan şut çekmeyi öğretelim", "call": "fm_training", "args": {"player": "demir"}}
+{"tr": "lukasa sağ kanattan içe kat etmeyi öğret", "call": "fm_training", "args": {"player": "lukas"}}
+{"tr": "ricci çalım atmayı öğrensin", "call": "fm_training", "args": {"player": "ricci"}}
+{"tr": "brunoya ara pası öğret", "call": "fm_training", "args": {"player": "bruno"}}
+{"tr": "kaya topla koşma alışkanlığı kazansın", "call": "fm_training", "args": {"player": "kaya"}}
+{"tr": "demir kaleciyi geçmeyi öğrensin", "call": "fm_training", "args": {"player": "demir"}}
+{"tr": "lukas sert şut alışkanlığını bıraksın", "call": "fm_training", "args": {"player": "lukas"}}
+{"tr": "ricci uzaktan şut atma huyunu bıraksın", "call": "fm_training", "args": {"player": "ricci"}}
+{"tr": "brunonun çalım alışkanlığını sil", "call": "fm_training", "args": {"player": "bruno"}}
+{"tr": "kaya plase vurma alışkanlığını unutsun", "call": "fm_training", "args": {"player": "kaya"}}
+{"tr": "demirin kayarak müdahale alışkanlığını kaldır", "call": "fm_training", "args": {"player": "demir"}}
+{"tr": "lukasın öğrendiği hareketi durdur", "call": "fm_training", "args": {"player": "lukas"}}
+{"tr": "ricciye bir alışkanlık öğret", "call": "fm_training", "args": {"player": "ricci"}}
+{"tr": "brunoya ne öğretebilirim", "call": "fm_training", "args": {"player": "bruno"}}
+{"tr": "kayaya hareket öğretelim", "call": "fm_training", "args": {"player": "kaya"}}
+{"en": "teach ricci to shoot with power", "call": "fm_training", "args": {"player": "ricci"}}
+{"en": "bruno should learn to place shots", "call": "fm_training", "args": {"player": "bruno"}}
+{"en": "teach kaya to play one twos", "call": "fm_training", "args": {"player": "kaya"}}
+{"en": "get demir to learn shoots from distance", "call": "fm_training", "args": {"player": "demir"}}
+{"en": "teach lukas to cut inside from the right", "call": "fm_training", "args": {"player": "lukas"}}
+{"en": "ricci learns to dribble more", "call": "fm_training", "args": {"player": "ricci"}}
+{"en": "teach bruno through balls", "call": "fm_training", "args": {"player": "bruno"}}
+{"en": "kaya should stop shooting from distance", "call": "fm_training", "args": {"player": "kaya"}}
+{"en": "make demir drop the diving into tackles trait", "call": "fm_training", "args": {"player": "demir"}}
+{"en": "lukas unlearn runs with ball often", "call": "fm_training", "args": {"player": "lukas"}}
+{"en": "remove ricci's dwells on ball trait", "call": "fm_training", "args": {"player": "ricci"}}
+{"en": "stop bruno's trait training", "call": "fm_training", "args": {"player": "bruno"}}
+{"en": "give kaya a new ppm", "call": "fm_training", "args": {"player": "kaya"}}
+{"tr": "kim hangi odakta çalışıyor bireysel", "call": "fm_training"}
+{"tr": "oyuncuların bireysel antrenman odaklarını göster", "call": "fm_training"}
+{"tr": "takımın antrenman odakları neler", "call": "fm_training"}
+{"en": "show everyone's individual training focus", "call": "fm_training"}
+{"tr": "ricci bek olarak antrenman yapsın", "call": "fm_training", "args": {"player": "ricci"}}
+{"tr": "bruno santrfor olarak çalışsın antrenmanda", "call": "fm_training", "args": {"player": "bruno"}}
+{"tr": "kaya kanat bek olarak çalışsın", "call": "fm_training", "args": {"player": "kaya"}}
+{"tr": "demir ön libero rolünde çalışsın", "call": "fm_training", "args": {"player": "demir"}}
+{"tr": "lukas oyun kurucu olarak antrenman görsün", "call": "fm_training", "args": {"player": "lukas"}}
+{"en": "ricci should train as a full back", "call": "fm_training", "args": {"player": "ricci"}}
+{"en": "bruno works on the target forward role in training", "call": "fm_training", "args": {"player": "bruno"}}
+{"tr": "kondisyon hocası yükleri ayarlasın", "call": "fm_intensity"}
+{"tr": "antrenman yüklerini fitness hocasına bırak", "call": "fm_intensity"}
+{"en": "let the fitness staff manage the players' load", "call": "fm_intensity"}
+{"en": "fitness coach decides training intensity", "call": "fm_intensity"}
+{"tr": "ricciyi savunma antrenmanına ver", "call": "fm_coaches"}
+{"tr": "bruno hücum antrenmanlarına baksın", "call": "fm_coaches"}
+{"tr": "kaya duran top antrenörlüğünden alınsın", "call": "fm_coaches"}
+{"tr": "demiri topsuz taktik antrenmanına ata", "call": "fm_coaches"}
+{"en": "assign ricci to the defending coaching", "call": "fm_coaches"}
+{"en": "remove bruno from set piece coaching", "call": "fm_coaches"}
+{"en": "put kaya on the attacking training group", "call": "fm_coaches"}
+{"en": "demir should coach out of possession tactics", "call": "fm_coaches"}
+{"tr": "antrenman programını göster", "call": "fm_schedule"}
+{"tr": "bu haftanın antrenman takvimi", "call": "fm_schedule"}
+{"tr": "haftalık antrenman planı", "call": "fm_schedule"}
+{"tr": "salı günü antrenmanını değiştir", "call": "fm_schedule"}
+{"tr": "perşembenin antrenman seansını değiştir", "call": "fm_schedule"}
+{"en": "change the training on one day", "call": "fm_schedule"}
+{"tr": "altyapıdan gelecek gençler ne zaman", "call": "fm_youth"}
+{"tr": "genç oyuncu alımı ne zaman", "call": "fm_youth"}
+{"tr": "u19dan a takıma çıkabilecek var mı", "call": "fm_youth"}
+{"tr": "altyapıda hazır oyuncu var mı", "call": "fm_youth"}
+{"en": "any youth player ready to step up", "call": "fm_youth"}
+{"en": "which academy players could join the senior squad", "call": "fm_youth"}
