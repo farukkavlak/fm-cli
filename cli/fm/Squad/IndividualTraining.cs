@@ -183,9 +183,8 @@ internal static partial class Program
 		catch (Exception e) when (e is FmError or FmUnavailable or FmBusy or HttpRequestException) { return []; }
 	}
 
-	/// <summary>The focuses read from the players' data, and the training positions and traits kept when their page was last read.</summary>
-	private static async Task<List<Nl.Meaning>> TrainingMeanings() =>
-		[.. await TrainingFocusMeanings(), .. Nl.Meanings.Kept(GameLanguage).Where(m => m.Kind is Nl.Meanings.Position or Nl.Meanings.Trait)];
+	/// <summary>The focuses read from the players' data (the kinds read where their page is open stay as kept: Nl.Meanings.Load).</summary>
+	private static async Task<List<Nl.Meaning>> TrainingMeanings() => await TrainingFocusMeanings();
 
 	/// <summary>
 	/// The positions and roles the page's list offers (its whole menu at once), kept for reading a sentence (Nl.Meanings,

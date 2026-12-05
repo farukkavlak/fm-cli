@@ -312,7 +312,45 @@ internal static partial class Program
 	{
 		var card = await OpenPlayerPage(wanted, command);
 		if (card is { } c && c.TryGetProperty("Player", out var p) && Field(p, "Name") is { Length: > 0 } name) OpenedPlayer = name;
+		if (card is { } read) KeepAttributes(read);
 		return card;
+	}
+
+	/// <summary>
+	/// The attributes a player's card shows kept for reading a sentence (Nl.Meanings, kind attribute): each by the game's
+	/// number for it (the same in every language), its name as the card shows it, its English name (the search's key) beside.
+	/// A goalkeeper's card adds the goalkeeping ones.
+	/// </summary>
+	private static void KeepAttributes(JsonElement card)
+	{
+		if (!card.TryGetProperty("Attributes", out var list) || list.ValueKind != JsonValueKind.Array) return;
+		Nl.Meanings.Add(Nl.Meanings.Attribute, [.. list.EnumerateArray()
+			.Where(a => AttributeNames.ContainsKey(Field(a, "Id")) && AttributeShown(a).Length > 0)
+			.Select(a => new Nl.Meaning(Nl.Meanings.Attribute, "", Field(a, "Id"), "", AttributeShown(a), AttributeNames[Field(a, "Id")], "", "", ""))]);
+	}
+
+	/// <summary>
+	/// The attributes read where not all are kept yet in the game's language, for a sentence that may name one: the
+	/// squad's first players' pages are opened. False when none could be read.
+	/// </summary>
+	internal static bool AllAttributesKept => Nl.Meanings.Current.Count(m => m.Kind == Nl.Meanings.Attribute) >= AttributeNames.Count;
+
+	internal static async Task<bool> ReadAttributes()
+	{
+		if (AllAttributesKept) return true;
+		if (await NotNow() is not null) return false;
+		JsonElement squad;
+		try { squad = await Fm.Pull("Human.Team.Players", "Name", list: true); }
+		catch (Exception e) when (e is FmError or FmUnavailable or FmBusy or HttpRequestException) { return false; }
+		if (squad.ValueKind != JsonValueKind.Array) return false;
+		// a goalkeeper's card has no outfield attributes and an outfield player's none of a keeper's: cards are read
+		// until every attribute the game numbers is kept (two or three)
+		foreach (var name in squad.EnumerateArray().Select(p => Field(p, "Name")).Where(n => n.Length > 0).Take(4))
+		{
+			await OpenPlayer(name);
+			if (Nl.Meanings.Current.Count(m => m.Kind == Nl.Meanings.Attribute) >= AttributeNames.Count) break;
+		}
+		return Nl.Meanings.Current.Any(m => m.Kind == Nl.Meanings.Attribute);
 	}
 
 	private static async Task<JsonElement?> OpenPlayerPage(string wanted, string command)

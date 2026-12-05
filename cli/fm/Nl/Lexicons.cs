@@ -520,10 +520,6 @@ internal static partial class Router
 		("bonservissiz", "Contract Expired"), ("serbest oyuncu", "Contract Expired"), ("mutsuz", "Unhappy"), ("unhappy", "Unhappy"), ("free agents", "Contract Expired"),
 		("kontrati bitmis", "Contract Expired"), ("sozlesmesi bitmis", "Contract Expired"), ("expired contract", "Contract Expired"), ("out of contract", "Contract Expired"));
 
-	private static readonly Lex Attributes = new(
-		("kafa topu", "heading"), ("heading", "heading"), ("pace", "pace"), ("hiz", "pace"), ("finishing", "finishing"), ("bitiricilik", "finishing"),
-		("passing", "passing"), ("pas", "passing"), ("dribbling", "dribbling"));
-
 	private static void Players(Ctx c)
 	{
 		if (c.Has("filtreyi kaldir", "temizle", "sifirla", "clear the")) { c.Set("clear", true); return; }
@@ -546,13 +542,35 @@ internal static partial class Router
 		var grade = c.W.Select((w, i) => (w, i)).FirstOrDefault(x => x.w.Length == 1 && "abcd".Contains(x.w) && (c.Has("grade", "notu"))).w;
 		if (grade != null) c.Set("grade", grade.ToUpperInvariant());
 		var attrs = new List<string>();
-		foreach (var (attr, at, len) in c.LexAll(Attributes))
+		foreach (var (attr, at, len) in AttributesSaid(c))
 		{
 			var n = c.W.Skip(at + len).Take(2).Select(w => System.Text.RegularExpressions.Regex.Match(w, @"^(\d+)\+?$")).FirstOrDefault(x => x.Success);
-			if (n != null) attrs.Add($"{attr}>={n.Groups[1].Value}");
-			else if (c.Has("iyi", "good", "uzun")) attrs.Add($"{attr}>=15");
+			// one said with no number asks for a good one ("hızlı bir santrfor"): 15 of 20
+			attrs.Add($"{attr}>={(n != null ? n.Groups[1].Value : "15")}");
 		}
 		if (attrs.Count > 0) c.Set("attributes", Arr(attrs));
+	}
+
+	/// <summary>
+	/// The attributes a sentence names, among the game's own (Meanings, kind attribute: read from a player's card in the
+	/// game's language), by the game's number for each, where its words stand: as typed, with a Turkish ending ("hızı",
+	/// "hızlı") or a typo. Where two overlap the longer name is taken ("Long Shots" over "Shots").
+	/// </summary>
+	private static List<(string Id, int At, int Len)> AttributesSaid(Ctx c)
+	{
+		var said = new List<(string Id, int At, int Len)>();
+		foreach (var m in Meanings.Current.Where(k => k.Kind == Meanings.Attribute))
+		{
+			var ws = new Text(m.Name).Words;
+			if (ws.Length == 0 || said.Any(s => s.Id == m.Id)) continue;
+			for (var i = 0; i + ws.Length <= c.W.Length; i++)
+				if (ws.Select((w, j) => Text.Matches(c.W[i + j], w) || Ctx.Ended(c.W[i + j], w) || NameFit.Fit(c.W[i + j], w) >= NameFit.Ended).All(x => x))
+				{
+					said.Add((m.Id, i, ws.Length));
+					break;
+				}
+		}
+		return [.. said.Where(a => !said.Any(b => b.Len > a.Len && a.At < b.At + b.Len && b.At < a.At + a.Len)).OrderBy(a => a.At)];
 	}
 
 	private static void ScoutFocus(Ctx c)

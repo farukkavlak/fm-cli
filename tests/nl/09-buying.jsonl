@@ -24,7 +24,7 @@
 {"tr": "genç derin oyun kurucu arıyorum", "call": "fm_players", "args": {"role": "Deep-Lying Playmaker", "age": "18-23"}, "split": "dev"}
 {"tr": "sol bek arıyorum 10M bütçem var", "call": "fm_players", "args": {"position": "DL", "max_value": "10M"}, "or": [{"call": "fm_targets", "args": {"position": "DL", "max_value": "10M"}}], "split": "final"}
 {"tr": "5 milyona kadar stoper", "call": "fm_players", "args": {"position": "DC", "max_value": "5M"}, "or": [{"call": "fm_targets", "args": {"position": "DC", "max_value": "5M"}}], "split": "dev"}
-{"tr": "hızı 16 üstü bitiriciliği 13 üstü forvetler", "call": "fm_players", "args": {"position": "ST", "attributes": ["pace>=16", "finishing>=13"]}, "split": "dev"}
+{"tr": "hızı 16 üstü bitiriciliği 13 üstü forvetler", "call": "fm_players", "args": {"position": "ST", "attributes": ["42>=16", "13>=13"]}, "split": "dev"}
 {"tr": "a notlu oyuncular", "call": "fm_players", "args": {"grade": "A"}, "split": "held"}
 {"tr": "gözlemci notu b üstü kaleciler", "call": "fm_players", "args": {"position": "GK", "grade": "B"}, "split": "held"}
 {"tr": "mutsuz oyuncular diğer kulüplerde", "call": "fm_players", "args": {"filter": "Unhappy"}, "split": "dev"}
@@ -34,8 +34,8 @@
 {"tr": "oyuncu arama görünümleri", "call": "fm_players", "args": {"list": "views"}, "split": "dev"}
 {"tr": "sözleşme sütunlarıyla göster", "call": "fm_players", "args": {"view": "Contract"}, "split": "dev"}
 {"tr": "kanat bek lazım ucuz 21 yaş altı", "call": "fm_players", "args": {"role": "Wing-Back", "age": "16-21"}, "ask": "max_value", "split": "dev"}
-{"tr": "pasi 15 vizyonu 15 ustu orta saha 8m alti", "call": "fm_players", "args": {"position": "MC", "max_value": "8M", "attributes": ["passing>=15", "vision>=15"]}, "split": "dev"}
-{"tr": "boyu uzun kafa topu iyi stoper", "call": "fm_players", "args": {"position": "DC", "attributes": ["heading>=15"]}, "split": "dev"}
+{"tr": "pasi 15 vizyonu 15 ustu orta saha 8m alti", "call": "fm_players", "args": {"position": "MC", "max_value": "8M", "attributes": ["18>=15", "28>=15"]}, "split": "dev"}
+{"tr": "boyu uzun kafa topu iyi stoper", "call": "fm_players", "args": {"position": "DC", "attributes": ["14>=15"]}, "split": "dev"}
 {"en": "free agents", "call": "fm_players", "args": {"filter": "Contract Expired"}, "split": "dev"}
 {"en": "transfer listed players", "call": "fm_players", "args": {"listed": true}, "split": "final"}
 {"en": "loan listed", "call": "fm_players", "args": {"loan_listed": true}, "split": "dev"}
@@ -43,7 +43,7 @@
 {"en": "young strikers 18-23", "call": "fm_players", "args": {"role": "Centre Forward", "age": "18-23"}, "split": "dev"}
 {"en": "i need a left back, 10m budget", "call": "fm_players", "args": {"position": "DL", "max_value": "10M"}, "or": [{"call": "fm_targets", "args": {"position": "DL", "max_value": "10M"}}], "split": "dev"}
 {"en": "centre backs under 5m", "call": "fm_players", "args": {"position": "DC", "max_value": "5M"}, "or": [{"call": "fm_targets", "args": {"position": "DC", "max_value": "5M"}}], "split": "dev"}
-{"en": "strikers with pace 16+ and finishing 13+", "call": "fm_players", "args": {"position": "ST", "attributes": ["pace>=16", "finishing>=13"]}, "split": "held"}
+{"en": "strikers with pace 16+ and finishing 13+", "call": "fm_players", "args": {"position": "ST", "attributes": ["42>=16", "13>=13"]}, "split": "held"}
 {"en": "A grade players only", "call": "fm_players", "args": {"grade": "A"}, "split": "held"}
 {"en": "clear the player search", "call": "fm_players", "args": {"clear": true}, "split": "dev"}
 {"en": "what quick filters are there", "call": "fm_players", "args": {"list": "filters"}, "split": "held"}

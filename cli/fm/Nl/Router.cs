@@ -347,7 +347,8 @@ internal static partial class Router
 			ListKinds.Current = new ArgKinds(embedder, "list-answers.tsv", model);
 			TweakKinds.Current = new ArgKinds(embedder, "tweak-answers.tsv", model);
 			// --meanings LANGUAGE: the game's choices as kept for that language (InstructionKinds reads them)
-			if (Opt("--meanings") is { } language) Meanings.Use(Meanings.Kept(language));
+			// several joined by "+" (turkish+english): a test set of both languages read against each one's
+			if (Opt("--meanings") is { } languages) Meanings.Use([.. languages.Split('+').SelectMany(Meanings.Kept)]);
 			InstructionKinds.Embedder = embedder;
 			InstructionKinds.CacheDir = model;
 			AmountKinds.Current = new ArgKinds(embedder, "amount-answers.tsv", model, AmountKinds.Masked);

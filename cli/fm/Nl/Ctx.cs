@@ -331,6 +331,9 @@ internal sealed partial class Ctx(Text text, string? tool = null)
 	private static bool IsKnown(string w) => Known.Value.Any(k => Text.Matches(w, k, typo: false)
 		&& (k.EndsWith('*') || w.Length == k.TrimEnd('$').Length || Ending(w[k.TrimEnd('$').Length..])));
 
+	/// <summary>A word that is the stem with an ending on it ("hizli", "hizi" of "hiz"; "shots" of "shot").</summary>
+	public static bool Ended(string word, string stem) => stem.Length >= 3 && word.Length > stem.Length && word.StartsWith(stem, StringComparison.Ordinal) && Ending(word[stem.Length..]);
+
 	private static bool Ending(string tail) => tail.Length <= 6 && (TurkishEnding().IsMatch(tail) || tail is "s" or "es" or "ed" or "d" or "ing" or "er" or "ers" or "y" or "ly");
 
 	/// <summary>A Turkish verb by its ending: "satmak", "istiyorum", "ilgilendigimizi", "ogrenebilir".</summary>

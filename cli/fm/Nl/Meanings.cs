@@ -23,7 +23,7 @@ internal sealed record Meaning(string Kind, string Group, string Id, string Grou
 /// </summary>
 internal static class Meanings
 {
-	public const string Player = "player", Team = "team", Tweak = "tweak", Focus = "focus", Position = "position", Trait = "trait";
+	public const string Player = "player", Team = "team", Tweak = "tweak", Focus = "focus", Position = "position", Trait = "trait", Attribute = "attribute";
 
 	/// <summary>A group's default ("Standard", "Balanced"), which a sentence asks for as less of another.</summary>
 	public static bool IsDefault(Meaning m) => m.Id.EndsWith("None", StringComparison.Ordinal) || m.Id == "PI_NONE" || m.Id.Contains("Standard", StringComparison.Ordinal);
@@ -60,6 +60,9 @@ internal static class Meanings
 		// read in the language the answer came in, which the bridge has noted by now
 		if (all.Count == 0 || GameLanguage is not { Length: > 0 } language) return;
 		if (more != null) all.AddRange(await more());
+		// the kinds read elsewhere (training positions, traits, attributes: where their page is open) stay as kept
+		var have = all.Select(m => m.Kind).ToHashSet();
+		all.AddRange(Kept(language).Where(m => !have.Contains(m.Kind)));
 		read[language] = all;
 		Current = all;
 		try

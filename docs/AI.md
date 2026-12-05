@@ -69,7 +69,8 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
 ## Open
 
 - [ ] T216 Transfers by talking: what is left
-  - [ ] "hızlı bir santrfor": the attribute is not read (no attribute words from the game yet)
+  - [ ] Attributes are read by the game's own names (a player's card, by number): "hızlı bir santrfor" is Pace ≥ 15.
+    Words that are not the game's name are not read: EN "fast", "quick" (the game says Pace); TR "kafa topu" (Kafa Vuruşu)
 - [ ] T217 The week by talking: what is left
   - [ ] "maç hazırlığını savunmaya odakla": FM27 has no match focus to pick (`prep` says so); the preparation is the
     week's sessions. Not read as `schedule set` yet

@@ -108,6 +108,11 @@ internal static partial class Program
 				if (near.Count > 0) again.More[traitArg] = [.. list.Except(near)];
 			}
 		}
+		// a player search where not every attribute is kept yet in the game's language: they are read once (players' cards)
+		// and the sentence read again, so an attribute it names is found
+		if (!AllAttributesKept
+		    && understood.Calls.Concat(understood.Options.Select(o => o.Call)).Any(c => c.Tool == "fm_players") && await ReadAttributes())
+			understood = Nl.Router.Understand(sentence, model, seen, shut);
 		Nl.TalkLog.Read(understood);
 		// smart mode: the cloud model the user set up, asked only when the router is not sure
 		if (understood.Calls.Count == 0 && Cloud.Current() is { } cloud)
@@ -345,6 +350,11 @@ internal static partial class Program
 		// game's list shows them now
 		if (call.Tool == "fm_training" && call.Args["position"]?.GetValue<string>() is { } place && Nl.Meanings.Of(Nl.Meanings.Position, place) is { } p)
 			call.Args["position"] = p.Full;
+		// an attribute, read by the game's number for it: the search takes its English name, which it holds by the game's code
+		if (call.Tool == "fm_players" && call.Args["attributes"] is System.Text.Json.Nodes.JsonArray conditions)
+			call.Args["attributes"] = new System.Text.Json.Nodes.JsonArray([.. conditions.Select(x => x?.GetValue<string>() ?? "")
+				.Select(x => System.Text.RegularExpressions.Regex.Match(x, @"^(\d+)(.*)$") is { Success: true } a && Nl.Meanings.Of(Nl.Meanings.Attribute, a.Groups[1].Value) is { } attribute
+					? attribute.Full + a.Groups[2].Value : x).Select(x => (System.Text.Json.Nodes.JsonNode)x)]);
 		// a trait, read by the menu entry's name: the command takes its words as the menu shows them now
 		foreach (var arg in new[] { "trait", "trait_remove" })
 			if (call.Tool == "fm_training" && call.Args[arg]?.GetValue<string>() is { } move && Nl.Meanings.Of(Nl.Meanings.Trait, move) is { } t)
@@ -426,7 +436,10 @@ internal static partial class Program
 		var rows = options.Select(o =>
 		{
 			var call = ShownNames(o.Call, known);
-			var words = Typed(call) ?? [call.Tool];
+			// a choice held by the game's id is shown as the command will take it (its words, not its number)
+			var said = call with { Args = (JsonObject)call.Args.DeepClone() };
+			OptionWords(said);
+			var words = Typed(said) ?? [call.Tool];
 			// an argument still to be asked stands empty in the words
 			var shown = string.Join(' ', words.Select(w => w.Length == 0 ? "…" : w.Contains(' ') ? $"\"{w}\"" : w));
 			var share = o.Weight == Nl.Router.FromCloudWeight ? L("ai").PadLeft(4) : $"{o.Weight * 100,3:0}%";
