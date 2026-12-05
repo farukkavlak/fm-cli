@@ -13,8 +13,8 @@
 {"tr": "maleh nin antrenman raporu", "call": "fm_training", "args": {"player": "maleh", "report": true}, "split": "dev"}
 {"tr": "hocaya sor tosto nasıl antrenmanda", "call": "fm_training", "args": {"player": "tosto", "report": true}, "split": "final"}
 {"tr": "rinaldi hangi hareketleri öğrenebilir", "call": "fm_training", "args": {"player": "rinaldi", "traits": true}, "split": "dev"}
-{"tr": "gyasiye içe kat etmeyi öğret", "call": "fm_training", "args": {"player": "gyasi", "trait": "İçe Kat Eder"}, "split": "dev"}
-{"tr": "fazzini uzaktan şut alışkanlığını bıraksın", "call": "fm_training", "args": {"player": "fazzini", "trait_remove": "Uzaktan Şut"}, "split": "final"}
+{"tr": "gyasiye içe kat etmeyi öğret", "call": "fm_training", "args": {"player": "gyasi"}, "split": "dev", "ask": "trait"}
+{"tr": "fazzini uzaktan şut alışkanlığını bıraksın", "call": "fm_training", "args": {"player": "fazzini"}, "split": "final", "ask": "trait_remove"}
 {"tr": "ghiglionenin öğrendiği hareketi iptal et", "call": "fm_training", "args": {"player": "ghiglione", "trait_cancel": true}, "split": "dev"}
 {"tr": "rinaldinin antrenmanını değiştir", "call": "fm_training", "args": {"player": "rinaldi"}, "split": "held"}
 {"tr": "bitiricilik calissin rinaldi", "call": "fm_training", "args": {"player": "rinaldi"}, "ask": "focus", "split": "dev"}
@@ -24,7 +24,7 @@
 {"en": "train gyasi as a left back", "call": "fm_training", "args": {"player": "gyasi"}, "ask": "position", "split": "final"}
 {"en": "training report on maleh", "call": "fm_training", "args": {"player": "maleh", "report": true}, "split": "held"}
 {"en": "what ppms can rinaldi learn", "call": "fm_training", "args": {"player": "rinaldi", "traits": true}, "split": "dev"}
-{"en": "teach gyasi cuts inside", "call": "fm_training", "args": {"player": "gyasi", "trait": "Cuts Inside"}, "split": "dev"}
+{"en": "teach gyasi cuts inside", "call": "fm_training", "args": {"player": "gyasi"}, "split": "dev", "ask": "trait"}
 {"en": "make fazzini unlearn shoots from distance", "call": "fm_training", "args": {"player": "fazzini", "trait_remove": "Shoots From Distance"}, "split": "dev"}
 {"en": "cancel ghiglione's trait training", "call": "fm_training", "args": {"player": "ghiglione", "trait_cancel": true}, "split": "held"}
 {"tr": "antrenman yoğunluğu", "call": "fm_intensity", "split": "dev"}

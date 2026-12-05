@@ -1558,3 +1558,33 @@ steps = [
   ], left = "any", seconds = 180 },
   { read = "captains", path = "Captain", same_as = "vice" },
 ]
+
+[[test]]
+task = "T217"
+name = "a trait taught by a sentence and its training cancelled by another; a new one asked for and none picked changes nothing"
+at = "calm"
+fresh = true
+repeat = 2
+steps = [
+  { read = "squad", path = "?UniqueId=91205933.0.Name", keep = "p" },
+  { read = "training \"{p!}\" --trait --json", path = "Working", is = false },
+  { term = [
+    # the model may offer the commands first, and a trait not named whole is asked: the first is taken
+    { say = "teach {p!} to place shots", say_tr = "{p!} toplara plase vurmayı öğrensin", at = "line", until_ran = "training", else_at = ["list", "menu"], else_key = "enter" },
+    # the assistant's misgivings (this save: "really unsuitable") are asked at a terminal
+    { say = "y", say_tr = "e", at = "yes" },
+  ], seconds = 180 },
+  { read = "training \"{p!}\" --trait --json", path = "Working", is = true },
+  { term = [
+    { say = "cancel {p!}'s trait training", say_tr = "{p!} hareket antrenmanını iptal et", at = "line", until_ran = "training", else_at = ["list", "menu"], else_key = "enter" },
+    # stopping it loses what was learned so far: asked before it runs
+    { say = "y", say_tr = "e", at = "yes" },
+  ], seconds = 180 },
+  { read = "training \"{p!}\" --trait --json", path = "Working", is = false },
+  { term = [
+    { say = "teach {p!} a new trait", say_tr = "{p!} yeni bir hareket öğrensin", at = "line" },
+    { key = "esc", at = "menu", ran = "" },
+  ], seconds = 180 },
+  { read = "training \"{p!}\" --trait --json", path = "Working", is = false },
+]
+

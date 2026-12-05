@@ -23,7 +23,7 @@ internal sealed record Meaning(string Kind, string Group, string Id, string Grou
 /// </summary>
 internal static class Meanings
 {
-	public const string Player = "player", Team = "team", Tweak = "tweak", Focus = "focus", Position = "position";
+	public const string Player = "player", Team = "team", Tweak = "tweak", Focus = "focus", Position = "position", Trait = "trait";
 
 	/// <summary>A group's default ("Standard", "Balanced"), which a sentence asks for as less of another.</summary>
 	public static bool IsDefault(Meaning m) => m.Id.EndsWith("None", StringComparison.Ordinal) || m.Id == "PI_NONE" || m.Id.Contains("Standard", StringComparison.Ordinal);
@@ -91,6 +91,19 @@ internal static class Meanings
 			File.WriteAllText(Path.Combine(Folder, language + ".json"), JsonSerializer.Serialize(all));
 		}
 		catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+	}
+
+	/// <summary>
+	/// The choices of one kind just read from the game added to those kept (each player's trait list is part of the
+	/// game's): one read again by its id takes the new words.
+	/// </summary>
+	public static void Add(string kind, List<Meaning> fresh)
+	{
+		if (GameLanguage is not { Length: > 0 } language) return;
+		var kept = (read.TryGetValue(language, out var now) ? now : Kept(language)).Where(m => m.Kind == kind).ToList();
+		// a group read once stays when the same choice is read again where it has none (a trait he has, to drop)
+		fresh = [.. fresh.Select(f => f.GroupName.Length == 0 && kept.FirstOrDefault(m => m.Id == f.Id) is { GroupName.Length: > 0 } old ? f with { GroupName = old.GroupName } : f)];
+		Put(kind, [.. kept.Where(m => fresh.All(f => f.Id != m.Id)), .. fresh]);
 	}
 
 	/// <summary>Reads with these choices (the router's measurements, which run without the game).</summary>

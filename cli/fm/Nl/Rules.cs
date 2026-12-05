@@ -712,7 +712,7 @@ internal static partial class Router
 
 		// ---- training
 		R("fm_training", "bireysel=4; antrenman odak=3; kim neye calisiyo=4; calissin=3; individual training=5; train$=3; focus on=3; antrenman raporu=3; ogrenebilir=4; " +
-			"ogrendigi=4; hareket=2; ppm=4; teach=4; unlearn=4; trait=4; training report on=4; antrenman yapsin=4; calisiyor=2", Training),
+			"ogrendigi=4; hareket=2; ppm=4; ppms=4; teach=4; ogret=4; ogrensin=4; unlearn=4; trait=4; aliskanligini birak=4; unutsun=3; training report on=4; antrenman yapsin=4; calisiyor=2", Training),
 		R("fm_intensity", "yogunluk=4; dinlensin=4; dinlendir=2.5; tatil=4; rest #name=3; rest$=2; holiday=4; training intensity=5; yukunu=3; otomatige=2; fitnes hoca=3; " +
 			"cift yogunluk=1; yarim yogunluk=1; normal antrenman=3; antrenmani hafif=4; antrenmani agir=4; hafif tut=3; train lightly=4; light training=4; go easy=3", c =>
 			{

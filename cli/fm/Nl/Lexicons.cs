@@ -289,22 +289,54 @@ internal static partial class Router
 	private static readonly Lex Priorities = new(
 		("yuksek", "top"), ("oncelikli", "top"), ("top priority", "top"), ("surekli", "ongoing"), ("ongoing", "ongoing"), ("standart", "standard"), ("standard", "standard"));
 
-	private static readonly Lex Traits = new(
-		("cuts inside", "Cuts Inside"), ("shoots from distance", "Shoots From Distance"), ("ice kat", "İçe Kat Eder"), ("uzaktan sut", "Uzaktan Şut Atar"));
-
 	private static void Training(Ctx c)
 	{
 		if (c.Name() is string p) c.Set("player", p);
-		if (c.Has("ogrenebilir", "can learn", "ppms", "traits")) { c.Set("traits", true); return; }
 		if (c.Has("iptal", "cancel")) { c.Set("trait_cancel", true); return; }
-		if (c.Has("unlearn")) { if (c.LexValue(Traits) is string t) c.Set("trait_remove", t); return; }
-		if (c.Has("teach", "ogret")) { if (c.LexValue(Traits) is string t) c.Set("trait", t); return; }
+		// the listing's own words; "traits" only where nothing is taught or dropped ("teach X a new trait" reads as "traits")
+		if (c.Has("ogrenebilir", "can learn", "ppms") || c.Has("traits") && !c.Has("teach", "unlearn")) { c.Set("traits", true); return; }
+		if (c.Has("unlearn", "birak*", "unutsun", "unuttur")) { TraitOf(c, "trait_remove"); return; }
+		if (c.Has("teach", "ogret", "ogrensin")) { TraitOf(c, "trait"); return; }
 		if (c.Has("rapor", "report")) { c.Set("report", true); return; }
 		if (TrainingPositionOf(c, whole: true)) return;
 		if (TrainingFocusOf(c)) return;
 		// no focus either: the roles that have some of its words are asked between ("left back": the game's Full-Back
 		// and Wing-Back on the left)
 		TrainingPositionOf(c, whole: false);
+	}
+
+	/// <summary>
+	/// The trait (preferred move) a sentence names, among the game's own (Meanings, kind trait: the moves the training
+	/// page's actions offer, in the game's language). One named whole is taken; when several are, or only a long word of
+	/// one is said, they are asked between. One the user picked for the same words before is taken. When none is named,
+	/// it is asked: the player's own list is shown then (Assistant).
+	/// </summary>
+	private static void TraitOf(Ctx c, string arg)
+	{
+		var all = Meanings.Current.Where(m => m.Kind == Meanings.Trait).ToList();
+		var words = TrainingWords(c).Where(w => !Ctx.IsStop(w)).ToArray();
+		var from = string.Join(' ', words);
+		bool Has(string w) => words.Any(x => Text.Matches(x, w) || NameFit.Fit(x, w) >= NameFit.Ended);
+		var learned = Learned.Values(Learned.Load(), "fm_training", arg).LastOrDefault(v => v.Text == from).Kind;
+		if (learned != null && all.Any(m => m.Id == learned))
+		{
+			c.Set(arg, learned);
+			return;
+		}
+		// a name's words said, its short ones and stop words ("de", "from") left out unless it has no other
+		string[] Own(Meaning m) => new Text(m.Name).Words is var ws && ws.Where(w => w.Length >= 3 && !Ctx.IsStop(w)).ToArray() is { Length: > 0 } longer ? longer : ws;
+		var hits = all.Select(m => (Trait: m, Said: Own(m).Distinct().Count(Has), Of: Own(m).Distinct().Count())).Where(h => h.Said > 0).ToList();
+		var whole = hits.Where(h => h.Said == h.Of).ToList();
+		var top = (whole.Count > 0 ? whole : hits).Select(h => h.Said).DefaultIfEmpty(0).Max();
+		var named = (whole.Count > 0 ? whole : hits).Where(h => h.Said == top).Select(h => h.Trait).ToList();
+		if (named.Count == 1 && whole.Count > 0)
+		{
+			c.Set(arg, named[0].Id);
+			return;
+		}
+		c.Ask(arg);
+		if (named.Count > 0) c.Near[arg] = [.. named.Select(m => m.Id)];
+		if (words.Length > 0) c.NearFrom[arg] = from;
 	}
 
 	/// <summary>

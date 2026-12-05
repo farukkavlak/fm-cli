@@ -35,33 +35,27 @@ internal static partial class Program
 	private static async Task<int?> TraitMenu(string name, string[] args)
 	{
 		await Until(async () => (await Fm.Get("open", ("guid", Screen.IndividualTraining), ("bar", "1"))).StartsWith("opened", StringComparison.Ordinal), seconds: 8, every: 0.5);
-		async Task<List<(string Action, string Name, string Shown, string Path, string ShownPath, bool Folder, bool Enabled)>> Entries()
-		{
-			await Fm.Get("actions", ("close", "1"));
-			if ((await Arriving("actions", [("open", "1"), ("name", "ActionsBar")])).StartsWith("error", StringComparison.Ordinal)) return [];
-			var listed = new List<(string, string, string, string, string, bool, bool)>();
-			var previous = "";
-			await Until(async () =>
-			{
-				var now = await Fm.GetJson("actions");
-				var flat = new List<(string, string, string, string, string, bool, bool)>();
-				if (now.ValueKind == JsonValueKind.Array)
-					foreach (var e in now.EnumerateArray())
-						flat.Add((Field(e, "Action"), Field(e, "Name"), ShownName(e), Field(e, "Path"), ShownPath(e), e.TryGetProperty("Folder", out var f) && f.ValueKind == JsonValueKind.True,
-							e.TryGetProperty("Enabled", out var en) && en.ValueKind == JsonValueKind.True));
-				var key = string.Join("|", flat.Select(f => f.Item2));
-				var settled = flat.Count > 0 && key == previous;
-				previous = key;
-				listed = flat;
-				return settled;
-			}, seconds: 8, every: 0.3);
-			return listed;
-		}
+		static Task<List<(string Action, string Name, string Shown, string Path, string ShownPath, bool Folder, bool Enabled)>> Entries() => TraitMenuEntries();
 		var entries = await Entries();
 		if (entries.Count == 0) return null;
 		var (traits, removable, stop) = TraitEntries(entries);
+		KeepTraits(traits, removable);
+		static string Group(string shownPath) => shownPath.Split(" › ") is { Length: > 2 } parts ? parts[^2] : "";
+		// --json with nothing to change: what he can be taught and drop, each by the entry's name and its words, and
+		// whether a trait is worked on now (the stop entry is there only then)
+		if (args.Contains("--json") && Option(args, "--trait") is null or { Length: 0 } or ['-', ..] && !args.Contains("--trait-remove") && !args.Contains("--trait-cancel"))
+		{
+			await Fm.Get("actions", ("close", "1"));
+			Console.WriteLine(JsonOut.Of(new
+			{
+				Player = name, Working = stop != null,
+				Teachable = traits.Select(t => new { Id = t.Name, t.Shown, Group = Group(t.ShownPath) }),
+				Has = removable.Select(t => new { Id = t.Name, t.Shown }),
+			}));
+			return 0;
+		}
 		// What he has is what can be dropped; the remove folder is gone while a trait is worked on.
-		if (removable.Count > 0) Console.WriteLine(L($"{name} — traits: {string.Join(", ", removable.Select(r => r.Shown))}"));
+		if (removable.Count > 0 && !args.Contains("--json")) Console.WriteLine(L($"{name} — traits: {string.Join(", ", removable.Select(r => r.Shown))}"));
 		if (args.Contains("--trait-cancel"))
 		{
 			if (stop == null)
@@ -128,8 +122,6 @@ internal static partial class Program
 			Console.WriteLine(stop != null ? L($"{name} is working on a trait now; to stop it: training \"{name}\" --trait-cancel") : L($"{name}: no trait can be started now (the game's actions offer none)."));
 			return 0;
 		}
-		// A trait's group is the folder it sits in, the game's own word.
-		static string Group(string shownPath) => shownPath.Split(" › ") is { Length: > 2 } parts ? parts[^2] : "";
 		var learn = Option(args, "--trait") is { } v && !v.StartsWith("--", StringComparison.Ordinal) ? v : null;
 		if (learn == null)
 		{
@@ -161,6 +153,58 @@ internal static partial class Program
 		await Fm.Get("actions", ("close", "1"));
 		Console.WriteLine(started ? L($"{name}: training on \"{picked}\" has begun.") : L($"{name}: \"{picked}\" was chosen, but the game still offers it."));
 		return started ? 0 : 1;
+	}
+
+	/// <summary>The training page's actions menu, opened and read once it has stopped changing; empty when it has no entries.</summary>
+	private static async Task<List<(string Action, string Name, string Shown, string Path, string ShownPath, bool Folder, bool Enabled)>> TraitMenuEntries()
+	{
+		await Fm.Get("actions", ("close", "1"));
+		if ((await Arriving("actions", [("open", "1"), ("name", "ActionsBar")])).StartsWith("error", StringComparison.Ordinal)) return [];
+		var listed = new List<(string, string, string, string, string, bool, bool)>();
+		var previous = "";
+		await Until(async () =>
+		{
+			var now = await Fm.GetJson("actions");
+			var flat = new List<(string, string, string, string, string, bool, bool)>();
+			if (now.ValueKind == JsonValueKind.Array)
+				foreach (var e in now.EnumerateArray())
+					flat.Add((Field(e, "Action"), Field(e, "Name"), ShownName(e), Field(e, "Path"), ShownPath(e), e.TryGetProperty("Folder", out var f) && f.ValueKind == JsonValueKind.True,
+						e.TryGetProperty("Enabled", out var en) && en.ValueKind == JsonValueKind.True));
+			var key = string.Join("|", flat.Select(f => f.Item2));
+			var settled = flat.Count > 0 && key == previous;
+			previous = key;
+			listed = flat;
+			return settled;
+		}, seconds: 8, every: 0.3);
+		return listed;
+	}
+
+	/// <summary>
+	/// The traits the menu offers kept for reading a sentence (Nl.Meanings, kind trait), added to those of other players:
+	/// each by the entry's name the action runs with, its words as the menu shows them, its group the folder it sits in.
+	/// </summary>
+	private static void KeepTraits(params List<(string Action, string Name, string Shown, string Path, string ShownPath, bool Folder, bool Enabled)>[] lists)
+	{
+		static string Group(string shownPath) => shownPath.Split(" › ") is { Length: > 2 } parts ? parts[^2] : "";
+		Nl.Meanings.Add(Nl.Meanings.Trait, [.. lists.SelectMany(l => l).Where(t => t.Name.Length > 0).DistinctBy(t => t.Name)
+			.Select(t => new Nl.Meaning(Nl.Meanings.Trait, "", t.Name, Group(t.ShownPath), t.Shown, t.Name, "", "", ""))]);
+	}
+
+	/// <summary>
+	/// A player's traits as the training page's actions offer them, read for a sentence that teaches or drops one: those
+	/// he can be taught and those he has, by the entry's name; kept as well (KeepTraits). Null when they could not be read.
+	/// </summary>
+	internal static async Task<(List<string> Teachable, List<string> Removable)?> ReadTraits(string playerWords)
+	{
+		if (playerWords.Length == 0 || await NotNow() is not null) return null;
+		if (await OpenPlayer(playerWords) is null) return null;
+		await Until(async () => (await Fm.Get("open", ("guid", Screen.IndividualTraining), ("bar", "1"))).StartsWith("opened", StringComparison.Ordinal), seconds: 8, every: 0.5);
+		var entries = await TraitMenuEntries();
+		await Fm.Get("actions", ("close", "1"));
+		if (entries.Count == 0) return null;
+		var (teachable, removable, _) = TraitEntries(entries);
+		KeepTraits(teachable, removable);
+		return ([.. teachable.Select(t => t.Name)], [.. removable.Select(t => t.Name)]);
 	}
 
 	/// <summary>

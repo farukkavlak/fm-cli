@@ -293,7 +293,8 @@ fm opposition [<player> <instruction>=<value>]
 ```bash
 fm training [<player>] [--focus ...] [--position ...] [--role ...] [--control player|month|all]
 fm training <player> --report [--coach <name>]
-fm training <player> --trait ["<trait>"]
+fm training <player> --trait ["<trait>"]   # --json: what he can be taught, has, and whether one is worked on
+fm training <player> --trait-remove "<trait>" | --trait-cancel
 fm schedule                  # this week and next, three sessions a day
 fm schedule --team "<team>"  # the same for the B team or the U19s; set, style, copy, paste, clear take --team too
 fm schedule copy | paste | clear [this|<weeks ahead>]   # the week's own buttons (paste: within one team)

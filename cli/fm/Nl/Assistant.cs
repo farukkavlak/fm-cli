@@ -92,6 +92,22 @@ internal static partial class Program
 		if (!Nl.Meanings.Current.Any(m => m.Kind == Nl.Meanings.Position) && understood.Calls is [{ Tool: "fm_training" } training]
 		    && training.Args.Count <= 1 && training.Ask.Count == 0 && await ReadTrainingPositions(training.Args["player"]?.GetValue<string>() ?? ""))
 			understood = Nl.Router.Understand(sentence, model, seen, shut);
+		// a trait taught or dropped and not named, or none kept yet in the game's language: the player's own list is read
+		// (his training page opened, as the command does) and the sentence read again; one still not named is asked
+		// among his, those it has words of first
+		if (understood.Calls is [{ Tool: "fm_training" } taught] && TraitArg(taught) is { } traitArg
+		    && (taught.Ask.Contains(traitArg) || !Nl.Meanings.Current.Any(m => m.Kind == Nl.Meanings.Trait))
+		    && taught.Args["player"]?.GetValue<string>() is { Length: > 0 } learner && await ReadTraits(learner) is { } his)
+		{
+			understood = Nl.Router.Understand(sentence, model, seen, shut);
+			var list = traitArg == "trait" ? his.Teachable : his.Removable;
+			if (understood.Calls is [{ Tool: "fm_training" } again] && again.Ask.Contains(traitArg) && list.Count > 0)
+			{
+				var near = again.Near.TryGetValue(traitArg, out var few) ? few.Where(list.Contains).ToList() : [];
+				again.Near[traitArg] = near.Count > 0 ? near : list;
+				if (near.Count > 0) again.More[traitArg] = [.. list.Except(near)];
+			}
+		}
 		Nl.TalkLog.Read(understood);
 		// smart mode: the cloud model the user set up, asked only when the router is not sure
 		if (understood.Calls.Count == 0 && Cloud.Current() is { } cloud)
@@ -312,6 +328,10 @@ internal static partial class Program
 		_ => null,
 	} : null;
 
+	/// <summary>The trait argument a training call teaches or drops by (said or asked); null for another.</summary>
+	private static string? TraitArg(Nl.Router.Call call) =>
+		new[] { "trait", "trait_remove" }.FirstOrDefault(a => call.Args.ContainsKey(a) || call.Ask.Contains(a));
+
 	/// <summary>
 	/// An option picked by the game's id is handed to the command by the instruction's and the option's numbers in the
 	/// tactic's data ("#3" "#22"): names differ by language and save, the numbers do not (T233).
@@ -325,6 +345,10 @@ internal static partial class Program
 		// game's list shows them now
 		if (call.Tool == "fm_training" && call.Args["position"]?.GetValue<string>() is { } place && Nl.Meanings.Of(Nl.Meanings.Position, place) is { } p)
 			call.Args["position"] = p.Full;
+		// a trait, read by the menu entry's name: the command takes its words as the menu shows them now
+		foreach (var arg in new[] { "trait", "trait_remove" })
+			if (call.Tool == "fm_training" && call.Args[arg]?.GetValue<string>() is { } move && Nl.Meanings.Of(Nl.Meanings.Trait, move) is { } t)
+				call.Args[arg] = t.Name;
 		if (OptionOf(call) is not { } kind || call.Args["value"]?.GetValue<string>() is not { } id || Nl.Meanings.Of(kind, id) is not { } m) return;
 		call.Args["name"] = $"#{m.GroupNo}";
 		call.Args["value"] = $"#{m.No}";
@@ -476,6 +500,8 @@ internal static partial class Program
 		["list"] = "Which list?",
 		["choice"] = "Which choice?",
 		["position"] = "Which position (e.g. ST, DC)?",
+		["trait"] = "Which trait?",
+		["trait_remove"] = "Which trait should he drop?",
 		["length"] = "For how long (e.g. 1 month)?",
 		["on"] = "Who comes on?",
 		["off"] = "Who comes off?",
@@ -585,6 +611,7 @@ internal static partial class Program
 				string Show(string c) => call.Tool == "fm_tweak" && name == "tweak" ? TweakWord(c)
 					: call.Tool == "fm_training" && name == "focus" && Nl.Meanings.Of(Nl.Meanings.Focus, c) is { } focus ? focus.Name
 					: call.Tool == "fm_training" && name == "position" && Nl.Meanings.Of(Nl.Meanings.Position, c) is { } place ? place.Full.Replace(">", " › ")
+					: call.Tool == "fm_training" && name is "trait" or "trait_remove" && Nl.Meanings.Of(Nl.Meanings.Trait, c) is { } move ? (move.GroupName.Length > 0 ? $"{move.GroupName}: {move.Name}" : move.Name)
 					: few != null && OptionOf(call) is { } kind && Nl.Meanings.Of(kind, c) is { } m ? $"{m.GroupName}: {m.Name}"
 					: ChoiceText(call.Tool, name, c);
 				var shown = choices.Select(Show).ToList();
