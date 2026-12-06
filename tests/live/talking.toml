@@ -1539,6 +1539,22 @@ steps = [
 ]
 
 [[test]]
+task = "T216"
+name = "a player search by an attribute's name: the player search with it, offered first; a staff search is not taken for one"
+at = "calm"
+fresh = true
+repeat = 2
+steps = [
+  { term = [
+    # not sure enough to run unasked (TR ~0.73, EN ~0.54): the player search is offered first, Enter takes it
+    { say = "find me a striker with high pace", say_tr = "hızlı bir santrfor bul", at = "line", until_ran = "players --attr", else_at = ["list", "menu"], else_key = "enter" },
+  ], left = "any", seconds = 180 },
+  { term = [
+    { say = "find a new scout for the club", say_tr = "kulübe yeni bir gözlemci bul", at = "line", not_ran = "players", else_at = ["list", "menu"], else_key = "esc" },
+  ], left = "any", seconds = 180 },
+]
+
+[[test]]
 task = "T229"
 name = "a captain said in a sentence is asked first: no keeps the captain, yes changes it"
 at = "calm"

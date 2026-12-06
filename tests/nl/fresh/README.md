@@ -19,3 +19,5 @@ Rule, set before measuring: a set of examples stays only if
   test or training sentence (≥ 0.85) reworded before measuring. Score: `tools/nl-fresh.py FILE --model DIR`.
   Rule for a retrained model, set before measuring: right rises by 4 or more of 89, sure and wrong does not rise,
   neither language drops; the played exam and the stop answers drop by 1 at most.
+- `2026-12-06-attr.jsonl`: 30 sentences (15 TR, 15 EN), a player search by an attribute and staff searches that are not
+  one. Before the examples for it: 15 of 30, sure and wrong 2; after: 25, 1. Used to choose: no longer fresh.

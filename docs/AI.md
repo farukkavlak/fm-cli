@@ -71,6 +71,9 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
 - [ ] T216 Transfers by talking: what is left
   - [ ] Attributes are read by the game's own names (a player's card, by number): "hızlı bir santrfor" is Pace ≥ 15.
     Words that are not the game's name are not read: EN "fast", "quick" (the game says Pace); TR "kafa topu" (Kafa Vuruşu)
+  - [x] A player search by an attribute is the player search, offered first (not run unasked: TR ~0.73, EN ~0.54);
+    a staff search ("kulübe yeni bir gözlemci bul") is not taken for one. Fresh exam 15 → 25 of 30
+  - [ ] Smart mode (cloud model) still picks the staff search for "hızlı bir santrfor bul" and puts it first
 - [ ] T217 The week by talking: what is left
   - [ ] "maç hazırlığını savunmaya odakla": FM27 has no match focus to pick (`prep` says so); the preparation is the
     week's sessions. Not read as `schedule set` yet

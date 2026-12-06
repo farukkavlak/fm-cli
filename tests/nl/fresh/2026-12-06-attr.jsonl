@@ -1,0 +1,30 @@
+{"tr": "hızlı bir santrfor bul", "call": "fm_players", "where": "free", "by": "claude"}
+{"tr": "bitiriciliği iyi bir forvet arıyorum", "call": "fm_players", "where": "free", "by": "claude"}
+{"tr": "pası iyi bir orta saha bulalım", "call": "fm_players", "where": "free", "by": "claude"}
+{"tr": "kafa vuruşu güçlü stoper lazım", "call": "fm_players", "where": "free", "by": "claude"}
+{"tr": "dripling yapan genç bir kanat bul", "call": "fm_players", "where": "free", "by": "claude"}
+{"tr": "markajı sağlam bir bek var mı piyasada", "call": "fm_players", "where": "free", "by": "claude"}
+{"tr": "vizyonu yüksek bir on numara ara", "call": "fm_players", "where": "free", "by": "claude"}
+{"tr": "dayanıklılığı yüksek box to box orta saha", "call": "fm_players", "where": "free", "by": "claude"}
+{"tr": "orta açması iyi sol bek bulur musun", "call": "fm_players", "where": "free", "by": "claude"}
+{"tr": "refleksleri iyi bir kaleci arıyoruz", "call": "fm_players", "where": "free", "by": "claude"}
+{"tr": "uzun boylu güçlü bir santrfor bul bana", "call": "fm_players", "where": "free", "by": "claude"}
+{"tr": "teknik bir oyun kurucu lazım", "call": "fm_players", "where": "free", "by": "claude"}
+{"tr": "iyi bir taktik antrenörü bul", "call": "fm_staff_find", "where": "free", "by": "claude"}
+{"tr": "yetenekli bir gözlemci arıyorum", "call": "fm_staff_find", "where": "free", "by": "claude"}
+{"tr": "deneyimli bir fizyoterapist bulalım", "call": "fm_staff_find", "where": "free", "by": "claude"}
+{"en": "find me a fast striker", "call": "fm_players", "where": "free", "by": "claude"}
+{"en": "i want a winger with good dribbling", "call": "fm_players", "where": "free", "by": "claude"}
+{"en": "look for a centre back who is strong in the air", "call": "fm_players", "where": "free", "by": "claude"}
+{"en": "search for a midfielder with great passing", "call": "fm_players", "where": "free", "by": "claude"}
+{"en": "we need a forward with high finishing", "call": "fm_players", "where": "free", "by": "claude"}
+{"en": "any full backs with good crossing out there", "call": "fm_players", "where": "free", "by": "claude"}
+{"en": "find a keeper with quick reflexes", "call": "fm_players", "where": "free", "by": "claude"}
+{"en": "a playmaker with vision, find one", "call": "fm_players", "where": "free", "by": "claude"}
+{"en": "get me a hard working defensive midfielder", "call": "fm_players", "where": "free", "by": "claude"}
+{"en": "a tall target man up front, search for one", "call": "fm_players", "where": "free", "by": "claude"}
+{"en": "find a defender with good tackling", "call": "fm_players", "where": "free", "by": "claude"}
+{"en": "search for a technical number ten", "call": "fm_players", "where": "free", "by": "claude"}
+{"en": "find a good fitness coach", "call": "fm_staff_find", "where": "free", "by": "claude"}
+{"en": "look for an experienced scout", "call": "fm_staff_find", "where": "free", "by": "claude"}
+{"en": "someone new to train our keepers, find him", "call": "fm_staff_find", "where": "free", "by": "claude"}

@@ -2190,3 +2190,50 @@
 {"tr": "altyapıda hazır oyuncu var mı", "call": "fm_youth"}
 {"en": "any youth player ready to step up", "call": "fm_youth"}
 {"en": "which academy players could join the senior squad", "call": "fm_youth"}
+{"tr": "hızlanması yüksek bir sağ kanat getir", "call": "fm_players"}
+{"tr": "şutu sert bir golcü bulmamız gerek", "call": "fm_players"}
+{"tr": "top kapması iyi defansif orta saha ara", "call": "fm_players"}
+{"tr": "pozisyon alması güzel bir stoper", "call": "fm_players"}
+{"tr": "zıplaması iyi bir defans oyuncusu bul", "call": "fm_players"}
+{"tr": "çalışkan bir sol kanat arıyorum transfer için", "call": "fm_players"}
+{"tr": "soğukkanlı bir golcü transfer edelim", "call": "fm_players"}
+{"tr": "ilk dokunuşu iyi bir 10 numara", "call": "fm_players"}
+{"tr": "ayağına hakim bir kaleci lazım transferde", "call": "fm_players"}
+{"tr": "duran toplarda iyi bir oyuncu bul", "call": "fm_players"}
+{"tr": "serbest vuruşu iyi bir oyuncu arayalım", "call": "fm_players"}
+{"tr": "uzaktan şutu iyi orta saha oyuncusu bul", "call": "fm_players"}
+{"tr": "hava toplarında güçlü bir forvet bul", "call": "fm_players"}
+{"tr": "önsezisi iyi bir libero bulsana", "call": "fm_players"}
+{"tr": "kararlılığı yüksek bir kaptan adayı oyuncu ara", "call": "fm_players"}
+{"tr": "seri bir sağ bek transfer etmek istiyorum", "call": "fm_players"}
+{"tr": "dengesi iyi bir kanat oyuncusu", "call": "fm_players"}
+{"tr": "pas isabeti yüksek merkez orta saha getir", "call": "fm_players"}
+{"tr": "çevik bir kaleci arıyoruz", "call": "fm_players"}
+{"tr": "fiziği güçlü bir ön libero", "call": "fm_players"}
+{"en": "sign a quick right winger", "call": "fm_players"}
+{"en": "i'm after a striker with composure", "call": "fm_players"}
+{"en": "a ball winning midfielder with good tackling would be nice", "call": "fm_players"}
+{"en": "find a centre half with great positioning", "call": "fm_players"}
+{"en": "look for a defender who can jump", "call": "fm_players"}
+{"en": "players with high work rate for the left flank", "call": "fm_players"}
+{"en": "a number 10 with a great first touch", "call": "fm_players"}
+{"en": "a keeper who is good with his feet", "call": "fm_players"}
+{"en": "a free kick specialist to sign", "call": "fm_players"}
+{"en": "midfielders with good long shots", "call": "fm_players"}
+{"en": "a striker who wins headers", "call": "fm_players"}
+{"en": "a sweeper with good anticipation", "call": "fm_players"}
+{"en": "players with high determination", "call": "fm_players"}
+{"en": "a pacy full back to sign", "call": "fm_players"}
+{"en": "a winger with good balance and agility", "call": "fm_players"}
+{"en": "central midfielders who pass well", "call": "fm_players"}
+{"en": "an agile goalkeeper to buy", "call": "fm_players"}
+{"en": "a physically strong holding midfielder", "call": "fm_players"}
+{"en": "find players with acceleration above 15", "call": "fm_players"}
+{"en": "strikers with good off the ball movement", "call": "fm_players"}
+{"tr": "kulübe yeni bir analist alalım", "call": "fm_staff_find"}
+{"tr": "takıma bir scout daha lazım, bakar mısın", "call": "fm_staff_find"}
+{"tr": "kondisyoner arıyoruz kadroya", "call": "fm_staff_find"}
+{"tr": "hazırlık maçı için kolay bir takım ayarla", "call": "fm_friendly"}
+{"tr": "cumartesiye bir dostluk maçı rakibi bulalım", "call": "fm_friendly"}
+{"en": "we should hire another analyst", "call": "fm_staff_find"}
+{"en": "arrange a friendly against a lower league side", "call": "fm_friendly"}

@@ -949,7 +949,7 @@ internal static partial class Router
 		R("fm_facilities", "tesisler=4; stadin adi=5; facilities=4; stadium capacity=5; training facilities=1"),
 		R("fm_supporters", "taraftar=4; seyirci ortalamamiz=5; supporters=5; fans=4"),
 		R("fm_staff", "personel=2.5; teknik ekip=5; calisanlarimiz=5; kac scoutumuz=5; personel listesi=5; how many scouts=5"),
-		R("fm_staff_find", "#pos bul$=1; bul$=2; lazim=1.5; personel aramas=5; fizyoterapist=3; yardimci antrenor=3; gelmek isteyen personel=5; koçluk ozellik=5; " +
+		R("fm_staff_find", "lazim=1.5; personel aramas=5; fizyoterapist=3; yardimci antrenor=3; gelmek isteyen personel=5; koçluk ozellik=5; " +
 			"kocluk ozellik=5; sifirla=1.5; find a free=5; goalkeeping coaches=5; staff interested=5; fitnes hocasi=2; physio=3", c =>
 			{
 				if (c.Has("sifirla", "clear")) { c.Set("clear", true); return; }
