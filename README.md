@@ -47,6 +47,17 @@ Ready to continue: next
   </tr>
 </table>
 
+### Play by talking
+
+`fm` opens a session where sentences work as well as commands, in Turkish or English, with no key and no cloud.
+Where it is not sure it shows what it would run and asks; anything that cannot be taken back asks for a yes.
+
+<p align="center">
+  <img src="docs/manual/img/ask/talking.png" alt="a session: a look, a team instruction and a counter-offer said in sentences" width="820">
+</p>
+
+What it understands well and what less: [Playing by talking](docs/MANUAL.md#playing-by-talking).
+
 More in the [illustrated manual](docs/MANUAL.md).
 
 ## Requirements

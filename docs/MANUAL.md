@@ -80,12 +80,37 @@ fm stop [--save|--no-save]    # close the game; asks about saving first
 
 ![a stop in the session](manual/img/start/stop.png)
 
+### Playing by talking
+
+- `fm` opens the session; a whole season can be played in sentences, Turkish or English. No key and no cloud: the
+  language model runs on this computer.
+- What you can say, by part of the week (each one from the live tests):
+  - Moving on: `devam edelim`, `maça kadar ilerle` / `carry on`; at a stop a number or a sentence answers (see Stops).
+  - Looking: `kimler sakat`, `son maçın sonucu neydi`, `mentalitemiz ne` / `who is injured`, `what was our last result`.
+  - Squad: `<player> kaptan olsun`, `<player> çıksın <player> girsin` / `make <player> captain`.
+  - Training: `herkes yarım yoğunlukta çalışsın`, `<player> bireysel antrenmanda stoper olarak çalışsın`,
+    `<player> toplara plase vurmayı öğrensin`, `maç hazırlığını savunmaya odakla` /
+    `everyone on half intensity`, `focus the match prep on defending`.
+  - Tactics: `daha sert müdahale edelim`, `<player> iki yönlü orta saha oynasın` / `tackle harder`,
+    `DML should be a dropping defensive midfielder out of possession`.
+  - Transfers: `sol bek ara, 23 yaş altı, 2 milyona kadar`, `Zedadka için 150 bin teklif hazırla`, `gönder gitsin`,
+    `Samsunspor ile Baray için 60 bine pazarlık yap`, `<player> 2,5 milyona satış listesine koy`.
+  - Match: `direkt sonucu göster`; during it `hücuma geç`, `sakin olun diye bağır`, `tell koşar to ease off`.
+- Not sure: it shows the command and what it would do, and asks; Enter takes the first, also when only one is shown.
+- Anything that cannot be taken back asks for a yes; `göndermeden` / `don't send` only shows an offer.
+- Weaker today:
+  - Tactics: the command is mostly right; which instruction or value is often asked between three.
+  - An attribute in words the game does not use (`fast` for Pace, `kafa topu` for Heading) is not read.
+  - Smart mode (below) is asked where the router is not sure, if you set one up.
+
+![playing by talking: a look, a team instruction and a counter-offer, in sentences](manual/img/ask/talking.png)
+
 ### Asking in a sentence
 
 - Turkish or English: `önümüzdeki maç ne zaman`, `rinaldiyi sat`, `who is injured`.
 - The command it became is shown, then runs.
 - Not sure: it offers 3–5 commands, each with a short line of what that call would do.
-  - A number picks one; Enter takes the first (a yes is still asked for anything that cannot be undone).
+  - A number picks one; Enter takes the first, also when only one is shown (a yes is still asked for anything that cannot be undone).
   - `0`: none of them; type the command you meant. It runs and is learned for the sentence.
 - Missing details are asked (`maça çık` asks how).
   - A player not named (`put him on the transfer list`, `teklifi gönder`) is asked with the one last named: `(Enter: Bekir Karadeniz)`.
@@ -430,10 +455,13 @@ fm budget                    # transfer, wage and scouting budgets
 - In a sentence: `Zedadka için 150 bin teklif hazırla` (`make a 150K bid for Zedadka`) prepares the bid and shows it; nothing is sent.
   - `send the offer` (`teklifi gönder`) sends it, after a yes.
   - `Samsunspor ile Baray için 60 bine pazarlık yap` talks their offer for our player over; the club's name tells several bids apart.
+    With `göndermeden` (`don't send`) it is only shown.
   - `put him on the transfer list` (`bu oyuncu transfer listesine girsin`) takes the player last named (Enter).
 - `listing` asks nothing: `--off` takes it back. `--price` is in the money the game shows; the price is read back from the player. `--loan` uses the window's loan tab (available for loan), read back the same way.
 
 ![a bid in a sentence](manual/img/transfers/bid-sentence.png)
+
+![a counter-offer in a sentence, shown and not sent](manual/img/transfers/counter-offer.png)
 
 ![fm offer](manual/img/transfers/offer.png)
 

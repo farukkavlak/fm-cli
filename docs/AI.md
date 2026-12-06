@@ -107,7 +107,9 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
 ## Before the release
 
 - [ ] T226 Windows: everything since v0.9.5 (`ask`, `plan`, memory, stops, talking play), TR + EN
-- [ ] T228 README and `docs/MANUAL.md` tell the talking play as it is; images refreshed (`tools/manual-shot.py`); a counter-offer image
+- [x] T228 README and `docs/MANUAL.md` tell the talking play as it is (Playing by talking); a session and a counter-offer image
+  - [ ] An offered command's line says the game's data names in a Turkish game ("Tackling takım talimatını Get Stuck In
+    yapar"), while what it ran says the game's words ("Top Kapma: Standart → Topa Dal")
 - [ ] T227 Release notes since v0.9.5, a clean install test (curl + brew), the NL model released again if it changed
   - Model unchanged (`mpnet-l-q`). Retrained 5 Dec on dev + held + final + examples (`mpnet-s`), judged on
     `tests/nl/fresh/2026-12-05-tools.jsonl` (`tools/nl-fresh.py`): l-q 74/89, sure and wrong 4; 1 epoch 76, 5; 2 epochs
