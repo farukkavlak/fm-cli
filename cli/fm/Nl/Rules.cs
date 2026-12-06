@@ -805,17 +805,18 @@ internal static partial class Router
 				if (c.Name() is string n) c.Set("name", n);
 				if (c.Money() is string fee) c.Set("fee", fee);
 				if (c.Has("kirala", "loan")) c.Set("loan", true);
-				// talked over with the club that bid for one of ours, not our terms sent back
+				var notSent = c.Has("gondermeden", "gondermden", "yollamadan", "without send", "dont send", "do not send", "before send", "not send");
+				// talked over with the club that bid for one of ours, not our terms sent back; shown only when said not to be sent
 				if (c.Has("pazarlik", "negotiat", "haggle", "talk it over"))
 				{
 					c.Set("negotiate", true);
-					c.Set("send", true);
+					if (!notSent) c.Set("send", true);
 					// another club's offer for one of ours is held by both: "Ozan Trabzonspor"
 					var held = c.Names() is { Count: >= 2 } both ? string.Join(' ', both.Take(2).Select(x => x.Name)) : c.Name();
 					if (held != null) c.Set("name", held);
 				}
 				// sent only when said so (and asked again: it cannot be taken back); otherwise prepared and shown
-				else if (c.Has("gondermeden", "gondermden", "yollamadan", "without send", "dont send", "do not send", "before send", "not send")) { }
+				else if (notSent) { }
 				else if (c.Has("teklifi gonder", "teklifi yolla", "gonder", "yolla", "send the", "send my", "send it", "submit")) c.Set("send", true);
 				var terms = new List<string>();
 				var sellOn = c.W.Select((w, i) => (w, i)).FirstOrDefault(x => x.w.EndsWith('%') || (x.i > 0 && c.W[x.i - 1] == "yuzde")).w;
