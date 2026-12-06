@@ -1,0 +1,22 @@
+{"tr": "hızlı bir forvet bul", "call": "fm_players", "where": "free", "by": "claude"}
+{"tr": "pas yeteneği yüksek bir orta saha lazım", "call": "fm_players", "where": "free", "by": "claude"}
+{"tr": "güçlü bir stoper bulsana", "call": "fm_players", "where": "free", "by": "claude"}
+{"tr": "dripling yapabilen bir kanat oyuncusu arıyoruz", "call": "fm_players", "where": "free", "by": "claude"}
+{"tr": "genç ve yetenekli bir sol bek bul", "call": "fm_players", "where": "free", "by": "claude"}
+{"tr": "golcü bir santrfor lazım bize", "call": "fm_players", "where": "free", "by": "claude"}
+{"tr": "refleksleri iyi bir kaleci bul", "call": "fm_players", "where": "free", "by": "claude"}
+{"tr": "yaratıcı bir on numara bulalım", "call": "fm_players", "where": "free", "by": "claude"}
+{"tr": "dayanıklı bir ön libero lazım", "call": "fm_players", "where": "free", "by": "claude"}
+{"tr": "kafası iyi bir defans bul", "call": "fm_players", "where": "free", "by": "claude"}
+{"tr": "deneyimli bir fizyoterapist bul", "call": "fm_staff_find", "where": "free", "by": "claude"}
+{"tr": "iyi bir kaleci hocası lazım", "call": "fm_staff_find", "where": "free", "by": "claude"}
+{"tr": "tecrübeli bir yardımcı hoca bulalım", "call": "fm_staff_find", "where": "free", "by": "claude"}
+{"tr": "kulübe bir veri analisti lazım", "call": "fm_staff_find", "where": "free", "by": "claude"}
+{"en": "find a quick forward", "call": "fm_players", "where": "free", "by": "claude"}
+{"en": "we need a creative playmaker", "call": "fm_players", "where": "free", "by": "claude"}
+{"en": "find a strong centre back", "call": "fm_players", "where": "free", "by": "claude"}
+{"en": "get me a winger who can dribble", "call": "fm_players", "where": "free", "by": "claude"}
+{"en": "look for a tall striker", "call": "fm_players", "where": "free", "by": "claude"}
+{"en": "a young left back, find one", "call": "fm_players", "where": "free", "by": "claude"}
+{"en": "find an experienced physio", "call": "fm_staff_find", "where": "free", "by": "claude"}
+{"en": "we need a new fitness coach", "call": "fm_staff_find", "where": "free", "by": "claude"}

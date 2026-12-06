@@ -21,3 +21,6 @@ Rule, set before measuring: a set of examples stays only if
   neither language drops; the played exam and the stop answers drop by 1 at most.
 - `2026-12-06-attr.jsonl`: 30 sentences (15 TR, 15 EN), a player search by an attribute and staff searches that are not
   one. Before the examples for it: 15 of 30, sure and wrong 2; after: 25, 1. Used to choose: no longer fresh.
+- `2026-12-06-pos.jsonl`: 22 sentences (14 TR, 8 EN), a player asked for by position and quality ("hızlı bir forvet bul")
+  and staff that are not one. Before the examples: 17 of 22; after: 19. Used to choose: no longer fresh.
+  `--cloud` scores smart mode on it too.

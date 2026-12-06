@@ -79,7 +79,7 @@ internal static class Cloud
 		{
 			["model"] = s.Model,
 			["temperature"] = 0,
-			["max_tokens"] = 300,
+			["max_tokens"] = 2000,
 			["messages"] = new JsonArray(
 				new JsonObject { ["role"] = "system", ["content"] = Prompt },
 				new JsonObject { ["role"] = "user", ["content"] = $"Tools:\n{cards}\n\nTyped: {sentence}" }),

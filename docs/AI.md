@@ -73,10 +73,15 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
     Words that are not the game's name are not read: EN "fast", "quick" (the game says Pace); TR "kafa topu" (Kafa Vuruşu)
   - [x] A player search by an attribute is the player search, offered first (not run unasked: TR ~0.73, EN ~0.54);
     a staff search ("kulübe yeni bir gözlemci bul") is not taken for one. Fresh exam 15 → 25 of 30
-  - [ ] Smart mode (cloud model) still picks the staff search for "hızlı bir santrfor bul" and puts it first
+  - [x] Smart mode picks the player search for it: the cloud's answer was cut at 300 tokens (it spent them thinking,
+    `finish_reason: length`, so no answer came); now 2000, and the player search's card names position and attributes.
+    Tools exam with the cloud 78 → 82 of 89; held runs without a list 62 (56 right) → 69 (59 right)
 - [ ] T217 The week by talking: what is left
   - [ ] "maç hazırlığını savunmaya odakla": FM27 has no match focus to pick (`prep` says so); the preparation is the
-    week's sessions. Not read as `schedule set` yet
+    week's sessions. Not read as `schedule set` yet. Decided (Faruk, 6 Dec): the day before the next match gets a
+    defensive session. Plan: `schedule set` takes the day before the match by the team's `NextFixture`; the place is
+    that day's Match Preparation session (type 100–199); the session is matched to the game's own session names in its
+    language (several fit: asked), not a word list
 - [ ] T219 A month played by sentences only, TR + EN: what is left
   - [ ] Bugs seen once, not brought about again: match result asked while the event queue is held; the game froze after 11 h;
     a start ~5 min slower; "no such player" at match day; "no message has '<subject>'" right after another reply

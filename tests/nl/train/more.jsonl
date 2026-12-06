@@ -2237,3 +2237,32 @@
 {"tr": "cumartesiye bir dostluk maçı rakibi bulalım", "call": "fm_friendly"}
 {"en": "we should hire another analyst", "call": "fm_staff_find"}
 {"en": "arrange a friendly against a lower league side", "call": "fm_friendly"}
+{"tr": "çabuk bir santrfor bulalım", "call": "fm_players"}
+{"tr": "bitiriciliği iyi bir golcü lazım", "call": "fm_players"}
+{"tr": "sağlam bir defans oyuncusu bul bana", "call": "fm_players"}
+{"tr": "uzun boylu bir stoper arıyoruz", "call": "fm_players"}
+{"tr": "becerikli bir sağ kanat bul", "call": "fm_players"}
+{"tr": "oyun görüşü iyi bir merkez orta saha lazım", "call": "fm_players"}
+{"tr": "kadroya bir oyun kurucu katmak için oyuncu ara", "call": "fm_players"}
+{"tr": "çalışkan bir defansif orta saha bul", "call": "fm_players"}
+{"tr": "hücuma katılan bir sağ bek lazım", "call": "fm_players"}
+{"tr": "yetenekli bir genç kaleci bulsana", "call": "fm_players"}
+{"tr": "tecrübeli bir kaleci lazım kadroya", "call": "fm_players"}
+{"tr": "skorer bir forvet arıyorum", "call": "fm_players"}
+{"tr": "iyi bir kanat bek bul", "call": "fm_players"}
+{"tr": "pozisyon bilgisi iyi bir stoper bulalım", "call": "fm_players"}
+{"tr": "teknik bir ofansif orta saha lazım", "call": "fm_players"}
+{"tr": "sol ayaklı bir kanat bul", "call": "fm_players"}
+{"en": "find a fast centre forward", "call": "fm_players"}
+{"en": "we need a technical midfielder", "call": "fm_players"}
+{"en": "look for a good keeper to sign", "call": "fm_players"}
+{"en": "a holding midfielder who covers ground, search for one", "call": "fm_players"}
+{"en": "a creative attacking midfielder, find one for us", "call": "fm_players"}
+{"en": "find a tall centre half", "call": "fm_players"}
+{"en": "we need a winger with flair", "call": "fm_players"}
+{"en": "search for a clinical striker", "call": "fm_players"}
+{"tr": "iyi bir kondisyon hocası bul", "call": "fm_staff_find"}
+{"tr": "tecrübeli bir gözlemci lazım", "call": "fm_staff_find"}
+{"tr": "yeni bir sağlık ekibi elemanı bulalım", "call": "fm_staff_find"}
+{"en": "find a good scout", "call": "fm_staff_find"}
+{"en": "we need an experienced assistant manager", "call": "fm_staff_find"}
