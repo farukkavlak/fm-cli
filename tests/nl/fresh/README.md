@@ -14,6 +14,7 @@ Rule, set before measuring: a set of examples stays only if
 - right answers rise by 3 or more of 71,
 - the player's 19 do not drop.
 - `2026-12-03-faruk.tsv`: T232, 50 sentences by a player (Turkish), each with Claude's everyday English; labelled before measuring.
+  Used 6 Dec to choose the generated team instruction examples (T233): no longer fresh for the tool choice.
 - `2026-12-05-tools.jsonl`: 89 sentences (45 TR, 44 EN), the tool choice where it was weak (tactics, transfer search,
   training) and a spread of the rest, by the tool's author with the examples not looked at; near-copies of any
   test or training sentence (≥ 0.85) reworded before measuring. Score: `tools/nl-fresh.py FILE --model DIR`.

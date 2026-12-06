@@ -60,8 +60,12 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
     "Hrelja ceza sahasına daha fazla koşu atsın" is missed by every model. General model or the sentence left open: Faruk decides
   - [ ] The phrase lists (`TweakIds`, `PlayerInstructions`, `TeamInstructions`, terms…) stay until the new way beats them on
     the same tests, TR + EN (3 Dec: lists 5 of 34 right unasked, the reader about half among 3, always asked)
-  - [ ] 10 of those 34 go to a wrong command (`table`, `contract`, `role`, `match`, `shout`, `opposition`, `player`, or `pi` for
-    a team instruction). The tool choice for tactic sentences is the larger gap (a round of its own)
+  - [ ] The tool for tactic sentences. 6 Dec: 2 generated sentences per team instruction choice and language
+    (`tests/nl/train/gen-team.jsonl`, 296, from `tests/nl/gen/fast.jsonl`; there were 49 team instruction examples, 227
+    tweak ones). Right first, with the game's state: Faruk's exam 83 → 88 of 100 (sure and wrong 1 → 0; used to choose,
+    no longer fresh), tools 77 → 78 of 89, 2026-12-01 54 → 53 (sure and wrong 5 → 4), in-match 41 → 40 of 64 (tweak
+    sentences now team instructions, also a change of the match), base held 87.3% → 87.1%, played unchanged.
+    Left in Faruk's exam: the side to attack down (TR), a player moved to another place, a role taken for his instructions
 - [ ] T236 Played by talking for 3–5 days (Faruk), every sentence logged (`~/.config/fm-cli/talk-log.jsonl`,
   `tools/talk-report.py`): then where it got stuck, read together; its sentences become the next exam
 - Known sentences for the exam, not to be patched one by one: "koşar, bekin üstüne git", "conti stop overplaying it, release it
