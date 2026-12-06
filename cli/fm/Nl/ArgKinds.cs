@@ -7,6 +7,9 @@ internal sealed class ArgKinds(Embedder embedder, string resource, string cacheD
 	private readonly Func<string, string> _shape = shape ?? (s => s);
 	private readonly Neighbours _kinds = new(embedder, [.. Examples(resource).Select(e => ((shape ?? (s => s))(e.Text), e.Call))], cacheDir);
 
+	/// <summary>The example sentences of one kind, as the resource gives them.</summary>
+	public List<string> Of(string kind) => [.. Examples(resource).Where(e => e.Call == kind).Select(e => _shape(e.Text))];
+
 	private static List<(string Text, string Call)> Examples(string resource)
 	{
 		using var stream = typeof(ArgKinds).Assembly.GetManifestResourceStream(resource)!;

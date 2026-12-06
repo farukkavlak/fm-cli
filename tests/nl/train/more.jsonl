@@ -2266,3 +2266,35 @@
 {"tr": "yeni bir sağlık ekibi elemanı bulalım", "call": "fm_staff_find"}
 {"en": "find a good scout", "call": "fm_staff_find"}
 {"en": "we need an experienced assistant manager", "call": "fm_staff_find"}
+{"en": "put a penalties session in before the match", "call": "fm_prep"}
+{"en": "we could go to penalties in the cup, work on them in prep", "call": "fm_prep"}
+{"en": "match prep: corners", "call": "fm_prep"}
+{"en": "the session before the game should be set pieces at both ends", "call": "fm_prep"}
+{"en": "work on attacking free kicks the day before kick-off", "call": "fm_prep"}
+{"en": "prepare to play out from the back against their pressing", "call": "fm_prep"}
+{"en": "drill press avoidance ahead of the next fixture", "call": "fm_prep"}
+{"en": "practise getting the ball up the pitch before the game", "call": "fm_prep"}
+{"en": "rehearse our movement in the final third for the next match", "call": "fm_prep"}
+{"en": "get the back line organised before the game", "call": "fm_prep"}
+{"en": "defensive block work the day before the match", "call": "fm_prep"}
+{"en": "before kick-off we should go over defensive positioning", "call": "fm_prep"}
+{"en": "tackling and engaging their attackers, train it before the match", "call": "fm_prep"}
+{"en": "what are we preparing on the eve of the game", "call": "fm_prep"}
+{"en": "which prep session is set for the next fixture", "call": "fm_prep"}
+{"tr": "maçtan bir gün önce penaltı seansı koy", "call": "fm_prep"}
+{"tr": "kupada penaltılara kalabiliriz, hazırlıkta çalışalım", "call": "fm_prep"}
+{"tr": "maç öncesi antrenman kornerler olsun", "call": "fm_prep"}
+{"tr": "maç arifesinde serbest vuruş çalışması yapalım", "call": "fm_prep"}
+{"tr": "rakip çok pres yapıyor, maç öncesi topu çıkarmaya çalışalım", "call": "fm_prep"}
+{"tr": "maça hazırlıkta topu ileri taşımayı çalışsınlar", "call": "fm_prep"}
+{"tr": "gelecek maç için şut ve son pas antrenmanı yapalım", "call": "fm_prep"}
+{"tr": "maçtan önce savunma bloğunu oturtalım", "call": "fm_prep"}
+{"tr": "maç günü öncesi defansif yerleşime bakalım", "call": "fm_prep"}
+{"tr": "maçtan önceki antrenmanda ikili mücadeleye girmeyi çalışsınlar", "call": "fm_prep"}
+{"tr": "maç arifesinde hangi seans var", "call": "fm_prep"}
+{"en": "list our set piece takers", "call": "fm_takers"}
+{"en": "make him our penalty taker", "call": "fm_takers"}
+{"en": "change our corner routine to near post", "call": "fm_setpieces"}
+{"en": "push the defensive line higher", "call": "fm_tactic_instructions"}
+{"tr": "penaltıyı o atsın", "call": "fm_takers"}
+{"tr": "kornerlerde ön direğe gönderelim", "call": "fm_setpieces"}

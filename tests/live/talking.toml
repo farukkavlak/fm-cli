@@ -1629,3 +1629,25 @@ steps = [
   ], seconds = 240 },
   { read = "schedule", path = "?Date=2028-10-24.0.Sessions.0", is_en = "Defensive Block", is_tr = "Defans Bloğu" },
 ]
+
+[[test]]
+task = "T217"
+name = "the match preparation at a first start: the game's sessions read once and the calendar left as it was; one asked among them"
+at = "calm"
+fresh = true
+cold = true
+repeat = 2
+steps = [
+  { read = "schedule", path = "?Date=2028-10-24.0.Sessions.0", keep = "was" },
+  { term = [
+    { say = "focus the match prep on penalties", say_tr = "maç hazırlığında penaltı çalışalım", at = "line" },
+    { key = "esc", at = "menu", ran = "" },
+  ], seconds = 240 },
+  { read = "schedule", path = "?Date=2028-10-24.0.Sessions.0", same_as = "was" },
+  { term = [
+    { say = "focus the match prep on penalties", say_tr = "maç hazırlığında penaltı çalışalım", at = "line" },
+    { say = "Penalties", say_tr = "Penaltılar", at = "menu", ran = "prep" },
+    { say = "1", at = "menu" },
+  ], seconds = 240 },
+  { read = "schedule", path = "?Date=2028-10-24.0.Sessions.0", is_en = "Penalties", is_tr = "Penaltılar" },
+]

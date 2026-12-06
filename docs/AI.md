@@ -83,9 +83,16 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
     of the game's own names, Match Preparation ones first (their category known by a session's type on the calendar).
     Fresh exam `2026-12-06-prep.jsonl`: TR tool 12/13, a look never asks 4/4, session in the first 3: 7/9; EN with the
     right tool 2/2, 3/3. Live TR + EN 2/2
-  - [ ] Left: the game's session names are kept only once the week's editor has been read (`schedule set`, `prep`);
-    EN tool misses ("prepare penalties for the cup tie" → penalties, "drill our defensive shape" → tactic);
-    attacking sessions ranked below the defensive ones
+  - [x] The game's sessions read where none are kept: the week's editor opened once and left as it was; each session
+    chosen there gives its type (100–199 Match Preparation, for every session, not only those on the calendar) and the
+    game's description of it (~15 s, once per language)
+  - [x] Ranked by name and description, with what every "set the preparation" sentence shares taken off the sentence
+    (the defensive ones no longer come first for any sentence). 32 examples for the tool (TR + EN). Fresh exams, first
+    3 asked: `prep` TR 7 → 9 of 9; `prep2` (TR, attacking) 4 → 8 of 12; `prep3` (EN) 4 → 5 of 7; sure and wrong 2 → 0.
+    Base, played, tools exam and stop answers unchanged or up
+  - [ ] Left: EN "drill our defensive shape before kick-off" still goes to the tactic; "maç öncesi hücum organizasyonuna
+    çalışalım" is taken as a look; "maçtan önce penaltı çalışalım" / "work on penalties before the match" offer the
+    penalty takers first (prep second, share 0.31)
 - [ ] T219 A month played by sentences only, TR + EN: what is left
   - [ ] Bugs seen once, not brought about again: match result asked while the event queue is held; the game froze after 11 h;
     a start ~5 min slower; "no such player" at match day; "no message has '<subject>'" right after another reply

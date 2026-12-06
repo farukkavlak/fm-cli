@@ -1,0 +1,12 @@
+{"tr": "maç öncesi hücum organizasyonuna çalışalım", "call": "fm_prep", "or": [{"call": "fm_schedule"}], "ask": "focus", "near": "üçüncü|ilerletme|presi", "by": "claude"}
+{"tr": "maça hazırlıkta ceza sahası çevresinde paslaşmayı çalışsınlar", "call": "fm_prep", "or": [{"call": "fm_schedule"}], "ask": "focus", "near": "üçüncü", "by": "claude"}
+{"tr": "maç hazırlığını topu geriden oyuna sokmaya ayarla", "call": "fm_prep", "ask": "focus", "near": "presi|ilerletme", "by": "claude"}
+{"tr": "yarınki maç için topu ileri taşımaya odaklanalım", "call": "fm_prep", "or": [{"call": "fm_schedule"}], "ask": "focus", "near": "ilerletme", "by": "claude"}
+{"tr": "maçtan önceki gün rakibin presinden kurtulmayı çalıştır", "call": "fm_prep", "or": [{"call": "fm_schedule"}], "ask": "focus", "near": "presi", "by": "claude"}
+{"tr": "maç hazırlığı gol atmaya yönelik olsun", "call": "fm_prep", "ask": "focus", "near": "üçüncü", "by": "claude"}
+{"tr": "hazırlık antrenmanında duran topta savunmayı çalışalım", "call": "fm_prep", "or": [{"call": "fm_schedule"}], "ask": "focus", "near": "korner|serbest", "by": "claude"}
+{"tr": "maç öncesi adam adama savunmayı çalışsınlar", "call": "fm_prep", "or": [{"call": "fm_schedule"}], "ask": "focus", "near": "yerleşim|baskı|blo", "by": "claude"}
+{"tr": "maç hazırlığında rakibe ikili mücadeleye girmeyi çalışalım", "call": "fm_prep", "ask": "focus", "near": "baskı", "by": "claude"}
+{"tr": "derbiden önce penaltı vuruşlarını çalışalım", "call": "fm_prep", "or": [{"call": "fm_schedule"}], "ask": "focus", "near": "penalt", "by": "claude"}
+{"tr": "maç hazırlığında taç atışı ve köşe vuruşlarına bakalım", "call": "fm_prep", "ask": "focus", "near": "korner", "by": "claude"}
+{"tr": "maç hazırlığını kanatlardan hücuma ayarla", "call": "fm_prep", "ask": "focus", "near": "üçüncü|ilerletme", "by": "claude"}

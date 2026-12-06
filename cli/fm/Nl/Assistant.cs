@@ -108,6 +108,13 @@ internal static partial class Program
 				if (near.Count > 0) again.More[traitArg] = [.. list.Except(near)];
 			}
 		}
+		// a match preparation set where the game's sessions are not kept yet in its language: they are read once (the
+		// week's editor opened and left as it was) and the sentence read again, so the session is asked among them. Also
+		// where it is only offered: without a session to ask, it can come second to another tool ("work on penalties…")
+		if ((understood.Calls is [{ Tool: "fm_prep" } prep] ? prep.Args.Count == 0 && prep.Ask.Count == 0
+		        : understood.Calls.Count == 0 && understood.Options.Any(o => o.Call.Tool == "fm_prep"))
+		    && Nl.SessionKinds.Sets(sentence) && await ReadSessions())
+			understood = Nl.Router.Understand(sentence, model, seen, shut);
 		// a player search where not every attribute is kept yet in the game's language: they are read once (players' cards)
 		// and the sentence read again, so an attribute it names is found
 		if (!AllAttributesKept

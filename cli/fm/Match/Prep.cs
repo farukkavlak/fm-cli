@@ -232,6 +232,31 @@ internal static partial class Program
 	}
 
 	/// <summary>
+	/// The game's training sessions read where none are kept yet in its language (T217): the week's editor opened on the
+	/// first session that can be changed, each session chosen there and read, and the editor left with nothing changed.
+	/// False when they could not be read.
+	/// </summary>
+	internal static async Task<bool> ReadSessions()
+	{
+		static bool Kept() => Nl.Meanings.Current.Where(m => m.Kind == Nl.Meanings.Session).ToList() is { Count: > 0 } all && all.All(m => m.No >= 0);
+		if (Kept()) return true;
+		if (await NotNow() is not null) return false;
+		trainingTeam = null;
+		if ((await OpenTraining()).StartsWith("error", StringComparison.Ordinal)) return false;
+		List<JsonElement> open = [];
+		// what a button sends is read with a reading's own generation
+		await Until(async () => (open = (await Fm.GetJson("buttons", ("json", "1"), ("gen", Environment.TickCount64.ToString()))).EnumerateArray()
+			.Where(b => Field(b, "Events").Contains("EventFmxBeginTrainingWeekEditFromCard", StringComparison.Ordinal)
+				&& Field(b, "Sends").Length > 0 && Field(b, "Enabled") == "True").ToList()).Count > 0, seconds: 8, every: 0.5);
+		if (open.Count == 0) return false;
+		var sent = (await PullEach([(Field(open[0], "Sends"), "Date,SessionIndex")]))[0];
+		if (!DateTime.TryParseExact(Field(sent, "Date"), "yyyy-MM-dd", null, System.Globalization.DateTimeStyles.None, out var day)
+		    || !int.TryParse(Field(sent, "SessionIndex"), out var index)) return false;
+		await ChangeSessionInWeek(day, index + 1, null);
+		return Kept();
+	}
+
+	/// <summary>
 	/// FM27's match preparation changed (T217): a session, by the game's own name, put on the day before the next
 	/// match (the team's NextFixture), in that day's Match Preparation place. When the day has none, or more than one,
 	/// the place is asked between the day's training sessions (rest, travel and the match left out); --slot names it.

@@ -24,6 +24,7 @@ A test list (tests/live/*.toml):
   fresh = true             # load it again first (a test before this one changed the game)
   repeat = 3
   fast = true              # the match speeds at their highest for this test, put back after
+  cold = true              # each try with none of the game's words kept (an empty FM_MEANINGS): read as at a first start
   steps = [
     { read = "captains", keep = "before", path = "Captain" },
     { run = "captains --captain zzzq --yes", rc = "fail" },
@@ -1235,9 +1236,12 @@ def run(args):
                         print(f"[{lang}] entering {test['at']}: {json.dumps(enter(test['at'], lang))}", flush=True)
                         loaded = test["at"]
                     was = fast_matches() if test.get("fast") else {}
+                    if test.get("cold"):
+                        os.environ["FM_MEANINGS"] = tempfile.mkdtemp(prefix="fm-round-meanings-")
                     try:
                         play(test)
                     finally:
+                        os.environ.pop("FM_MEANINGS", None)
                         restore.update(was)
                         put_back(restore)
                     passes.append(None)

@@ -49,7 +49,7 @@ internal static partial class Program
 	/// TrainingSessionCategoryOnlyDropdown, TrainingSessionsForCategoryDropdown) and Confirm commits the
 	/// week (EventFmxCommitTrainingWeekFromCard). Null when the page shows no such buttons.
 	/// </summary>
-	private static async Task<int?> ChangeSessionInWeek(DateTime day, int slot, string wanted)
+	private static async Task<int?> ChangeSessionInWeek(DateTime day, int slot, string? wanted)
 	{
 		var opened = await OpenTraining();
 		if (opened.StartsWith("error", StringComparison.Ordinal)) return Report(opened);
@@ -68,15 +68,11 @@ internal static partial class Program
 			return 1;
 		}
 
-		// The game's sessions are kept once per language (T217), with the kind (SessionType) of those the calendar shows:
-		// the category of a Match Preparation one (100–199) is the preparation's. Read again until one such is seen.
+		// The game's sessions are kept once per language (T217): each one's name, description and type (SessionType:
+		// 100–199 the Match Preparation ones), as the week's editor shows it when it is chosen. Read again until all are.
 		var kept = Nl.Meanings.Current.Concat(GameLanguage is { Length: > 0 } language ? Nl.Meanings.Kept(language) : [])
 			.Where(m => m.Kind == Nl.Meanings.Session).ToList();
-		var keep = kept.Count == 0 || !kept.Any(m => m.No is >= 100 and < 200);
-		Dictionary<string, long> kinds = [];
-		if (keep && await SessionDays(await GameDate()) is { } calendar)
-			foreach (var s in calendar.SelectMany(d => d.Sessions))
-				if (s.Name.Length > 0 && long.TryParse(s.Type, out var type)) kinds.TryAdd(Fold(s.Name), type);
+		var keep = wanted == null || kept.Count == 0 || kept.Any(m => m.No < 0);
 
 		async Task<JsonElement?> Button(string ev) => (await Fm.GetJson("buttons", ("json", "1"))).EnumerateArray()
 			.Where(b => Field(b, "Events").Contains(ev, StringComparison.Ordinal)).Cast<JsonElement?>().FirstOrDefault();
@@ -106,22 +102,53 @@ internal static partial class Program
 			var shown = sessions.Value.TryGetProperty("Shown", out var sh) ? sh.EnumerateArray().Select(c => c.GetString() ?? "").ToList() : choices;
 			return (sessions.Value, choices, shown);
 		}
+		// The session chosen in the editor, as the game holds it (its record: Type, Name, Description), read again each
+		// time from its node (a reading taken once keeps the session it was taken on).
+		var records = (await Fm.Get("find", ("name", "trainingsession"), ("limit", "5"))).Split('\n').Select(l => l.Trim())
+			.Where(l => l.StartsWith("..", StringComparison.Ordinal) && l.EndsWith(".trainingsession", StringComparison.Ordinal)).Select(l => l[2..]).ToList();
+		var record = $"fmcli.tsess{Environment.TickCount64}";
+		async Task<JsonElement?> Chosen()
+		{
+			foreach (var node in records)
+				if (!(await Fm.Get("pathset", ("to", record), ("from", node))).StartsWith("error", StringComparison.Ordinal)
+				    && await Fm.Pull(record, "Type,Name,Description", shown: "Name,Description", seconds: 0.5) is { ValueKind: JsonValueKind.Object } r && Field(r, "Type").Length > 0)
+					return r;
+			return null;
+		}
+		var described = new List<(int Category, string Choice, string Shown, long Type, string Description)>();
 		(int Category, int At)? found = null;
 		for (var i = 0; i < names.Count && (found == null || keep); i++)
 		{
 			if (await Category(i) is not { } read) continue;
 			seen.AddRange(read.Choices.Zip(read.Shown, (c, s) => (i, c, s)));
-			var at = read.Choices.FindIndex(c => Fold(c) == Fold(wanted));
-			if (at < 0) at = read.Shown.FindIndex(c => Fold(c) == Fold(wanted));
+			var at = read.Choices.FindIndex(c => Fold(c) == Fold(wanted ?? ""));
+			if (at < 0) at = read.Shown.FindIndex(c => Fold(c) == Fold(wanted ?? ""));
 			if (at >= 0 && found == null) found = (i, at);
+			if (!keep || records.Count == 0) continue;
+			for (var k = 0; k < read.Choices.Count; k++)
+			{
+				var before = Field(await Chosen() ?? default, "Type");
+				var already = Field(await Radio("TrainingSessionsForCategoryDropdown") ?? read.Radio, "Selected") == k.ToString();
+				if (!already) await Fm.Get("select", ("ptr", Field(read.Radio, "Pointer")), ("choice", read.Choices[k]));
+				JsonElement? now = null;
+				// the game's sign: the chosen session's type is no longer the one before (or it was chosen already)
+				await Until(async () => (now = await Chosen()) is { } r && (already || Field(r, "Type") != before), seconds: 3, every: 0.1);
+				if (now is { } got && long.TryParse(Field(got, "Type"), out var type) && (already || Field(got, "Type") != before))
+					described.Add((i, read.Choices[k], read.Shown[k], type, Field(got, "Description")));
+			}
 		}
 		if (keep && seen.Count > 0)
-			Nl.Meanings.Put(Nl.Meanings.Session, [.. seen.Select(s => new Nl.Meaning(Nl.Meanings.Session, names[s.Category], s.Choice,
-				s.Category < shownNames.Count ? shownNames[s.Category] : names[s.Category], s.Shown, s.Choice, "", "", "",
-				No: kinds.GetValueOrDefault(Fold(s.Shown), -1)))]);
+			Nl.Meanings.Put(Nl.Meanings.Session, [.. seen.Select(s =>
+			{
+				var d = described.FirstOrDefault(d => d.Category == s.Category && d.Choice == s.Choice);
+				return new Nl.Meaning(Nl.Meanings.Session, names[s.Category], s.Choice,
+					s.Category < shownNames.Count ? shownNames[s.Category] : names[s.Category], s.Shown, s.Choice, d.Description ?? "", "", "",
+					No: d.Choice == null ? -1 : d.Type);
+			})]);
+		if (wanted == null) { await Leave(); return 0; }
 		// None by its whole name: one whose name holds the words typed, or is a typo away ("defans blok").
 		var all = seen.Select(s => s.Shown).ToList();
-		if (found == null && wanted.Length > 0)
+		if (found == null && wanted!.Length > 0)
 		{
 			var close = Matching(seen, s => s.Shown.Length > 0 ? s.Shown : s.Choice, wanted);
 			if (close.Count > 1)

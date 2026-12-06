@@ -1,0 +1,14 @@
+{"en": "before saturday's game work on the final third", "call": "fm_prep", "or": [{"call": "fm_schedule"}], "ask": "focus", "near": "final third|progression", "by": "claude"}
+{"en": "let's rehearse free kicks ahead of the match", "call": "fm_prep", "or": [{"call": "fm_schedule"}], "ask": "focus", "near": "free kick", "by": "claude"}
+{"en": "the day before the game, practise defending crosses and corners", "call": "fm_prep", "or": [{"call": "fm_schedule"}], "ask": "focus", "near": "corner", "by": "claude"}
+{"en": "we need to beat their press on wednesday, prepare for it", "call": "fm_prep", "ask": "focus", "near": "press avoid", "by": "claude"}
+{"en": "make the match prep about keeping a compact block", "call": "fm_prep", "ask": "focus", "near": "block|positioning", "by": "claude"}
+{"en": "practise spot kicks before the replay", "call": "fm_prep", "or": [{"call": "fm_schedule"}], "ask": "focus", "near": "penalt", "by": "claude"}
+{"en": "prep the boys on moving the ball forward quickly", "call": "fm_prep", "ask": "focus", "near": "progression|final third", "by": "claude"}
+{"en": "what session do we have before the derby", "call": "fm_prep", "or": [{"call": "fm_schedule"}], "ask": "", "by": "claude"}
+{"en": "who takes our penalties", "call": "fm_takers", "or": [{"call": "fm_penalties"}, {"call": "fm_setpieces"}], "by": "claude"}
+{"en": "tell the team to press higher", "call": "fm_tactic_instructions", "or": [{"call": "fm_tweak"}, {"call": "fm_shout"}], "by": "claude"}
+{"tr": "maçtan önce son bölgede bitiriciliğe çalışalım", "call": "fm_prep", "or": [{"call": "fm_schedule"}], "ask": "focus", "near": "üçüncü|ilerletme", "by": "claude"}
+{"tr": "cumartesi maçına hazırlıkta yüksek prese karşı topu çıkarmayı çalışın", "call": "fm_prep", "ask": "focus", "near": "presi", "by": "claude"}
+{"tr": "penaltıları kim atıyor", "call": "fm_takers", "or": [{"call": "fm_penalties"}, {"call": "fm_setpieces"}], "by": "claude"}
+{"tr": "takım daha önde pres yapsın", "call": "fm_tactic_instructions", "or": [{"call": "fm_tweak"}, {"call": "fm_shout"}], "by": "claude"}
