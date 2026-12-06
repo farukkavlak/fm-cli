@@ -265,6 +265,7 @@ internal static partial class Program
 		embedder = new Embedder(dir);
 		near = new Neighbours(embedder, examples, dir);
 		ListKinds.Current = new ArgKinds(embedder, "list-answers.tsv", dir);
+		SessionKinds.Asks = new ArgKinds(embedder, "prep-answers.tsv", dir);
 		TweakKinds.Current = new ArgKinds(embedder, "tweak-answers.tsv", dir);
 		Nl.InstructionKinds.Embedder = embedder;
 		Nl.InstructionKinds.CacheDir = dir;
@@ -623,6 +624,7 @@ internal static partial class Program
 			{
 				string Show(string c) => call.Tool == "fm_tweak" && name == "tweak" ? TweakWord(c)
 					: call.Tool == "fm_training" && name == "focus" && Nl.Meanings.Of(Nl.Meanings.Focus, c) is { } focus ? focus.Name
+					: call.Tool == "fm_prep" && name == "focus" && Nl.Meanings.Of(Nl.Meanings.Session, c) is { } session ? session.Name
 					: call.Tool == "fm_training" && name == "position" && Nl.Meanings.Of(Nl.Meanings.Position, c) is { } place ? place.Full.Replace(">", " › ")
 					: call.Tool == "fm_training" && name is "trait" or "trait_remove" && Nl.Meanings.Of(Nl.Meanings.Trait, c) is { } move ? (move.GroupName.Length > 0 ? $"{move.GroupName}: {move.Name}" : move.Name)
 					: few != null && OptionOf(call) is { } kind && Nl.Meanings.Of(kind, c) is { } m ? $"{m.GroupName}: {m.Name}"

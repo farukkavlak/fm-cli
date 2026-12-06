@@ -1604,3 +1604,28 @@ steps = [
   { read = "training \"{p!}\" --trait --json", path = "Working", is = false },
 ]
 
+
+[[test]]
+task = "T217"
+name = "the match preparation said in a sentence: a session of the game's own put on the day before the match; a look or no pick changes nothing"
+at = "calm"
+fresh = true
+repeat = 2
+steps = [
+  { read = "schedule", path = "?Date=2028-10-24.0.Sessions.0", keep = "was" },
+  { term = [
+    { say = "match prep", say_tr = "maç hazırlığı ne", at = "line", ran = "prep" },
+  ], seconds = 180 },
+  { read = "schedule", path = "?Date=2028-10-24.0.Sessions.0", same_as = "was" },
+  { term = [
+    { say = "focus the match prep on defending", say_tr = "maç hazırlığını savunmaya odakla", at = "line" },
+    { key = "esc", at = "menu", ran = "" },
+  ], seconds = 180 },
+  { read = "schedule", path = "?Date=2028-10-24.0.Sessions.0", same_as = "was" },
+  { term = [
+    { say = "focus the match prep on defending", say_tr = "maç hazırlığını savunmaya odakla", at = "line" },
+    { say = "Defensive Block", say_tr = "Defans Bloğu", at = "menu", ran = "prep" },
+    { say = "1", at = "menu" },
+  ], seconds = 240 },
+  { read = "schedule", path = "?Date=2028-10-24.0.Sessions.0", is_en = "Defensive Block", is_tr = "Defans Bloğu" },
+]

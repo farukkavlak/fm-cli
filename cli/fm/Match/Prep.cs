@@ -22,12 +22,8 @@ internal static partial class Program
 		if (slots == null)
 		{
 			// FM27 has no match focuses of their own: the preparation is the Match Preparation sessions
-			// of the days up to the next match, set in the week's calendar; they are changed there.
-			if (Words(args).Any())
-			{
-				Console.Error.WriteLine(L("FM27 has no match focuses to choose; the preparation is the week's sessions: schedule set <day> <1|2|3> <session>"));
-				return 64;
-			}
+			// of the days up to the next match, set in the week's calendar; one named goes on the day before it.
+			if (Words(args).Any()) return await PrepSession(string.Join(" ", Words(args)), Option(args, "--slot"));
 			return await PrepSessions(json);
 		}
 
@@ -196,15 +192,8 @@ internal static partial class Program
 			Console.Error.WriteLine(L("The training schedule could not be read."));
 			return 1;
 		}
-		static bool Preparation(DaySession s) => int.TryParse(s.Type, out var t) && t is >= 100 and < 200;
-		// The next match by the team's own fixture (today's may be played already), its day counted on from today.
-		DateTime? next = null;
-		try
-		{
-			var fixture = await Fm.Pull("Human.Team.NextFixture", "FixtureDateDistanceInDays,IsFutureMatch");
-			if (Field(fixture, "IsFutureMatch") == "True" && int.TryParse(Field(fixture, "FixtureDateDistanceInDays"), out var away)) next = today.AddDays(away);
-		}
-		catch (FmError) { }
+		static bool Preparation(DaySession s) => MatchPreparation(s);
+		var next = await NextMatchDay(today);
 		var ahead = days.Where(x => x.Day >= today).ToList();
 		var until = next is { } on ? ahead.Where(x => x.Day <= on).ToList() : ahead;
 		var match = next != null && until.Count > 0 && until[^1].Day == next ? 0 : -1;
@@ -226,5 +215,88 @@ internal static partial class Program
 			Console.WriteLine($"  {day.Day} {Months[day.Month - 1]} {Days[(int)day.DayOfWeek]} · {place} · {session.Name}");
 		Console.WriteLine(L("\nTo change one: schedule set <day> <1|2|3> <session>   (the whole week: schedule)"));
 		return 0;
+	}
+	/// <summary>One of the game's Match Preparation sessions: its SessionType in 100–199 (see PrepSessions).</summary>
+	private static bool MatchPreparation(DaySession s) => int.TryParse(s.Type, out var t) && t is >= 100 and < 200;
+
+	/// <summary>The next match's day by the team's own fixture (today's may be played already); null when none is ahead.</summary>
+	private static async Task<DateTime?> NextMatchDay(DateTime today)
+	{
+		try
+		{
+			var fixture = await Fm.Pull("Human.Team.NextFixture", "FixtureDateDistanceInDays,IsFutureMatch");
+			if (Field(fixture, "IsFutureMatch") == "True" && int.TryParse(Field(fixture, "FixtureDateDistanceInDays"), out var away)) return today.AddDays(away);
+		}
+		catch (FmError) { }
+		return null;
+	}
+
+	/// <summary>
+	/// FM27's match preparation changed (T217): a session, by the game's own name, put on the day before the next
+	/// match (the team's NextFixture), in that day's Match Preparation place. When the day has none, or more than one,
+	/// the place is asked between the day's training sessions (rest, travel and the match left out); --slot names it.
+	/// </summary>
+	private static async Task<int> PrepSession(string wanted, string? slotTyped)
+	{
+		trainingTeam = null;
+		var opened = await OpenTraining();
+		if (opened.StartsWith("error", StringComparison.Ordinal)) return Report(opened);
+		var today = await GameDate();
+		if (await NextMatchDay(today) is not { } match)
+		{
+			Console.Error.WriteLine(L("No match ahead to prepare for."));
+			return 1;
+		}
+		var day = match.AddDays(-1);
+		if (day < today)
+		{
+			Console.Error.WriteLine(L($"The match is today; the day before it is gone."));
+			return 1;
+		}
+		if (await SessionDays(today) is not { Count: > 0 } days || days.FirstOrDefault(x => x.Day == day) is not { } on)
+		{
+			Console.Error.WriteLine(L($"{DayName(day)} is not in the calendar on screen."));
+			return 1;
+		}
+
+		int slot;
+		if (slotTyped != null)
+		{
+			if (!int.TryParse(slotTyped, out slot) || slot < 1 || slot > on.Sessions.Count)
+			{
+				Console.Error.WriteLine(L("Which session? After --slot, 1, 2 or 3 (in the day's order)."));
+				return 64;
+			}
+		}
+		else
+		{
+			var places = on.Sessions.Select((s, i) => (Session: s, Place: i + 1)).ToList();
+			var prep = places.Where(p => MatchPreparation(p.Session)).ToList();
+			if (prep.Count == 1) slot = prep[0].Place;
+			else
+			{
+				// The game's kinds tell a training session from a rest, a journey and the match.
+				var offered = prep.Count > 1 ? prep : places.Where(p => p.Session.Kind.Length == 0 && p.Session.Type.Length > 0).ToList();
+				if (offered.Count == 0)
+				{
+					Console.Error.WriteLine(L($"{DayName(day)}, the day before the match, has no training session to change."));
+					return 1;
+				}
+				var question = prep.Count > 1
+					? L($"{DayName(day)}, the day before the match, has more than one match preparation session. Which one changes?")
+					: L($"{DayName(day)}, the day before the match, has no match preparation session. Which one changes?");
+				if (Ui.Ask(question, [.. offered.Select(p => $"{p.Place}. {p.Session.Name}")], cancel: L("None")) is { } row && row < offered.Count) slot = offered[row].Place;
+				else if (Ui.Interactive) return 0;
+				else
+				{
+					Console.Error.WriteLine(question);
+					foreach (var p in offered) Console.Error.WriteLine($"  --slot {p.Place}: {p.Session.Name}");
+					return 64;
+				}
+			}
+		}
+		if (await ChangeSessionInWeek(day, slot, wanted) is { } done) return done;
+		Console.Error.WriteLine(L("The training page shows no session buttons."));
+		return 1;
 	}
 }

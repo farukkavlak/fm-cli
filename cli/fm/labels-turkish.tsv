@@ -3662,3 +3662,11 @@ The loan status could not be opened in the transfer status window.	Kiralık duru
 The loan status could not be chosen.	Kiralık durumu seçilemedi.
 Which trait?	Hangi hareket?
 Which trait should he drop?	Hangi hareketi bıraksın?
+'{0}' matches more than one session: {1}	'{0}' birden çok seansa uyuyor: {1}
+No match ahead to prepare for.	Hazırlanılacak bir maç yok.
+The match is today; the day before it is gone.	Maç bugün; önceki gün geçti.
+Which session? After --slot, 1, 2 or 3 (in the day's order).	Hangi seans? --slot'tan sonra 1, 2 ya da 3 (günün sırasıyla).
+{0}, the day before the match, has no training session to change.	Maçtan önceki gün ({0}) değiştirilecek antrenman seansı yok.
+{0}, the day before the match, has more than one match preparation session. Which one changes?	Maçtan önceki günde ({0}) birden çok maç hazırlığı seansı var. Hangisi değişsin?
+{0}, the day before the match, has no match preparation session. Which one changes?	Maçtan önceki günde ({0}) maç hazırlığı seansı yok. Hangisi değişsin?
+Puts {focus} on the day before the match	{focus} seansını maçtan önceki güne koyar

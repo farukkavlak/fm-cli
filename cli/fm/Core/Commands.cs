@@ -150,7 +150,7 @@ internal static partial class Program
 		["plan"] = ["--dry", "--yes"],
 		["memory"] = ["add", "fix", "delete", "--plan", "--rule", "--about"],
 		["remember"] = ["--plan", "--rule", "--about"],
-		["prep"] = ["--sessions"],
+		["prep"] = ["--sessions", "--slot"],
 		["vision"] = ["confirm", "remove", "suggest", "undo", "reset", "end", "plan", "add"],
 		["transferroom"] = ["offer", "activity", "wanted", "responses", "new", "delete", "agents", "discard", "--loan", "--all"],
 		["budget"] = ["adjust"],

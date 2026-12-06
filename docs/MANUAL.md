@@ -302,6 +302,7 @@ fm intensity                 # per-player intensity
 fm intensity --all half      # every player whose intensity can be changed (no team-wide level in the game)
 fm coaches                   # coaching assignments
 fm prep --sessions           # match preparation sessions up to the next match
+fm prep "Defensive Block"    # that session on the day before the next match (the place asked when unclear: --slot 1-3)
 fm setpieces new             # set-piece routines
 fm takers                    # set-piece takers
 fm penalties                 # penalty order and rules

@@ -76,12 +76,16 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
   - [x] Smart mode picks the player search for it: the cloud's answer was cut at 300 tokens (it spent them thinking,
     `finish_reason: length`, so no answer came); now 2000, and the player search's card names position and attributes.
     Tools exam with the cloud 78 → 82 of 89; held runs without a list 62 (56 right) → 69 (59 right)
-- [ ] T217 The week by talking: what is left
-  - [ ] "maç hazırlığını savunmaya odakla": FM27 has no match focus to pick (`prep` says so); the preparation is the
-    week's sessions. Not read as `schedule set` yet. Decided (Faruk, 6 Dec): the day before the next match gets a
-    defensive session. Plan: `schedule set` takes the day before the match by the team's `NextFixture`; the place is
-    that day's Match Preparation session (type 100–199); the session is matched to the game's own session names in its
-    language (several fit: asked), not a word list
+- [x] T217 The week by talking: the match preparation
+  - [x] "maç hazırlığını savunmaya odakla": `prep <session>` puts a session of the game's on the day before the next
+    match (`NextFixture`), in that day's Match Preparation place (type 100–199); none or several there: asked
+    (`--slot`). The sentence: looked at or set by example (`prep-answers.tsv`); the session asked between the nearest 3
+    of the game's own names, Match Preparation ones first (their category known by a session's type on the calendar).
+    Fresh exam `2026-12-06-prep.jsonl`: TR tool 12/13, a look never asks 4/4, session in the first 3: 7/9; EN with the
+    right tool 2/2, 3/3. Live TR + EN 2/2
+  - [ ] Left: the game's session names are kept only once the week's editor has been read (`schedule set`, `prep`);
+    EN tool misses ("prepare penalties for the cup tie" → penalties, "drill our defensive shape" → tactic);
+    attacking sessions ranked below the defensive ones
 - [ ] T219 A month played by sentences only, TR + EN: what is left
   - [ ] Bugs seen once, not brought about again: match result asked while the event queue is held; the game froze after 11 h;
     a start ~5 min slower; "no such player" at match day; "no message has '<subject>'" right after another reply

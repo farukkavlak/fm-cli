@@ -420,6 +420,8 @@ internal static partial class Router
 				else if (c.Has("duran top", "set piece")) c.Set("slot", c.Has("ikinci", "second") ? "duran2" : "duran1");
 				var f = c.LexValue(PrepFocus);
 				if (f != null) c.Set("focus", f);
+				// FM27: no focuses; a session of the game's, by its name, goes on the day before the match
+				if (!c.Args.ContainsKey("slot") && f == null) SessionKinds.Ask(c);
 			}),
 
 		// ---- fixtures and competitions

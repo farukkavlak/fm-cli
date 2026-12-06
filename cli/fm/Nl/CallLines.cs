@@ -140,6 +140,7 @@ internal static class CallLines
 		("fm_news item", "News item {item}"),
 		("fm_news", "The media's headlines"),
 		("fm_prep slot focus", "Sets match preparation {slot} to {focus}"),
+		("fm_prep focus", "Puts {focus} on the day before the match"),
 		("fm_prep", "The match preparation"),
 		("fm_schedule day slot session", "Puts {session} on {day}, session {slot}"),
 		("fm_schedule style", "Sets the training style to {style}"),

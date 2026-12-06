@@ -23,7 +23,7 @@ internal sealed record Meaning(string Kind, string Group, string Id, string Grou
 /// </summary>
 internal static class Meanings
 {
-	public const string Player = "player", Team = "team", Tweak = "tweak", Focus = "focus", Position = "position", Trait = "trait", Attribute = "attribute";
+	public const string Player = "player", Team = "team", Tweak = "tweak", Focus = "focus", Position = "position", Trait = "trait", Attribute = "attribute", Session = "session";
 
 	/// <summary>A group's default ("Standard", "Balanced"), which a sentence asks for as less of another.</summary>
 	public static bool IsDefault(Meaning m) => m.Id.EndsWith("None", StringComparison.Ordinal) || m.Id == "PI_NONE" || m.Id.Contains("Standard", StringComparison.Ordinal);

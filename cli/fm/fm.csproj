@@ -32,6 +32,7 @@
     <EmbeddedResource Include="Nl/tweak-answers.tsv" LogicalName="tweak-answers.tsv" />
     <EmbeddedResource Include="Nl/instruction-answers.tsv" LogicalName="instruction-answers.tsv" />
     <EmbeddedResource Include="Nl/amount-answers.tsv" LogicalName="amount-answers.tsv" />
+    <EmbeddedResource Include="Nl/prep-answers.tsv" LogicalName="prep-answers.tsv" />
     <!-- the router's example sentences: the nearest ones vote for the tool -->
     <EmbeddedResource Include="../../tests/nl/*.jsonl" LogicalName="nl/%(Filename)%(Extension)" />
     <EmbeddedResource Include="../../tests/nl/train/*.jsonl" LogicalName="nl/train/%(Filename)%(Extension)" />

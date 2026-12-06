@@ -345,6 +345,7 @@ internal static partial class Router
 			// kept to the end: the readers below ask the model too
 			var embedder = new Embedder(model);
 			ListKinds.Current = new ArgKinds(embedder, "list-answers.tsv", model);
+			SessionKinds.Asks = new ArgKinds(embedder, "prep-answers.tsv", model);
 			TweakKinds.Current = new ArgKinds(embedder, "tweak-answers.tsv", model);
 			// --meanings LANGUAGE: the game's choices as kept for that language (InstructionKinds reads them)
 			// several joined by "+" (turkish+english): a test set of both languages read against each one's
@@ -492,6 +493,8 @@ internal static partial class Router
 		var c = Fill(tool, new Text(text), 0);
 		var f = new JsonObject { ["call"] = c.Tool, ["args"] = c.Args };
 		if (c.Ask.Count > 0) f["ask"] = new JsonArray([.. c.Ask.Select(a => (JsonNode)a)]);
+		// the few an argument is asked between, nearest first (as the session shows them)
+		if (c.Near.Count > 0) f["near"] = new JsonObject([.. c.Near.Select(n => KeyValuePair.Create(n.Key, (JsonNode?)new JsonArray([.. n.Value.Select(v => (JsonNode)v)])))]);
 		return f;
 	}
 }

@@ -1,0 +1,50 @@
+# What a sentence about the match preparation asks (T217): set (a session put on the day before the match) or "-" (looked
+# at, asked about). Read by the model (Nl/SessionKinds.cs), no word lists. The session itself is read from the game's own
+# session names. Test: tests/nl/fresh/2026-12-06-prep.tsv, never a copy of a line here.
+set	maç hazırlığında savunma çalışalım
+set	hazırlığı hücuma ver
+set	maçtan önce duran toplara çalışsınlar
+set	maç öncesi antrenmanı kornere ayır
+set	hazırlık seansı penaltı olsun
+set	maç hazırlığını pres üzerine kur
+set	son gün savunma bloğu çalışılsın
+set	maç hazırlığı defansif olsun
+set	hazırlıkta serbest vuruş çalıştır
+set	maç öncesi gün topu ilerletmeye odaklanalım
+set	maça hazırlıkta hücum organizasyonu
+set	hazırlık antrenmanını değiştir
+set	maç hazırlığına savunma yerleşimi koy
+set	yarınki maç için duran top çalışsınlar
+set	rakibe karşı savunma hazırlığı yapalım
+set	work on defending before the match
+set	make the match prep about attacking
+set	prep for set pieces before the game
+set	put penalties in the match preparation
+set	the day before the game should be defensive shape
+set	change the match preparation session
+set	practise corners for the next match
+set	focus prep on the final third
+set	let's drill pressing before the game
+set	match prep: free kicks
+-	maç hazırlığı
+-	maç hazırlığına bak
+-	hazırlık seansları neler
+-	maça nasıl hazırlanıyoruz
+-	maç öncesi ne çalışıyoruz
+-	hazırlıkta hangi seanslar var
+-	maç hazırlığını göster
+-	bu hafta maça hazırlık ne durumda
+-	hazırlık programı ne
+-	maç hazırlığı nasıl gidiyor
+-	sonraki maça hazırlık nasıl
+-	hazırlık odağımız ne
+-	maçtan önce hangi antrenmanlar var
+-	match prep
+-	show the match preparation
+-	what are we working on before the game
+-	how is the preparation going
+-	which prep sessions are planned
+-	what's the match prep
+-	match preparation sessions
+-	how are we getting ready for the next match
+-	what does the team practise before the game

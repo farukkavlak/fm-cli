@@ -1,0 +1,21 @@
+{"tr": "maç hazırlığını savunmaya odakla", "call": "fm_prep", "ask": "focus", "near": "defans", "by": "faruk"}
+{"tr": "maça bir gün kala savunma idmanı yapsınlar", "call": "fm_prep", "or": [{"call": "fm_schedule"}], "ask": "focus", "near": "defans", "by": "claude"}
+{"tr": "kupa maçı öncesi defansı çalıştıralım", "call": "fm_prep", "or": [{"call": "fm_schedule"}], "ask": "focus", "near": "defans", "by": "claude"}
+{"tr": "maç hazırlığında arkayı sağlamlaştıralım", "call": "fm_prep", "ask": "focus", "near": "defans", "by": "claude"}
+{"tr": "hazırlık seansında kornerlere çalışalım", "call": "fm_prep", "ask": "focus", "near": "korner", "by": "claude"}
+{"tr": "maç öncesi frikik çalışması koy", "call": "fm_prep", "or": [{"call": "fm_schedule"}], "ask": "focus", "near": "serbest", "by": "claude"}
+{"tr": "maçtan önce penaltı atışı çalışılsın", "call": "fm_prep", "or": [{"call": "fm_schedule"}], "ask": "focus", "near": "penalt", "by": "claude"}
+{"tr": "maç hazırlığında rakip prese karşı çıkışı çalışalım", "call": "fm_prep", "ask": "focus", "near": "presi", "by": "claude"}
+{"tr": "maç hazırlığını gol bölgesine yönelik yap", "call": "fm_prep", "ask": "focus", "near": "üçüncü|ilerletme", "by": "claude"}
+{"tr": "maç hazırlığı ne", "call": "fm_prep", "ask": "", "by": "claude"}
+{"tr": "maça hazırlıkta hangi seanslar var bakalım", "call": "fm_prep", "ask": "", "by": "claude"}
+{"tr": "hazırlık durumu nasıl", "call": "fm_prep", "ask": "", "by": "claude"}
+{"tr": "maç öncesi antrenmanlarımızı listele", "call": "fm_prep", "or": [{"call": "fm_schedule"}], "ask": "", "by": "claude"}
+{"en": "focus the preparation on defence", "call": "fm_prep", "ask": "focus", "near": "defens", "by": "claude"}
+{"en": "drill our defensive shape before kick-off", "call": "fm_prep", "or": [{"call": "fm_schedule"}], "ask": "focus", "near": "defens", "by": "claude"}
+{"en": "match preparation should cover corners", "call": "fm_prep", "ask": "focus", "near": "corner", "by": "claude"}
+{"en": "prepare penalties for the cup tie", "call": "fm_prep", "ask": "focus", "near": "penalt", "by": "claude"}
+{"en": "get the lads ready to play through a high press", "call": "fm_prep", "ask": "focus", "near": "press avoid", "by": "claude"}
+{"en": "what is the match preparation", "call": "fm_prep", "ask": "", "by": "claude"}
+{"en": "list the prep sessions before the game", "call": "fm_prep", "ask": "", "by": "claude"}
+{"en": "how's the match prep looking", "call": "fm_prep", "ask": "", "by": "claude"}

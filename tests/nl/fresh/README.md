@@ -24,3 +24,6 @@ Rule, set before measuring: a set of examples stays only if
 - `2026-12-06-pos.jsonl`: 22 sentences (14 TR, 8 EN), a player asked for by position and quality ("hızlı bir forvet bul")
   and staff that are not one. Before the examples: 17 of 22; after: 19. Used to choose: no longer fresh.
   `--cloud` scores smart mode on it too.
+- `2026-12-06-prep.jsonl`: 21 sentences (13 TR, 8 EN), the match preparation looked at or set, with the session wanted
+  (`near`, among the first 3 asked). Written before measuring; scored with `--meanings turkish` / `english` (the
+  game's session names kept). TR: tool 12/13, a look asks nothing 4/4, session 7/9; EN with the right tool 2/2.
