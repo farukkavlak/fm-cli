@@ -458,7 +458,8 @@ internal static partial class Program
 		var width = Math.Min(rows.Max(r => r.shown.Length), 40);
 		for (var i = 0; i < rows.Count; i++)
 			Console.WriteLine($"  {i + 1}. {rows[i].shown.PadRight(width)}  {rows[i].share}  {Dim(rows[i].about)}");
-		if (options.Count == 1) return (Confirm(L("Run it?")) ? options[0].Call : null, null, false);
+		// one is as a list of one: Enter takes it, as it takes the first of several (a weighty one is still asked)
+		if (options.Count == 1) return Confirm(L("Run it?"), out var byEnter, yes: true) ? (options[0].Call, null, byEnter) : (null, null, false);
 		Console.Write(L($"Which one (1-{options.Count}, Enter: 1, 0: none)? "));
 		var answer = TestMarks.ReadLine("list")?.Trim();
 		// no input at all (a script's closed stdin) picks nothing; an empty line is Enter
@@ -717,12 +718,19 @@ internal static partial class Program
 		return true;
 	}
 
-	private static bool Confirm(string question)
+	/// <summary>A yes or no. <paramref name="yes"/>: an empty line (Enter) is yes; no input at all (a closed stdin) is still no.</summary>
+	private static bool Confirm(string question, bool yes = false) => Confirm(question, out _, yes);
+
+	/// <inheritdoc cref="Confirm(string, bool)"/>
+	/// <param name="byEnter">the answer was an empty line</param>
+	private static bool Confirm(string question, out bool byEnter, bool yes = false)
 	{
+		byEnter = false;
 		while (true)
 		{
-			Console.Write($"{question} {L("[y/N]")} ");
-			if (TestMarks.ReadLine("yesno")?.Trim() is not { Length: > 0 } answer) return false;
+			Console.Write($"{question} {(yes ? L("[Y/n]") : L("[y/N]"))} ");
+			if (TestMarks.ReadLine("yesno")?.Trim() is not { } answer) return false;
+			if (answer.Length == 0) return (byEnter = true) && yes;
 			if (IsYes(answer)) return true;
 			if (IsNo(answer) || AnotherLine(answer)) return false;
 			// "yeah", "hm": neither, so asked again

@@ -580,6 +580,9 @@ fresh = true
 repeat = 3
 steps = [
   { read = "tactic instructions Tackling", path = "Value", is = "Standard" },
+  # a no to the one offered runs nothing; Enter takes it, as it takes the first of a list
+  { session = ["tackle harder", "n"], session_tr = ["daha sert müdahale edelim", "h"], rc = "any" },
+  { read = "tactic instructions Tackling", path = "Value", is = "Standard" },
   { session = ["tackle harder", ""], session_tr = ["daha sert müdahale edelim", ""] },
   { read = "tactic instructions Tackling", path = "Value", is = "Get Stuck In" },
   { run = "tactic instructions Tackling Standard", within = 60 },

@@ -17,6 +17,7 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
 
 - Router: a fine-tuned multilingual embedding model (ONNX, 280 MB, ~5 ms), kNN vote, rules (`cli/fm/Nl/`, tests `tests/nl/`).
   - Picks the tool well. ≥80% sure: run it (asked first if it cannot be taken back). 50–80%: offer 3. Below: offer 5.
+    Enter takes the first offered, also when one is left (a tool the game refuses now is not offered); asked again if it cannot be taken back.
 - Arguments (which instruction, tweak, term) are read by hand-written phrase lists (`Nl/Lexicons.cs`, `Nl/Rules.cs`, `Nl/*-answers.tsv`).
   Frozen: no new phrases. TR + EN only.
 - The game's own choices, by id, with name, description, pros and cons in its language: `/meanings` (54 player instructions,
