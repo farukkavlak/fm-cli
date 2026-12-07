@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """An LLM as the planner of a sentence: a router for tools/nl-score.py (docs/AI.md).
 
-fm __route --model gives each ask its candidate tools; the LLM picks the steps and their arguments
+fmcli __route --model gives each ask its candidate tools; the LLM picks the steps and their arguments
 from those candidates only. The answer is held to a JSON schema built from the candidates' MCP
 schemas, so tool and argument names are always real. As in the command router, our code and not the
 model decides what is asked: a required argument the plan leaves out is asked (Rules.cs tables).
@@ -262,7 +262,7 @@ def main():
 	ap.add_argument("--ctx", type=int, default=4096)
 	ap.add_argument("--threads", type=int, default=4)
 	ap.add_argument("--desc", type=int, default=200, help="tool description length shown to the model (characters, to the end of a sentence)")
-	ap.add_argument("--candidates", default=CANDIDATES_MODEL, help="fm __route --model for the candidate tools")
+	ap.add_argument("--candidates", default=CANDIDATES_MODEL, help="fmcli __route --model for the candidate tools")
 	ap.add_argument("--log", help="append each prompt, answer and time here (JSON lines)")
 	ap.add_argument("--remote", metavar="MODEL", help="an OpenCode Go model instead of a local one")
 	ap.add_argument("--workers", type=int, default=4, help="requests at a time to a remote model")
@@ -276,7 +276,7 @@ def main():
 	p = subprocess.run([str(FM), "__route", "--model", str(Path(a.candidates).expanduser()), "--cases", str(ROOT / "tests/nl")],
 		input=feed, capture_output=True, text=True, cwd=ROOT)
 	if p.returncode != 0:
-		sys.exit(f"fm __route failed:\n{p.stderr[-2000:]}")
+		sys.exit(f"fmcli __route failed:\n{p.stderr[-2000:]}")
 	routed = [json.loads(l) for l in p.stdout.splitlines() if l.strip()]
 
 	server = Server(a.url, a.gguf, a.ctx, a.threads, a.remote)

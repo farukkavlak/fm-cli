@@ -4,7 +4,7 @@
 Needs the Python SDK (`pip install mcp`) and the game bridge. It changes nothing: tools that
 advance time, play a match, send an offer or answer a message are not called.
 
-Usage: python3 tools/mcp-check.py [fm]
+Usage: python3 tools/mcp-check.py [fmcli]
 """
 import asyncio
 import os
@@ -51,4 +51,4 @@ async def main(fm: str) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(asyncio.run(main(sys.argv[1] if len(sys.argv) > 1 else os.environ.get("FM", "fm"))))
+    sys.exit(asyncio.run(main(sys.argv[1] if len(sys.argv) > 1 else os.environ.get("FM", "fmcli"))))

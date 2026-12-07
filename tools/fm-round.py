@@ -47,10 +47,10 @@ Steps:
   A match beside the steps that stops is answered and played on: a question by its primary button, a hurt man of
   ours for a substitute, then the step's `again`. A game that dies in a try is started again and the try counted
   as without the moment (T92), not as a failure.
-  session = ["<line>", …]  lines typed into an `fm` session, one after another, then quit; rc as for run.
+  session = ["<line>", …]  lines typed into an `fmcli` session, one after another, then quit; rc as for run.
                            session_<lang> = the lines as typed in that language (session in the others)
                            What it prints is not compared: the reads after it say what it did
-  term = [<entry>, …]      an `fm` session on a terminal, typed at as a player does, then quit. The tool's own marks (FM_MARKS)
+  term = [<entry>, …]      an `fmcli` session on a terminal, typed at as a player does, then quit. The tool's own marks (FM_MARKS)
                            say when it reads a line and what it ran; nothing printed is compared. An entry is a line, or
                            { say = "<line>", say_<lang> = "…", key = "up|down|enter|esc" (in place of say: keys, in order),
                              at = "line"     what it must be reading when this is typed (line, menu, yes, yesno, list, which, text, live)
@@ -173,29 +173,29 @@ def fm(command, timeout=COMMAND_LIMIT):
     """One command through the tool. Stdin is shut, so it never stops at a prompt."""
     start = time.time()
     try:
-        done = subprocess.run(["fm", *shlex.split(command)], stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=timeout)
+        done = subprocess.run(["fmcli", *shlex.split(command)], stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=timeout)
         result = done.returncode, done.stdout, done.stderr, time.time() - start
     except subprocess.TimeoutExpired:
         result = 124, "", f"no answer in {timeout} s", time.time() - start
     if LOG:
-        LOG.write(f"{datetime.datetime.now():%H:%M:%S} fm {command} rc={result[0]} {result[3]:.1f}s\n{result[1][:6000]}{result[2][:500]}\n")
+        LOG.write(f"{datetime.datetime.now():%H:%M:%S} fmcli {command} rc={result[0]} {result[3]:.1f}s\n{result[1][:6000]}{result[2][:500]}\n")
         LOG.flush()
     if result[0] == FATAL:
-        raise Fatal(f"fm {command}: {result[2].strip()[:200]}")
+        raise Fatal(f"fmcli {command}: {result[2].strip()[:200]}")
     return result
 
 
 def session(lines, timeout=COMMAND_LIMIT):
-    """Lines typed into an `fm` session, then quit. Its answer is logged like a command's."""
+    """Lines typed into an `fmcli` session, then quit. Its answer is logged like a command's."""
     start = time.time()
     typed = "\n".join([*lines, "quit"]) + "\n"
     try:
-        done = subprocess.run(["fm"], input=typed, capture_output=True, text=True, timeout=timeout)
+        done = subprocess.run(["fmcli"], input=typed, capture_output=True, text=True, timeout=timeout)
         result = done.returncode, done.stdout, done.stderr, time.time() - start
     except subprocess.TimeoutExpired:
         result = 124, "", f"no answer in {timeout} s", time.time() - start
     if LOG:
-        LOG.write(f"{datetime.datetime.now():%H:%M:%S} fm session {lines!r} rc={result[0]} {result[3]:.1f}s\n{result[1][:12000]}{result[2][:500]}\n")
+        LOG.write(f"{datetime.datetime.now():%H:%M:%S} fmcli session {lines!r} rc={result[0]} {result[3]:.1f}s\n{result[1][:12000]}{result[2][:500]}\n")
         LOG.flush()
     return result
 
@@ -204,12 +204,12 @@ KEYS = {"up": "\x1b[A", "down": "\x1b[B", "enter": "\r", "esc": "\x1b"}
 
 
 def term(entries, kept, timeout, left=None):
-    """Entries typed at an `fm` session on a pty, each when the tool's own mark says it reads. Raises Failed."""
+    """Entries typed at an `fmcli` session on a pty, each when the tool's own mark says it reads. Raises Failed."""
     marks = pathlib.Path(tempfile.mkdtemp(prefix="fm-term-")) / "marks"
     marks.touch()
     pid, fd = pty.fork()
     if pid == 0:
-        os.execvpe("fm", ["fm"], dict(os.environ, FM_MARKS=str(marks), TERM="xterm-256color"))
+        os.execvpe("fmcli", ["fmcli"], dict(os.environ, FM_MARKS=str(marks), TERM="xterm-256color"))
     fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack("HHHH", 60, 150, 0, 0))
     screen = bytearray()
     ended = threading.Event()
@@ -316,14 +316,14 @@ def term(entries, kept, timeout, left=None):
         os.close(fd)
         if LOG:
             shown = re.sub(r"\x1b\[[0-9;?]*[A-Za-z]|\r", "", screen.decode(errors="replace"))
-            LOG.write(f"{datetime.datetime.now():%H:%M:%S} fm terminal\n" + "\n".join(told) + f"\n{shown[-14000:]}\n")
+            LOG.write(f"{datetime.datetime.now():%H:%M:%S} fmcli terminal\n" + "\n".join(told) + f"\n{shown[-14000:]}\n")
             LOG.flush()
 
 
 def must(command, timeout=COMMAND_LIMIT):
     rc, out, err, took = fm(command, timeout)
     if rc != 0:
-        raise Failed(f"fm {command}: rc={rc} {(err or out).strip()[:300]}")
+        raise Failed(f"fmcli {command}: rc={rc} {(err or out).strip()[:300]}")
     return out, took
 
 
@@ -368,11 +368,11 @@ def dig(data, path):
 def read_json(command, timeout=COMMAND_LIMIT):
     rc, out, err, _ = fm(f"{command} --json", timeout)
     if rc != 0:
-        raise Failed(f"fm {command} --json: rc={rc} {(err or out).strip()[:300]}")
+        raise Failed(f"fmcli {command} --json: rc={rc} {(err or out).strip()[:300]}")
     try:
         return json.loads(out)
     except json.JSONDecodeError as error:
-        raise Failed(f"fm {command} --json: not JSON ({error}): {out[:200]}") from error
+        raise Failed(f"fmcli {command} --json: not JSON ({error}): {out[:200]}") from error
 
 
 # ---- scenarios
@@ -1121,7 +1121,7 @@ def play(test):
                     raise Failed(f"step {number} terminal: {error}") from error
             elif "start" in step:
                 started = step["start"]
-                side = subprocess.Popen(["fm", *shlex.split(step["start"])], stdin=subprocess.DEVNULL, stdout=LOG or subprocess.DEVNULL, stderr=subprocess.STDOUT)
+                side = subprocess.Popen(["fmcli", *shlex.split(step["start"])], stdin=subprocess.DEVNULL, stdout=LOG or subprocess.DEVNULL, stderr=subprocess.STDOUT)
             elif "finish" in step:
                 side.wait(timeout=COMMAND_LIMIT)
                 # The match command also ends where the match stops for something (a card, an injury, a question):
@@ -1130,7 +1130,7 @@ def play(test):
                 while restarts < 12 and read_json("status", 120).get("DuringMatch") == "True":
                     restarts += 1
                     answer_stop(step.get("again"), kept)
-                    side = subprocess.Popen(["fm", *shlex.split(started)], stdin=subprocess.DEVNULL, stdout=LOG or subprocess.DEVNULL, stderr=subprocess.STDOUT)
+                    side = subprocess.Popen(["fmcli", *shlex.split(started)], stdin=subprocess.DEVNULL, stdout=LOG or subprocess.DEVNULL, stderr=subprocess.STDOUT)
                     side.wait(timeout=COMMAND_LIMIT)
                 side = None
             elif "stop" in step:
@@ -1156,7 +1156,7 @@ def play(test):
                         # after a goal, an injury): answer it, play on.
                         restarts += 1
                         answer_stop(step.get("again"), kept)
-                        side = subprocess.Popen(["fm", *shlex.split(started)], stdin=subprocess.DEVNULL, stdout=LOG or subprocess.DEVNULL, stderr=subprocess.STDOUT)
+                        side = subprocess.Popen(["fmcli", *shlex.split(started)], stdin=subprocess.DEVNULL, stdout=LOG or subprocess.DEVNULL, stderr=subprocess.STDOUT)
                         continue
                     if side is not None and side.poll() is not None:
                         # The match is over and the reading above was the last one.
@@ -1293,7 +1293,7 @@ def run(args):
         stop_watch.set()
         print(f"[{lang}] written: {report}", flush=True)
     if restore:
-        print(f"NOT PUT BACK, a match is still on: {restore}. When it ends: fm settings \"<name>\" <value>")
+        print(f"NOT PUT BACK, a match is still on: {restore}. When it ends: fmcli settings \"<name>\" <value>")
     print(f"{len(tests)} tests, {failed} failed somewhere.")
     return 1 if failed else 0
 
@@ -1461,7 +1461,7 @@ def watch_match(scenario, hunt, limit):
     """One match played to its end, every stop answered, every card applied and each moment checked as it comes."""
     # The match stops itself at a card that can be applied (paused), so a card is taken at any speed.
     started = "match --play --no-talk --stop-at-advice"
-    side = subprocess.Popen(["fm", *shlex.split(started)], stdin=subprocess.DEVNULL, stdout=LOG or subprocess.DEVNULL, stderr=subprocess.STDOUT)
+    side = subprocess.Popen(["fmcli", *shlex.split(started)], stdin=subprocess.DEVNULL, stdout=LOG or subprocess.DEVNULL, stderr=subprocess.STDOUT)
     steering = {}
     once = set()
     restarts = 0
@@ -1481,7 +1481,7 @@ def watch_match(scenario, hunt, limit):
                 # 14 Nov); --play-on plays the match on once it is pressed, for a team instruction reaches the
                 # match's tactic only at a dead ball. The staff's advice before kick-off is taken here too.
                 take_card(hunt, minute)
-                side = subprocess.Popen(["fm", *shlex.split(started)], stdin=subprocess.DEVNULL, stdout=LOG or subprocess.DEVNULL, stderr=subprocess.STDOUT)
+                side = subprocess.Popen(["fmcli", *shlex.split(started)], stdin=subprocess.DEVNULL, stdout=LOG or subprocess.DEVNULL, stderr=subprocess.STDOUT)
                 continue
             try:
                 now = read_json("status", 120)

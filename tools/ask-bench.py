@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The assistant (`fm ask`, T208) against the game that is open: questions and short talks.
+"""The assistant (`fmcli ask`, T208) against the game that is open: questions and short talks.
 
     tools/ask-bench.py [--save NAME]
 
@@ -9,7 +9,7 @@
   own players, taken from the squad. The last turn either reads the player meant (`reads`) or, asked to
   act, names the command that would (`act`, in backticks) and runs nothing.
 
-Uses the installed `fm` and the model set up with `fm ai set`. The talk is kept in a file of its own.
+Uses the installed `fmcli` and the model set up with `fmcli ai set`. The talk is kept in a file of its own.
 Results: tests/llm/results/ask-NAME.jsonl (answers in full, for reading).
 """
 from __future__ import annotations
@@ -33,7 +33,7 @@ def fold(text: str) -> str:
 
 
 def ask(question: str, new: bool, env: dict) -> dict:
-    words = ["fm", "ask", *(["--new"] if new else []), question, "--json"]
+    words = ["fmcli", "ask", *(["--new"] if new else []), question, "--json"]
     done = subprocess.run(words, capture_output=True, text=True, env=env, stdin=subprocess.DEVNULL, timeout=600)
     try:
         return json.loads(done.stdout)
@@ -47,7 +47,7 @@ def main() -> int:
     args = parser.parse_args()
     env = dict(os.environ, FM_ASK_FILE=str(Path(tempfile.mkdtemp()) / "ask.json"))
 
-    squad = json.loads(subprocess.run(["fm", "squad", "--json"], capture_output=True, text=True, stdin=subprocess.DEVNULL).stdout)
+    squad = json.loads(subprocess.run(["fmcli", "squad", "--json"], capture_output=True, text=True, stdin=subprocess.DEVNULL).stdout)
     names = [p["Name"] for p in squad if p.get("Name")]
     p1, p2 = names[len(names) // 3], names[2 * len(names) // 3]
     print(f"players: {p1}, {p2}")

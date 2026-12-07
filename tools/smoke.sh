@@ -18,8 +18,8 @@ echo "— help"
 [[ -x dist/fm/fm ]] && dist/fm/fm help >/dev/null
 
 echo "— live status"
-if fm status >/dev/null 2>&1; then
-	fm status | head -4
+if fmcli status >/dev/null 2>&1; then
+	fmcli status | head -4
 else
 	echo "  (game bridge is down; skipped)"
 fi

@@ -74,7 +74,7 @@ internal static partial class Program
 		if (Model() is not { } model)
 		{
 			Console.Error.WriteLine(L($"unknown command: {sentence.Split(' ')[0]} — for the commands: `help`"));
-			Console.Error.WriteLine(L("To ask in a sentence the language model is needed: `fm doctor --install` downloads it."));
+			Console.Error.WriteLine(L("To ask in a sentence the language model is needed: `fmcli doctor --install` downloads it."));
 			return 64;
 		}
 

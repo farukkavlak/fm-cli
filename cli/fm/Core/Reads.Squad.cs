@@ -130,7 +130,7 @@ internal static partial class Program
 			Spectre.Console.TableExtensions.AddRow(table, [.. numbered ? new[] { $"[dim]{i + 1}[/]" } : [], name, .. shown.Select(c => Ui.Safe(c!.Values[i]))]);
 		}
 		Ui.Out.Write(table);
-		if (dropped > 0) Ui.Line(L($"[dim]{dropped} columns did not fit; for all of them: fm players --json or a wider terminal[/]"));
+		if (dropped > 0) Ui.Line(L($"[dim]{dropped} columns did not fit; for all of them: fmcli players --json or a wider terminal[/]"));
 		return ordered;
 	}
 

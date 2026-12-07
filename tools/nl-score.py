@@ -13,16 +13,16 @@ Each case says its side in "split" (tools/nl_family.py): "dev" (rules may be tun
 (never looked at while tuning) or "final" (left out unless --final; only to confirm a decision,
 never listed by --fails). A noisy variant from tests/nl/expanded/ follows the case it came from.
 Metrics, per set and split (names and meanings in tests/nl/README.md): top-1, recall@3,
-recall@5, tool+args, ask, multi, none, false none. recall@k needs the router's "votes" (fm __route
+recall@5, tool+args, ask, multi, none, false none. recall@k needs the router's "votes" (fmcli __route
 --model gives them). --save writes the numbers with a manifest (data hash, split, model SHA,
 commit, machine) to tests/nl/results/; numbers quoted in docs come from such a file.
 
-  tools/nl-score.py                          # fm __route, base set and expanded set
+  tools/nl-score.py                          # fmcli __route, base set and expanded set
   tools/nl-score.py --fails 30 --split dev   # what went wrong, to tune on
   tools/nl-score.py --router "python3 my_router.py" --set base
-  tools/nl-score.py --given-tool              # the argument readers alone: each case's own tool handed to fm __route
+  tools/nl-score.py --given-tool              # the argument readers alone: each case's own tool handed to fmcli __route
   tools/nl-score.py --given-tool --set train  # the same on the training-only sentences of tests/nl/train/
-  tools/nl-score.py --router "fm __route --model ~/.cache/fm-cli/nl/model" --save   # keep the result
+  tools/nl-score.py --router "fmcli __route --model ~/.cache/fm-cli/nl/model" --save   # keep the result
   tools/nl-score.py --router "..." --final --save NAME   # confirm a decision on the final set too
 """
 import argparse
@@ -274,7 +274,7 @@ def manifest(cmd, which, given_tool, final, group, only=None):
 		model = {"gguf": short(g), "name": g.name, "sha256": sha256([g], named=False) if g.exists() else None,
 			"runner": (runner.stdout + runner.stderr).strip().splitlines()[0:1], "candidates": model}
 	elif os.environ.get("FM_NL_MODEL"):
-		model = {"dir": short(os.environ["FM_NL_MODEL"]), "note": "FM_NL_MODEL set; not read by fm __route"}
+		model = {"dir": short(os.environ["FM_NL_MODEL"]), "note": "FM_NL_MODEL set; not read by fmcli __route"}
 	files = sorted(CASES.glob("*.jsonl")) + sorted((CASES / "train").glob("*.jsonl"))
 	data = {"tests+train": sha256(files)}
 	if which in ("expanded", "all") and EXPANDED.exists():
@@ -299,7 +299,7 @@ def manifest(cmd, which, given_tool, final, group, only=None):
 
 def main():
 	ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-	ap.add_argument("--router", help="router command (default: fm __route)")
+	ap.add_argument("--router", help="router command (default: fmcli __route)")
 	ap.add_argument("--set", choices=["base", "expanded", "all", "train", "played"], default="all")
 	ap.add_argument("--split", choices=["dev", "held", "all"], default="all", help="which split --fails lists")
 	ap.add_argument("--fails", type=int, default=0, help="list this many failures of the first set")
@@ -308,7 +308,7 @@ def main():
 	ap.add_argument("--json", action="store_true", help="print the totals as JSON")
 	ap.add_argument("--save", nargs="?", const="", metavar="NAME", help="write the totals and a manifest to tests/nl/results/ (NAME defaults to date + model)")
 	ap.add_argument("--final", action="store_true", help="score the final set too (only to confirm a decision)")
-	ap.add_argument("--given-tool", action="store_true", help="hand each case's own tool to the router (fm __route unless --router): the arguments alone")
+	ap.add_argument("--given-tool", action="store_true", help="hand each case's own tool to the router (fmcli __route unless --router): the arguments alone")
 	ap.add_argument("--only", choices=["dev", "held", "final"], help="run only this split (a slow router, e.g. tools/nl-llm.py); final needs --final")
 	ap.add_argument("--every", type=int, default=1, metavar="N", help="keep every Nth case: a quick sample for a slow router")
 	a = ap.parse_args()

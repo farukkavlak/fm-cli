@@ -5,11 +5,11 @@
       [--plan-log FILE] --save NAME
 
 - conversation: tests/llm/conversation.jsonl; the assistant answers each question from the snapshot files it
-  reads (saved `fm` outputs). Capitalised words that are not in those files are flagged as possibly
+  reads (saved `fmcli` outputs). Capitalised words that are not in those files are flagged as possibly
   invented names, to be checked by hand with the blind scores.
 - memory: tests/llm/memory.jsonl; earlier turns go in as the plans they became, the last turn is
   planned from its candidate tools (tools/nl-llm.py) and scored like tools/nl-score.py tool+args.
-- cost: model load time, llama-server memory, swap growth, `fm status` time before and during a
+- cost: model load time, llama-server memory, swap growth, `fmcli status` time before and during a
   generation; with --plan-log (tools/nl-llm.py --log) also planning time per sentence.
 """
 import argparse
@@ -69,7 +69,7 @@ def fm_status_s(times=3):
 	took = []
 	for _ in range(times):
 		t0 = time.perf_counter()
-		run(["fm", "status"])
+		run(["fmcli", "status"])
 		took.append(time.perf_counter() - t0)
 	return round(statistics.median(took), 2)
 
@@ -107,7 +107,7 @@ def p90(xs):
 def conversation(server, snapshot):
 	rows = []
 	for c in lines(BENCH / "conversation.jsonl"):
-		data = "\n\n".join(f"### fm {r}\n" + (snapshot / f"{r}.txt").read_text() for r in c["reads"])
+		data = "\n\n".join(f"### fmcli {r}\n" + (snapshot / f"{r}.txt").read_text() for r in c["reads"])
 		messages = [{"role": "system", "content": ASSISTANT + "\n\nOyun verisi:\n" + data}, {"role": "user", "content": c["q"]}]
 		answer, took = chat(server, messages, 400)
 		rows.append({"id": c["id"], "q": c["q"], "answer": answer.strip(), "s": round(took, 2), "unknown_names": unknown_names(answer, data)})
@@ -155,7 +155,7 @@ def main():
 	ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 	ap.add_argument("--gguf", help="a local model (or --remote)")
 	ap.add_argument("--remote", metavar="MODEL", help="an OpenCode Go model: no cost on this Mac to measure")
-	ap.add_argument("--snapshot", required=True, help="folder of saved `fm` outputs (<command>.txt)")
+	ap.add_argument("--snapshot", required=True, help="folder of saved `fmcli` outputs (<command>.txt)")
 	ap.add_argument("--url", default="http://127.0.0.1:8089")
 	ap.add_argument("--plan-log", help="tools/nl-llm.py --log file of this model's planning run")
 	ap.add_argument("--only", choices=["conversation", "memory"])
@@ -173,7 +173,7 @@ def main():
 	try:
 		if not a.remote:
 			cost["load_s"] = round(time.perf_counter() - t0, 1)
-			# fm status while the model is busy
+			# fmcli status while the model is busy
 			busy = threading.Thread(target=chat, args=(server, [{"role": "user", "content": "Bir futbol takımına uzun bir moral konuşması yaz."}], 600))
 			busy.start()
 			time.sleep(0.5)

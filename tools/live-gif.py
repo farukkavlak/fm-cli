@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turn captured live-panel frames into a GIF (pixel / braille / colour / ascii).
 
-The frames are the text files written by a pty capture of `fm match --play`; one
+The frames are the text files written by a pty capture of `fmcli match --play`; one
 GIF is drawn from them at 120x40 cells, with a title strip.  A goal frame is
 centred when the score changes; otherwise a slice from the middle is used.
 

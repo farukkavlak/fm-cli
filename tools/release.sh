@@ -26,22 +26,22 @@ class FmCli < Formula
   depends_on :macos
 
   def install
-    # The package as it is (fm, the plugin, BepInEx beside the game); fm doctor --install puts BepInEx in place.
+    # The package as it is (fmcli, the plugin, BepInEx beside the game); fmcli doctor --install puts BepInEx in place.
     libexec.install Dir["*"]
-    bin.install_symlink libexec/"fm"
+    bin.install_symlink libexec/"fmcli"
   end
 
   def caveats
     <<~EOS
       Puts BepInEx and the plugin beside the game, and downloads the language model
       (run it once now and after each upgrade, with the game closed):
-        fm doctor --install
-      Open the game once and save a career before the first: fm start
+        fmcli doctor --install
+      Open the game once and save a career before the first: fmcli start
     EOS
   end
 
   test do
-    system bin/"fm", "help"
+    system bin/"fmcli", "help"
   end
 end
 RUBY

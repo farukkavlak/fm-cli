@@ -407,7 +407,7 @@ internal static partial class Program
 	{
 		if (!await Fm.InGame())
 		{
-			Console.Error.WriteLine(L("No save is loaded. Load one with `fm continue`."));
+			Console.Error.WriteLine(L("No save is loaded. Load one with `fmcli continue`."));
 			return 69;
 		}
 
@@ -537,7 +537,7 @@ internal static partial class Program
 
 		var waiting = inbox.EnumerateArray().Count(Blocking);
 		if (waiting > 0)
-			Console.WriteLine(L($"\n{waiting} messages await an answer — they block `fm next`. To answer: reply <#>"));
+			Console.WriteLine(L($"\n{waiting} messages await an answer — they block `fmcli next`. To answer: reply <#>"));
 
 		return 0;
 	}

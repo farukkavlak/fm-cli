@@ -4,11 +4,11 @@ internal static partial class Program
 {
 	/// <summary>The help text, in English; the Turkish catalog holds each line's translation.</summary>
 	internal const string HelpEnglish = """
-			fm — run Football Manager from the terminal
+			fmcli — run Football Manager from the terminal
 
-			  fm start        start the game, load the save, enter the session   (--menu: leave it at the main menu)
+			  fmcli start     start the game, load the save, enter the session   (--menu: leave it at the main menu)
 			    --debug       show the window (normally kept out of the Dock and off screen)
-			  fm              enter the session (while the game is open)
+			  fmcli           enter the session (while the game is open)
 			  stop            close the game; asks whether to save first (--save / --no-save)
 
 			  continue        load the last save in the open game
@@ -168,7 +168,7 @@ internal static partial class Program
 			  board           the board's and supporters' view: matches, squad, tactics, transfers, vision; what pleases them, their concerns; this season's expectations
 			    request ["<request>" --yes]   what can be asked of the board; ask for one by name
 			  doctor          what is wrong in the squad: injured, tired, low sharpness, ending contracts, thin positions, the board's concerns (--all: every name)
-			    --install     check the installation: game, BepInEx, shadow bundle, plugin, fm command, save folder
+			    --install     check the installation: game, BepInEx, shadow bundle, plugin, fmcli command, save folder
 			  facilities      facilities: stadium (capacity, pitch, size), training facilities, youth, commercial
 			  query "<conditions>"   query the squad: "age<23 and potential>140", "contract<1year", "position=ST and goals>2";  on its own it lists the fields
 			    --sort <field> / --asc     ordering (default: the first condition's field)
@@ -251,13 +251,13 @@ internal static partial class Program
 			    --as "<name>" save under another name; later saves go to that file too
 
 			  --json          raw data (scriptable)
-			  completion zsh  tab completion: `source <(fm completion zsh)` in ~/.zshrc; in bash `eval "$(fm completion bash)"`
+			  completion zsh  tab completion: `source <(fmcli completion zsh)` in ~/.zshrc; in bash `eval "$(fmcli completion bash)"`
 
 			Short forms: the start of a command is enough when it fits one command (sq → squad, fix → fixtures). Short names:
 			s status · n next · i inbox · t table · fx fixtures · m match · p player · tc tactic.
 			Turkish command names work too, with or without accents.
-			  fm mcp          offer the commands as MCP tools (stdio); for a model to play
+			  fmcli mcp       offer the commands as MCP tools (stdio); for a model to play
 
-			In the session you give the commands without typing `fm`; to leave: `quit`.
+			In the session you give the commands without typing `fmcli`; to leave: `quit`.
 			""";
 }

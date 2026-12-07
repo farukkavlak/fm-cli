@@ -40,7 +40,7 @@ internal static partial class Program
 				// The page is a talk with the assistant, and a change made in it takes its list away
 				// until the next day.
 				Console.Error.WriteLine(list == "Vice Captain"
-					? L("The vice-captain has already changed today; the game allows it once a day. Try again tomorrow (after fm next).")
+					? L("The vice-captain has already changed today; the game allows it once a day. Try again tomorrow (after fmcli next).")
 					: L($"The captains page has no '{list}' list."));
 				return 1;
 			}

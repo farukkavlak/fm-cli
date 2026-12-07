@@ -83,7 +83,7 @@ internal static partial class Launcher
 		Directory.Exists(Path.Combine(dir, "BepInEx", "core")) && File.Exists(Path.Combine(dir, "winhttp.dll"));
 
 	/// <summary>
-	/// The game's processes, by the file they run: FM27's executable is fm.exe, the very name of this tool's, so a
+	/// The game's processes, by the file they run: FM27's executable is fm.exe, once also this tool's name, so a
 	/// name alone found the tool itself and said the game was running (24 Nov 2026). This process is never one.
 	/// </summary>
 	private static List<Process> WinGames()
@@ -127,23 +127,23 @@ internal static partial class Launcher
 		}
 		if (!WinBepInExInstalled(dir))
 		{
-			Console.Error.WriteLine(L($"BepInEx is not installed in {dir}. To install it: fm doctor --install"));
+			Console.Error.WriteLine(L($"BepInEx is not installed in {dir}. To install it: fmcli doctor --install"));
 			return false;
 		}
 		// A game already open without our bridge (opened by hand) is not started beside: two games on one save.
 		if (WinGames().Count > 0)
 		{
-			Console.Error.WriteLine(L("FM is already open (not by fm). Close it first, then: fm start"));
+			Console.Error.WriteLine(L("FM is already open (not by fm). Close it first, then: fmcli start"));
 			return false;
 		}
 		if (!WinSteamRunning())
 		{
-			Console.Error.WriteLine(L("Steam is not running. Open Steam and sign in, then: fm start"));
+			Console.Error.WriteLine(L("Steam is not running. Open Steam and sign in, then: fmcli start"));
 			return false;
 		}
 
 		// Through the shell, as a double-click starts it: a child started directly inherits this command's output
-		// and kept it open after fm had ended, so `fm start | …` and every caller reading its output waited for good
+		// and kept it open after fmcli had ended, so `fmcli start | …` and every caller reading its output waited for good
 		// (24 Nov 2026: the game's own log lines came out on fm's output). Its settings go by this process's
 		// environment, which a shell-started child takes on.
 		var start = new ProcessStartInfo(exe)
@@ -162,7 +162,7 @@ internal static partial class Launcher
 		if (!debug)
 		{
 			Environment.SetEnvironmentVariable("FMCLI_HIDDEN", "1");
-			Environment.SetEnvironmentVariable("FMCLI_SECOND_COPY_NOTICE", L("fm is playing FM in the background, so this copy was closed. To play by hand: fm stop"));
+			Environment.SetEnvironmentVariable("FMCLI_SECOND_COPY_NOTICE", L("fmcli is playing FM in the background, so this copy was closed. To play by hand: fmcli stop"));
 		}
 		var firstStart = !Directory.Exists(Path.Combine(dir, "BepInEx", "interop")) || !Directory.EnumerateFiles(Path.Combine(dir, "BepInEx", "interop"), "*.dll").Any();
 		Process launch;

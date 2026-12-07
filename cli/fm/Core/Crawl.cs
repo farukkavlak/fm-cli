@@ -10,7 +10,7 @@ internal static partial class Program
 	/// (binding, values), its text boxes. Pages found on a page's own bar join the queue, so the walk
 	/// goes as deep as the bars do. Nothing is pressed but the way to a page.
 	///
-	///   fm crawl [out.json] [--only guid,guid] [--deep]
+	///   fmcli crawl [out.json] [--only guid,guid] [--deep]
 	///
 	/// The labels are kept in the game's language beside the identities, for a person reading it.
 	/// </summary>

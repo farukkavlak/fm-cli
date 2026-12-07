@@ -31,7 +31,7 @@ internal static partial class Program
 	{
 		if (!await Fm.InGame())
 		{
-			Console.Error.WriteLine(L("No save is loaded. Load one with `fm continue`."));
+			Console.Error.WriteLine(L("No save is loaded. Load one with `fmcli continue`."));
 			return 69;
 		}
 

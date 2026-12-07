@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Builds the Windows distributable (T52) on this Mac: the self-contained fm.exe, the plugin and BepInEx 6 IL2CPP
+# Builds the Windows distributable (T52) on this Mac: the self-contained fmcli.exe, the plugin and BepInEx 6 IL2CPP
 # win-x64 (the same build as the macOS one, be.755), with an install script. Untested on Windows until T81.
 set -eu
 cd "${0:A:h}/.."
@@ -28,7 +28,7 @@ printf '[Logging.Console]\nEnabled = false\n' > "$STAGE/game/BepInEx/config/BepI
 
 dotnet publish cli/fm -c Release -r win-x64 --self-contained true \
 	-p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o "$STAGE/bin" >/dev/null
-cp "$STAGE/bin/fm.exe" "$STAGE/fm.exe"
+cp "$STAGE/bin/fmcli.exe" "$STAGE/fmcli.exe"
 rm -rf "$STAGE/bin"
 FM26_BEP="${FM26_BEP:-$HOME/fm27_bep}" dotnet build plugin/FmCliProbe/FmCliProbe.csproj -c Release >/dev/null
 cp plugin/FmCliProbe/bin/Release/net6.0/FmCliProbe.dll "$STAGE/"
@@ -42,7 +42,7 @@ cat > "$STAGE/README.txt" <<'TXT'
 fm-cli (Windows x64)
 1) Install Football Manager 27 from Steam and start it once.
 2) Unpack this folder, then in PowerShell: powershell -ExecutionPolicy Bypass -File install.ps1
-3) Check with fm doctor --install; with Steam open, start with fm start.
+3) Check with fmcli doctor --install; with Steam open, start with fmcli start.
 BepInEx 6 IL2CPP win-x64 and its plugin are in this package (license: NOTICE.txt).
 TXT
 rm -f "$ZIP"

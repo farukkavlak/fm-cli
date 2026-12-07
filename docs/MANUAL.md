@@ -1,25 +1,25 @@
 # fm-cli manual
 
-The main workflows, with screenshots. Every command: `fm help`.
+The main workflows, with screenshots. Every command: `fmcli help`.
 
-- The game stays open in the background; `fm` reads its data and sends its events.
+- The game stays open in the background; `fmcli` reads its data and sends its events.
 - Screenshots are mostly from a Turkish game: labels follow the game's language.
 
 ## 1. Start and status
 
 ```bash
-fm start          # launch the game, load the last save, enter a session
-fm status         # date, next match, what is waiting
-fm todo           # what wants doing now, each with its command (yapilacaklar)
-fm next           # continue; stops at a real blocker
-fm next --until match    # on to match day (or the first thing that wants an answer)
-fm go             # the same in two letters (macgunu in Turkish)
-fm holiday week|month|match   # the assistant runs the club until then
-fm continue       # load the last save in the open game
-fm stop [--save|--no-save]    # close the game; asks about saving first
+fmcli start          # launch the game, load the last save, enter a session
+fmcli status         # date, next match, what is waiting
+fmcli todo           # what wants doing now, each with its command (yapilacaklar)
+fmcli next           # continue; stops at a real blocker
+fmcli next --until match    # on to match day (or the first thing that wants an answer)
+fmcli go             # the same in two letters (macgunu in Turkish)
+fmcli holiday week|month|match   # the assistant runs the club until then
+fmcli continue       # load the last save in the open game
+fmcli stop [--save|--no-save]    # close the game; asks about saving first
 ```
 
-![fm status](manual/img/start/status.png)
+![fmcli status](manual/img/start/status.png)
 
 - `start` and `load` say which stage the game is in while they wait (its process, the plugin, the main menu, the save) and, at a terminal, the time so far.
 - `status` names injured players when the match is today or tomorrow: the picked ones when the tactics screen is up, otherwise the squad's.
@@ -43,7 +43,7 @@ fm stop [--save|--no-save]    # close the game; asks about saving first
 
 ### The session
 
-- `fm` alone (or `fm start`) opens the `fm›` prompt: commands without `fm`, until `quit` or ctrl-D.
+- `fmcli` alone (or `fmcli start`) opens the `fm›` prompt: commands without `fmcli`, until `quit` or ctrl-D.
 - The first session on a terminal shows six lines on typing, tab, the arrows and `?`; once only (`~/.config/fm-cli/welcomed`).
 - The prompt says where things stand: `23 Ekim · maç 2 gün sonra · 1 cevap bekliyor fm›` (the date, days to the next match, priority messages still to answer). Read from the data tree after a command that moved the clock or answered something; no page is opened.
 - When a week of game days has gone by since the last save it saw, the prompt says so (`· 10 gündür kaydedilmedi`); it never saves. A save is seen by the newest file in the save folder (by hand or automatic) or a load; one made before the tool saw any is not counted.
@@ -83,7 +83,7 @@ fm stop [--save|--no-save]    # close the game; asks about saving first
 
 ### Playing by talking
 
-- `fm` opens the session; a whole season can be played in sentences, Turkish or English. No key and no cloud: the
+- `fmcli` opens the session; a whole season can be played in sentences, Turkish or English. No key and no cloud: the
   language model runs on this computer.
 - What you can say, by part of the week (each one from the live tests):
   - Moving on: `devam edelim`, `maça kadar ilerle` / `carry on`; at a stop a number or a sentence answers (see Stops).
@@ -117,7 +117,7 @@ fm stop [--save|--no-save]    # close the game; asks about saving first
   - A player not named (`put him on the transfer list`, `teklifi gönder`) is asked with the one last named: `(Enter: Bekir Karadeniz)`.
 - Anything that spends, signs, sells or cannot be undone runs only on a yes.
 - One word, a command's name first, or `--options`: it stays a command.
-- The model (~290 MB) comes with `fm doctor --install`. The first sentence takes ~30 s.
+- The model (~290 MB) comes with `fmcli doctor --install`. The first sentence takes ~30 s.
 
 ![a sentence the model is not sure of](manual/img/ask/options.png)
 
@@ -127,8 +127,8 @@ fm stop [--save|--no-save]    # close the game; asks about saving first
   - The one meant not among them: `More…` opens the rest (all the player's instructions, in the game's order). A pick there is learned too.
 - Names and numbers are read again every time.
 - A player picked between two with one name is remembered, while he is in the save.
-- `fm learned` lists what was learned; `fm learned delete 2` (or `all`) forgets it.
-- `fm learned nick cimbom Galatasaray`: your own name for any club of the save, found by the game's search (two of one name: asked, or `Galatasaray (Süper Lig)`). Sentences then take it: `cimbomun teklifine bakalım`.
+- `fmcli learned` lists what was learned; `fmcli learned delete 2` (or `all`) forgets it.
+- `fmcli learned nick cimbom Galatasaray`: your own name for any club of the save, found by the game's search (two of one name: asked, or `Galatasaray (Süper Lig)`). Sentences then take it: `cimbomun teklifine bakalım`.
 - Every sentence and what came of it (what was read, what you picked, what ran and the start of its answer) is kept on
   this computer in `~/.config/fm-cli/talk-log.jsonl`; `FM_TALK_LOG=off` keeps none. `tools/talk-report.py` sums it up.
 
@@ -142,10 +142,10 @@ fm stop [--save|--no-save]    # close the game; asks about saving first
 - Names and numbers are taken only from what you typed; a yes is always yours.
 
 ```bash
-fm ai set https://opencode.ai/zen/go claude-haiku-5-5 --key <key> --header "x-opencode-session: {session}"
-fm ai test    # one question to check the URL, model and key
-fm ai         # what is set up
-fm ai off
+fmcli ai set https://opencode.ai/zen/go claude-haiku-5-5 --key <key> --header "x-opencode-session: {session}"
+fmcli ai test    # one question to check the URL, model and key
+fmcli ai         # what is set up
+fmcli ai off
 ```
 
 Any OpenAI-style provider works (`<url>/v1/chat/completions`).
@@ -154,32 +154,32 @@ Any OpenAI-style provider works (`<url>/v1/chat/completions`).
 
 ### The assistant
 
-- `fm ask <question>` answers from what it reads in the game, with the model set up by `fm ai set`.
+- `fmcli ask <question>` answers from what it reads in the game, with the model set up by `fmcli ai set`.
 - It only reads: it is offered the read commands, and each call is checked again before it runs.
 - Under the answer: the commands it read. A name in the answer that nothing read holds is flagged.
 - Asked to do something, it says what it read and the command that does it.
-- The talk is kept for the save for two hours, so "his contract" means the player of the last answer. `fm ask --new …` starts a new one.
+- The talk is kept for the save for two hours, so "his contract" means the player of the last answer. `fmcli ask --new …` starts a new one.
 - Your question and what it reads (names, numbers) go to your provider.
 
 ```bash
-fm ask "sakat var mı, kim yorgun?"
-fm ask "onun sözleşmesi ne zaman bitiyor?"
-fm ask --new "how many points do we have?"
+fmcli ask "sakat var mı, kim yorgun?"
+fmcli ask "onun sözleşmesi ne zaman bitiyor?"
+fmcli ask --new "how many points do we have?"
 ```
 
 ![an answer from the assistant](manual/img/ask/assistant.png)
 
 ### Plans
 
-- `fm plan <what to do>` reads the game and proposes the steps, each a command, with a read that checks it.
+- `fmcli plan <what to do>` reads the game and proposes the steps, each a command, with a read that checks it.
 - Nothing runs before your yes. A step that cannot be taken back asks again; in a script it is not run.
 - Each step is read before and after: ✓ done, = already so, ✗ not shown or failed. A step that did not hold stops the rest.
 - Time, matches, talks and saves are never in a plan.
 - `--dry` only shows the plan; `--yes` runs it without the question.
 
 ```bash
-fm plan "yorgun oyuncuların antrenman yoğunluğunu yarıya indir"
-fm plan --dry "set our two least fit players to half intensity"
+fmcli plan "yorgun oyuncuların antrenman yoğunluğunu yarıya indir"
+fmcli plan --dry "set our two least fit players to half intensity"
 ```
 
 ![a plan run and read back](manual/img/ask/plan.png)
@@ -187,16 +187,16 @@ fm plan --dry "set our two least fit players to half intensity"
 ### Notes
 
 - Notes are kept for the save (club and save), and `ask` and `plan` are given them.
-- `fm remember <note>` keeps one; `--rule`, `--plan`, `--about` give its kind (a wish otherwise).
+- `fmcli remember <note>` keeps one; `--rule`, `--plan`, `--about` give its kind (a wish otherwise).
 - Tell `ask` something to keep ("bundan sonra gençleri oynat, unutma"): it offers the note, kept only on your yes.
 - A note is your word, not a fact: what it says of the game is read again. An answer that stands on one says so.
-- Each note keeps its number. `fm memory` lists them; `fm memory fix 2 <note>`, `fm memory delete 2` (or `all`).
-- Turkish: `fm hatırla …`, `fm hafıza`, `fm hafıza düzelt 2 …`, `fm hafıza sil 2`.
+- Each note keeps its number. `fmcli memory` lists them; `fmcli memory fix 2 <note>`, `fmcli memory delete 2` (or `all`).
+- Turkish: `fmcli hatırla …`, `fmcli hafıza`, `fmcli hafıza düzelt 2 …`, `fmcli hafıza sil 2`.
 
 ```bash
-fm remember --rule "kaptanı satma"
-fm memory
-fm ask "kaptanı satabilir miyim?"
+fmcli remember --rule "kaptanı satma"
+fmcli memory
+fmcli ask "kaptanı satabilir miyim?"
 ```
 
 ![notes kept for the save](manual/img/ask/memory.png)
@@ -206,10 +206,10 @@ fm ask "kaptanı satabilir miyim?"
 The CLI follows the game's language. To use another language for the CLI alone:
 
 ```bash
-fm lang english    # CLI text in English; the game's data keeps its own language
-fm lang turkish
-fm lang auto       # follow the game
-FM_LANG=english fm status
+fmcli lang english    # CLI text in English; the game's data keeps its own language
+fmcli lang turkish
+fmcli lang auto       # follow the game
+FM_LANG=english fmcli status
 ```
 
 Kept in `~/.config/fm-cli/language-choice`.
@@ -217,153 +217,153 @@ Kept in `~/.config/fm-cli/language-choice`.
 ## 2. Inbox, replies and talks
 
 ```bash
-fm inbox              # the newest 30 messages, and any older one awaiting an answer
-fm inbox --all        # every message
-fm inbox --tasks      # offers and registration messages on the Tasks tab
-fm reply 4            # read message 4 and list its answers
-fm reply 4 2          # answer it with choice 2
-fm talk               # the open conversation: what was said and what can be said
+fmcli inbox              # the newest 30 messages, and any older one awaiting an answer
+fmcli inbox --all        # every message
+fmcli inbox --tasks      # offers and registration messages on the Tasks tab
+fmcli reply 4            # read message 4 and list its answers
+fmcli reply 4 2          # answer it with choice 2
+fmcli talk               # the open conversation: what was said and what can be said
 ```
 
-![fm inbox](manual/img/inbox/inbox.png)
+![fmcli inbox](manual/img/inbox/inbox.png)
 
 - At a terminal each day's messages come under a line with the day on it (the message's own date), unread marked ●, one awaiting an answer in red and first under its day. Each keeps its number, which is what `reply` takes. `--json` has each message's `Date`.
 
-![fm inbox --tasks](manual/img/inbox/inbox-tasks.png)
+![fmcli inbox --tasks](manual/img/inbox/inbox-tasks.png)
 
 - A message that needs an answer stops `next`.
 - A message with no answer is read and closed.
 
-![fm reply](manual/img/inbox/reply.png)
+![fmcli reply](manual/img/inbox/reply.png)
 
-![fm reply, answered](manual/img/inbox/reply-done.png)
+![fmcli reply, answered](manual/img/inbox/reply-done.png)
 
 ## 3. Squad
 
 ```bash
-fm squad                 # position, age, status, wage, value
-fm squad --fitness       # condition and match sharpness, most tired first
-fm squad --morale        # morale, hierarchy and social groups
-fm squad --stats         # apps, minutes, goals, assists, average rating, cards
-fm squad --u19           # the youth sides
-fm squad --views         # the table's own views
+fmcli squad                 # position, age, status, wage, value
+fmcli squad --fitness       # condition and match sharpness, most tired first
+fmcli squad --morale        # morale, hierarchy and social groups
+fmcli squad --stats         # apps, minutes, goals, assists, average rating, cards
+fmcli squad --u19           # the youth sides
+fmcli squad --views         # the table's own views
 ```
 
-![fm squad](manual/img/squad/squad.png)
+![fmcli squad](manual/img/squad/squad.png)
 
-![fm squad --fitness](manual/img/squad/squad-fitness.png)
+![fmcli squad --fitness](manual/img/squad/squad-fitness.png)
 
-![fm squad --morale](manual/img/squad/squad-morale.png)
+![fmcli squad --morale](manual/img/squad/squad-morale.png)
 
-![fm squad --stats](manual/img/squad/squad-stats.png)
+![fmcli squad --stats](manual/img/squad/squad-stats.png)
 
 ### Contracts, health and depth
 
 ```bash
-fm contracts             # whose contract ends when, soonest first
-fm contracts "A Player"
-fm contracts --expiring  # the "contracts set to expire" message: each player's recommended action
-fm contracts --expiring "A Player" 2   # that row's decision by its number (2: trigger the extension)
-fm health                # injured, tired, low sharpness, highest injury risk
-fm doctor                # what is wrong, with the command for each finding
-fm depth                 # who can play each position, age profile
-fm happiness             # morale and the reasons
-fm progress              # who is improving or declining
+fmcli contracts             # whose contract ends when, soonest first
+fmcli contracts "A Player"
+fmcli contracts --expiring  # the "contracts set to expire" message: each player's recommended action
+fmcli contracts --expiring "A Player" 2   # that row's decision by its number (2: trigger the extension)
+fmcli health                # injured, tired, low sharpness, highest injury risk
+fmcli doctor                # what is wrong, with the command for each finding
+fmcli depth                 # who can play each position, age profile
+fmcli happiness             # morale and the reasons
+fmcli progress              # who is improving or declining
 ```
 
-![fm contracts](manual/img/squad/contracts.png)
+![fmcli contracts](manual/img/squad/contracts.png)
 
-![fm health](manual/img/squad/health.png)
+![fmcli health](manual/img/squad/health.png)
 
-![fm doctor](manual/img/squad/doctor.png)
+![fmcli doctor](manual/img/squad/doctor.png)
 
-![fm progress](manual/img/squad/progress.png)
+![fmcli progress](manual/img/squad/progress.png)
 
 ## 4. Players
 
 ```bash
-fm player "A Player"          # page: identity, contract, traits, attributes, positions
-fm player "A Player" --report # scout report
-fm player "A Player" --career # season by season
-fm player "A Player" --matches
-fm search "text"              # the game's search
-fm compare "A Player" "B Player"
-fm query "age<23 and potential>140" [--sort field] [--asc]
+fmcli player "A Player"          # page: identity, contract, traits, attributes, positions
+fmcli player "A Player" --report # scout report
+fmcli player "A Player" --career # season by season
+fmcli player "A Player" --matches
+fmcli search "text"              # the game's search
+fmcli compare "A Player" "B Player"
+fmcli query "age<23 and potential>140" [--sort field] [--asc]
 ```
 
-![fm player](manual/img/players/player.png)
+![fmcli player](manual/img/players/player.png)
 
-![fm search](manual/img/players/search.png)
+![fmcli search](manual/img/players/search.png)
 
-![fm player --career](manual/img/players/career.png)
+![fmcli player --career](manual/img/players/career.png)
 
 ## 5. Tactics and training
 
 ```bash
-fm tactic                    # shape, style, mentality, roles, effectiveness
-fm tactic pick               # let the game pick the eleven
-fm tactic pick --youth       # youth players too, when the first team is short
-fm tactic advice             # the assistant's evaluation of the tactic; also: xi, opposition
-fm tactic role <position|player> [<role>] [--oop]   # a role by its name or the game's code (DeepLyingPlaymaker)
-fm tactic player <position> <player>    # anyone; a starter named swaps places with the one there
-fm tactic player <substitute> <player>  # swap a substitute (an injured one) for another
-fm tactic player <position> --clear     # leave the position empty
-fm tactic bench <player> [<who comes in>]  # a starter to the bench; who comes in is asked when not given
-fm tactic instructions ["<instruction>" [<value>]]
-fm tactic pi <position|player> ["<instruction>" [<value>]]
-fm opposition [<player> <instruction>=<value>]
+fmcli tactic                    # shape, style, mentality, roles, effectiveness
+fmcli tactic pick               # let the game pick the eleven
+fmcli tactic pick --youth       # youth players too, when the first team is short
+fmcli tactic advice             # the assistant's evaluation of the tactic; also: xi, opposition
+fmcli tactic role <position|player> [<role>] [--oop]   # a role by its name or the game's code (DeepLyingPlaymaker)
+fmcli tactic player <position> <player>    # anyone; a starter named swaps places with the one there
+fmcli tactic player <substitute> <player>  # swap a substitute (an injured one) for another
+fmcli tactic player <position> --clear     # leave the position empty
+fmcli tactic bench <player> [<who comes in>]  # a starter to the bench; who comes in is asked when not given
+fmcli tactic instructions ["<instruction>" [<value>]]
+fmcli tactic pi <position|player> ["<instruction>" [<value>]]
+fmcli opposition [<player> <instruction>=<value>]
 ```
 
-![fm tactic](manual/img/tactics/tactic.png)
+![fmcli tactic](manual/img/tactics/tactic.png)
 
 ```bash
-fm training [<player>] [--focus ...] [--position ...] [--role ...] [--control player|month|all]
-fm training <player> --report [--coach <name>]
-fm training <player> --trait ["<trait>"]   # --json: what he can be taught, has, and whether one is worked on
-fm training <player> --trait-remove "<trait>" | --trait-cancel
-fm schedule                  # this week and next, three sessions a day
-fm schedule --team "<team>"  # the same for the B team or the U19s; set, style, copy, paste, clear take --team too
-fm schedule copy | paste | clear [this|<weeks ahead>]   # the week's own buttons (paste: within one team)
-fm intensity                 # per-player intensity
-fm intensity --all half      # every player whose intensity can be changed (no team-wide level in the game)
-fm coaches                   # coaching assignments
-fm prep --sessions           # match preparation sessions up to the next match
-fm prep "Defensive Block"    # that session on the day before the next match (the place asked when unclear: --slot 1-3)
-fm setpieces new             # set-piece routines
-fm takers                    # set-piece takers
-fm penalties                 # penalty order and rules
-fm scout                     # scouting focuses; scout <#|name>: the players one found
-fm scout teams               # team reports being prepared; top / cancel <#|team>
-fm youth [candidates]        # academy and prospects; the year's intake
+fmcli training [<player>] [--focus ...] [--position ...] [--role ...] [--control player|month|all]
+fmcli training <player> --report [--coach <name>]
+fmcli training <player> --trait ["<trait>"]   # --json: what he can be taught, has, and whether one is worked on
+fmcli training <player> --trait-remove "<trait>" | --trait-cancel
+fmcli schedule                  # this week and next, three sessions a day
+fmcli schedule --team "<team>"  # the same for the B team or the U19s; set, style, copy, paste, clear take --team too
+fmcli schedule copy | paste | clear [this|<weeks ahead>]   # the week's own buttons (paste: within one team)
+fmcli intensity                 # per-player intensity
+fmcli intensity --all half      # every player whose intensity can be changed (no team-wide level in the game)
+fmcli coaches                   # coaching assignments
+fmcli prep --sessions           # match preparation sessions up to the next match
+fmcli prep "Defensive Block"    # that session on the day before the next match (the place asked when unclear: --slot 1-3)
+fmcli setpieces new             # set-piece routines
+fmcli takers                    # set-piece takers
+fmcli penalties                 # penalty order and rules
+fmcli scout                     # scouting focuses; scout <#|name>: the players one found
+fmcli scout teams               # team reports being prepared; top / cancel <#|team>
+fmcli youth [candidates]        # academy and prospects; the year's intake
 ```
 
-![fm schedule](manual/img/tactics/schedule.png)
+![fmcli schedule](manual/img/tactics/schedule.png)
 
-![fm scout](manual/img/tactics/scout-focus.png)
+![fmcli scout](manual/img/tactics/scout-focus.png)
 
-![fm youth](manual/img/tactics/youth.png)
+![fmcli youth](manual/img/tactics/youth.png)
 
-![fm youth candidates](manual/img/tactics/youth-candidates.png)
+![fmcli youth candidates](manual/img/tactics/youth-candidates.png)
 
 ## 6. Match day
 
 ```bash
-fm prep              # the next match on one screen: opponent, our side, injured, preparation sessions
-fm match             # asks: watch in the terminal or instant result
-fm match --play      # watch: commentary, goals, talks
-fm match --instant   # leave it to the assistants
-fm match --instant --pick   # the U19s play the same day: take their staff's suggested team
-fm sub               # during a match: on the pitch and the bench
-fm sub <off> <on>    # before a match: the same change to the starting eleven
-fm shout [<x>]       # --action <code>: by the game's code, the same in every language
-fm tweak [<x>] [--off]   # tactical tweaks: Take a Breather, Lock It Down…
-fm tweak [<x>] --player <player>   # one player's tweaks
-fm tweak --reset team|individual|all
-fm pause             # during a match; fm resume goes on
-fm skip              # skip the replay that is playing
-fm dugout [apply | <no> <apply|dismiss>] [--yes]
-fm report            # the last match: score, scorers, player of the match, stats
-fm opponent          # the next opponent: form, formation, key players, news
+fmcli prep              # the next match on one screen: opponent, our side, injured, preparation sessions
+fmcli match             # asks: watch in the terminal or instant result
+fmcli match --play      # watch: commentary, goals, talks
+fmcli match --instant   # leave it to the assistants
+fmcli match --instant --pick   # the U19s play the same day: take their staff's suggested team
+fmcli sub               # during a match: on the pitch and the bench
+fmcli sub <off> <on>    # before a match: the same change to the starting eleven
+fmcli shout [<x>]       # --action <code>: by the game's code, the same in every language
+fmcli tweak [<x>] [--off]   # tactical tweaks: Take a Breather, Lock It Down…
+fmcli tweak [<x>] --player <player>   # one player's tweaks
+fmcli tweak --reset team|individual|all
+fmcli pause             # during a match; fmcli resume goes on
+fmcli skip              # skip the replay that is playing
+fmcli dugout [apply | <no> <apply|dismiss>] [--yes]
+fmcli report            # the last match: score, scorers, player of the match, stats
+fmcli opponent          # the next opponent: form, formation, key players, news
 ```
 
 - `tweak` lists the team's tweaks; `tweak <x>` puts one on, `--off` takes it off.
@@ -390,9 +390,9 @@ Scripts and MCP get plain lines.
 - Too small a window: it says how much room it needs.
 - No live possession or shots in a match; `report` has them after.
 
-![fm match --play](manual/img/match/live-match.png)
+![fmcli match --play](manual/img/match/live-match.png)
 
-The seven radar styles (`fm settings panel radar <style>` previews one):
+The seven radar styles (`fmcli settings panel radar <style>` previews one):
 
 | | |
 |---|---|
@@ -404,55 +404,55 @@ The seven radar styles (`fm settings panel radar <style>` previews one):
 Panel settings (`~/.config/fm-cli/panel.json`):
 
 ```bash
-fm settings panel                              # show them
-fm settings panel view key                     # full, key or score
-fm settings panel pitch off events 5 colour off radar on
-fm settings panel radar braille                # pixel, iso, raycast, voxel, braille, colour, ascii or auto; shows a preview
-fm settings panel reset
+fmcli settings panel                              # show them
+fmcli settings panel view key                     # full, key or score
+fmcli settings panel pitch off events 5 colour off radar on
+fmcli settings panel radar braille                # pixel, iso, raycast, voxel, braille, colour, ascii or auto; shows a preview
+fmcli settings panel reset
 ```
 
-![fm report](manual/img/match/report.png)
+![fmcli report](manual/img/match/report.png)
 
-![fm opponent](manual/img/match/opponent.png)
+![fmcli opponent](manual/img/match/opponent.png)
 
 ## 7. League, fixtures and cups
 
 ```bash
-fm table [competition]
-fm fixtures [--all]
-fm calendar [month] [--u19]
-fm league [competition] [--stat <name>] [--teams] [--top <n>]
-fm stages [competition] [stage] [--all] [--list]
+fmcli table [competition]
+fmcli fixtures [--all]
+fmcli calendar [month] [--u19]
+fmcli league [competition] [--stat <name>] [--teams] [--top <n>]
+fmcli stages [competition] [stage] [--all] [--list]
 ```
 
-![fm table](manual/img/league/table.png)
+![fmcli table](manual/img/league/table.png)
 
-![fm fixtures](manual/img/league/fixtures.png)
+![fmcli fixtures](manual/img/league/fixtures.png)
 
-![fm fixtures --all](manual/img/league/fixtures-all.png)
+![fmcli fixtures --all](manual/img/league/fixtures-all.png)
 
-![fm calendar](manual/img/league/calendar.png)
+![fmcli calendar](manual/img/league/calendar.png)
 
-![fm stages](manual/img/league/stages.png)
+![fmcli stages](manual/img/league/stages.png)
 
 ## 8. Transfers and contracts
 
 ```bash
-fm targets [<position>] [--max-value <money>] [--age <range>]
-fm players [--filter ...] [--view ...]
-fm offer "<player>" [fee] [--term "Label=value"] [--loan] [--dry]
-fm offer "<player>" --yes    # sends the offer on screen
-fm offers                    # offers for our players, and our own bids
-fm offers [<player>] reject --all --yes   # every waiting offer, or every one for that player
-fm offer "<player> <club>" <fee> --yes [--negotiate]   # their offer back with our terms
-fm propose "<player>" [fee] [--loan] [--yes]
-fm listing "<player>" [--loan] [--off] [--status] [--price 2.5M]   # on the transfer list (--loan: the loan list), or off it; --price sets the asking price
-fm release "<player>" [--free|--mutual] [--yes]
-fm contract ["<player>"]     # talks: promises, then terms
-fm contract "<player>" --next
-fm contract "<player>" --sign --yes
-fm contract "<player>" --agent
-fm budget                    # transfer, wage and scouting budgets
+fmcli targets [<position>] [--max-value <money>] [--age <range>]
+fmcli players [--filter ...] [--view ...]
+fmcli offer "<player>" [fee] [--term "Label=value"] [--loan] [--dry]
+fmcli offer "<player>" --yes    # sends the offer on screen
+fmcli offers                    # offers for our players, and our own bids
+fmcli offers [<player>] reject --all --yes   # every waiting offer, or every one for that player
+fmcli offer "<player> <club>" <fee> --yes [--negotiate]   # their offer back with our terms
+fmcli propose "<player>" [fee] [--loan] [--yes]
+fmcli listing "<player>" [--loan] [--off] [--status] [--price 2.5M]   # on the transfer list (--loan: the loan list), or off it; --price sets the asking price
+fmcli release "<player>" [--free|--mutual] [--yes]
+fmcli contract ["<player>"]     # talks: promises, then terms
+fmcli contract "<player>" --next
+fmcli contract "<player>" --sign --yes
+fmcli contract "<player>" --agent
+fmcli budget                    # transfer, wage and scouting budgets
 ```
 
 - In a sentence: `Zedadka için 150 bin teklif hazırla` (`make a 150K bid for Zedadka`) prepares the bid and shows it; nothing is sent.
@@ -466,92 +466,92 @@ fm budget                    # transfer, wage and scouting budgets
 
 ![a counter-offer in a sentence, shown and not sent](manual/img/transfers/counter-offer.png)
 
-![fm offer](manual/img/transfers/offer.png)
+![fmcli offer](manual/img/transfers/offer.png)
 
-![fm offer, edited](manual/img/transfers/offer-edited.png)
+![fmcli offer, edited](manual/img/transfers/offer-edited.png)
 
-![fm offer, locked terms](manual/img/transfers/offer-locked.png)
+![fmcli offer, locked terms](manual/img/transfers/offer-locked.png)
 
-![fm contract, promises](manual/img/transfers/contract-promises.png)
+![fmcli contract, promises](manual/img/transfers/contract-promises.png)
 
-![fm contract, terms](manual/img/transfers/contract-terms.png)
+![fmcli contract, terms](manual/img/transfers/contract-terms.png)
 
-![fm contract, agent's answer](manual/img/transfers/contract-answer.png)
+![fmcli contract, agent's answer](manual/img/transfers/contract-answer.png)
 
-![fm budget](manual/img/transfers/budget.png)
+![fmcli budget](manual/img/transfers/budget.png)
 
 ### Registration and numbers
 
 ```bash
-fm register [--in <player>] [--out <player>] [--auto] [--send]
-fm numbers [<player> <no>] [--auto] [--send]
+fmcli register [--in <player>] [--out <player>] [--auto] [--send]
+fmcli numbers [<player> <no>] [--auto] [--send]
 ```
 
-![fm register](manual/img/squad/register.png)
+![fmcli register](manual/img/squad/register.png)
 
-![fm register, picking](manual/img/squad/register-pick.png)
+![fmcli register, picking](manual/img/squad/register-pick.png)
 
-![fm register, rules met](manual/img/squad/register-ready.png)
+![fmcli register, rules met](manual/img/squad/register-ready.png)
 
-![fm register, sent](manual/img/squad/register-done.png)
+![fmcli register, sent](manual/img/squad/register-done.png)
 
 ## 9. Club
 
 ```bash
-fm club           # board, vision, supporters, money, facilities, staff gaps
-fm board          # the board's and supporters' view
-fm finances [income|expenditure] [period]
-fm supporters
-fm staff
-fm facilities
-fm responsibilities [<duty>]
-fm advice         # the staff's advice by area; advice <no>|<name> apply | seen; advice all seen
-fm world          # loaded save, date, nations, leagues, players
+fmcli club           # board, vision, supporters, money, facilities, staff gaps
+fmcli board          # the board's and supporters' view
+fmcli finances [income|expenditure] [period]
+fmcli supporters
+fmcli staff
+fmcli facilities
+fmcli responsibilities [<duty>]
+fmcli advice         # the staff's advice by area; advice <no>|<name> apply | seen; advice all seen
+fmcli world          # loaded save, date, nations, leagues, players
 ```
 
-![fm club](manual/img/club/club.png)
+![fmcli club](manual/img/club/club.png)
 
-![fm board](manual/img/club/board.png)
+![fmcli board](manual/img/club/board.png)
 
-![fm finances](manual/img/club/finances.png)
+![fmcli finances](manual/img/club/finances.png)
 
-![fm finances expenditure](manual/img/club/finances-expenditure.png)
+![fmcli finances expenditure](manual/img/club/finances-expenditure.png)
 
-![fm supporters](manual/img/club/supporters.png)
+![fmcli supporters](manual/img/club/supporters.png)
 
-![fm staff](manual/img/club/staff.png)
+![fmcli staff](manual/img/club/staff.png)
 
-![fm facilities](manual/img/club/facilities.png)
+![fmcli facilities](manual/img/club/facilities.png)
 
-![fm responsibilities](manual/img/club/responsibilities.png)
+![fmcli responsibilities](manual/img/club/responsibilities.png)
 
 - `advice` lists what the staff advise: who it is about, what they say, the action they offer.
 - `apply` carries one out (tactics advice: for the next match); `seen` marks it seen. Both are read back.
 - Advice that opens a card of its own in the game is listed, not carried out.
 
-![fm advice](manual/img/club/advice.png)
+![fmcli advice](manual/img/club/advice.png)
 
-![fm world](manual/img/start/world.png)
+![fmcli world](manual/img/start/world.png)
 
 ## 10. Saves and settings
 
 ```bash
-fm saves
-fm save --yes
-fm save --as "<name>" --yes
-fm load "<name>" [--save|--no-save]
-fm settings                    # the game's main preferences
-fm settings all                # every preference, each with its key
-fm settings "<setting>" [<value>]   # a name, the game's title or a key
-fm settings "text scaling" Large    # interface sizes: text scaling, information display
+fmcli saves
+fmcli save --yes
+fmcli save --as "<name>" --yes
+fmcli load "<name>" [--save|--no-save]
+fmcli settings                    # the game's main preferences
+fmcli settings all                # every preference, each with its key
+fmcli settings "<setting>" [<value>]   # a name, the game's title or a key
+fmcli settings "text scaling" Large    # interface sizes: text scaling, information display
 ```
 
-`fm settings` changes the game. The CLI's own language: `fm lang`.
+`fmcli settings` changes the game. The CLI's own language: `fmcli lang`.
 
 ## 11. MCP and scripts
 
 ```bash
-fm mcp                     # the commands as MCP tools over stdio
+fmcli mcp                     # the commands as MCP tools over stdio
 python3 tools/mcp-check.py # a real MCP client check (needs: pip install mcp)
 tools/sweep.sh             # run every read-only command against the game
 ```
@@ -562,61 +562,61 @@ tools/sweep.sh             # run every read-only command against the game
 ## 12. More commands
 
 ```bash
-fm news [#]                 # the press: headlines, or one story in full
-fm shortlist [add|remove <player> --for <length>]
-fm transferroom [--loan]    # clubs' adverts for players you could offer
-fm transferroom offer <no or club> [player]   # send one; activity lists those sent
-fm transferroom wanted | responses            # your own requirements and the replies
-fm transferroom new --position "ST (C)" [--role <r>] [--max-age <n>] [--time <t>] [--type <t>]   # --choices: what each list offers, by value
-fm transferroom delete <no>
-fm transferroom agents | discard <player> | discard --all    # players agents offered
-fm planner [--season current|next|after] [--position <p>]    # the Squad Planner
-fm planner add|remove <player> · move <player> <place>
-fm planner suggest position|tactic|season|all
-fm interest "<player>" --top|--transfer|--loan [--yes]
-fm enquire "<player>"       # ask the club what it wants
-fm trial "<player>" --for <1-4 weeks> [--yes]
-fm diff [--keep|--reset]    # what changed since the last look
-fm export <file.md|csv> [commands…]
-fm internationals           # our players' national teams
-fm mentoring [--auto|new|remove]
-fm dynamics                 # dressing room: atmosphere, support, hierarchy
-fm captains [--captain|--vice <player>]
-fm actions "<person|club>" ["<option>"]   # the game's right-click menu
-fm vision [confirm|remove|suggest|undo|reset|end|plan|add]   # plan: the 5 Year Plan
-fm jobs [<club>] [apply|interest] [--yes] [--all]
-fm resign [--yes]
-fm read [<page>]            # the game's look-only pages, read as they stand
-fm read [<page>] --of "<name>"   # a club not ours, a nation, a national team, a competition
-fm meeting                  # a team meeting of your own; answer with talk
-fm draw                     # a cup draw its message opened: runs it, shows the ties
-fm friendly [<#|club> [--date yyyy-mm-dd] [--away] [--rules <no>] --yes]   # opponents, dates, rules
-fm manager                  # your record: clubs, transfers, results
+fmcli news [#]                 # the press: headlines, or one story in full
+fmcli shortlist [add|remove <player> --for <length>]
+fmcli transferroom [--loan]    # clubs' adverts for players you could offer
+fmcli transferroom offer <no or club> [player]   # send one; activity lists those sent
+fmcli transferroom wanted | responses            # your own requirements and the replies
+fmcli transferroom new --position "ST (C)" [--role <r>] [--max-age <n>] [--time <t>] [--type <t>]   # --choices: what each list offers, by value
+fmcli transferroom delete <no>
+fmcli transferroom agents | discard <player> | discard --all    # players agents offered
+fmcli planner [--season current|next|after] [--position <p>]    # the Squad Planner
+fmcli planner add|remove <player> · move <player> <place>
+fmcli planner suggest position|tactic|season|all
+fmcli interest "<player>" --top|--transfer|--loan [--yes]
+fmcli enquire "<player>"       # ask the club what it wants
+fmcli trial "<player>" --for <1-4 weeks> [--yes]
+fmcli diff [--keep|--reset]    # what changed since the last look
+fmcli export <file.md|csv> [commands…]
+fmcli internationals           # our players' national teams
+fmcli mentoring [--auto|new|remove]
+fmcli dynamics                 # dressing room: atmosphere, support, hierarchy
+fmcli captains [--captain|--vice <player>]
+fmcli actions "<person|club>" ["<option>"]   # the game's right-click menu
+fmcli vision [confirm|remove|suggest|undo|reset|end|plan|add]   # plan: the 5 Year Plan
+fmcli jobs [<club>] [apply|interest] [--yes] [--all]
+fmcli resign [--yes]
+fmcli read [<page>]            # the game's look-only pages, read as they stand
+fmcli read [<page>] --of "<name>"   # a club not ours, a nation, a national team, a competition
+fmcli meeting                  # a team meeting of your own; answer with talk
+fmcli draw                     # a cup draw its message opened: runs it, shows the ties
+fmcli friendly [<#|club> [--date yyyy-mm-dd] [--away] [--rules <no>] --yes]   # opponents, dates, rules
+fmcli manager                  # your record: clubs, transfers, results
 ```
 
-![fm read](manual/img/club/read.png)
+![fmcli read](manual/img/club/read.png)
 
-- `fm read` lists the look-only pages; `fm read club-honours` reads one.
-- `fm read --of "Galatasaray (Super League)"` also lists the pages on that club's bar.
-- `fm read --of "Sivasspor #130382"`: one club of two with a name, by its id. A sentence ("galatasarayın sayfasını aç", "show me sivasspor's squad") becomes `read --of` that club.
+- `fmcli read` lists the look-only pages; `fmcli read club-honours` reads one.
+- `fmcli read --of "Galatasaray (Super League)"` also lists the pages on that club's bar.
+- `fmcli read --of "Sivasspor #130382"`: one club of two with a name, by its id. A sentence ("galatasarayın sayfasını aç", "show me sivasspor's squad") becomes `read --of` that club.
 - Two of one name are told apart in brackets (kind, league).
 
-![fm read --of](manual/img/club/read-of.png)
+![fmcli read --of](manual/img/club/read-of.png)
 
 ## 13. Everything else
 
 ```bash
-fm pages                    # the game's pages
-fm open "<page>" [--tab <tab>]
-fm buttons [text] [--all]
-fm press "<label>" [--name <name>] [--dry]
-fm dropdowns [text]
-fm select <list> "<option>" [--dry]
-fm type "<text>" [--dry]
-fm dialog [answer]
-fm tour [--skip]
-fm completion zsh|bash      # tab completion
-fm crawl <out.json> [--here] [--deep]   # for developers: a map of the game's pages
+fmcli pages                    # the game's pages
+fmcli open "<page>" [--tab <tab>]
+fmcli buttons [text] [--all]
+fmcli press "<label>" [--name <name>] [--dry]
+fmcli dropdowns [text]
+fmcli select <list> "<option>" [--dry]
+fmcli type "<text>" [--dry]
+fmcli dialog [answer]
+fmcli tour [--skip]
+fmcli completion zsh|bash      # tab completion
+fmcli crawl <out.json> [--here] [--deep]   # for developers: a map of the game's pages
 ```
 
-Not here: `fm help <command>`. A screen with no command: `pages`, `buttons`, `press`.
+Not here: `fmcli help <command>`. A screen with no command: `pages`, `buttons`, `press`.

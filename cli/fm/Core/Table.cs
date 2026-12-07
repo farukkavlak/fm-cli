@@ -2,7 +2,7 @@ namespace FmCli;
 
 /// <summary>
 /// Aligned, pipe-friendly output. A terminal gets a framed table; a redirected stream gets
-/// tab-separated columns so `fm squad | awk` behaves.
+/// tab-separated columns so `fmcli squad | awk` behaves.
 /// </summary>
 internal static class Table
 {

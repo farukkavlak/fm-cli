@@ -4,7 +4,7 @@
 Every dev sentence of tests/nl/*.jsonl is embedded once; a typed sentence is embedded and the
 tool is voted by its nearest dev neighbours (cosine, weighted). Held and final sentences are never
 in the index, so the held score is honest. Arguments come from the rule router: with --hybrid the
-picked tool is handed to `fm __route` ("tool" on the line) and its reader fills the arguments;
+picked tool is handed to `fmcli __route` ("tool" on the line) and its reader fills the arguments;
 a sentence the rules split into several asks stays split, and with --trust-rules S the rules'
 own pick wins when it scores S or more.
 
@@ -107,7 +107,7 @@ def main():
 	ap.add_argument("--none-below", type=float, default=0.0, help="no call when the best neighbour is less similar")
 	ap.add_argument("--none-margin", type=float, default=0.0, help="\"nothing does this\" only when it outvotes the next tool by this much")
 	ap.add_argument("--cards", action="store_true", help="also index each tool's own description")
-	ap.add_argument("--hybrid", action="store_true", help="arguments from fm __route for the picked tool")
+	ap.add_argument("--hybrid", action="store_true", help="arguments from fmcli __route for the picked tool")
 	ap.add_argument("--trust-rules", type=float, default=0.0, help="with --hybrid: the rules win from this score up (0: never)")
 	a = ap.parse_args()
 

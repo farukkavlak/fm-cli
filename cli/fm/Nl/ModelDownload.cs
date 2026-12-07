@@ -4,7 +4,7 @@ namespace FmCli;
 
 /// <summary>
 /// The language model behind sentences is too large for the binary (~280 MB), so the install
-/// (`fm doctor --install`, which tools/install.sh runs last) downloads it once into
+/// (`fmcli doctor --install`, which tools/install.sh runs last) downloads it once into
 /// ~/.cache/fm-cli/nl/&lt;name&gt;/ and points ~/.cache/fm-cli/nl/model at it. Each file is checked
 /// against its SHA-256 before it is kept. A new model gets a new name, so the next install
 /// fetches it and the old folder can go.

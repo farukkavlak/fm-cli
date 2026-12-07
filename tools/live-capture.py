@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Play `fm match --play` in a pty and keep every redraw of the live panel.
+"""Play `fmcli match --play` in a pty and keep every redraw of the live panel.
 
 The panel starts each redraw from the top (it used to clear the screen), so the output is cut there: one
 `frame-NNNNN.txt` per redraw (ANSI kept), a `frames.jsonl` index (time, keys
@@ -35,7 +35,7 @@ def main() -> None:
     ap.add_argument("--key", action="append", default=[], help="SECONDS:KEY")
     ap.add_argument("--minutes", type=float, default=20)
     ap.add_argument("--truecolor", action=argparse.BooleanOptionalAction, default=True)
-    ap.add_argument("cmd", nargs="*", default=["fm", "match", "--play"])
+    ap.add_argument("cmd", nargs="*", default=["fmcli", "match", "--play"])
     args = ap.parse_args()
 
     keys = sorted((float(k.split(":", 1)[0]), k.split(":", 1)[1]) for k in args.key)

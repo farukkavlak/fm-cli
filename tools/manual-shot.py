@@ -5,8 +5,8 @@ Either runs a command in a 24-bit colour pty, or takes a frame captured by `live
 (only the live panel is kept, from its CANLI/LIVE line). Sextant and half-block cells are drawn
 as blocks, since Menlo has no glyphs for sextants.
 
-    python3 tools/manual-shot.py --out docs/manual/img/match/radar-iso.png -- fm settings panel radar iso
-    python3 tools/manual-shot.py --out live.png --frame FRAMES/frame-00300.txt --title "fm — match --play"
+    python3 tools/manual-shot.py --out docs/manual/img/match/radar-iso.png -- fmcli settings panel radar iso
+    python3 tools/manual-shot.py --out live.png --frame FRAMES/frame-00300.txt --title "fmcli — match --play"
 """
 from __future__ import annotations
 
@@ -143,10 +143,10 @@ def main() -> None:
     args = ap.parse_args()
     if args.frame:
         cells = cells_of(args.frame.read_text(errors="replace"), panel=True)
-        title = args.title or "fm — match --play"
+        title = args.title or "fmcli — match --play"
     else:
         cells = cells_of(run(args.cmd, args.cols, args.rows, args.no_input), panel=False)[args.skip:]
-        title = args.title or "fm — " + " ".join(args.cmd[1:])
+        title = args.title or "fmcli — " + " ".join(args.cmd[1:])
     draw(cells, title, args.out)
     print(args.out)
 

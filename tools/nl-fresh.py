@@ -10,7 +10,7 @@ at least 0.8, so the CLI runs it unasked, and it is wrong. The "votes" (50 neare
 A case may also hold `ask` (the argument asked; "" when none must be) and `near` (a pattern one of the first three
 asked between must match, by the game's words for it: --meanings LANGUAGE[+LANGUAGE] reads the kept choices).
 
---cloud also asks smart mode's cloud model (set up by `fm ai` or FM_AI_*) where the router is not sure, and
+--cloud also asks smart mode's cloud model (set up by `fmcli ai` or FM_AI_*) where the router is not sure, and
 scores what comes first then: the cloud's own pick, or the router's when the cloud agrees or picks none.
 """
 import argparse, json, os, re, subprocess

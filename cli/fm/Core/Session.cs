@@ -8,7 +8,7 @@ internal static class Session
 {
 	public static async Task<int> Run(Func<string[], Task<int>> execute)
 	{
-		Console.WriteLine(L("fm session — commands: squad, inbox, next, continue, status, help · to leave: quit"));
+		Console.WriteLine(L("fmcli session — commands: squad, inbox, next, continue, status, help · to leave: quit"));
 
 		// Where `next` stops is shown here as a thing to answer, with numbered answers: the opening status too,
 		// so a stop is told once, numbered, and not first as a plain list.
@@ -104,8 +104,8 @@ internal static class Session
 					continue;
 				}
 
-				// `fm squad` typed inside the session is still what someone means.
-				if (words[0] == "fm") words = words.Skip(1).ToArray();
+				// `fmcli squad` typed inside the session is still what someone means.
+				if (words[0] is "fm" or "fmcli") words = words.Skip(1).ToArray();
 				if (words.Length == 0) continue;
 
 				// "?" is help: alone, the list of commands; after a command, that command's.

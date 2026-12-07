@@ -1,4 +1,4 @@
-# The assistant (needs a model set up with `fm ai set`): reads, plans, notes.
+# The assistant (needs a model set up with `fmcli ai set`): reads, plans, notes.
 # Run: tools/fm-round.py dry tests/live/assistant.toml, then run (--only <task or a piece of a name>).
 
 [[test]]

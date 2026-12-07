@@ -69,7 +69,7 @@ internal static partial class Launcher
 		// on one save can each write it, and the game itself does not stop a second copy.
 		if (await OpenByHand())
 		{
-			Console.Error.WriteLine(L("FM is already open (not by fm). Close it first, then: fm start"));
+			Console.Error.WriteLine(L("FM is already open (not by fm). Close it first, then: fmcli start"));
 			return false;
 		}
 
@@ -77,11 +77,11 @@ internal static partial class Launcher
 		// later opens a second copy of its own beside ours (22 Nov 2026). Steam is asked for first.
 		if (IsSteamCopy && !SteamRunning())
 		{
-			Console.Error.WriteLine(L("Steam is not running. Open Steam and sign in, then: fm start"));
+			Console.Error.WriteLine(L("Steam is not running. Open Steam and sign in, then: fmcli start"));
 			return false;
 		}
 
-		// Display settings a game of ours left behind (it died without `fm stop`, or the machine went
+		// Display settings a game of ours left behind (it died without `fmcli stop`, or the machine went
 		// down with it) are the player's again before anything else.
 		await PutBackDisplay();
 		if (!debug)
@@ -277,7 +277,7 @@ internal static partial class Launcher
 			var folder = GameFolders.Saves;
 			if (!Directory.Exists(folder) || !Directory.EnumerateFiles(folder, "*.fm").Any())
 			{
-				Console.WriteLine(L("No save yet, so the game waits at its main menu. To begin a career in its window: fm stop, then fm start --debug"));
+				Console.WriteLine(L("No save yet, so the game waits at its main menu. To begin a career in its window: fmcli stop, then fmcli start --debug"));
 				return true;
 			}
 			// Saves are there, and the menu's own last save comes a moment after the menu. A game that has never saved
@@ -286,7 +286,7 @@ internal static partial class Launcher
 				    TimeSpan.FromSeconds(10), TimeSpan.FromSeconds(0.5)))
 			{
 				var newest = Path.GetFileNameWithoutExtension(new DirectoryInfo(folder).GetFiles("*.fm").MaxBy(f => f.LastWriteTimeUtc)!.Name);
-				Console.WriteLine(L($"The game has no last save of its own to continue, so it waits at its main menu. The newest save here: fm load \"{newest}\""));
+				Console.WriteLine(L($"The game has no last save of its own to continue, so it waits at its main menu. The newest save here: fmcli load \"{newest}\""));
 				return true;
 			}
 		}
@@ -346,12 +346,12 @@ internal static partial class Launcher
 		var shadowRoot = Path.GetDirectoryName(AppBundle)!;
 		// FMCLI_HIDDEN: the plugin makes the game's window transparent from inside (WindowHider).
 		// The plugin closes a copy opened by hand while it runs and says why in this note (SecondCopyGuard).
-		var notice = L("fm is playing FM in the background, so this copy was closed. To play by hand: fm stop").Replace("'", "");
+		var notice = L("fmcli is playing FM in the background, so this copy was closed. To play by hand: fmcli stop").Replace("'", "");
 		var hidden = debug ? "" : $"FMCLI_HIDDEN=1 FMCLI_SECOND_COPY_NOTICE='{notice}' ";
 		// Not exec'd: the shell outlives the game to put the player's display back, whatever ended it.
 		var after = debug ? "" : PutBackLines();
 		// The shell's own output goes to the log too: it outlives this command, and holding a pipe of
-		// the caller's open would keep `fm start | …` from ever ending.
+		// the caller's open would keep `fmcli start | …` from ever ending.
 		var shell = $"exec >> \"{log}\" 2>&1; {hidden}FM26_BEP=\"{shadowRoot}\" \"{script}\" \"{steamApp}\"{windowed}"
 			+ (after.Length > 0 ? $"; {after}" : "");
 		return Process.Start(new ProcessStartInfo("/bin/sh", ["-c", shell])

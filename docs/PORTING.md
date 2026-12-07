@@ -5,7 +5,7 @@ How the bridge works, how FM27 was set up, and the traps. Per-command history: g
 ## How it works
 
 ```
-fm (C# CLI, MCP server)  ──HTTP──▶  127.0.0.1:7777  ◀──  FmCliProbe (BepInEx plugin in the game)
+fmcli (C# CLI, MCP server)  ──HTTP──▶  127.0.0.1:7777  ◀──  FmCliProbe (BepInEx plugin in the game)
                                                          └─ SI.Bindable tree, pages, events
 ```
 
@@ -20,7 +20,7 @@ Rules are in `CLAUDE.md`. Attach order, strongest first: data path + number/enum
 
 - `~/fm27_bep/game/`: BepInEx 6 be.755, `run_bepinex_arm64.sh` (copy in `tools/fm27-bep/`), `libdoorstop.dylib`,
   `dotnet_arm64/`, `steam_appid.txt` (4530370). Steam's folder is untouched.
-- `~/fm27_bep/fm.app`: shadow bundle (LSUIElement, JIT entitlements, ad-hoc signed). `fm start` launches it.
+- `~/fm27_bep/fm.app`: shadow bundle (LSUIElement, JIT entitlements, ad-hoc signed). `fmcli start` launches it.
 - What it took:
   1. UnityDoorstop v4.6.0 (the FM26 one read UnityPlayer's chained fixups as zeros).
   2. `dotnet_arm64/`: .NET 10 runtime + Microsoft.Extensions.* 6.0.0.
@@ -77,7 +77,7 @@ Ours:
 - The plugin loads only at game start. Never copy the DLL while the game runs.
 - `127.0.0.1`, not `localhost`.
 - `pkill` flags before the pattern.
-- Publish `fm` to `dist/fm.next` and rename; writing over a running `fm` breaks it.
+- Publish `fmcli` to `dist/fm.next` and rename; writing over a running `fmcli` breaks it.
 - Plugin ticks fire on any thread's runtime_invoke. Touch Unity and AppKit only on the main thread.
 
 ## Live panel and radar

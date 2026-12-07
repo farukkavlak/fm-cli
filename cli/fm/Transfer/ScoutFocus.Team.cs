@@ -27,7 +27,7 @@ internal static partial class Program
 			&& (items = list.GetProperty("Items").EnumerateArray().Select(i => i.GetString() ?? "").Where(i => i.Length > 0).ToList()).Count > 0, seconds: 8, every: 0.4);
 		if (items.Count == 0)
 		{
-			Console.Error.WriteLine(L("The assignments panel did not open. If it stays so: fm stop --save, then fm start."));
+			Console.Error.WriteLine(L("The assignments panel did not open. If it stays so: fmcli stop --save, then fmcli start."));
 			return 1;
 		}
 		// The job is worded for the club it is at: the club, the human and his team beside the rows.

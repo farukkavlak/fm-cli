@@ -62,7 +62,7 @@ The calendar page has no month picker.	Takvim sayfasında ay seçici yok.
 The game's date could not be read.	Oyunun tarihi okunamadı.
 '{0}' is not in the calendar. Months: {1}	'{0}' takvimde yok. Aylar: {1}
 The calendar could not be read.	Takvim okunamadı.
-The vice-captain has already changed today; the game allows it once a day. Try again tomorrow (after fm next).	Yardımcı kaptan bugün zaten değişti; oyun günde bir kez izin veriyor. Yarın (fm next sonrası) yeniden dene.
+The vice-captain has already changed today; the game allows it once a day. Try again tomorrow (after fmcli next).	Yardımcı kaptan bugün zaten değişti; oyun günde bir kez izin veriyor. Yarın (fmcli next sonrası) yeniden dene.
 The captains page has no '{0}' list.	Kaptanlar sayfasında '{0}' listesi yok.
 '{0}' is not among the candidates.	'{0}' adaylar arasında yok.
 '{0}' matches {1} players: {2}	'{0}' {1} oyuncuya uyuyor: {2}
@@ -76,7 +76,7 @@ Total: {0} apps, {1} {2}{3}	Toplam: {0} maç, {1} {2}{3}
 clean sheets	gol yemeden maç
 goals	gol
  · transfer fees paid {0}	 · ödenen bonservisler {0}
-No save is loaded. Load one with `fm continue`.	Kayıt yüklü değil. `fm continue` ile yükle.
+No save is loaded. Load one with `fmcli continue`.	Kayıt yüklü değil. `fmcli continue` ile yükle.
 There is an open question{0}	Açık bir soru var{0}
 To answer: talk   ·   to go on without answering: next --skip	Cevaplamak için: talk   ·   cevaplamadan geçmek için: next --skip
 The game has been processing for three minutes; I stopped waiting. For the state: status	Oyun üç dakikadır işliyor; beklemeyi bıraktım. Durum için: status
@@ -162,7 +162,7 @@ EXPIRES	BİTİŞ
 LEFT	KALAN
 To renew: contract <player>	Yenilemek için: contract <oyuncu>
 Age: average {0:0.0} · 21 and under {1} · 22-25 {2} · 26-29 {3} · 30 and over {4}  ({5} players, loans and youth left out)	Yaş: ortalama {0:0.0} · 21 ve altı {1} · 22-25 {2} · 26-29 {3} · 30 ve üstü {4}  ({5} oyuncu, kiralıklar ve altyapı hariç)
-Snapshot of {0} saved. The next `fm diff` tells what has changed since that day.	{0} anı kaydedildi. Bir dahaki `fm diff` o günden bu yana neyin değiştiğini söyler.
+Snapshot of {0} saved. The next `fmcli diff` tells what has changed since that day.	{0} anı kaydedildi. Bir dahaki `fmcli diff` o günden bu yana neyin değiştiğini söyler.
 {0} (same day)	{0} (aynı gün)
 {0} → {1} · {2} days	{0} → {1} · {2} gün
 Nothing has changed.	Değişen bir şey yok.
@@ -587,8 +587,8 @@ There is no preparation called '{0}'. There are: {1}	'{0}' diye bir hazırlık y
 Which one? prep {0} <{1}>	Hangisi? prep {0} <{1}>
 {0}: the game did not take the change ({1}).	{0}: oyun değişikliği almadı ({1}).
 This command's output has no table; try --md or --json.	Bu komutun çıktısında tablo yok; --md ya da --json dene.
-FM is not running. Start it with `fm start`.	FM çalışmıyor. `fm start` ile başlat.
-FM did not answer — it may be busy (loading, a match). Try again; if it stays so, the game has frozen: fm stop, then fm start.	FM yanıt vermedi — meşgul olabilir (yükleme, maç). Tekrar dene; böyle kalırsa oyun donmuştur: fm stop, sonra fm start.
+FM is not running. Start it with `fmcli start`.	FM çalışmıyor. `fmcli start` ile başlat.
+FM did not answer — it may be busy (loading, a match). Try again; if it stays so, the game has frozen: fmcli stop, then fmcli start.	FM yanıt vermedi — meşgul olabilir (yükleme, maç). Tekrar dene; böyle kalırsa oyun donmuştur: fmcli stop, sonra fmcli start.
 FM is not open.	FM açık değil.
 Unsaved progress goes with the game. Which one:  stop --save   or   stop --no-save	Kaydedilmemiş ilerleme oyunla birlikte gider. Hangisi:  stop --save   ya da   stop --no-save
 The game is closing ({0}). Unsaved progress is lost.	Oyun kapanıyor ({0}). Kaydedilmemiş ilerleme kaybolur.
@@ -610,7 +610,7 @@ The inbox is not read during a match. For the match: match	Maç sırasında gele
 TIME	SAAT
 FROM	GÖNDEREN
 SUBJECT	KONU
-\n{0} messages await an answer — they block `fm next`. To answer: reply <#>	\n{0} mesaj cevap bekliyor — bunlar `fm next`'i blokluyor. Cevaplamak için: reply <#>
+\n{0} messages await an answer — they block `fmcli next`. To answer: reply <#>	\n{0} mesaj cevap bekliyor — bunlar `fmcli next`'i blokluyor. Cevaplamak için: reply <#>
 usage: reply <# | subject> [<answer no> | "<answer>"] [--dry]   (for the numbers: `inbox`)	kullanım: reply <# | konu> [<cevap no> | "<cevap>"] [--dry]   (numaralar için `inbox`)
 '{0}' could not be opened.	'{0}' açılamadı.
 \n(no answer options)	\n(cevap seçeneği yok)
@@ -693,7 +693,7 @@ Traits: {0}	Alışkanlıklar: {0}
 [dim]Offer, shortlist, scouting…: player "{0}" --actions[/]	[dim]Teklif, kısa liste, scout…: player "{0}" --actions[/]
 The squad table's view list was not found.	Kadro tablosunun görünüm listesi bulunamadı.
 '{0}' is a submenu; the views inside it cannot be chosen yet.	'{0}' bir alt menü; içindeki görünümler henüz seçilemiyor.
-[dim]{0} columns did not fit; for all of them: fm players --json or a wider terminal[/]	[dim]{0} kolon sığmadı; hepsi için: fm players --json ya da daha geniş terminal[/]
+[dim]{0} columns did not fit; for all of them: fmcli players --json or a wider terminal[/]	[dim]{0} kolon sığmadı; hepsi için: fmcli players --json ya da daha geniş terminal[/]
 The player search page did not show the lists expected.	Oyuncu veritabanı sayfası beklenen listeleri göstermedi.
 An age range takes two numbers:  --age 18-23	Yaş aralığı iki sayıyla:  --age 18-23
 '{0}': an attribute condition takes the form "<attribute>>=<number>" (example: --attr "pace>=15").	'{0}': nitelik koşulu "<nitelik>>=<sayı>" biçiminde (örnek: --attr "pace>=15").
@@ -883,7 +883,7 @@ ONGOING	SÜREN
 \nPlayers a focus has found: scout <#|name>   (--near: near matches, --progress: being looked at)	\nBir odağın bulduğu oyuncular: scout <#|ad>   (--near: yakın eşleşenler, --progress: incelenenler)
 No players on this tab.	Bu sekmede oyuncu yok.
 RECOMMENDATION	TAVSİYE
-fm session — commands: squad, inbox, next, continue, status, help · to leave: quit	fm oturumu — komutlar: squad, inbox, next, continue, status, help · çıkış: quit
+fmcli session — commands: squad, inbox, next, continue, status, help · to leave: quit	fmcli oturumu — komutlar: squad, inbox, next, continue, status, help · çıkış: quit
 '{0}' is not a set piece type.\n{1}	'{0}' bir duran top türü değil.\n{1}
 {0}: the page did not open (set pieces may not be set up: setpieces new).	{0}: sayfa açılmadı (duran top düzeni kurulmamış olabilir: setpieces new).
 {0}: the routine could not be read.	{0}: rutin okunamadı.
@@ -1839,7 +1839,7 @@ BepInEx core	BepInEx çekirdeği
 BepInEx launcher	BepInEx başlatıcısı
 Shadow bundle	Gölge paket
 Plugin	Eklenti
-fm command	fm komutu
+fmcli command	fmcli komutu
 Save folder	Kayıt klasörü
 NONE	YOK
 Could not find the button that closes the budget card.	Bütçe kartını kapatan düğme bulunamadı.
@@ -1864,12 +1864,12 @@ To open or answer: reply <#>   (numbers: inbox)	Açmak/cevaplamak için: reply <
 Install {0} from Steam; set FM_HOME if it is elsewhere.	Steam'den {0} kur; başka yerdeyse FM_HOME ile göster.
 Unpack BepInEx 6 IL2CPP arm64 beside the shadow bundle (see docs/PORTING.md).	BepInEx 6 IL2CPP arm64'ü gölge paketin yanına aç (bkz. docs/PORTING.md).
 Copy tools/fm27-bep/run_bepinex_arm64.sh beside BepInEx.	tools/fm27-bep/run_bepinex_arm64.sh dosyasını BepInEx'in yanına kopyala.
-The launcher builds it on the first `fm start`.	İlk `fm start` onu kendisi kurar.
+The launcher builds it on the first `fmcli start`.	İlk `fmcli start` onu kendisi kurar.
 Build the plugin and copy it to BepInEx/plugins/FmCliProbe/.	Eklentiyi derleyip BepInEx/plugins/FmCliProbe/ altına kopyala.
-Link the built fm into ~/.local/bin or /usr/local/bin.	Derlenmiş fm'yi ~/.local/bin ya da /usr/local/bin'e bağla.
+Link the built fmcli into ~/.local/bin or /usr/local/bin.	Derlenmiş fm'yi ~/.local/bin ya da /usr/local/bin'e bağla.
 Open the game once and make a save; the folder appears by itself.	Oyunu bir kez açıp kayıt oluştur; klasör kendiliğinden gelir.
 INSTALL CHECK	KURULUM DENETİMİ
-\nInstall complete: `fm start` opens the game.	\nKurulum tam: `fm start` ile oyunu açabilirsin.
+\nInstall complete: `fmcli start` opens the game.	\nKurulum tam: `fmcli start` ile oyunu açabilirsin.
 \n{0} steps missing. Follow the → lines above; details: README.	\n{0} adım eksik. Yukarıdaki → satırlarını izle; ayrıntı: README.
 Could not find the tile that opens the save list on the loading screen.	Yükleme ekranında kayıt listesini açan döşeme bulunamadı.
 Save list did not open.	Kayıt listesi açılmadı.
@@ -1992,7 +1992,7 @@ The match waits for an answer to it. To apply: dugout apply   (the game's other 
 tactic pick lets the assistant choose the whole eleven and takes nothing after it. For one position: tactic player <position> <player>	tactic pick ilk 11'in tamamını yardımcıya seçtirir, ardından bir şey almaz. Tek mevki için: tactic player <mevki> <oyuncu>
 bench	yedek
 There is no next match yet, so no opposition instructions (fixtures).	Henüz sıradaki maç yok, bu yüzden rakip talimatı da yok (fixtures).
-The assignments panel did not open. If it stays so: fm stop --save, then fm start.	Görevlendirmeler paneli açılmadı. Böyle kalırsa: fm stop --save, sonra fm start.
+The assignments panel did not open. If it stays so: fmcli stop --save, then fmcli start.	Görevlendirmeler paneli açılmadı. Böyle kalırsa: fmcli stop --save, sonra fmcli start.
 You are unemployed: '{0}' needs a club to manage. Job vacancies: jobs	İşsizsin: '{0}' için yönetilen bir kulüp gerekiyor. İş ilanları: jobs
 No command does that. For the commands: `help`	Bunu yapan bir komut yok. Komutlar için: `help`
 Run `{0}`?	`{0}` çalıştırılsın mı?
@@ -2063,14 +2063,14 @@ View it	Göster
 Accept	Kabul et
 Stall	Oyala
 Reject	Reddet
-To ask in a sentence the language model is needed: `fm doctor --install` downloads it.	Cümleyle sormak için dil modeli gerekli: `fm doctor --install` indirir.
+To ask in a sentence the language model is needed: `fmcli doctor --install` downloads it.	Cümleyle sormak için dil modeli gerekli: `fmcli doctor --install` indirir.
 Downloading the language model for sentences (~{0} MB, once)…	Cümleler için dil modeli indiriliyor (~{0} MB, bir kerelik)…
 The downloaded {0} is not the one expected; try again later.	İndirilen {0} beklenen dosya değil; sonra tekrar dene.
 Could not download the language model: {0}	Dil modeli indirilemedi: {0}
 {0} is a folder, not a link; the new model is in {1}.	{0} bağlantı değil, klasör; yeni model şurada: {1}.
 Language model ready: sentences work in place of commands.	Dil modeli hazır: komut yerine cümle yazılabilir.
 Language model	Dil modeli
-`fm doctor --install` downloads it (for sentences in place of commands).	`fm doctor --install` indirir (komut yerine cümle yazmak için).
+`fmcli doctor --install` downloads it (for sentences in place of commands).	`fmcli doctor --install` indirir (komut yerine cümle yazmak için).
 Run it?	Çalıştırılsın mı?
 No offer screen is open.	Açık bir teklif ekranı yok.
 Offer screen closed; nothing was sent.	Teklif ekranı kapatıldı; hiçbir şey gönderilmedi.
@@ -2199,8 +2199,8 @@ The return date could not be chosen on the holiday page.	Tatil sayfasında dön�
 On holiday until: {0}	Tatil, dönüş: {0}
 Still on holiday after half an hour; for the state: status	Yarım saattir hâlâ tatilde; durum için: status
 The game did not start the holiday.	Oyun tatili başlatmadı.
-FM is already open (not by fm). Close it first, then: fm start	FM zaten açık (fm açmadı). Önce onu kapat, sonra: fm start
-fm is playing FM in the background, so this copy was closed. To play by hand: fm stop	fm arkada FM oynatıyor, bu yüzden bu kopya kapatıldı. Elle oynamak için: fm stop
+FM is already open (not by fm). Close it first, then: fmcli start	FM zaten açık (fmcli açmadı). Önce onu kapat, sonra: fmcli start
+fmcli is playing FM in the background, so this copy was closed. To play by hand: fmcli stop	fmcli arkada FM oynatıyor, bu yüzden bu kopya kapatıldı. Elle oynamak için: fmcli stop
 error: no position condition in the search panel's list	error: arama panelinin listesinde mevki koşulu yok
 error: no transfer value condition in the search panel's list	error: arama panelinin listesinde transfer değeri koşulu yok
 Tactical tweaks are only during a match.	Taktik ince ayarları yalnızca maç sırasında yapılır.
@@ -2655,7 +2655,7 @@ The board asks once more:	Yönetim bir kez daha soruyor:
 \nTo answer: talk <number>	\nCevaplamak için: talk <numara>
 The {0} first-team prospects could not all be read.	A takıma aday {0} gencin hepsi okunamadı.
 The form has no in-possession tab.	Formda top bizdeyken sekmesi yok.
-The game hit a fatal error and is closing (its own error window is up); what was not saved is lost. Start it again: fm stop, then fm start.	Oyun ölümcül bir hataya düştü ve kapanıyor (kendi hata penceresi açık); kaydedilmeyenler kayboldu. Yeniden başlatmak için: fm stop, sonra fm start.
+The game hit a fatal error and is closing (its own error window is up); what was not saved is lost. Start it again: fmcli stop, then fmcli start.	Oyun ölümcül bir hataya düştü ve kapanıyor (kendi hata penceresi açık); kaydedilmeyenler kayboldu. Yeniden başlatmak için: fmcli stop, sonra fmcli start.
   on to the match: {0} presses (unread messages first)	  maça doğru: {0} basış (önce okunmamış mesajlar)
   read: {0}	  okundu: {0}
 The open message has no attachment.	Açık mesajın eki yok.
@@ -2677,7 +2677,7 @@ Manager	Menajer
 Pressed, but the game has not answered yet: the post reads as before. To see: jobs, inbox	Basıldı ama oyun henüz cevap vermedi: ilan önceki gibi görünüyor. Bakmak için: jobs, inbox
 {0} turned the application down at once; the post is as it was. Their answer: {1}	{0} başvuruyu hemen geri çevirdi; ilan olduğu gibi duruyor. Cevapları: {1}
 The squad table on screen is not our first team's, and our own did not come up.	Ekrandaki kadro tablosu bizim A takımımızın değil, bizimki de açılmadı.
-The game's event queue is held: no page opens until the game is started again (fm stop, fm start).	Oyunun olay kuyruğu kilitli: oyun yeniden başlatılmadan (fm stop, fm start) hiçbir sayfa açılmaz.
+The game's event queue is held: no page opens until the game is started again (fmcli stop, fmcli start).	Oyunun olay kuyruğu kilitli: oyun yeniden başlatılmadan (fmcli stop, fmcli start) hiçbir sayfa açılmaz.
 The game shows no menu for {0}: it draws a club's menu only where the club appears with one (the next opponent on the squad overview). Requests to our own board: `board request`.	{0} için oyun bir menü göstermiyor: kulüp menüsü yalnız kulübün menüsüyle göründüğü yerde çıkar (kadro genel bakışındaki sıradaki rakip). Kendi yönetimimizden istekler: `board request`.
 {0}: {1} — the game opened a window for it; nothing is done until it is finished there.	{0}: {1} — oyun bunun için bir pencere açtı; orada bitirilmeden hiçbir şey yapılmış olmaz.
 To finish or leave it: press "<button>" — {0}	Bitirmek ya da vazgeçmek için: press "<düğme>" — {0}
@@ -2717,11 +2717,11 @@ text scaling	metin ölçeği
 information display	bilgi gösterimi
 {0}: {1} is not available at this screen resolution.	{0}: {1} bu ekran çözünürlüğünde kullanılamıyor.
 {0} did not change: it is {1}.	{0} değişmedi: şu an {1}.
-# fm help, line by line (Core/HelpEnglish.cs): a command word and its --options stay as they are.
-fm — run Football Manager from the terminal	fm — Football Manager'ı terminalden yönet
-fm start        start the game, load the save, enter the session   (--menu: leave it at the main menu)	fm start        oyunu başlat, kaydı yükle, oturuma gir   (--menu: ana menüde bırak)
+# fmcli help, line by line (Core/HelpEnglish.cs): a command word and its --options stay as they are.
+fmcli — run Football Manager from the terminal	fmcli — Football Manager'ı terminalden yönet
+fmcli start     start the game, load the save, enter the session   (--menu: leave it at the main menu)	fmcli start     oyunu başlat, kaydı yükle, oturuma gir   (--menu: ana menüde bırak)
 --debug       show the window (normally kept out of the Dock and off screen)	--debug       pencereyi göster (normalde Dock'ta görünmez, ekran dışında durur)
-fm              enter the session (while the game is open)	fm              oturuma gir (oyun açıkken)
+fmcli           enter the session (while the game is open)	fmcli           oturuma gir (oyun açıkken)
 stop            close the game; asks whether to save first (--save / --no-save)	stop            oyunu kapat; önce kaydedilsin mi diye sorar (--save / --no-save)
 continue        load the last save in the open game	continue        açık oyunda son kaydı yükle
 squad           print the squad	squad           kadroyu yazdır
@@ -2867,7 +2867,7 @@ actions <person|club> ["<option>"]   the game's right-click menu for that person
 board           the board's and supporters' view: matches, squad, tactics, transfers, vision; what pleases them, their concerns; this season's expectations	board           yönetimin ve taraftarın görüşü: maçlar, kadro, taktik, transferler, vizyon; memnun oldukları, kaygıları; bu sezonun beklentileri
 request ["<request>" --yes]   what can be asked of the board; ask for one by name	request ["<istek>" --yes]   yönetimden istenebilecekler; adıyla birini iste
 doctor          what is wrong in the squad: injured, tired, low sharpness, ending contracts, thin positions, the board's concerns (--all: every name)	doctor          kadroda sorun ne: sakat, yorgun, keskinliği düşük, sözleşmesi biten, zayıf mevkiler, yönetimin kaygıları (--all: tüm isimler)
---install     check the installation: game, BepInEx, shadow bundle, plugin, fm command, save folder	--install     kurulumu denetle: oyun, BepInEx, gölge paket, eklenti, fm komutu, kayıt klasörü
+--install     check the installation: game, BepInEx, shadow bundle, plugin, fmcli command, save folder	--install     kurulumu denetle: oyun, BepInEx, gölge paket, eklenti, fmcli komutu, kayıt klasörü
 facilities      facilities: stadium (capacity, pitch, size), training facilities, youth, commercial	facilities      tesisler: stadyum (kapasite, zemin, boyut), antrenman tesisleri, altyapı, ticari
 query "<conditions>"   query the squad: "age<23 and potential>140", "contract<1year", "position=ST and goals>2";  on its own it lists the fields	query "<koşullar>"   kadroyu sorgula: "age<23 and potential>140", "contract<1year", "position=ST and goals>2";  tek başına alanları listeler
 --sort <field> / --asc     ordering (default: the first condition's field)	--sort <alan> / --asc     sıralama (varsayılan: ilk koşulun alanı)
@@ -2946,12 +2946,12 @@ status          the date and what the game is waiting for now	status          ta
 save --yes      save the game (overwrites the file, cannot be undone)	save --yes      oyunu kaydet (dosyanın üzerine yazar, geri alınamaz)
 --as "<name>" save under another name; later saves go to that file too	--as "<ad>" başka adla kaydet; sonraki kayıtlar da o dosyaya gider
 --json          raw data (scriptable)	--json          ham veri (betiklerde kullanılabilir)
-completion zsh  tab completion: `source <(fm completion zsh)` in ~/.zshrc; in bash `eval "$(fm completion bash)"`	completion zsh  sekme tamamlama: ~/.zshrc içine `source <(fm completion zsh)`; bash'te `eval "$(fm completion bash)"`
+completion zsh  tab completion: `source <(fmcli completion zsh)` in ~/.zshrc; in bash `eval "$(fmcli completion bash)"`	completion zsh  sekme tamamlama: ~/.zshrc içine `source <(fmcli completion zsh)`; bash'te `eval "$(fmcli completion bash)"`
 Short forms: the start of a command is enough when it fits one command (sq → squad, fix → fixtures). Short names:	Kısa yazım: tek komuta uyuyorsa başı yeter (sq → squad, fix → fixtures). Kısa adlar:
 s status · n next · i inbox · t table · fx fixtures · m match · p player · tc tactic.	s status · n next · i inbox · t table · fx fixtures · m match · p player · tc tactic.
 Turkish command names work too, with or without accents.	Türkçe komut adları da çalışır, aksanlı ya da aksansız.
-fm mcp          offer the commands as MCP tools (stdio); for a model to play	fm mcp          komutları MCP araçları olarak sun (stdio); bir modelin oynaması için
-In the session you give the commands without typing `fm`; to leave: `quit`.	Oturumda komutları `fm` yazmadan verirsin; çıkmak için: `quit`.
+fmcli mcp       offer the commands as MCP tools (stdio); for a model to play	fmcli mcp       komutları MCP araçları olarak sun (stdio); bir modelin oynaması için
+In the session you give the commands without typing `fmcli`; to leave: `quit`.	Oturumda komutları `fm` yazmadan verirsin; çıkmak için: `quit`.
 No one called '{0}'. The closest name found: {1}; to mean them, give that name.	'{0}' adında kimse yok. Bulunan en yakın ad: {1}; onu kastediyorsan bu adı yaz.
 The game asked: {0} Not applied.	Oyun sordu: {0} Uygulanmadı.
 The game asked: {0} Not applied. To go ahead: dugout apply --yes	Oyun sordu: {0} Uygulanmadı. Yine de uygulamak için: dugout apply --yes
@@ -3017,9 +3017,9 @@ The board wants: {0}	Yönetimin istediği: {0}
 The set piece wizard opened; the message closes when the routines are set up. To answer its questions: setpieces new	Duran top sihirbazı açıldı; düzen kurulunca mesaj kapanır. Sorularını cevaplamak için: setpieces new
 A conversation is still going on; answers to other messages do not reach the game until it is over. To finish it: talk	Bir konuşma sürüyor; o bitmeden başka mesajlara verilen cevaplar oyuna ulaşmaz. Bitirmek için: talk
 A bid of ours was accepted: its message waits for what to do next (contract talks, hand over, walk away).	Teklifimiz kabul edildi: mesajı sıradaki adımı bekliyor (sözleşme görüşmesi, devretme, vazgeçme).
-The game is running: close it (fm stop) and run `fm doctor --install` again to put the new BepInEx and plugin in place.	Oyun açık: kapat (fm stop) ve yeni BepInEx ile eklentiyi yerine koymak için `fm doctor --install`'ı yeniden çalıştır.
+The game is running: close it (fmcli stop) and run `fmcli doctor --install` again to put the new BepInEx and plugin in place.	Oyun açık: kapat (fmcli stop) ve yeni BepInEx ile eklentiyi yerine koymak için `fmcli doctor --install`'ı yeniden çalıştır.
 Putting BepInEx and the plugin in place: {0}	BepInEx ve eklenti yerine konuyor: {0}
-Steam is not running. Open Steam and sign in, then: fm start	Steam açık değil. Steam'i açıp giriş yap, sonra: fm start
+Steam is not running. Open Steam and sign in, then: fmcli start	Steam açık değil. Steam'i açıp giriş yap, sonra: fmcli start
 First start: BepInEx reads the game once, this takes a minute or two…	İlk açılış: BepInEx oyunu bir kez okuyor, bir iki dakika sürer…
 {0} is already in the match squad; the game would only swap the two. Name someone outside the squad, or empty the place: tactic player {1} --clear	{0} zaten maç kadrosunda; oyun yalnızca ikisinin yerini değiştirir. Kadro dışından birini yaz ya da yeri boşalt: tactic player {1} --clear
 {0} The team has no set piece routines, and the game will not start the match without them. To set them up: setpieces new   ·   then: match	{0} Takımın duran top düzenleri kurulmamış; oyun maçı bunlar olmadan başlatmıyor. Kurmak için: setpieces new   ·   sonra: match
@@ -3039,13 +3039,13 @@ error: {0}'s row could not be selected on the Team Report Priorities page	error:
 {0}: now the first team report.	{0}: artık ilk sıradaki takım raporu.
 scout teams [top|cancel <#|team>]   the team reports being prepared; put one first or call it off (ask for one: actions "<next opponent>")	scout teams [top|cancel <#|takım>]   hazırlanan takım raporları; birini öne al ya da iptal et (istemek için: actions "<sıradaki rakip>")
 The game was not found in {0}. If it is elsewhere, point to it with FM_HOME.	Oyun {0} içinde bulunamadı. Başka yerdeyse FM_HOME ile göster.
-BepInEx is not installed in {0}. To install it: fm doctor --install	BepInEx {0} içinde kurulu değil. Kurmak için: fm doctor --install
+BepInEx is not installed in {0}. To install it: fmcli doctor --install	BepInEx {0} içinde kurulu değil. Kurmak için: fmcli doctor --install
 The game could not be started: {0}	Oyun başlatılamadı: {0}
-`fm doctor --install` puts the BepInEx the package carries in the game's folder.	`fm doctor --install` paketteki BepInEx'i oyunun klasörüne koyar.
+`fmcli doctor --install` puts the BepInEx the package carries in the game's folder.	`fmcli doctor --install` paketteki BepInEx'i oyunun klasörüne koyar.
 BepInEx doorstop	BepInEx doorstop
-`fm doctor --install` puts it beside the game's executable.	`fm doctor --install` onu oyunun çalıştırılabilir dosyasının yanına koyar.
-`fm doctor --install` puts it in place.	`fm doctor --install` onu yerine koyar.
-Add the folder fm is in to PATH.	fm'in bulunduğu klasörü PATH'e ekle.
+`fmcli doctor --install` puts it beside the game's executable.	`fmcli doctor --install` onu oyunun çalıştırılabilir dosyasının yanına koyar.
+`fmcli doctor --install` puts it in place.	`fmcli doctor --install` onu yerine koyar.
+Add the folder fmcli is in to PATH.	fm'in bulunduğu klasörü PATH'e ekle.
 {0}: the game does not let this term be changed now	{0}: oyun bu şartın şimdi değiştirilmesine izin vermiyor
 If this team's coach leads its general training, the game keeps his week: see responsibilities training, and take it with responsibilities take "<duty>".	Bu takımın genel antrenmanı antrenöründeyse oyun onun haftasını korur: responsibilities training ile bak, responsibilities take "<görev>" ile al.
 error: the club's first team could not be read	error: kulübün A takımı okunamadı
@@ -3064,7 +3064,7 @@ unknown command: {0} — did you mean {1}?	bilinmeyen komut: {0} — bunu mu dem
 search	arama
 no match	bulunamadı
 First time here, so in short:	İlk kez açıldığı için kısaca:
-  Commands go without fm: squad, inbox, next.	  Komutlar fm olmadan yazılır: squad, inbox, next.
+  Commands go without fm: squad, inbox, next.	  Komutlar fmcli olmadan yazılır: squad, inbox, next.
   Up and down bring back what was typed; ctrl-R searches it.	  Yukarı/aşağı ok yazılanları geri getirir; ctrl-R içinde arar.
   Tab completes commands, options and our players' names; twice lists them.	  Tab komutu, seçeneği ve oyuncu adını tamamlar; iki kez basınca listeler.
   ? lists the commands; squad ? explains one.	  ? komutları listeler; squad ? birini açıklar.
@@ -3108,8 +3108,8 @@ the game is up, the plugin is not ready yet	oyun açıldı, eklenti henüz hazı
 the plugin is ready, the main menu is being built	eklenti hazır, ana menü kuruluyor
 the main menu is being built	ana menü kuruluyor
 the save is loading	kayıt yükleniyor
-No save yet, so the game waits at its main menu. To begin a career in its window: fm stop, then fm start --debug	Henüz kayıt yok, oyun ana menüde bekliyor. Penceresinde kariyer başlatmak için: fm stop, sonra fm start --debug
-The game has no last save of its own to continue, so it waits at its main menu. The newest save here: fm load "{0}"	Oyunun devam edeceği kendi son kaydı yok, ana menüde bekliyor. Buradaki en yeni kayıt: fm load "{0}"
+No save yet, so the game waits at its main menu. To begin a career in its window: fmcli stop, then fmcli start --debug	Henüz kayıt yok, oyun ana menüde bekliyor. Penceresinde kariyer başlatmak için: fmcli stop, sonra fmcli start --debug
+The game has no last save of its own to continue, so it waits at its main menu. The newest save here: fmcli load "{0}"	Oyunun devam edeceği kendi son kaydı yok, ana menüde bekliyor. Buradaki en yeni kayıt: fmcli load "{0}"
 {0} is not among those on the pitch: {1}	{0} sahadakiler arasında değil: {1}
 (hurt, has to come off)	(sakat, çıkması gerekiyor)
 Other lists: {0}   ·   to see one: shortlist --list "<name>"	Diğer listeler: {0}   ·   birini görmek için: shortlist --list "<ad>"

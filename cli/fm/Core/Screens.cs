@@ -1,7 +1,7 @@
 namespace FmCli;
 
 /// <summary>
-/// The pages commands open, by the GUID the game's own files give each one (`fm pages` lists
+/// The pages commands open, by the GUID the game's own files give each one (`fmcli pages` lists
 /// them). The GUID is the same in every language and every save — the home page's was the same
 /// on one save as on another — where the page's name is whatever the game's
 /// language calls it. The names here are only for reading the code.

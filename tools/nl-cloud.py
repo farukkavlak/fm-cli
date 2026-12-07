@@ -4,7 +4,7 @@
 On the held sentences (base, and every third noisy form), for the sentences the router is not
 sure of: how many now run without a list (the cloud model agreed with the router's pick) and
 how many of those are right, and how often the cloud's own pick put first in the list is right.
-The provider comes from FM_AI_URL, FM_AI_KEY, FM_AI_MODEL and FM_AI_HEADERS (see `fm ai`).
+The provider comes from FM_AI_URL, FM_AI_KEY, FM_AI_MODEL and FM_AI_HEADERS (see `fmcli ai`).
 
   FM_AI_URL=https://opencode.ai/zen/go FM_AI_MODEL=claude-haiku-5-5 FM_AI_KEY=... \\
   FM_AI_HEADERS="x-opencode-session: {session}" tools/nl-cloud.py

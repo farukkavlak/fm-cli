@@ -16,8 +16,8 @@ COMMANDS=(
 	"news 1" "tactic personal" "planner" "transferroom" "jobs" "fixtures --all" "read award-winners" "internationals --json"
 )
 # A game that is not running or has no save loaded fails every command for the same reason: say it once.
-if ! fm status < /dev/null > /dev/null 2>&1; then
-	echo "fm status fails: start the game and load a save first."; exit 2
+if ! fmcli status < /dev/null > /dev/null 2>&1; then
+	echo "fmcli status fails: start the game and load a save first."; exit 2
 fi
 failed=0
 i=0
@@ -26,7 +26,7 @@ for c in "${COMMANDS[@]}"; do
 	f="$OUT/$(printf %02d $i)-${c// /_}.txt"
 	start=$(date +%s)
 	# shellcheck disable=SC2086
-	fm $c < /dev/null > "$f" 2> "$f.err"
+	fmcli $c < /dev/null > "$f" 2> "$f.err"
 	rc=$?
 	lines=$(wc -l < "$f" | tr -d ' ')
 	mark="ok"

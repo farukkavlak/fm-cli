@@ -277,7 +277,7 @@ internal static partial class Program
 			// The usage ends where the description starts, two spaces on.
 			var usage = line.Trim();
 			if (usage.IndexOf("  ", StringComparison.Ordinal) is var gap and > 0) usage = usage[..gap];
-			var words = usage.Split(' ', StringSplitOptions.RemoveEmptyEntries).SkipWhile(w => w == "fm").ToList();
+			var words = usage.Split(' ', StringSplitOptions.RemoveEmptyEntries).SkipWhile(w => w is "fm" or "fmcli").ToList();
 			if (words.Count == 0) continue;
 			string command;
 			IEnumerable<string> rest;
@@ -317,7 +317,7 @@ internal static partial class Program
 	internal static async Task<IReadOnlyList<string>> Completions(string[] before, string word)
 	{
 		var folded = Fold(word);
-		if (before.Length > 0 && before[0] == "fm") before = before[1..];
+		if (before.Length > 0 && before[0] is "fm" or "fmcli") before = before[1..];
 
 		if (before.Length == 0)
 			return [.. CommandNames.Append("quit").Append("clear").Where(c => c.StartsWith(folded, StringComparison.Ordinal)).Order()];
@@ -356,8 +356,8 @@ internal static partial class Program
 	}
 
 	/// <summary>
-	/// `fm completion zsh|bash`: a script for the shell to load — `source <(fm completion zsh)`, or
-	/// in bash `eval "$(fm completion bash)"`, since macOS's bash 3.2 cannot source a process.
+	/// `fmcli completion zsh|bash`: a script for the shell to load — `source <(fmcli completion zsh)`, or
+	/// in bash `eval "$(fmcli completion bash)"`, since macOS's bash 3.2 cannot source a process.
 	/// </summary>
 	private static int Completion(string[] args)
 	{
@@ -368,7 +368,7 @@ internal static partial class Program
 		if (shell == "bash")
 		{
 			Console.WriteLine($$"""
-				_fm() {
+				_fmcli() {
 				  local cur=${COMP_WORDS[COMP_CWORD]}
 				  if [ "$COMP_CWORD" -eq 1 ]; then
 				    COMPREPLY=($(compgen -W '{{string.Join(" ", CommandNames)}}' -- "$cur"))
@@ -378,7 +378,7 @@ internal static partial class Program
 				{{string.Join("\n", CommandFlags.Select(kv => $"    {kv.Key}) COMPREPLY=($(compgen -W '{string.Join(" ", kv.Value)}' -- \"$cur\"));;"))}}
 				  esac
 				}
-				complete -F _fm fm
+				complete -F _fmcli fmcli
 				""");
 			return 0;
 		}
@@ -392,15 +392,15 @@ internal static partial class Program
 		var commands = string.Join("\n", CommandNames.Select(c => $"    '{c}:{Quote(descriptions.GetValueOrDefault(c, "").Replace(":", "\\:"))}'"));
 		var flags = string.Join("\n", CommandFlags.Select(kv => $"    {kv.Key}) flags=({string.Join(" ", kv.Value)});;"));
 		Console.WriteLine($$"""
-			#compdef fm
-			# fm-cli: tab completion for zsh. Load with: source <(fm completion zsh)
-			_fm() {
+			#compdef fmcli
+			# fm-cli: tab completion for zsh. Load with: source <(fmcli completion zsh)
+			_fmcli() {
 			  local -a commands flags names
 			  commands=(
 			{{commands}}
 			  )
 			  if (( CURRENT == 2 )); then
-			    _describe -t commands 'fm komutu' commands
+			    _describe -t commands 'fmcli komutu' commands
 			    return
 			  fi
 			  case $words[2] in
@@ -417,7 +417,7 @@ internal static partial class Program
 			      ;;
 			  esac
 			}
-			if (( $+functions[compdef] )); then compdef _fm fm; fi
+			if (( $+functions[compdef] )); then compdef _fmcli fmcli; fi
 			""");
 		return 0;
 	}

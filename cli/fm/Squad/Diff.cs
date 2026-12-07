@@ -52,7 +52,7 @@ internal static partial class Program
 	{
 		if (!await Fm.InGame())
 		{
-			Console.Error.WriteLine(L("No save is loaded. Load one with `fm continue`."));
+			Console.Error.WriteLine(L("No save is loaded. Load one with `fmcli continue`."));
 			return 69;
 		}
 
@@ -75,7 +75,7 @@ internal static partial class Program
 		if (before == null)
 		{
 			Console.WriteLine(json ? JsonOut.Of(new { First = true, Now = now })
-				: L($"Snapshot of {SayDate(now.Date)} saved. The next `fm diff` tells what has changed since that day."));
+				: L($"Snapshot of {SayDate(now.Date)} saved. The next `fmcli diff` tells what has changed since that day."));
 			return 0;
 		}
 

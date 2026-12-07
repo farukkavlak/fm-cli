@@ -225,7 +225,7 @@ internal static partial class Program
 		? Fm.Get("open", ("guid", screen), ("check", "1"))
 		: Fm.Get("open", ("guid", screen), ("check", "1"), ("object", team));
 
-	/// <summary>A page as the game's own menus name it, in the game's language: what someone types after `fm open`.</summary>
+	/// <summary>A page as the game's own menus name it, in the game's language: what someone types after `fmcli open`.</summary>
 	private static async Task<string> OpenNamed(string page, string? tab = null)
 	{
 		// The plugin knows the pages by their English names; one typed as the game shows it is put back.
@@ -260,7 +260,7 @@ internal static partial class Program
 			return L("Pages cannot be opened while a match is on. In a match: sub, shout, dugout, tactic role, talk; to go on: match");
 		// Held, the queue takes no more: the game is wedged until it is started again (see OpenWith).
 		if ((await Fm.Get("queue")).Split(' ')[0] != "0")
-			return L("The game's event queue is held: no page opens until the game is started again (fm stop, fm start).");
+			return L("The game's event queue is held: no page opens until the game is started again (fmcli stop, fmcli start).");
 		// Not named by its state: that is Continue's (it said "Messages" over the round's Breaking News, T203).
 		return L("The game is on a screen without a menu (the round's results, a news roundup); pages cannot be opened. To go past it: next");
 	}
@@ -284,7 +284,7 @@ internal static partial class Program
 		// again). So nothing is pressed until the queue is empty, and a queue that stays held is said out loud
 		// rather than pressed again.
 		if (!await Until(async () => (await Fm.Get("queue")).Split(' ')[0] == "0", seconds: 8, every: 0.25))
-			return "error: " + L("The game's event queue is held: no page opens until the game is started again (fm stop, fm start).");
+			return "error: " + L("The game's event queue is held: no page opens until the game is started again (fmcli stop, fmcli start).");
 
 		var answer = "";
 		for (var attempt = 0; attempt < 3; attempt++)

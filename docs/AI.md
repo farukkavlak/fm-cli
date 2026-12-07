@@ -1,6 +1,6 @@
 # AI
 
-Playing by sentence (`fm <sentence>`) and the assistant. The one list of open work: tick a box in the commit that does it; what was done is in git.
+Playing by sentence (`fmcli <sentence>`) and the assistant. The one list of open work: tick a box in the commit that does it; what was done is in git.
 
 ## Rules
 
@@ -23,9 +23,9 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
 - The game's own choices, by id, with name, description, pros and cons in its language: `/meanings` (54 player instructions,
   101 team instruction options, 21 tweaks). Matched by a plain embedding model alone they are weak (3 Dec: tweaks 10/44 first, dribble 1/16).
 - Names held by the game's ids, fuzzy (Turkish endings, typos), asked when two fit (`Nl/Assistant.Names.cs`, `Nl/NameFit.cs`).
-- Learns from the user: the command picked from the options or a yes, a player picked between two; `fm learned`.
-- Smart mode: a cloud model asked only when the router is not sure (`Nl/Cloud.cs`, `fm ai`).
-- `fm ask` (read-only), `fm plan` (steps checked, run on a yes, read back), notes per save (`fm memory`, `fm remember`).
+- Learns from the user: the command picked from the options or a yes, a player picked between two; `fmcli learned`.
+- Smart mode: a cloud model asked only when the router is not sure (`Nl/Cloud.cs`, `fmcli ai`).
+- `fmcli ask` (read-only), `fmcli plan` (steps checked, run on a yes, read back), notes per save (`fmcli memory`, `fmcli remember`).
 - Stops: `next` finds what the game waits for by identity and the session takes the next sentence as its answer first (`Core/Clock.cs`).
 - Live tests: `tests/live/talking.toml`, `match-talk.toml`, `assistant.toml`.
 
@@ -85,10 +85,12 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
   - [x] T242 Docs: which terminals have 24-bit colour (iTerm2, Ghostty, VS Code, WezTerm; Apple Terminal before macOS 26
     not), in README and MANUAL; the live keys `p`, `k`, `d` in MANUAL; opencode v2 config (`mcp.servers`) next to Claude's
   - [ ] T243 A saved `pixel` radar in a terminal without 24-bit colour draws garbage: say so and name the styles that work
-  - [ ] T244 MCP play has no live view: a read-only `fm watch` in a second terminal (match panel, else date and what waits).
+  - [ ] T244 MCP play has no live view: a read-only `fmcli watch` in a second terminal (match panel, else date and what waits).
     MCP stays one way to play beside the terminal, not the main one (Faruk, 7 Dec)
-  - [ ] T245 macOS 27 ships its own `fm` (Apple's Foundation Models CLI): ours may lose to it on PATH. Install checks
-    which `fm` comes first and says so; maybe a second name. Faruk decides
+  - [x] T245 macOS 27 ships its own `fm` (Apple's Foundation Models CLI): the command is `fmcli` now (Faruk, 7 Dec);
+    installs take an old `fm` of ours away. MCP tool names (`fm_*`) and `~/.config/fm-cli` stay
+    - [ ] Two older manual images still show `fm` (another renderer, the command in the body too): `inbox/reply-done.png`,
+      `squad/register-done.png`; draw again with `tools/manual-shot.py`
 
 - [ ] T216 Transfers by talking: what is left
   - [ ] Attributes are read by the game's own names (a player's card, by number): "hızlı bir santrfor" is Pace ≥ 15.

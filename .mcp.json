@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "fm": {
-      "command": "fm",
+      "command": "fmcli",
       "args": ["mcp"]
     }
   }

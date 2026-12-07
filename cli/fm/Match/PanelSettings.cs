@@ -2,7 +2,7 @@ namespace FmCli;
 
 internal static partial class Program
 {
-	/// <summary>`fm settings panel`: the live match panel's view, pitch, event count and colours.</summary>
+	/// <summary>`fmcli settings panel`: the live match panel's view, pitch, event count and colours.</summary>
 	private static int PanelSettings(List<string> words)
 	{
 		var config = PanelConfig.Load();

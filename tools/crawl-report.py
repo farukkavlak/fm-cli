@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""What `fm crawl` found, crossed with the code and with FM26's button catalog.
+"""What `fmcli crawl` found, crossed with the code and with FM26's button catalog.
 
     tools/crawl-report.py crawl.json[.gz] [out.md]
 
-With a `fm crawl --deep` file it also lists each page's menus (right click, actions button) by the game's
+With a `fmcli crawl --deep` file it also lists each page's menus (right click, actions button) by the game's
 action ids, and which of those actions the code never names.
 
 Per page: its own controls (the frame's - menus, back, search - are on every page and listed once),

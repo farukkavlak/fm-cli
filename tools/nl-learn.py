@@ -2,7 +2,7 @@
 """Measures the learning router (T206): what teaching the user's choices does.
 
 The held sentences the router gets wrong are taught as if the user had picked the right tool
-from the list (fm __route --learned). Then are asked again:
+from the list (fmcli __route --learned). Then are asked again:
 
 - taught: the same sentences, as typed
 - noisy: their noisy forms from tests/nl/expanded/ (typos, filler, folded letters)
@@ -42,7 +42,7 @@ def numbers(cases, outs):
 
 def main():
 	ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-	ap.add_argument("--router", required=True, help="fm __route --model DIR")
+	ap.add_argument("--router", required=True, help="fmcli __route --model DIR")
 	ap.add_argument("--weights", nargs="+", default=["2"], help="how much a taught sentence counts")
 	ap.add_argument("--near", nargs="+", default=["0.9"], help="from this similarity up the nearest taught sentence decides")
 	ap.add_argument("--split", default="held", choices=["dev", "held"])

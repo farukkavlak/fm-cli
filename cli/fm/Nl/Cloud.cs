@@ -7,7 +7,7 @@ namespace FmCli.Nl;
 
 /// <summary>
 /// The cloud model of smart mode (T207): asked only when the router is not sure, and only when
-/// the user set one up (`fm ai`). Any provider with OpenAI-style chat completions: a URL, a
+/// the user set one up (`fmcli ai`). Any provider with OpenAI-style chat completions: a URL, a
 /// key and a model. The model proposes one tool and its arguments; our code checks them.
 /// </summary>
 internal static class Cloud

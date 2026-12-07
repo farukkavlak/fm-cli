@@ -149,7 +149,7 @@ internal static partial class Mcp
 
 	private static string? Read(Reading r, List<string> words, bool asked)
 	{
-		var at = words.FirstOrDefault() == "fm" ? 1 : 0;
+		var at = words.FirstOrDefault() is "fm" or "fmcli" ? 1 : 0;
 		if (words.Count - at < r.Verb.Length || !words.Skip(at).Take(r.Verb.Length).SequenceEqual(r.Verb)) return null;
 		at += r.Verb.Length;
 		var args = new List<string>(r.Fixed);

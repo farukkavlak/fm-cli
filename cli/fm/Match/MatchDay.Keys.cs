@@ -63,7 +63,7 @@ internal static partial class Program
 		}
 		Console.Write("\n\u001b[2mfm›\u001b[0m ");
 		var words = Session.Split(TestMarks.ReadLine("live") ?? "");
-		if (words.Length > 0 && words[0] == "fm") words = words[1..];
+		if (words.Length > 0 && words[0] is "fm" or "fmcli") words = words[1..];
 		if (words.Length > 0 && words[0] is not ("match" or "quit" or "exit" or "q"))
 		{
 			await LiveCommand(words, stopPlay: false);
