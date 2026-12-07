@@ -113,7 +113,7 @@ internal static class Send
 		{
 			return Enum.TryParse(target, raw, ignoreCase: true, out var member)
 				? member
-				: throw new Exception($"'{raw}' is not a {target.Name}; see docs/reference/enums.txt");
+				: throw new Exception($"'{raw}' is not a {target.Name}; see docs/reference/fm27/enums.txt");
 		}
 
 		// "path:<binding path>" sends what the tree holds there — a choice out of a list, as a
