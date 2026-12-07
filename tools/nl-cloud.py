@@ -19,7 +19,7 @@ spec = importlib.util.spec_from_file_location("nl_score", HERE / "nl-score.py")
 score = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(score)
 
-ROUTER = f"cli/fm/bin/Debug/net10.0/fm __route --model {os.path.expanduser('~/.cache/fm-cli/nl/model')}"
+ROUTER = f"cli/fm/bin/Debug/net10.0/fmcli __route --model {os.path.expanduser('~/.cache/fm-cli/nl/model')}"
 
 
 def main():

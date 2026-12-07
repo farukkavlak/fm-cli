@@ -30,7 +30,7 @@ Score the current router:
 
 ```bash
 dotnet build cli/fm
-python3 tools/nl-score.py --router "cli/fm/bin/Debug/net10.0/fm __route --model ~/.cache/fm-cli/nl/model"
+python3 tools/nl-score.py --router "cli/fm/bin/Debug/net10.0/fmcli __route --model ~/.cache/fm-cli/nl/model"
 ```
 
 Train a model (Python venv with torch and numpy<2, about 35 minutes on the CPU):

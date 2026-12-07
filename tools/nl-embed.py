@@ -27,7 +27,7 @@ from huggingface_hub import hf_hub_download
 from tokenizers import Tokenizer
 
 ROOT = Path(__file__).resolve().parent.parent
-FM = ROOT / "cli/fm/bin/Debug/net10.0/fm"
+FM = ROOT / "cli/fm/bin/Debug/net10.0/fmcli"
 MODELS = {
 	# name: (repo, onnx file, tokenizer file, query prefix)
 	"e5": ("intfloat/multilingual-e5-small", "onnx/model.onnx", "onnx/tokenizer.json", "query: "),

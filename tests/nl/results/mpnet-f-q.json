@@ -1,7 +1,7 @@
 {
  "manifest": {
   "when": "2026-10-28T19:56:21+03:00",
-  "router": "cli/fm/bin/Debug/net10.0/fm __route --model ~/.cache/fm-cli/nl/mpnet-f-q",
+  "router": "cli/fm/bin/Debug/net10.0/fmcli __route --model ~/.cache/fm-cli/nl/mpnet-f-q",
   "given_tool": false,
   "model": {
    "dir": "~/.cache/fm-cli/nl/mpnet-f-q",

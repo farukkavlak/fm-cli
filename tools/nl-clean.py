@@ -39,7 +39,7 @@ for c,r in zip(sets['expanded'],raw):
 store={}
 for m in sys.argv[2:]:
     for name,cs in (('base',base),('noisy',noisy)):
-        outs,took=sc.run_router(f"cli/fm/bin/Debug/net10.0/fm __route --model {m}",[c['text'] for c in cs])
+        outs,took=sc.run_router(f"cli/fm/bin/Debug/net10.0/fmcli __route --model {m}",[c['text'] for c in cs])
         rows=[(c,*sc.judge(c,o)[:2],sc.recall(c,o,3) if c.get('call') is not None else None) for c,o in zip(cs,outs)]
         store[(m,name)]=rows
         for lab,rs in (('all',rows),('clean',[r for r in rows if r[0]['clean']])):

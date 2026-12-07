@@ -47,7 +47,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CASES = ROOT / "tests/nl"
 EXPANDED = CASES / "expanded/all.jsonl"
 RESULTS = CASES / "results"
-FM = ROOT / "cli/fm/bin/Debug/net10.0/fm"
+FM = ROOT / "cli/fm/bin/Debug/net10.0/fmcli"
 CONFIRM = {"yes", "confirm", "send"}
 METRICS = ("top-1", "recall@3", "recall@5", "tool+args", "ask", "multi", "none", "false none")
 

@@ -17,7 +17,7 @@ dotnet test tests/FmCli.Tests/FmCli.Tests.csproj -c Release --nologo
 
 echo "— publish"
 dotnet publish cli/fm/fm.csproj -c Release -o "$OUT" --nologo >/dev/null
-"$OUT/fm" help >/dev/null
+"$OUT/fmcli" help >/dev/null
 
 echo "— plugin"
 BEP="${FM26_BEP:-$HOME/fm27_bep}"

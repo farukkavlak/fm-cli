@@ -18,7 +18,7 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FM = ROOT / "cli/fm/bin/Debug/net10.0/fm"
+FM = ROOT / "cli/fm/bin/Debug/net10.0/fmcli"
 SURE = 0.8
 
 ap = argparse.ArgumentParser()

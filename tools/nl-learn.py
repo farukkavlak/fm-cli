@@ -11,7 +11,7 @@ from the list (fmcli __route --learned). Then are asked again:
 For each: top-1 (the right tool), sure (runs without asking: share >= 0.8 and right) and
 sure-wrong (runs the wrong tool without asking), before and after, for each weight given.
 
-  tools/nl-learn.py --router "cli/fm/bin/Debug/net10.0/fm __route --model ~/.cache/fm-cli/nl/model" --weights 1 2 3
+  tools/nl-learn.py --router "cli/fm/bin/Debug/net10.0/fmcli __route --model ~/.cache/fm-cli/nl/model" --weights 1 2 3
 """
 import argparse
 import importlib.util

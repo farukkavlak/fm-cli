@@ -29,7 +29,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FM = ROOT / "cli/fm/bin/Debug/net10.0/fm"
+FM = ROOT / "cli/fm/bin/Debug/net10.0/fmcli"
 TOOLS_CS = ROOT / "cli/fm/Core/Mcp.Tools.cs"
 RULES_CS = ROOT / "cli/fm/Nl/Rules.cs"
 CANDIDATES_MODEL = "~/.cache/fm-cli/nl/mpnet-f-q"  # the measurement model: same candidates as tests/nl/results
