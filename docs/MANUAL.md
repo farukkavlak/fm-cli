@@ -60,6 +60,7 @@ fm stop [--save|--no-save]    # close the game; asks about saving first
 - Where `next` stops, the session says what waits and its answers, numbered: offers, a message, the press, a talk, the vision meeting, the set piece wizard, match day (play, or straight to the result).
 - Offers come one line each; a number picks one and puts its own answers (see, accept, stall when the game gives it, reject). `offers <#>` does the same outside the session.
 - A number answers. So does typing the command (`offers 1 reject`) or a sentence.
+- `offers <#>` is the number as last shown (by `offers` or the stop's table), kept while other offers are answered.
 - A sentence is held to the stop's answers first, in Turkish or English:
   - its place in the list: `ikincisi`, `the last one`, `5'i beklet`;
   - what to do: `kabul et`, `reddet`, `beklet`, `teklife bak`, `maçı izle`, `direkt sonuç`, `devam`;
@@ -380,10 +381,11 @@ fm opponent          # the next opponent: form, formation, key players, news
 `match --play` at a terminal draws a live panel: score, clock, radar, last events.
 Scripts and MCP get plain lines.
 
-- Keys: `s` sub, `h` shout, `t` tactic, `v` view, `a` radar on/off, `r` radar style, `+`/`-` speed, `:` any command.
+- Keys: `p` pause / go on, `s` sub, `h` shout, `t` tactic, `d` the assistant's advice, `k` skip a replay, `v` view, `a` radar on/off, `r` radar style, `+`/`-` speed, `:` any command.
 - At an injury stop it names the player and asks who comes on.
 - The radar draws the ball and every player from the game's own simulation.
 - Seven styles: `pixel`, `iso`, `raycast`, `voxel` (24-bit colour), `braille`, `colour`, `ascii` (any terminal).
+- 24-bit colour: iTerm2, Ghostty, WezTerm, VS Code, Windows Terminal. macOS Terminal before macOS 26 has none: `r` goes through `braille`, `colour`, `ascii` there; a `pixel` kept from another terminal draws wrong, press `r`.
 - `auto` (default): `pixel` with 24-bit colour, else `braille`.
 - Too small a window: it says how much room it needs.
 - No live possession or shots in a match; `report` has them after.
@@ -441,6 +443,7 @@ fm players [--filter ...] [--view ...]
 fm offer "<player>" [fee] [--term "Label=value"] [--loan] [--dry]
 fm offer "<player>" --yes    # sends the offer on screen
 fm offers                    # offers for our players, and our own bids
+fm offers [<player>] reject --all --yes   # every waiting offer, or every one for that player
 fm offer "<player> <club>" <fee> --yes [--negotiate]   # their offer back with our terms
 fm propose "<player>" [fee] [--loan] [--yes]
 fm listing "<player>" [--loan] [--off] [--status] [--price 2.5M]   # on the transfer list (--loan: the loan list), or off it; --price sets the asking price

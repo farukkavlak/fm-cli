@@ -73,6 +73,23 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
 
 ## Open
 
+- Seen 7 Dec, playing over MCP (save `oyun-7-aralik`):
+  - [x] T237 Offer numbers: `offers` counts closed offers too (a refused contract is 1), the stop's table only answerable
+    ones; and every answer shifts the rest. "3 accept" can take another offer. Numbers the same in both, held by the offer
+  - [x] T238 Reject every offer, or every offer for one player, in one call (14 calls today)
+  - [x] T239 A starter by first name: "Ali" is no slot when only one Ali starts (two in the squad); `Ali Yeşilyurt` works
+  - [ ] T240 After the captain's talk the message stays open, the game waits for another answer; the tool said it closes
+    - [x] No longer promised; at a talk's end a message still waiting is said (by the game's own blocking mark)
+    - [ ] Seen live (needs an unhappy player's talk handed to the captain)
+  - [ ] T241 `next` lists a retirement or a loan ending (three starters gone) as one more read line: say what touches the eleven
+  - [x] T242 Docs: which terminals have 24-bit colour (iTerm2, Ghostty, VS Code, WezTerm; Apple Terminal before macOS 26
+    not), in README and MANUAL; the live keys `p`, `k`, `d` in MANUAL; opencode v2 config (`mcp.servers`) next to Claude's
+  - [ ] T243 A saved `pixel` radar in a terminal without 24-bit colour draws garbage: say so and name the styles that work
+  - [ ] T244 MCP play has no live view: a read-only `fm watch` in a second terminal (match panel, else date and what waits).
+    MCP stays one way to play beside the terminal, not the main one (Faruk, 7 Dec)
+  - [ ] T245 macOS 27 ships its own `fm` (Apple's Foundation Models CLI): ours may lose to it on PATH. Install checks
+    which `fm` comes first and says so; maybe a second name. Faruk decides
+
 - [ ] T216 Transfers by talking: what is left
   - [ ] Attributes are read by the game's own names (a player's card, by number): "hızlı bir santrfor" is Pace ≥ 15.
     Words that are not the game's name are not read: EN "fast", "quick" (the game says Pace); TR "kafa topu" (Kafa Vuruşu)
@@ -106,7 +123,6 @@ Playing by sentence (`fm <sentence>`) and the assistant. The one list of open wo
 
 ## Before the release
 
-- [ ] T226 Windows: everything since v0.9.5 (`ask`, `plan`, memory, stops, talking play), TR + EN
 - [x] T228 README and `docs/MANUAL.md` tell the talking play as it is (Playing by talking); a session and a counter-offer image
   - [ ] An offered command's line says the game's data names in a Turkish game ("Tackling takım talimatını Get Stuck In
     yapar"), while what it ran says the game's words ("Top Kapma: Standart → Topa Dal")

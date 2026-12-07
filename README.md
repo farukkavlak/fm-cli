@@ -64,6 +64,8 @@ More in the [illustrated manual](docs/MANUAL.md).
 
 - macOS on Apple Silicon, or Windows x64; Football Manager 27 from Steam.
 - Development: .NET SDK 10. The packaged `fm` needs nothing else.
+- The live match radar draws best with 24-bit colour: iTerm2, Ghostty, WezTerm, VS Code, Windows Terminal.
+  macOS Terminal before macOS 26 has 256 colours: three radar styles (`braille`, `colour`, `ascii`), no `pixel`, `iso`, `raycast`, `voxel`.
 
 ## Install
 
@@ -127,7 +129,7 @@ fm stop           # close the game (asks to save first: --save / --no-save)
 fm help           # the command groups; fm help squad: one group; fm help --all: every command
 ```
 
-During a match: `s` sub, `h` shout, `t` tactic, `v` view, `a` radar, `r` radar style, `+/-` speed, `:` any command.
+During a match: `p` pause, `s` sub, `h` shout, `t` tactic, `d` assistant's advice, `k` skip a replay, `v` view, `a` radar, `r` radar style, `+/-` speed, `:` any command.
 Scripts: `--json` on reads, `--dry` on writes, `--yes` where a command would ask.
 
 ## MCP (AI clients)
@@ -138,11 +140,20 @@ Scripts: `--json` on reads, `--dry` on writes, `--yes` where a command would ask
 claude mcp add fm -- ~/.local/bin/fm mcp          # Claude Code
 ```
 
-Other clients:
+Claude Desktop and most clients:
 
 ```json
 { "mcpServers": { "fm": { "command": "/Users/<you>/.local/bin/fm", "args": ["mcp"] } } }
 ```
+
+opencode (`~/.config/opencode/opencode.json`; check with `opencode mcp list`):
+
+```json
+{ "mcp": { "servers": { "fm": { "type": "local", "command": ["/Users/<you>/.local/bin/fm", "mcp"] } } } }
+```
+
+- Pick a large model (Sonnet, Opus or alike): there are about 150 tools.
+- MCP gives text, not the live panel: to watch a match, run `fm match --play` in a terminal beside the chat.
 
 ## Layout
 
