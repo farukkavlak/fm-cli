@@ -588,14 +588,15 @@ internal static partial class Program
 					List<WaitingOffer> waiting = [];
 					try { waiting = await WaitingOffers(); }
 					catch (FmError) { }
-					// Each answer goes by the offer's place in the game's own list, read again when it runs.
-					// One answer an offer: choosing it puts that offer's own answers (see, accept, stall, reject).
-					var chosen = waiting.Select((o, i) => (o, n: (i + 1).ToString())).Where(x => x.o.Incoming && x.o.CanAccept).ToList();
-					var answers = chosen.Select(x => ($"{x.o.Club} → {x.o.Player} · {x.o.Fee}", new[] { "offers", x.n })).ToArray();
+					// Each answer goes by the offer's id. One answer an offer: choosing it puts that offer's own answers
+					// (see, accept, stall, reject). The table's numbers are kept, so "offers 3" is its third row.
+					var chosen = waiting.Where(o => o.Incoming && o.CanAccept).ToList();
+					var answers = chosen.Select(o => ($"{o.Club} → {o.Player} · {o.Fee}", new[] { "offers", "id:" + o.Id })).ToArray();
 					if (answers.Length > 0)
 					{
 						Halt("offer", null, answers);
-						StopNow!.Table = ([L("CLUB"), L("PLAYER"), L("FEE"), L("TERMS")], chosen.Select(x => (string[])[x.o.Club, x.o.Player, x.o.Fee, x.o.Terms]).ToList());
+						StopNow!.Table = ([L("CLUB"), L("PLAYER"), L("FEE"), L("TERMS")], chosen.Select(o => (string[])[o.Club, o.Player, o.Fee, o.Terms]).ToList());
+						RememberOffers(chosen);
 					}
 					else if (!early) Halt("bid");
 					if (answers.Length > 0 || !early) output.WriteLine(waiting.Any(o => o.Incoming && o.CanAccept)
@@ -634,7 +635,7 @@ internal static partial class Program
 					}
 					if (SessionShowsStops) await HaltOnLines(lines, await OpenQuestion());
 					else Halt("talk", null, (L("go on with the conversation"), ["talk"]));
-					output.WriteLine(L("A conversation is open; the message closes when it is over. To go on: talk"));
+					output.WriteLine(L("A conversation opened. To go on: talk   (when it is over, the message may still want an answer; it is said then)"));
 					return;
 				}
 				var blocking = (await Bound("inbox", "PortalScreen")).EnumerateArray().Where(Blocking).ToList();

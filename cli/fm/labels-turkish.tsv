@@ -505,7 +505,7 @@ No offers pending.	Bekleyen teklif yok.
 FEE	BEDEL
 TERMS	ŞARTLAR
 \nAnswer: offers <# | player> view | accept | stall | reject   (view shows the offer as a card)	\nCevap: offers <# | oyuncu> view | accept | stall | reject   (view teklifi kart olarak gösterir)
-usage: offers   ·   offers <# | player> view | accept | stall | reject [--yes]	kullanım: offers   ·   offers <# | oyuncu> view | accept | stall | reject [--yes]
+usage: offers   ·   offers <# | player> view | accept | stall | reject [--yes]   ·   offers [<player>] reject --all --yes	kullanım: offers   ·   offers <# | oyuncu> view | accept | stall | reject [--yes]   ·   offers [<oyuncu>] reject --all --yes
 No offer pending for '{0}'.	'{0}' için bekleyen teklif yok.
 '{0}' matches {1} offers; choose by number: offers	'{0}' {1} teklife uyuyor; numarasıyla seç: offers
 {0}: the game does not give '{1}' as an answer to this offer (an offer with no negotiation, or one about to expire, cannot be stalled).	{0}: oyun bu teklife '{1}' cevabını vermiyor (pazarlıksız ya da süresi dolmak üzere olan teklif bekletilemez).
@@ -622,7 +622,7 @@ To answer: reply {0} {1} <option>	Cevaplamak için: reply {0} {1} <seçenek>
 (dry run) Would have answered '{0}{1}': {2}	(kuru) '{0}{1}' cevabı verilecekti: {2}
 Answered: {0} → {1}{2}	Cevaplandı: {0} → {1}{2}
 A guided tour opened; the message closes when the tour is over. To run it: tour	Tanıtım turu açıldı; mesaj tur bitince kapanır. Yürütmek için: tour
-A conversation opened; the message closes when the conversation is over. To go on: talk	Konuşma açıldı; mesaj konuşma bitince kapanır. Devam için: talk
+A conversation opened. To go on: talk   (when it is over, the message may still want an answer; it is said then)	Konuşma açıldı. Devam için: talk   (bitince mesaj yine cevap isteyebilir; o zaman söylenir)
 A club vision meeting opened; the message closes when the meeting is over. To go on: vision	Kulüp vizyonu toplantısı açıldı; mesaj toplantı bitince kapanır. Devam için: vision
 The squad registration screen opened; the message closes when the list is sent. The list and the rules: register   (the assistant's choice: register --auto, then register --send)	Kadro kayıt ekranı açıldı; mesaj liste gönderilince kapanır. Liste ve kurallar: register   (yardımcının seçimi: register --auto, sonra register --send)
 The squad numbers screen opened; the message closes when the numbers are sent. To see them: numbers   (to leave it to the assistant: numbers --auto)	Forma numaraları ekranı açıldı; mesaj numaralar gönderilince kapanır. Görmek: numbers   (yardımcıya bırakmak: numbers --auto)
@@ -1980,7 +1980,6 @@ Colour must be on or off.	Renk on ya da off olmalı.
 The radar: on, off or a style (pixel, braille, colour, ascii, auto).	Radar: on, off ya da bir stil (pixel, braille, colour, ascii, auto).
 Radar {0}×{1}; here {2}×{3}. Bigger, r style, a hide.	Radar {0}×{1}; burada {2}×{3}. Büyüt, r stil, a kapat.
 Radar preview ({0}), a frame from a real match:	Radar önizlemesi ({0}), gerçek bir maçtan bir kare:
-A conversation is open; the message closes when it is over. To go on: talk	Bir konuşma açık; konuşma bitince mesaj kapanır. Devam için: talk
 3D styles need 24-bit colour (Ghostty, iTerm2, VS Code); r for another.	3B stiller 24 bit renk ister (Ghostty, iTerm2, VS Code); r ile başka stil.
 Apply it?	Uygulansın mı?
 Leave it	Şimdilik bırak
@@ -2823,7 +2822,7 @@ with a player given (one of ours) it opens a new contract negotiation	oyuncu ver
 --wage <amount>  wage, in the game's wage period;  --next: confirm the promises, go on to the terms	--wage <tutar>  maaş, oyunun maaş döneminde;  --next: sözleri onayla, şartlara geç
 --sign --yes  put the terms to the agent / sign;  --cancel: cancel the negotiation	--sign --yes  şartları menajere sun / imzala;  --cancel: görüşmeyi iptal et
 contract <player> --agent  ask their agent whether they are open to a renewal (then with talk)	contract <oyuncu> --agent  menajerine yenilemeye açık mı diye sor (sonra talk ile)
-offers          offers for our players awaiting an answer;  offers <# | player> view | accept | stall | reject	offers          oyuncularımıza gelen, cevap bekleyen teklifler;  offers <# | oyuncu> view | accept | stall | reject
+offers          offers for our players awaiting an answer;  offers <# | player> view | accept | stall | reject;  offers [<player>] reject --all	offers          oyuncularımıza gelen, cevap bekleyen teklifler;  offers <# | oyuncu> view | accept | stall | reject;  offers [<oyuncu>] reject --all
 propose <player> [fee] [--loan] [--yes]  offer the player to clubs (a sale or a loan)	propose <oyuncu> [bedel] [--loan] [--yes]  oyuncuyu kulüplere öner (satış ya da kiralık)
 release <player> [--free | --mutual] [--yes]  release on a free (shows the compensation) or a mutual termination	release <oyuncu> [--free | --mutual] [--yes]  bedelsiz bırak (tazminatı gösterir) ya da karşılıklı fesih
 training [player]  individual training: position/role, out-of-possession role, focus;  --focus / --position "A>B" / --role;  --control player|month|all takes it over from the assistant	training [oyuncu]  bireysel antrenman: mevki/rol, topsuz rol, odak;  --focus / --position "A>B" / --role;  --control player|month|all yardımcıdan devralır
@@ -3671,3 +3670,12 @@ Which session? After --slot, 1, 2 or 3 (in the day's order).	Hangi seans? --slot
 {0}, the day before the match, has more than one match preparation session. Which one changes?	Maçtan önceki günde ({0}) birden çok maç hazırlığı seansı var. Hangisi değişsin?
 {0}, the day before the match, has no match preparation session. Which one changes?	Maçtan önceki günde ({0}) maç hazırlığı seansı yok. Hangisi değişsin?
 Puts {focus} on the day before the match	{focus} seansını maçtan önceki güne koyar
+That offer is no longer waiting. For the current ones: offers	O teklif artık beklemiyor. Bekleyenler için: offers
+Offer {0} as last shown is no longer waiting (answered or withdrawn). For the current ones: offers	Son gösterilen listedeki {0} numaralı teklif artık beklemiyor (cevaplandı ya da geri çekildi). Bekleyenler için: offers
+No offer {0}. For the current ones: offers	{0} numaralı teklif yok. Bekleyenler için: offers
+--all answers with reject or stall: offers [<player>] reject --all --yes	--all yalnızca reject ya da stall ile: offers [<oyuncu>] reject --all --yes
+'{0}' names more than one player: {1}	'{0}' birden fazla oyuncuya uyuyor: {1}
+{0} offers would be rejected; the game sends each at once. To send them: add --yes	{0} teklif reddedilecekti; oyun her birini hemen gönderir. Göndermek için: --yes ekle
+Reject these {0} offers?	Bu {0} teklif reddedilsin mi?
+{0} of {1} were not answered.	{1} tekliften {0} tanesi cevaplanamadı.
+The game still waits on a message: {0}. To answer it: reply "{1}"	Oyun hâlâ bir mesajı bekliyor: {0}. Cevaplamak için: reply "{1}"

@@ -53,8 +53,10 @@ internal static partial class Program
 			return settled;
 		}, seconds: 8, every: 0.4);
 
-		if (words.Count == 0)
+		var all = args.Contains("--all");
+		if (words.Count == 0 && !all)
 		{
+			RememberOffers(offers);
 			if (json)
 			{
 				Console.WriteLine(JsonOut.Of(offers.Select((o, i) => new { No = i + 1, o.Player, o.Club, o.Kind, o.Incoming, o.Status, o.Fee, o.Terms, o.CanAccept, o.CanStall, o.CanReject })));
@@ -75,13 +77,42 @@ internal static partial class Program
 		var verbed = Fold(words[^1]) is "view" or "accept" or "stall" or "reject" or "goster" or "kabul" or "beklet" or "reddet";
 		var verb = !verbed ? "" : Fold(words[^1]) switch { "goster" => "view", "kabul" => "accept", "beklet" => "stall", "reddet" => "reject", var v => v };
 		var wanted = string.Join(" ", verbed ? words.Take(words.Count - 1) : words);
+		if (all) return await AnswerAll(offers, wanted, verb, args.Contains("--yes"));
 		if (wanted.Length == 0)
 		{
-			Ui.Hint(L("usage: offers   ·   offers <# | player> view | accept | stall | reject [--yes]"), Console.Error);
+			Ui.Hint(L("usage: offers   ·   offers <# | player> view | accept | stall | reject [--yes]   ·   offers [<player>] reject --all --yes"), Console.Error);
 			return 64;
 		}
 		WaitingOffer offer;
-		if (int.TryParse(wanted, out var number) && number >= 1 && number <= offers.Count) offer = offers[number - 1];
+		if (wanted.StartsWith("id:", StringComparison.Ordinal))
+		{
+			if (offers.FirstOrDefault(o => o.Id == wanted[3..]) is not { } byId)
+			{
+				Console.Error.WriteLine(L("That offer is no longer waiting. For the current ones: offers"));
+				return 1;
+			}
+			offer = byId;
+		}
+		else if (int.TryParse(wanted, out var number))
+		{
+			// The number as it was last shown (by `offers` or the offer stop), found again by the offer's id:
+			// answering one offer reorders the rest, and the stop counts only the open ones.
+			if (RememberedOffer(number) is { } kept)
+			{
+				if (offers.FirstOrDefault(o => o.Id == kept) is not { } shown)
+				{
+					Console.Error.WriteLine(L($"Offer {number} as last shown is no longer waiting (answered or withdrawn). For the current ones: offers"));
+					return 1;
+				}
+				offer = shown;
+			}
+			else if (number >= 1 && number <= offers.Count) offer = offers[number - 1];
+			else
+			{
+				Console.Error.WriteLine(L($"No offer {number}. For the current ones: offers"));
+				return 1;
+			}
+		}
 		else
 		{
 			var hits = Matching(offers, o => $"{o.Player} {o.Club}", wanted);
@@ -101,7 +132,7 @@ internal static partial class Program
 		}
 
 		var what = $"{offer.Club} → {offer.Player} ({offer.Fee})";
-		var place = (offers.IndexOf(offer) + 1).ToString();
+		var place = "id:" + offer.Id;
 		if (verb == "")
 		{
 			if (!offer.Incoming)
@@ -163,6 +194,12 @@ internal static partial class Program
 			if (!Ui.Yes($"{what}: {(verb == "accept" ? L("accept it?") : L("reject it?"))}")) return 0;
 		}
 
+		return await Send(offer, verb, what);
+	}
+
+	/// <summary>Sends one answer to an incoming offer by its row's button, and reads it back from the offer's record.</summary>
+	private static async Task<int> Send(WaitingOffer offer, string verb, string what)
+	{
 		// Each row's answers send their own event; the row is the offer's record.
 		var sends = verb switch
 		{
@@ -191,6 +228,83 @@ internal static partial class Program
 		var now = after.FirstOrDefault(o => o.Id == offer.Id);
 		Console.WriteLine($"{what}: {(verb == "accept" ? L("accepted") : verb == "stall" ? L("stalled") : L("rejected"))}{(now != null ? L($" — status: {now.Status}") : "")}{(now != null && now.Fee != offer.Fee && now.Fee.Length > 0 ? $" · {now.Fee}" : "")}");
 		return 0;
+	}
+
+	/// <summary>
+	/// `offers [<player>] reject --all`: every open offer made to us, or every one for that player, answered the same way,
+	/// one after another, each found by its id and read back. Accept is one offer at a time.
+	/// </summary>
+	private static async Task<int> AnswerAll(List<WaitingOffer> offers, string wanted, string verb, bool yes)
+	{
+		if (verb is not ("reject" or "stall"))
+		{
+			Console.Error.WriteLine(L("--all answers with reject or stall: offers [<player>] reject --all --yes"));
+			return 64;
+		}
+		// Only offers still waiting for an answer (the game still lets them be accepted): one already accepted
+		// can be cancelled too, which --all must never do.
+		var open = offers.Where(o => o.Incoming && o.CanAccept && (verb == "stall" ? o.CanStall : o.CanReject)).ToList();
+		if (wanted.Length > 0)
+		{
+			var hits = Matching(open, o => o.Player, wanted);
+			if (hits.Count == 0)
+			{
+				var typedNames = new Nl.Text(wanted).Words;
+				var fits = open.Select(o => (Offer: o, Fit: Nl.NameFit.Score(typedNames, o.Player))).Where(f => f.Fit > 0).ToList();
+				hits = [.. fits.Where(f => f.Fit == fits.Max(x => x.Fit)).Select(f => f.Offer)];
+			}
+			if (hits.Select(o => o.PersonId).Distinct().Count() > 1)
+			{
+				Console.Error.WriteLine(L($"'{wanted}' names more than one player: {string.Join(", ", hits.Select(o => o.Player).Distinct())}"));
+				return 1;
+			}
+			open = hits;
+		}
+		if (open.Count == 0)
+		{
+			Console.WriteLine(wanted.Length > 0 ? L($"No offer pending for '{wanted}'.") : L("No offers pending."));
+			return 0;
+		}
+		if (verb == "reject" && !yes)
+		{
+			foreach (var o in open) Console.WriteLine($"  {o.Club} → {o.Player} ({o.Fee})");
+			if (!Ui.Interactive)
+			{
+				Console.WriteLine(L($"{open.Count} offers would be rejected; the game sends each at once. To send them: add --yes"));
+				return 0;
+			}
+			if (!Ui.Yes(L($"Reject these {open.Count} offers?"))) return 0;
+		}
+		var failed = 0;
+		foreach (var o in open)
+			if (await Send(o, verb, $"{o.Club} → {o.Player} ({o.Fee})") != 0) failed++;
+		if (failed > 0) Console.Error.WriteLine(L($"{failed} of {open.Count} were not answered."));
+		return failed > 0 ? 1 : 0;
+	}
+
+	/// <summary>
+	/// Where the offer numbers last shown are kept, by each offer's id: "offers 3" is the third as it was shown,
+	/// by `offers` or by the offer stop's table, not as the list stands after other answers.
+	/// </summary>
+	private static string OfferNumbersFile => CacheFile("offer-numbers.json");
+
+	private static void RememberOffers(IEnumerable<WaitingOffer> shown)
+	{
+		try { File.WriteAllText(OfferNumbersFile, JsonSerializer.Serialize(shown.Select(o => o.Id).ToList())); }
+		catch (IOException) { }
+		catch (UnauthorizedAccessException) { }
+	}
+
+	private static string? RememberedOffer(int number)
+	{
+		try
+		{
+			if (!File.Exists(OfferNumbersFile) || DateTime.UtcNow - File.GetLastWriteTimeUtc(OfferNumbersFile) > TimeSpan.FromHours(12)) return null;
+			var ids = JsonSerializer.Deserialize<List<string>>(File.ReadAllText(OfferNumbersFile));
+			return ids != null && number >= 1 && number <= ids.Count ? ids[number - 1] : null;
+		}
+		catch (IOException) { return null; }
+		catch (JsonException) { return null; }
 	}
 
 	/// <summary>What is said on the conversation panel now.</summary>

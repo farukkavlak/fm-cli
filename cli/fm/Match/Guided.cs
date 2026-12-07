@@ -455,6 +455,7 @@ internal static partial class Program
 			{
 				LastMood = [];
 				Console.WriteLine(L("The conversation is over."));
+				await SayStillWaiting();
 				return 0;
 			}
 			return null;

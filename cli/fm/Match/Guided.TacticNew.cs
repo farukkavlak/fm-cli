@@ -537,6 +537,14 @@ internal static partial class Program
 		string Shown(T item) => Fold(GameWords.Of(name(item)));
 		var holding = all.Where(i => Fold(name(i)).Contains(wanted, StringComparison.Ordinal)
 		                          || Shown(i).Contains(wanted, StringComparison.Ordinal)).ToList();
+		static string[] WordsOf(string text) => text.Split(' ', '-', '\'', '(', ')');
+		// Several hold it: those where it starts a word go first ("ali" is Ali Yeşilyurt, not Salifou).
+		if (holding.Count > 1)
+		{
+			var started = holding.Where(i => WordsOf(Fold(name(i))).Any(x => x.StartsWith(wanted, StringComparison.Ordinal))
+			                                 || WordsOf(Shown(i)).Any(x => x.StartsWith(wanted, StringComparison.Ordinal))).ToList();
+			if (started.Count > 0) return started;
+		}
 		if (holding.Count > 0 || wanted.Length < 4) return holding;
 
 		// Several words, each the start of a word of the name, in any order and with others between:
@@ -544,7 +552,6 @@ internal static partial class Program
 		var typedWords = wanted.Split(' ', StringSplitOptions.RemoveEmptyEntries);
 		if (typedWords.Length > 1)
 		{
-			static string[] WordsOf(string text) => text.Split(' ', '-', '\'', '(', ')');
 			var worded = all.Where(i => typedWords.All(w => WordsOf(Fold(name(i))).Any(x => x.StartsWith(w, StringComparison.Ordinal))
 			                                             || WordsOf(Shown(i)).Any(x => x.StartsWith(w, StringComparison.Ordinal)))).ToList();
 			if (worded.Count > 0) return worded;

@@ -405,7 +405,7 @@ internal static partial class Program
 			Console.WriteLine(L("Contract talks opened; the message closes when they are over. The terms: contract   (to accept them: contract --sign --yes)"));
 		// in a session the conversation it opened is the next stop, its lines numbered
 		else if (talking && SessionShowsStops) return await TalkTo(false, []);
-		else if (talking) Console.WriteLine(L("A conversation opened; the message closes when the conversation is over. To go on: talk"));
+		else if (talking) Console.WriteLine(L("A conversation opened. To go on: talk   (when it is over, the message may still want an answer; it is said then)"));
 		else if (!settled && await VisionControls() != null) Console.WriteLine(L("A club vision meeting opened; the message closes when the meeting is over. To go on: vision"));
 		// in a session the list waits as a stop: sent as it stands or left to the assistant; a change to it leaves it waiting
 		else if (!settled && SessionShowsStops && await RegistrationOnScreen())
@@ -544,6 +544,25 @@ internal static partial class Program
 				// layout; they say and do the same, so one of each is listed.
 				.GroupBy(c => Field(c, "Label")).Select(g => g.First())
 				.ToList();
+	}
+
+	/// <summary>
+	/// After a conversation a message opened, the message can still wait for an answer: the captain asked to talk
+	/// to an unhappy player leaves the player's message with its other answers (7 Dec). Said by the game's own
+	/// mark on the message (it blocks Continue), never assumed closed.
+	/// </summary>
+	private static async Task SayStillWaiting()
+	{
+		try
+		{
+			if (Field(await Fm.GetJson("state"), "State") != "NeedAction") return;
+			foreach (var waiting in (await Bound("inbox", "PortalScreen")).EnumerateArray().Where(Blocking))
+			{
+				var title = GameWords.Of(Field(waiting, "NewsTitleString"));
+				Console.WriteLine(L($"The game still waits on a message: {title}. To answer it: reply \"{title}\""));
+			}
+		}
+		catch (FmError) { }
 	}
 }
 

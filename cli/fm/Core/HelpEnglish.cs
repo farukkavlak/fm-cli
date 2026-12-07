@@ -114,7 +114,7 @@ internal static partial class Program
 			    --wage <amount>  wage, in the game's wage period;  --next: confirm the promises, go on to the terms
 			    --sign --yes  put the terms to the agent / sign;  --cancel: cancel the negotiation
 			  contract <player> --agent  ask their agent whether they are open to a renewal (then with talk)
-			  offers          offers for our players awaiting an answer;  offers <# | player> view | accept | stall | reject
+			  offers          offers for our players awaiting an answer;  offers <# | player> view | accept | stall | reject;  offers [<player>] reject --all
 			  propose <player> [fee] [--loan] [--yes]  offer the player to clubs (a sale or a loan)
 			  listing <player> [--loan] [--off] [--status] [--price <amount>]  put the player on the transfer list (--loan: the loan list, --price: asking price, --off: take him off it)
 			  release <player> [--free | --mutual] [--yes]  release on a free (shows the compensation) or a mutual termination
