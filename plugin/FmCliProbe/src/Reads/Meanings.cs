@@ -70,7 +70,7 @@ internal static class Meanings
 
 	private static string T(SI.Translation.TranslationID id)
 	{
-		try { return Text.Shown(id.TranslatedString ?? ""); } catch { return ""; }
+		try { return Text.Shown(id.GetTranslatedString() ?? ""); } catch { return ""; }
 	}
 
 	/// <summary>The first text and every one of the list, one sentence each, without repeats.</summary>

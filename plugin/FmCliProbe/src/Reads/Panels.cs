@@ -48,7 +48,7 @@ internal static class Panels
 		try
 		{
 			var title = panel.Title;
-			return title.IsValid ? Text.Clean(title.TranslatedString) ?? "" : "";
+			return title.IsValid ? Text.Clean(title.GetTranslatedString()) ?? "" : "";
 		}
 		catch { return ""; }
 	}

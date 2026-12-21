@@ -103,7 +103,9 @@ internal static partial class Program
 		if (!Listed())
 		{
 			await LeavePreferences();
-			Console.Error.WriteLine(L("The settings page opened but its list did not fill in; try again."));
+			// Which ones are named: after a game update one can be gone, and "try again" then never helps.
+			var missing = string.Join(", ", Settings.Where(s => Locate(s, form) == null).Select(s => s.Pref));
+			Console.Error.WriteLine(L($"The settings page opened but its list did not fill in; try again. Not found: {missing}"));
 			return null;
 		}
 		// Read once more, settled, with what tells apart the controls their keys do not (too heavy to poll).

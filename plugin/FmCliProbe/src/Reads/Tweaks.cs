@@ -100,7 +100,7 @@ internal static class Tweaks
 		{
 			if (entry == null) continue;
 			string name;
-			try { name = Text.Shown(entry.NameTranslationID.TranslatedString ?? ""); } catch { continue; }
+			try { name = Text.Shown(entry.NameTranslationID.GetTranslatedString() ?? ""); } catch { continue; }
 			if (name.Length > 0) rows.Add($"{Quote(entry.TweakID.ToString())}: {Quote(name)}");
 		}
 		return $"{{{string.Join(", ", rows)}}}\n";
@@ -138,7 +138,7 @@ internal static class Tweaks
 		var rows = team.Select(entry =>
 		{
 			string name;
-			try { name = Text.Shown(entry.NameTranslationID.TranslatedString ?? ""); } catch { name = ""; }
+			try { name = Text.Shown(entry.NameTranslationID.GetTranslatedString() ?? ""); } catch { name = ""; }
 			var conflicts = new List<string>();
 			try
 			{
@@ -224,7 +224,7 @@ internal static class Tweaks
 		var rows = options.Select(entry =>
 		{
 			string name;
-			try { name = Text.Shown(entry.NameTranslationID.TranslatedString ?? ""); } catch { name = ""; }
+			try { name = Text.Shown(entry.NameTranslationID.GetTranslatedString() ?? ""); } catch { name = ""; }
 			return $"{{\"Id\": {Quote(entry.TweakID.ToString())}, \"Number\": \"{(int)entry.TweakID}\", \"Name\": {Quote(name)}}}";
 		});
 		var players = Players().Select(p => $"{{\"Id\": {Quote(p.Id)}, \"Name\": {Quote(p.Name)}, \"Index\": {Quote(p.Index)}, \"Row\": {Quote(p.Row)}}}");
@@ -299,7 +299,7 @@ internal static class Tweaks
 					else if (f.Name == "savedmentality") mentality = f.Value;
 				}
 			string name;
-			try { name = Text.Shown(entry.NameTranslationID.TranslatedString ?? ""); } catch { name = ""; }
+			try { name = Text.Shown(entry.NameTranslationID.GetTranslatedString() ?? ""); } catch { name = ""; }
 			string disabled;
 			try
 			{

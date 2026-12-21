@@ -46,7 +46,7 @@ internal static partial class Program
 		new(L("long distance"), L("Region and units"), "long_distance_scale", SettingKind.Dropdown),
 		new(L("continue flow"), L("Processing"), "continue_flow_preset", SettingKind.Dropdown,
 			Hint: L("how often Continue stops to show you things")),
-		new(L("match scheduling"), L("Processing"), "match_scheduling_mode", SettingKind.Dropdown,
+		new(L("match scheduling"), L("Processing"), "offline_match_scheduling_mode", SettingKind.Dropdown,
 			Hint: L("whether matches are moved for broadcasting")),
 		new(L("unread messages"), L("Processing"), "continue_button_cycle_messages", SettingKind.Dropdown,
 			Hint: L("whether Continue waits until every message is read")),

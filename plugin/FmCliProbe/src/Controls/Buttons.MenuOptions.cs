@@ -28,7 +28,7 @@ internal static partial class Buttons
 					try { type = context.GetIl2CppType().FullName; } catch { continue; }
 					if (!type.EndsWith("FMMenuOptionQuantiseAndMapEventContext", StringComparison.Ordinal)) continue;
 
-					var typed = context.TryCast<FMMenuOptionQuantiseAndMapEventContext>();
+					var typed = context.TryCast<FM.UI.FMMenuOptionQuantiseAndMapEventContext>();
 					var optionColumn = typed?.m_menuOptionIDColumn;
 					var panelColumn = typed?.m_panelIDColumn;
 					// The list loads its table the first time it is used; until then it is loaded here.
@@ -82,7 +82,7 @@ internal static partial class Buttons
 				var contexts = list.Events;
 				for (var i = 0; i < contexts.Length; i++)
 				{
-					var typed = contexts[i]?.TryCast<FMMenuOptionQuantiseAndMapEventContext>();
+					var typed = contexts[i]?.TryCast<FM.UI.FMMenuOptionQuantiseAndMapEventContext>();
 					if (typed == null) continue;
 					var table = typed.m_loadedDataCollection ?? Loaded(typed.m_dataCollection?.AssetGUID);
 					if (table == null) return "error: the menu's table could not be loaded";

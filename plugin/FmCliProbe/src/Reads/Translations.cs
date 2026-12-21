@@ -116,7 +116,7 @@ internal static class Translations
 		try
 		{
 			var key = new SI.Translation.TranslationID { GameID = id };
-			var translated = key.TranslatedString ?? "";
+			var translated = key.GetTranslatedString() ?? "";
 			if (quiet && translated.Length == 0) return null;
 			string source;
 			try { source = key.Text ?? ""; } catch (System.Exception e) { source = $"<{e.GetType().Name}>"; }

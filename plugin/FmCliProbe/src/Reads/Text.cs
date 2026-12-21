@@ -36,7 +36,7 @@ internal static class Text
 		try
 		{
 			if (value.DataType?.Name == "TranslationID" && value.As<SI.Translation.TranslationID>() is var tid && Localisation.EnglishOf(tid.GameID) is { } english)
-				return Localisation.Seeing(english, Shown(tid.TranslatedString));
+				return Localisation.Seeing(english, Shown(tid.GetTranslatedString()));
 		}
 		catch { }
 		// A number is not a word: taken back through the table, a German game's "6" is the text some
@@ -87,7 +87,7 @@ internal static class Text
 		try
 		{
 			return value.DataType?.Name == "TranslationID" && value.As<SI.Translation.TranslationID>() is var tid
-				? Shown(tid.TranslatedString)
+				? Shown(tid.GetTranslatedString())
 				: Shown(value.AsString());
 		}
 		catch { return ""; }
@@ -222,7 +222,7 @@ internal static class Localisation
 		{
 			try
 			{
-				if (Text.Shown(new SI.Translation.TranslationID { GameID = id }.TranslatedString) == shown && EnglishOf(id) is { } english)
+				if (Text.Shown(new SI.Translation.TranslationID { GameID = id }.GetTranslatedString()) == shown && EnglishOf(id) is { } english)
 					return Saw(english, shown, byNumber: true);
 			}
 			catch { }
@@ -277,7 +277,7 @@ internal static class Localisation
 				byId[id] = english;
 				englishTexts.Add(english);
 				string shown;
-				try { shown = new SI.Translation.TranslationID { GameID = id }.TranslatedString; } catch { continue; }
+				try { shown = new SI.Translation.TranslationID { GameID = id }.GetTranslatedString(); } catch { continue; }
 				if (string.IsNullOrEmpty(shown)) continue;
 				shown = System.Text.RegularExpressions.Regex.Replace(Clean(shown), "<[^<>]+>", "").Trim();
 				if (shown.Length == 0) continue;
