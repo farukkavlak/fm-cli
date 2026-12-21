@@ -645,3 +645,36 @@ steps = [
   ], left = "any", seconds = 120 },
   { read = "tactic pi Hrelja", path = "Instructions.?Id=13.0.Value", is = "Standard" },
 ]
+
+[[test]]
+task = "T246"
+name = "a person by name or id: marks in a name, ours first, the game's id (issue #2)"
+at = "calm"
+fresh = true
+repeat = 2
+steps = [
+  { read = "actions '#2000255070'", path = "Name", is = "Emir Dadük", note = "ours by id alone" },
+  { read = "actions --uid 2000255070", path = "Name", is = "Emir Dadük" },
+  { read = "actions 'Dadük #2000255070'", path = "Name", is = "Emir Dadük" },
+  { read = "player --uid 2000255070", path = "Player.Name", is = "Emir Dadük" },
+  { run = "actions 'Kalafat #2000255070' --json", rc = "fail", note = "the id is another's: refused" },
+  { run = "actions '#123' --json", rc = "fail", note = "no one of ours has it" },
+  { run = "actions --uid --json", rc = "fail" },
+  { run = "actions Özdemir --json", rc = "fail", note = "two of ours and a staff member: asked, not guessed" },
+  { read = "actions 'Luca Williams-Barnett'", path = "Name", is = "Luca Williams-Barnett" },
+  { read = "actions Williams-Barnett", path = "Name", is = "Luca Williams-Barnett" },
+  { read = "actions 'Williams Barnett'", path = "Name", is = "Luca Williams-Barnett" },
+  { read = "actions \"Jun'ai Byfield\"", path = "Name", is = "Jun'ai Byfield" },
+  { read = "actions 'Junai Byfield'", path = "Name", is = "Jun'ai Byfield" },
+  { read = "actions 'Jun ai Byfield'", path = "Name", is = "Jun'ai Byfield" },
+  { read = "actions 'Byfield #2000485995'", path = "Name", is = "Jun'ai Byfield", note = "another club's, by name and id" },
+  { run = "actions 'Byfield #2000485992' --json", rc = "fail", note = "Williams-Barnett's id: no Byfield has it" },
+  { run = "actions '#2000485995' --json", rc = "fail", note = "not ours: the name is asked for" },
+  { run = "actions Byfield --json", rc = "fail", note = "a coach and a player of the name: asked" },
+  { run = "actions 'zzq ai Byfield' --json", rc = "fail" },
+  { read = "actions 'Serbay Özdemir'", path = "Name", is = "Serbay Özdemir", note = "staff as before" },
+  { read = "actions 'Adana 01 FK'", path = "Name", is = "Adana 01 FK", note = "a club as before" },
+  { read = "player Dadük --actions", path = "Name", is = "Emir Dadük" },
+  { run = "actions --uid 2000255070 'Keep History After Retirement'", note = "an option carried out by id" },
+  { run = "actions --uid 2000255070 'Keep History After Retirement'", note = "and back again" },
+]

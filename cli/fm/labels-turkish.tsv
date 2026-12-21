@@ -14,7 +14,7 @@ Nothing can be done for {0}.	{0} için yapılabilecek bir şey yok.
 No '{0}' in the menu.	Menüde '{0}' yok.
 \nTo answer: dialog <{0}>	\nCevaplamak için: dialog <{0}>
 {0}: {1} — done.	{0}: {1} — yapıldı.
-usage: actions <person|club> ["<option>"]   (the game's right-click menu for that person or club; an option given is carried out)	kullanım: actions <kişi|kulüp> ["<seçenek>"]   (oyunun o kişi ya da kulüp için sağ tık menüsü; seçenek yazılırsa yapılır)
+usage: actions <person|club|--uid id> ["<option>"]   (the game's right-click menu for that person or club; an option given is carried out)	kullanım: actions <kişi|kulüp|--uid numara> ["<seçenek>"]   (oyunun o kişi ya da kulüp için sağ tık menüsü; seçenek yazılırsa yapılır)
 {0}: what shall we do?	{0}: ne yapalım?
 Nothing	Hiçbir şey
 Back	Geri
@@ -685,7 +685,7 @@ No player called '{0}' in the squad or in search.	'{0}' adında bir oyuncu kadro
 '{0}' matches {1} players in search; type a bit more of the name, or add the id:	'{0}' aramada {1} oyuncuya uyuyor; adı biraz daha yaz ya da kimliği ekle:
 The player page did not open for {0}.	{0} için oyuncu sayfası açılmadı.
 Another {0}'s page opened, not the one in the squad.	Kadrodaki değil, başka bir {0} sayfası açıldı.
-usage: player <name or part of a name> [--actions] [--career] [--matches] [--report]	kullanım: player <isim ya da ismin bir parçası> [--actions] [--career] [--matches] [--report]
+usage: player <name or part of a name | --uid id> [--actions] [--career] [--matches] [--report]	kullanım: player <isim ya da ismin bir parçası | --uid numara> [--actions] [--career] [--matches] [--report]
 Ability (latest readings): {0} /200	Yetenek (son ölçümler): {0} /200
 Potential (as the club sees it): {0}/200	Potansiyel (kulübün gözünden): {0}/200
 Injury: {0}	Sakatlık: {0}
@@ -2731,7 +2731,7 @@ squad           print the squad	squad           kadroyu yazdır
 --stats       season stats: apps, minutes, goals, assists, average rating, cards	--stats       sezon istatistikleri: maç, dakika, gol, asist, ortalama reyting, kart
 --views       list every view of the squad table	--views       kadro tablosunun tüm görünümlerini listele
 --view "<x>"  print that view's columns (Contract, Injuries, Playing Time…)	--view "<x>"  o görünümün sütunlarını yazdır (Sözleşme, Sakatlıklar, Oynama Süresi…)
-player <name>   player page: identity, contract, traits, attributes, position ratings, injury history (found by search if not ours)	player <ad>   oyuncu sayfası: kimlik, sözleşme, özellikler, nitelikler, mevki puanları, sakatlık geçmişi (bizden değilse aramayla bulunur)
+player <name|--uid id>   player page: identity, contract, traits, attributes, position ratings, injury history (found by search if not ours; "Name #id" for one of several)	player <ad|--uid numara>   oyuncu sayfası: kimlik, sözleşme, özellikler, nitelikler, mevki puanları, sakatlık geçmişi (bizden değilse aramayla bulunur; aynı adlı birkaç kişiden biri için "Ad #numara")
 --actions     what can be done for the player: offer, shortlist, scout, agent…	--actions     oyuncu için yapılabilecekler: teklif, kısa liste, gözlem, menajer…
 --report      scout report: grade, ability / potential, interest, value, pros and cons, place in the squad	--report      gözlem raporu: not, yetenek / potansiyel, ilgi, değer, artılar ve eksiler, kadrodaki yeri
 --career      season by season: club, how they joined (fee / loan), apps, goals, rating	--career      sezon sezon: kulüp, nasıl geldiği (bonservis / kiralık), maç, gol, reyting
@@ -2863,7 +2863,7 @@ staff find [text] [--filter <filter>] [--view <view>] [--own | --no-own]   the s
 --role <job> / --free / --employed <Yes|No> / --reputation <x>   search by job, employment, reputation	--role <görev> / --free / --employed <Yes|No> / --reputation <x>   göreve, çalışma durumuna, üne göre ara
 staff hire <name> [--wage <amount>] [--sign --yes]   hire staff: opens the contract negotiation, carried on with `contract`	staff hire <ad> [--wage <tutar>] [--sign --yes]   personel al: sözleşme görüşmesini açar, `contract` ile sürer
 staff fire <name> [--mutual] [--yes]   part ways with staff: the game names the compensation, says "No" without --yes	staff fire <ad> [--mutual] [--yes]   personelle yolları ayır: oyun tazminatı söyler, --yes yoksa "Hayır" der
-actions <person|club> ["<option>"]   the game's right-click menu for that person or club (assign a scout, shortlist, send on a course, a team report…); an option given is carried out	actions <kişi|kulüp> ["<seçenek>"]   o kişi ya da kulübün sağ tık menüsü (gözlemci ata, kısa liste, kursa gönder, takım raporu…); seçenek verilirse uygulanır
+actions <person|club|--uid id> ["<option>"]   the game's right-click menu for that person or club (assign a scout, shortlist, send on a course, a team report…); an option given is carried out; a person can be "#id" or "Name #id" (UniqueId, as squad --json gives it)	actions <kişi|kulüp|--uid numara> ["<seçenek>"]   o kişi ya da kulübün sağ tık menüsü (gözlemci ata, kısa liste, kursa gönder, takım raporu…); seçenek verilirse uygulanır; kişi "#numara" ya da "Ad #numara" olabilir (UniqueId, squad --json'un verdiği)
 board           the board's and supporters' view: matches, squad, tactics, transfers, vision; what pleases them, their concerns; this season's expectations	board           yönetimin ve taraftarın görüşü: maçlar, kadro, taktik, transferler, vizyon; memnun oldukları, kaygıları; bu sezonun beklentileri
 request ["<request>" --yes]   what can be asked of the board; ask for one by name	request ["<istek>" --yes]   yönetimden istenebilecekler; adıyla birini iste
 doctor          what is wrong in the squad: injured, tired, low sharpness, ending contracts, thin positions, the board's concerns (--all: every name)	doctor          kadroda sorun ne: sakat, yorgun, keskinliği düşük, sözleşmesi biten, zayıf mevkiler, yönetimin kaygıları (--all: tüm isimler)
@@ -3679,3 +3679,10 @@ No offer {0}. For the current ones: offers	{0} numaralı teklif yok. Bekleyenler
 Reject these {0} offers?	Bu {0} teklif reddedilsin mi?
 {0} of {1} were not answered.	{1} tekliften {0} tanesi cevaplanamadı.
 The game still waits on a message: {0}. To answer it: reply "{1}"	Oyun hâlâ bir mesajı bekliyor: {0}. Cevaplamak için: reply "{1}"
+A staff member is not found by id yet; give the name.	Personel henüz numarayla bulunmuyor; adını yaz.
+No player of ours has the id {0}. For anyone else, give the name with it: "Name #{1}"	Bizde {0} numaralı oyuncu yok. Başkası için adıyla birlikte yaz: "Ad #{1}"
+The player with the id {0} is {1}, not '{2}'.	{0} numaralı oyuncu {1}, '{2}' değil.
+No one called '{0}' has the id {1}.	'{0}' adlı kimsenin numarası {1} değil.
+No player of ours has the id {0}. By id only our own players are found for now (first team and youth); for anyone else, give the name.	Bizde {0} numaralı oyuncu yok. Numarayla şimdilik yalnız kendi oyuncularımız bulunuyor (A takım ve gençler); başkası için adını yaz.
+--uid takes the player's id, as squad --json gives it (UniqueId): actions --uid 2000485995	--uid oyuncunun numarasını alır, squad --json'un verdiği gibi (UniqueId): actions --uid 2000485995
+--uid takes the player's id, as squad --json gives it (UniqueId): player --uid 2000485995	--uid oyuncunun numarasını alır, squad --json'un verdiği gibi (UniqueId): player --uid 2000485995

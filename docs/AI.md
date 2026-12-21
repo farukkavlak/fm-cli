@@ -42,6 +42,8 @@ Playing by sentence (`fmcli <sentence>`) and the assistant. The one list of open
   the eleven, by the message's kind
 - [ ] T244 MCP play has no live view: a read-only `fmcli watch` in a second terminal (match panel, else date and what waits).
   MCP is one way to play beside the terminal, not the main one (Faruk, 7 Dec)
+- [ ] T247 `actions Galatasaray` lists two clubs alike ("Galatasaray (Kulüp, TUR)" twice) and asks: the search's two
+  rows of one club (or a club and its women's side) are not told apart; seen before T246 too
 - [ ] T240 At a talk's end a message still waiting is said: not yet seen live (an unhappy player's talk handed to the captain)
 - [ ] Two older manual images still show `fm` (another renderer, the command in the body too): `inbox/reply-done.png`,
   `squad/register-done.png`; draw again with `tools/manual-shot.py`

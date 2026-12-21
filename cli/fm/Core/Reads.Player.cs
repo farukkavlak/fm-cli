@@ -13,9 +13,19 @@ internal static partial class Program
 	private static async Task<int> Player(bool json, string[] args)
 	{
 		var wanted = string.Join(" ", Words(args));
+		// `--uid 2000485995`: the game's id, put where `player "Name #2000485995"` has it.
+		if (UidFlag(args) is { } uid)
+		{
+			if (uid.Length == 0)
+			{
+				Console.Error.WriteLine(L("--uid takes the player's id, as squad --json gives it (UniqueId): player --uid 2000485995"));
+				return 64;
+			}
+			wanted = (wanted + " " + uid).Trim();
+		}
 		if (wanted.Length == 0)
 		{
-			Console.Error.WriteLine(L("usage: player <name or part of a name> [--actions] [--career] [--matches] [--report]"));
+			Console.Error.WriteLine(L("usage: player <name or part of a name | --uid id> [--actions] [--career] [--matches] [--report]"));
 			return 64;
 		}
 
@@ -27,7 +37,10 @@ internal static partial class Program
 		if (talks is { Player.Length: > 0 } held)
 			Console.Error.WriteLine(L($"Contract talks with {held.Player} are held by the game, off screen now; back to them: contract \"{held.Player}\""));
 		// His actions are the game's menu for him, the same one `actions` raises.
-		if (args.Contains("--actions")) return await Actions(json, ["actions", Field(card.GetProperty("Player"), "Name")]);
+		// By his id beside the name: another of the same name is not the one whose page was opened.
+		if (args.Contains("--actions"))
+			return await Actions(json, ["actions", (await RecordIds([Field(card.GetProperty("Player"), "Path")]))[0] is { Length: > 0 } pid
+				? $"{Field(card.GetProperty("Player"), "Name")} #{pid}" : Field(card.GetProperty("Player"), "Name")]);
 		if (args.Contains("--career")) return await Career(card, json);
 		if (args.Contains("--matches")) return await PlayerMatches(card, json);
 		if (args.Contains("--report")) return await PlayerReport(card, json);

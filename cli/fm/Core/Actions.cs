@@ -28,46 +28,100 @@ internal static partial class Program
 			Console.Error.WriteLine(L($"The game is waiting on a question: {DialogWords(waiting[0], "Title")} — answer it first: dialog"));
 			return null;
 		}
+		// "Byfield #2000485995" or "#2000485995": the game's id, the same in every save and language, picks the person.
+		var (named0, wantedId) = PersonId(wanted);
+		wanted = named0;
+		if (wantedId != null && kind == "Staff")
+		{
+			Console.Error.WriteLine(L($"A staff member is not found by id yet; give the name."));
+			return null;
+		}
 		// "Nathan Ferguson (Hartlepool)": what is in brackets tells apart people of one name, by age, position, nation or club.
 		string? qualifier = null;
 		if (System.Text.RegularExpressions.Regex.Match(wanted, @"^(.+?)\s*\((.+)\)\s*$") is { Success: true } q)
 			(wanted, qualifier) = (q.Groups[1].Value, q.Groups[2].Value);
-		var results = await SearchFor(wanted);
+		// The next opponent's team, when it is the one meant (below).
+		string? opponentId = null;
+		// Our own players (first team and youth sides), by their records: the game's search ranks by fame, so one of
+		// ours can be pushed out of it by famous people of a like name (Sparta's Fábio, 2 June 2038; Souza, T246).
+		List<JsonElement> ours = [];
+		if (kind is null or "Player")
+			try { ours = await OwnPlayerRecords(); }
+			catch (FmError) { }
+		var ownFit = wantedId != null
+			? ours.Where(p => Field(p, "UniqueId") == wantedId).ToList()
+			: ours.Where(p => NameHasWords(Field(p, "Name"), wanted)).ToList();
+		if (wantedId != null)
+		{
+			// Anyone else is found by the name given with the id, the id then picking among the search's people of it.
+			if (ownFit.Count == 0 && wanted.Length == 0)
+			{
+				Console.Error.WriteLine(L($"No player of ours has the id {wantedId}. For anyone else, give the name with it: \"Name #{wantedId}\""));
+				return null;
+			}
+			if (ownFit.Count > 0 && wanted.Length > 0 && !NameStartsWords(Field(ownFit[0], "Name"), wanted))
+			{
+				Console.Error.WriteLine(L($"The player with the id {wantedId} is {Field(ownFit[0], "Name")}, not '{wanted}'."));
+				return null;
+			}
+		}
+		// By id alone, ours is searched for by his name: the search's row of him carries his menu.
+		var results = await SearchFor(wanted.Length > 0 ? wanted : Field(ownFit[0], "Name"));
 		// A club, nation or competition result carries its name and record path under its kind (Club, ClubPath):
 		// put where a person's are, so the rest goes as for a person. Only when no person holds the name.
-		if (records && !results.Any(r => Field(r, "Name").Length > 0 && Fold(wanted).Split(' ').All(w => Fold(Field(r, "Name")).Contains(w))))
+		if (records && wantedId == null && ownFit.Count == 0 && !results.Any(r => Field(r, "Name").Length > 0 && Fold(wanted).Split(' ').All(w => Fold(Field(r, "Name")).Contains(w))))
 			results = results.Select(r => Field(r, "Kind") is var k && k is "Club" or "Nation" or "Competition" && Field(r, "Name").Length == 0
 				&& Field(r, k) is { Length: > 0 } named && Field(r, k + "Path") is { Length: > 0 } at
 				? JsonDocument.Parse(JsonSerializer.Serialize(new { Name = named, Path = at, Kind = k, Shown = Field(r, "Shown") })).RootElement.Clone()
 				: r).ToList();
 		var found = results.Where(r => Field(r, "Name").Length > 0 && (kind == null || Field(r, "Kind") == kind)).ToList();
-		var exact = found.Where(r => Fold(Field(r, "Name")) == Fold(wanted)).ToList();
+		// The game's search finds nothing for a name's parts typed apart ("Jun ai Byfield"): its longest word is searched
+		// for then, and only a name holding every word typed, each as a whole word, is kept.
+		if (found.Count == 0 && ownFit.Count == 0 && wantedId == null && TypedNameWords(wanted) is { Length: > 1 } parts)
+			found = (await SearchFor(parts.MaxBy(w => w.Length)!))
+				.Where(r => Field(r, "Name").Length > 0 && (kind == null || Field(r, "Kind") == kind) && NameHasWords(Field(r, "Name"), wanted)).ToList();
+		if (ownFit.Count > 0)
+		{
+			// Each of ours is the search's row of him where it lists him (its menu opens there), else his squad record.
+			// The search's rows of a like name are told apart from ours by the game's id, not the name.
+			var key = wantedId != null ? Field(ownFit[0], "Name") : wanted;
+			var players = found.Select((r, i) => (r, i)).Where(x => Field(x.r, "Kind") == "Player" && NameStartsWords(Field(x.r, "Name"), key)).Select(x => x.i).ToList();
+			var playerIds = players.Count == 0 ? [] : await RecordIds([.. players.Select(i => Field(found[i], "Path"))]);
+			var idAt = players.Select((at, n) => (at, id: playerIds[n])).Where(x => x.id.Length > 0).ToDictionary(x => x.at, x => x.id);
+			var mine = ownFit.Select(p => idAt.FirstOrDefault(x => x.Value == Field(p, "UniqueId")) is { Value: not null } hit ? found[hit.Key]
+				: JsonDocument.Parse(JsonSerializer.Serialize(new { Name = Field(p, "Name"), Path = Field(p, "Row"), Kind = "Player", Shown = "" })).RootElement.Clone()).ToList();
+			if (wantedId != null) { found = [mine[0]]; goto chosen; }
+			// His whole name typed: he is the one. A part of it ("Byfield") is shared with others of it elsewhere,
+			// who stay to be told apart: doing the thing to the wrong one is worse than asking.
+			var whole = ownFit.Select((p, i) => (p, i)).Where(x => SameName(Field(x.p, "Name"), wanted)).Select(x => mine[x.i]).ToList();
+			var mineIds = ownFit.Select(p => Field(p, "UniqueId")).ToHashSet();
+			found = whole.Count > 0 ? whole
+				: [.. mine, .. found.Where((_, i) => !(idAt.TryGetValue(i, out var id) && mineIds.Contains(id)))];
+		}
+		if (wantedId != null)
+		{
+			// Not ours: the search's people whose record has the id.
+			var paths = found.Select(r => Field(r, "Kind") == "Player" || Field(r, "Kind") == "Staff" ? Field(r, "Path") : "").ToList();
+			var ids = await RecordIds(paths);
+			found = found.Where((_, i) => ids[i] == wantedId).ToList();
+			if (found.Count == 0)
+			{
+				Console.Error.WriteLine(L($"No one called '{wanted}' has the id {wantedId}."));
+				return null;
+			}
+			found = [found[0]];
+			goto chosen;
+		}
+		var exact = found.Where(r => SameName(Field(r, "Name"), wanted)).ToList();
 		// One whose name has the typed words as words of its own is meant over those that merely hold them ("cerin": Čerin, not Nocerino).
-		var worded = found.Where(r => Fold(wanted).Split(' ').All(w => Fold(Field(r, "Name")).Split(' ', '-').Contains(w))).ToList();
+		var worded = found.Where(r => NameHasWords(Field(r, "Name"), wanted)).ToList();
 		// A whole name is not meant over another's surname alike: "néné" folds to AVS's Nenê as a whole and to
 		// our Dorgéles Néné as a word, and doing the thing to the wrong one is worse than asking.
 		if (exact.Count > 0) found = worded.Count > exact.Count ? worded : exact;
 		else if (worded.Count == 1) found = worded;
-		// The game's search ranks by fame: a one-word name of our own (Sparta's Fábio, 2 June 2038) can be pushed
-		// out by famous people of the name. One of our players is then taken from our own squad's records.
-		if (found.Count == 0 && kind is null or "Player")
-		{
-			try
-			{
-				var squad = await Fm.Pull("Human.Team.Players", "Name", list: true);
-				if (squad.ValueKind == JsonValueKind.Array)
-					found = squad.EnumerateArray()
-						.Where(p => Field(p, "Row").Length > 0 && (Fold(Field(p, "Name")) == Fold(wanted)
-						            || Fold(wanted).Split(' ').All(w => Fold(Field(p, "Name")).Split(' ', '-').Contains(w))))
-						.Select(p => JsonDocument.Parse(JsonSerializer.Serialize(new { Name = Field(p, "Name"), Path = Field(p, "Row"), Kind = "Player", Shown = "" })).RootElement.Clone())
-						.ToList();
-			}
-			catch (FmError) { }
-		}
 		// A team that is not a club of its own (Jong Ajax, a B team: the search knows only its club, Ajax) is
 		// found when it is the next opponent: its card on the squad overview carries its menu, known by the
 		// team's own UniqueId from the fixture.
-		string? opponentId = null;
 		if (found.Count == 0 && records)
 		{
 			try
@@ -88,8 +142,7 @@ internal static partial class Program
 		}
 		// The game's search also answers with names only like the words typed ("zzzq": Matteo Zazza). What follows is
 		// done to a person, so such a name is offered, never taken (as `player` does, T141).
-		var typed = Fold(wanted).Split(' ', StringSplitOptions.RemoveEmptyEntries);
-		var named = found.Where(r => typed.All(w => Fold(Field(r, "Name")).Split(' ', '-', '\'').Any(x => x.StartsWith(w, StringComparison.Ordinal)))).ToList();
+		var named = found.Where(r => NameStartsWords(Field(r, "Name"), wanted)).ToList();
 		if (named.Count > 0) found = named;
 		else if (!Ui.Interactive)
 		{
@@ -359,9 +412,19 @@ internal static partial class Program
 	private static async Task<int> Actions(bool json, string[] args)
 	{
 		var words = Words(args).ToList();
+		// `--uid 2000485995`: the player is the one with the game's id, and every word left is the option.
+		if (UidFlag(args) is { } uid)
+		{
+			if (uid.Length == 0)
+			{
+				Console.Error.WriteLine(L("--uid takes the player's id, as squad --json gives it (UniqueId): actions --uid 2000485995"));
+				return 64;
+			}
+			words.Insert(0, uid);
+		}
 		if (words.Count == 0)
 		{
-			Console.Error.WriteLine(L("usage: actions <person|club> [\"<option>\"]   (the game's right-click menu for that person or club; an option given is carried out)"));
+			Console.Error.WriteLine(L("usage: actions <person|club|--uid id> [\"<option>\"]   (the game's right-click menu for that person or club; an option given is carried out)"));
 			return 64;
 		}
 		if (await NotNow() is { } refused) return refused;

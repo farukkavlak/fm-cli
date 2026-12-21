@@ -279,6 +279,27 @@ internal static partial class Program
 	/// user opens it, so its actions are on screen too.
 	/// </summary>
 	/// <summary>
+	/// Our own players, first team and youth sides, each with Name, UniqueId and his record's Row.
+	/// Just after a load the squad can read as no one, or as ids without names (24 Jun 2032): the player was then
+	/// looked for in search alone, which found nobody, or someone else of a like name. A club always has a
+	/// squad: it is waited for until there is one with every name; one reading keeps its rows while it waits
+	/// for the names. The seconds are only upper bounds.
+	/// </summary>
+	private static async Task<List<JsonElement>> OwnPlayerRecords()
+	{
+		List<JsonElement> all = [];
+		await Until(async () =>
+		{
+			all = (await Fm.Pull("Human.Team.Players", "Name,UniqueId", list: true, seconds: 5)).EnumerateArray().ToList();
+			return all.Count > 0 && all.All(p => Field(p, "Name").Length > 0);
+		}, seconds: 15, every: 0.1);
+		var records = all.Where(p => Field(p, "Name").Length > 0).ToList();
+		// Ours in the youth sides too: "Yunus" is ours when the under-19s have him, and search alone found two others.
+		records.AddRange((await YouthPlayers()).Where(y => records.All(r => Field(r, "UniqueId") != Field(y, "UniqueId"))));
+		return records;
+	}
+
+	/// <summary>
 	/// The players of the club's youth sides, by the club's own references to them (YouthTeam, HighestLevelYouthTeam):
 	/// each is set at a node of ours and its list read there, once every row has a name.
 	/// </summary>
@@ -357,25 +378,31 @@ internal static partial class Program
 	{
 		// "Charlie Jones #12345": the game's own id picks one of several with the same name, as the list of
 		// them prints it; nothing else (club, age, order) tells them apart in every save.
-		var idMark = Regex.Match(wanted, @"\s*#(\d+)\s*$");
-		var wantedId = idMark.Success ? idMark.Groups[1].Value : "";
-		if (idMark.Success) wanted = wanted[..idMark.Index];
-		var folded = Fold(wanted);
-		// Just after a load the squad can read as no one, or as ids without names (24 Jun 2032): the player was then
-		// looked for in search alone, which found nobody, or someone else of a like name. A club always has a
-		// squad: it is waited for until there is one with every name; one reading keeps its rows while it waits
-		// for the names. The seconds are only upper bounds.
-		List<JsonElement> all = [];
-		await Until(async () =>
+		var (typedName, givenId) = PersonId(wanted);
+		var wantedId = givenId ?? "";
+		wanted = typedName;
+		var records = await OwnPlayerRecords();
+		// One of ours by id is the one, his name or none typed beside it ("#2000485995").
+		var ownById = wantedId.Length > 0 ? records.FirstOrDefault(p => Field(p, "UniqueId") == wantedId) : default;
+		if (ownById.ValueKind == JsonValueKind.Object)
 		{
-			all = (await Fm.Pull("Human.Team.Players", "Name,UniqueId", list: true, seconds: 5)).EnumerateArray().ToList();
-			return all.Count > 0 && all.All(p => Field(p, "Name").Length > 0);
-		}, seconds: 15, every: 0.1);
-		var records = all.Where(p => Field(p, "Name").Length > 0).ToList();
-		// Ours in the youth sides too: "Yunus" is ours when the under-19s have him, and search alone found two others.
-		records.AddRange((await YouthPlayers()).Where(y => records.All(r => Field(r, "UniqueId") != Field(y, "UniqueId"))));
+			if (wanted.Trim().Length > 0 && !NameStartsWords(Field(ownById, "Name"), wanted))
+			{
+				Console.Error.WriteLine(L($"The player with the id {wantedId} is {Field(ownById, "Name")}, not '{wanted}'."));
+				return null;
+			}
+			wanted = Field(ownById, "Name");
+		}
+		else if (wantedId.Length > 0 && wanted.Trim().Length == 0)
+		{
+			Console.Error.WriteLine(L($"No player of ours has the id {wantedId}. By id only our own players are found for now (first team and youth); for anyone else, give the name."));
+			return null;
+		}
+		var folded = Fold(wanted);
 		var squad = records.Select(p => Field(p, "Name")).Distinct().ToList();
-		var own = squad.Where(n => Fold(n).Contains(folded, StringComparison.Ordinal)).ToList();
+		// "Williams Barnett" is Williams-Barnett, "Junai" Jun'ai: a name's parts are its words, marks aside.
+		var own = ownById.ValueKind == JsonValueKind.Object ? [Field(ownById, "Name")]
+			: squad.Where(n => Fold(n).Contains(folded, StringComparison.Ordinal) || NameHasWords(n, wanted)).ToList();
 
 		// A page already open is his when it shows the record asked for: a player of ours is known
 		// by his id, as someone elsewhere can have his name ("Ederson").
@@ -413,7 +440,7 @@ internal static partial class Program
 		{
 			if (Choose(own, wanted, L("Player")) is not { } mine) return null;
 			full = mine;
-			var record = records.First(p => Field(p, "Name") == full);
+			var record = ownById.ValueKind == JsonValueKind.Object ? ownById : records.First(p => Field(p, "Name") == full);
 			id = Field(record, "UniqueId");
 			// His record opened as a click on his name in the game's own text opens it (T195): no search panel. Believed
 			// only once the page shows his record; a plugin without the route, or a page that does not come, falls back to search.

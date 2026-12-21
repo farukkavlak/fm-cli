@@ -19,7 +19,7 @@ internal static partial class Program
 			    --stats       season stats: apps, minutes, goals, assists, average rating, cards
 			    --views       list every view of the squad table
 			    --view "<x>"  print that view's columns (Contract, Injuries, Playing Time…)
-			  player <name>   player page: identity, contract, traits, attributes, position ratings, injury history (found by search if not ours)
+			  player <name|--uid id>   player page: identity, contract, traits, attributes, position ratings, injury history (found by search if not ours; "Name #id" for one of several)
 			    --actions     what can be done for the player: offer, shortlist, scout, agent…
 			    --report      scout report: grade, ability / potential, interest, value, pros and cons, place in the squad
 			    --career      season by season: club, how they joined (fee / loan), apps, goals, rating
@@ -164,7 +164,7 @@ internal static partial class Program
 			    --role <job> / --free / --employed <Yes|No> / --reputation <x>   search by job, employment, reputation
 			  staff hire <name> [--wage <amount>] [--sign --yes]   hire staff: opens the contract negotiation, carried on with `contract`
 			  staff fire <name> [--mutual] [--yes]   part ways with staff: the game names the compensation, says "No" without --yes
-			  actions <person|club> ["<option>"]   the game's right-click menu for that person or club (assign a scout, shortlist, send on a course, a team report…); an option given is carried out
+			  actions <person|club|--uid id> ["<option>"]   the game's right-click menu for that person or club (assign a scout, shortlist, send on a course, a team report…); an option given is carried out; a person can be "#id" or "Name #id" (UniqueId, as squad --json gives it)
 			  board           the board's and supporters' view: matches, squad, tactics, transfers, vision; what pleases them, their concerns; this season's expectations
 			    request ["<request>" --yes]   what can be asked of the board; ask for one by name
 			  doctor          what is wrong in the squad: injured, tired, low sharpness, ending contracts, thin positions, the board's concerns (--all: every name)
