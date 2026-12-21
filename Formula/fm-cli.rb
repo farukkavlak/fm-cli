@@ -2,9 +2,9 @@
 class FmCli < Formula
   desc "Play Football Manager 27 from the terminal and over MCP"
   homepage "https://github.com/farukkavlak/fm-cli"
-  url "https://github.com/farukkavlak/fm-cli/releases/download/v0.9.6/fm-cli-osx-arm64.zip"
-  version "0.9.6"
-  sha256 "49dc5a6a843ebfc9a14a5c560f1f8daaa044a60bb1426fce553aa5fd5c92f77a"
+  url "https://github.com/farukkavlak/fm-cli/releases/download/v0.9.7/fm-cli-osx-arm64.zip"
+  version "0.9.7"
+  sha256 "eb69d533994c9e1246ce052f713989fed2137aede801acbae7cb41d274a532ee"
   license "MIT"
 
   depends_on arch: :arm64
